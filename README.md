@@ -9,6 +9,7 @@ Projetos do Ministério de Louvor Parque Adoração, criados com a ajuda do Clau
 | `apps/cifras-worship-pro/` | **Cifras Worship Pro (Músico)**: app para os músicos abrirem cifras, montar playlists, transpor tom, rolagem automática, metrônomo, afinador, caneta de anotações e modo DM (dirigente controla a tela de todos via Firebase). | `index.html` = versão 1.8 (estável). `teste-v1.9.html` = versão 1.9 em teste (editor de cifra para o DM, link do YouTube, afinador com notas de referência). |
 | `apps/cifras-editor/` | **Cifras Worship Pro 2026 (Editor)**: editor de cifras no computador. Importa PDF/TXT, formata em A4 com seções coloridas, transpõe, gera PDF e salva o arquivo `.html` que o app do músico abre. | Versão 1.8. |
 | `apps/parque-adoracao/` | **Parque Adoração**: página do ministério com sugestões e confirmações de presença. | Usa o banco de dados e o login dos Artefatos do Claude, então só funciona completo publicado como Artefato. |
+| `apps/lumen/` | **Lumen**: app de projeção para o culto (estilo Holyrics), com letras, Bíblia, mídias, temas animados, cronômetro, avisos e telas de projeção e de retorno. Feito para o computador. | Versão 2.3.0. |
 | `design/player-multitracks/` | **Player Multitracks**: protótipo visual (versão PC) de um player de multitracks com mixer e roteamento L/R. | Só o desenho. O app ainda não foi construído. |
 
 ## De onde veio
@@ -22,6 +23,7 @@ Tudo foi recuperado dos Artefatos publicados no chat do Claude em 24/11/2026:
 | Editor (Cifras Worship Pro 2026) | https://claude.ai/artifact/AmXcEjTRfMtrALLctPxuhs |
 | Parque Adoração | https://claude.ai/artifact/VJcz8D7bMGKeLUGDMxcnbS |
 | Player Multitracks (design) | https://claude.ai/artifact/K579MFsqMB9Wu6XvhtgJUw |
+| Lumen 2.3.0 | https://claude.ai/artifact/VXexXJRRKiB2avrdYXb1wv |
 
 ## Pendências conhecidas
 
