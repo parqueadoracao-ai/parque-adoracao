@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen · Tela pela rede</title>
+<style id="stageCss"></style>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Inter,'Segoe UI',system-ui,sans-serif}
+#fit{position:absolute;left:0;top:0;transform-origin:0 0}
+#st{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:rgba(20,22,26,.94);color:#fff;font:600 15px system-ui;padding:11px 18px;border-radius:11px;display:flex;gap:10px;align-items:center;transition:opacity .4s;white-space:nowrap}
+#st i{width:9px;height:9px;border-radius:50%;background:#FFC53D}
+#st.ok i{background:#4ADE80}
+#st.hide{opacity:0;pointer-events:none}
+body.idle{cursor:none}
+</style>
+</head>
+<body>
+<div id="fit"><div class="stage" id="stage"></div></div>
+<div id="st"><i></i><span id="stTxt">Conectando ao notebook da projeção…</span></div>
+<script>
+(function(){
+  var K='__KIND__';
+  var LAYERS=['bg','media','text','timer','clock','msg','aviso','black'];
+  var stage=document.getElementById('stage'), fit=document.getElementById('fit'), css=document.getElementById('stageCss');
+  stage.className='stage k-'+K;
+  stage.innerHTML=LAYERS.map(function(n){return '<div class="L '+n+'"></div>';}).join('');
+  var W=1920,H=1080,cssNow='',cache={};
+  function doFit(){ var s=Math.min(innerWidth/W,innerHeight/H); fit.style.width=W+'px'; fit.style.height=H+'px';
+    stage.style.width=W+'px'; stage.style.height=H+'px';
+    fit.style.transform='translate('+(innerWidth-W*s)/2+'px,'+(innerHeight-H*s)/2+'px) scale('+s+')'; }
+  addEventListener('resize',doFit); doFit();
+  var st=document.getElementById('st'), stTxt=document.getElementById('stTxt'), hideT;
+  function status(txt,ok){ stTxt.textContent=txt; st.className=ok?'ok':''; clearTimeout(hideT); if(ok) hideT=setTimeout(function(){st.className='ok hide';},2500); }
+  function apply(m){
+    if(m.css && m.css!==cssNow){ css.textContent=m.css; cssNow=m.css; }
+    if(m.dims && (m.dims[0]!==W || m.dims[1]!==H)){ W=m.dims[0]; H=m.dims[1]; doFit(); }
+    if(m.cls) stage.className=m.cls;
+    for(var i=0;i<LAYERS.length;i++){ var n=LAYERS[i], h=(m.layers&&m.layers[n])||''; if(cache[n]!==h){ stage.querySelector('.L.'+n).innerHTML=h; cache[n]=h; } }
+    // vídeo: preencher/ajustar, loop, som e acompanhar o tempo do notebook
+    var ml=stage.querySelector('.L.media'); ml.className='L media'+(m.fill?' fill':'');
+    var v=ml.querySelector('video');
+    if(v){
+      v.loop=!!m.vloop;
+      var mute=!m.sound; if(v.muted!==mute) v.muted=mute;
+      if(m.vt){
+        if(m.vt.p){ if(!v.paused) v.pause(); }
+        else {
+          if(v.paused){ var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){ v.muted=true; v.play(); }); }
+          var target=m.vt.t+0.25;
+          if(v.readyState>0 && Math.abs(v.currentTime-target)>1.2){ try{ v.currentTime=target; }catch(x){} }
+        }
+      }
+    }
+  }
+  var es, lastMsg=0;
+  function connect(){
+    es=new EventSource('/events?k='+K);
+    es.onopen=function(){ status('Conectado. Aguardando a projeção…',true); };
+    es.onmessage=function(e){ lastMsg=Date.now(); try{ apply(JSON.parse(e.data)); status('Conectado',true); }catch(x){} };
+    es.onerror=function(){ status('Sem conexão com o notebook. Tentando de novo…',false); };
+  }
+  connect();
+  // tela cheia com um toque/clique ou tecla F
+  function fs(){ var d=document.documentElement; if(document.fullscreenElement) document.exitFullscreen(); else if(d.requestFullscreen) d.requestFullscreen().catch(function(){}); }
+  document.addEventListener('click',fs);
+  document.addEventListener('keydown',function(e){ if(e.key==='f'||e.key==='F'||e.key==='Enter') fs(); });
+  var t; function wake(){ document.body.classList.remove('idle'); clearTimeout(t); t=setTimeout(function(){document.body.classList.add('idle');},1500); }
+  addEventListener('mousemove',wake); wake();
+})();
+</script>
+</body>
+</html>

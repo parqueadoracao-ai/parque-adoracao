@@ -1,0 +1,38 @@
+LUMEN — COMO USAR
+=================
+
+NO DIA A DIA (todos os operadores)
+  Dois cliques no ícone "Lumen" da Área de Trabalho (Windows) ou da Mesa (Mac).
+  O app abre e o Retorno pela rede já está funcionando.
+  O servidor fica escondido e liga sozinho com o computador: não existe
+  nenhuma janela para fechar sem querer.
+
+PREPARAR UM COMPUTADOR (faz uma vez só)
+  1. Instale o Node.js (versão LTS) em https://nodejs.org/pt
+     • Mac com macOS 12 (Monterey) ou mais antigo: use a versão 22
+       https://nodejs.org/dist/latest-v22.x/  (arquivo que termina em .pkg)
+  2. Coloque esta pasta "Lumen" num lugar fixo (Documentos, por exemplo).
+  3. Rode o instalador:
+     • Mac: botão direito em "Instalar (Mac)" → Abrir → Abrir
+     • Windows: dois cliques em "Instalar (Windows)"
+     Ele liga o servidor escondido e cria o ícone "Lumen".
+  4. Se o sistema perguntar sobre acesso à rede / Firewall: PERMITIR
+     (Windows: marque "redes privadas").
+
+ATUALIZAR O APP
+  Jogue o arquivo novo (ex.: Lumen_v2.0.0.html) dentro desta pasta.
+  O ícone abre sempre a versão mais nova. Pode apagar as antigas.
+  (Se um dia eu mandar um server.js novo: troque o arquivo e rode o
+   "Instalar" de novo.)
+
+TV BOX / SMART TV
+  Abra no navegador da TV o endereço que aparece na aba CONECTIVIDADE do app,
+  por exemplo:  http://192.168.0.18:3000/retorno   — salve nos favoritos.
+  Toque/clique uma vez na tela para tela cheia.
+  TV da salinha: o mesmo endereço terminando em /outra
+
+DICAS
+  • Notebook e TV precisam estar no MESMO Wi-Fi/roteador.
+  • Na TV, desligue protetor de tela / modo econômico / desligamento automático.
+  • Peça para fixar o IP do notebook no roteador (reserva de DHCP).
+  • Para tirar o servidor automático: "Desinstalar servidor (Mac/Windows)".
