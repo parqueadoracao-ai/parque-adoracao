@@ -50,6 +50,16 @@ app "Cifras Editor" "apps/cifras-editor/index.html"   "01 - CIFRAS WORSHIP PRO" 
 app "Lumina Wave"   "apps/lumina-wave/index.html"     "05 - LUMINA WAVE"         "Lumina Wave.html"   "lumina-wave"
 app "Lumina Tracks" "apps/lumina-tracks/index.html"  "08 - LUMINA TRACKS"       "Lumina Tracks.html" "lumina-tracks"
 
+# Lumen e Louvor Play têm atalho próprio: aqui só (re)aplica o ícone se o atalho existir na Mesa
+so_icone() {
+  local nome="$1" icone="$REPO/icones/$2/$2-mac.png" atalho="$MESA/$1"
+  echo "• $nome"
+  if [ ! -e "$atalho" ]; then echo "   não há atalho \"$nome\" na Mesa (pulei)"; return; fi
+  [ "$(por_icone "$icone" "$atalho")" = "ok" ] && { echo "   ícone aplicado"; ok=$((ok+1)); } || { echo "   não consegui aplicar o ícone"; erro=$((erro+1)); }
+}
+so_icone "Lumen"       "lumen"
+so_icone "Louvor Play" "louvor-play"
+
 # subpastas do Lumina Cut
 mkdir -p "$DOC/07 - LUMINA CUT/01 - PROJETOS" "$DOC/07 - LUMINA CUT/02 - VÍDEOS EXPORTADOS"
 
