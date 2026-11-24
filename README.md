@@ -16,6 +16,18 @@ Projetos do Ministério de Louvor Parque Adoração, criados com a ajuda do Clau
 | `dados/cifras/` | **Cifras editadas** no Editor de cifras (arquivos `.html` que o app do músico abre). Os PDFs não ficam aqui porque dá para gerar de novo pelo Editor. | 10 cifras. |
 | `design/player-multitracks/` | **Player Multitracks**: protótipo visual (versão PC) de um player de multitracks com mixer e roteamento L/R. | Só o desenho. O app ainda não foi construído. |
 
+## Organizar os apps no Mac (atalhos com ícone)
+
+Na pasta baixada do GitHub (**Code › Download ZIP**), abra **`Organizar apps (Mac).command`** com o botão direito › **Abrir** › **Abrir**. Ele:
+
+- cria `Documentos › 07 - LUMINA CUT` (com as subpastas `01 - PROJETOS` e `02 - VÍDEOS EXPORTADOS`);
+- copia a versão do GitHub de cada app para a pasta dele: `Lumina Cut.html`, `Cifras Editor.html` (em `01 - CIFRAS WORSHIP PRO`) e `Lumina Wave.html` (em `05 - LUMINA WAVE`);
+- cria na Mesa os atalhos **Lumina Cut**, **Cifras Editor** e **Lumina Wave** já com os ícones.
+
+Ele não apaga nem move nenhum arquivo. Para **atualizar** esses apps depois, baixe o ZIP de novo e rode o organizador outra vez: os arquivos são trocados pela versão nova e os atalhos continuam funcionando.
+
+O Lumen e o Louvor Play ficam de fora: o Lumen tem o abridor próprio (pasta `projeção`) e o Louvor Play está no repositório `louvor-play`.
+
 ## Lumen: montar num computador novo
 
 A pasta `apps/lumen/` tem tudo o que o Lumen precisa: o app (`index.html`), o servidor das TVs (`server.js` e `tela.html`), os instaladores e o guia do operador.

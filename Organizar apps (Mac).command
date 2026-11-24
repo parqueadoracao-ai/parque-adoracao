@@ -1,0 +1,65 @@
+#!/bin/bash
+# =====================================================================
+#  ORGANIZAR APPS (Mac)
+#  - cria as pastas dos apps em Documentos
+#  - copia a versão do GitHub de cada app para a pasta dele
+#  - cria o atalho na Mesa com o ícone certo
+#  Não apaga nem move nenhum arquivo seu. Pode rodar de novo sempre que
+#  baixar uma versão nova do GitHub: ele atualiza os apps e mantém os atalhos.
+# =====================================================================
+REPO="$(cd "$(dirname "$0")" && pwd)"
+DOC="$HOME/Documents"
+MESA="$HOME/Desktop"
+ok=0; erro=0
+
+echo ""
+echo "Organizando os apps..."
+echo ""
+
+if [ ! -d "$REPO/apps" ] || [ ! -d "$REPO/icones" ]; then
+  echo "ERRO: este arquivo precisa estar dentro da pasta baixada do GitHub (parque-adoracao-main)."
+  read -r -p "Aperte Enter para fechar." _; exit 1
+fi
+
+# põe o ícone (PNG) num arquivo ou atalho
+por_icone() {
+  osascript -l JavaScript -e 'function run(a){ObjC.import("AppKit");var img=$.NSImage.alloc.initWithContentsOfFile(a[0]);if(!img||img.isNil())return "sem-imagem";return $.NSWorkspace.sharedWorkspace.setIconForFileOptions(img,a[1],0)?"ok":"falhou";}' "$1" "$2" 2>/dev/null
+}
+
+# app <nome na Mesa> <arquivo no GitHub> <pasta em Documentos> <nome do arquivo> <ícone>
+app() {
+  local nome="$1" origem="$REPO/$2" pasta="$DOC/$3" arq="$4" icone="$REPO/icones/$5/$5-mac.png"
+  local destino="$pasta/$arq" atalho="$MESA/$nome"
+  echo "• $nome"
+  if [ ! -f "$origem" ]; then echo "   não achei $2 na pasta do GitHub"; erro=$((erro+1)); return; fi
+  mkdir -p "$pasta"
+  cp "$origem" "$destino" && echo "   app copiado para Documentos › $3 › $arq"
+  if [ -e "$atalho" ]; then
+    echo "   atalho na Mesa já existe"
+  else
+    osascript -e "tell application \"Finder\" to make new alias file at (POSIX file \"$MESA\" as alias) to (POSIX file \"$destino\" as alias) with properties {name:\"$nome\"}" >/dev/null 2>&1 \
+      && echo "   atalho criado na Mesa" \
+      || { echo "   não consegui criar o atalho (veja o aviso no fim)"; erro=$((erro+1)); return; }
+  fi
+  [ "$(por_icone "$icone" "$atalho")" = "ok" ] && echo "   ícone aplicado" || { echo "   não consegui aplicar o ícone"; erro=$((erro+1)); return; }
+  ok=$((ok+1))
+}
+
+app "Lumina Cut"    "apps/editor-de-video/index.html" "07 - LUMINA CUT"          "Lumina Cut.html"    "lumina-cut"
+app "Cifras Editor" "apps/cifras-editor/index.html"   "01 - CIFRAS WORSHIP PRO"  "Cifras Editor.html" "cifras-editor"
+app "Lumina Wave"   "apps/lumina-wave/index.html"     "05 - LUMINA WAVE"         "Lumina Wave.html"   "lumina-wave"
+
+# subpastas do Lumina Cut
+mkdir -p "$DOC/07 - LUMINA CUT/01 - PROJETOS" "$DOC/07 - LUMINA CUT/02 - VÍDEOS EXPORTADOS"
+
+echo ""
+if [ "$erro" -eq 0 ]; then
+  echo "PRONTO! $ok apps organizados. Confira os atalhos na Mesa."
+else
+  echo "Terminou com $erro aviso(s)."
+  echo "Se o Mac perguntou se o Terminal pode controlar o Finder e você negou:"
+  echo "  Preferências do Sistema › Segurança e Privacidade › Privacidade › Automação"
+  echo "  marque 'Finder' embaixo de 'Terminal' e rode este arquivo de novo."
+fi
+echo ""
+read -r -p "Aperte Enter para fechar." _
