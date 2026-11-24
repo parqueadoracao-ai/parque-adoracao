@@ -14,6 +14,16 @@ Projetos do Ministério de Louvor Parque Adoração, criados com a ajuda do Clau
 | `apps/editor-de-video/` | **Editor de Vídeo** (ainda sem nome definitivo): editor de vídeo para uso pessoal no PC, com projetos em formato horizontal (1920×1080) ou vertical (1080×1920). | Versão 1.0.3. |
 | `design/player-multitracks/` | **Player Multitracks**: protótipo visual (versão PC) de um player de multitracks com mixer e roteamento L/R. | Só o desenho. O app ainda não foi construído. |
 
+## Lumen: montar num computador novo
+
+A pasta `apps/lumen/` tem tudo o que o Lumen precisa: o app (`index.html`), o servidor das TVs (`server.js` e `tela.html`), os instaladores e o guia do operador.
+
+1. Baixe a pasta `apps/lumen/` do GitHub (botão **Code › Download ZIP** na página inicial do repositório) e coloque o conteúdo de `apps/lumen/` em **Documentos › projeção**.
+2. **Renomeie `index.html` para `Lumen_vX.html`** (ex.: `Lumen_v2.4.0.html`). O atalho só abre arquivos com "Lumen" no nome e escolhe sempre o mais novo.
+3. Siga o `LEIA-ME.txt` (instalar o Node.js e rodar o "Instalar" do Mac ou do Windows).
+
+Para **atualizar** o Lumen num computador que já funciona: baixe o `index.html` novo, renomeie para `Lumen_vX.html` com a versão nova e coloque na pasta **projeção**.
+
 ## De onde veio
 
 Tudo foi recuperado dos Artefatos publicados no chat do Claude em 24/11/2026:
