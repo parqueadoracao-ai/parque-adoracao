@@ -12,6 +12,7 @@ Projetos do Ministério de Louvor Parque Adoração, criados com a ajuda do Clau
 | `apps/lumen/` | **Lumen**: app de projeção para o culto (estilo Holyrics), com letras, Bíblia, mídias, temas animados, cronômetro, avisos e telas de projeção e de retorno. Feito para o computador. | Versão 2.4.0. |
 | `apps/lumina-wave/` | **Lumina Wave**: editor de áudio para preparar músicas (cortar, fades, volume, normalizar, limiter, espectro) e exportar. Feito para o computador. | Versão 1.0.1. |
 | `apps/editor-de-video/` | **Editor de Vídeo** (ainda sem nome definitivo): editor de vídeo para uso pessoal no PC, com projetos em formato horizontal (1920×1080) ou vertical (1080×1920). | Versão 1.0.3. |
+| `dados/cifras/` | **Cifras editadas** no Editor de cifras (arquivos `.html` que o app do músico abre). Os PDFs não ficam aqui porque dá para gerar de novo pelo Editor. | 10 cifras. |
 | `design/player-multitracks/` | **Player Multitracks**: protótipo visual (versão PC) de um player de multitracks com mixer e roteamento L/R. | Só o desenho. O app ainda não foi construído. |
 
 ## Lumen: montar num computador novo
