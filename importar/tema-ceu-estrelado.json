@@ -1,0 +1,80 @@
+{
+ "app": "projecao",
+ "kind": "temas",
+ "v": 1,
+ "themes": [
+  {
+   "id": "ct-mfkyvswo",
+   "name": "Céu estrelado",
+   "bg": {
+    "type": "grad",
+    "c": [
+     "#03040c",
+     "#0b1230",
+     "#1a0f35"
+    ],
+    "angle": 170,
+    "gtype": "linear",
+    "anim": true,
+    "speed": 58,
+    "solid": "#0a0a0a",
+    "video": "",
+    "image": "",
+    "rate": 1,
+    "dim": 25,
+    "dimColor": "#000000",
+    "blur": 0
+   },
+   "fx": [
+    {
+     "id": "i0rn9ez0",
+     "on": true,
+     "n": 220,
+     "color": "#ffffff",
+     "op": 90,
+     "speed": 25,
+     "size": 3,
+     "type": "stars"
+    },
+    {
+     "id": "shsw1dp8",
+     "on": true,
+     "n": 2,
+     "color": "#1e3a8a",
+     "color2": "#4c1d95",
+     "op": 45,
+     "speed": 20,
+     "size": 10,
+     "type": "aurora"
+    }
+   ],
+   "tx": {
+    "font": "moderna",
+    "local": "",
+    "size": 100,
+    "color": "#ffffff",
+    "weight": 700,
+    "upper": false,
+    "italic": false,
+    "ls": 0,
+    "lh": 122,
+    "align": "center",
+    "pos": "center",
+    "mx": 150,
+    "bgOn": false,
+    "bgMode": "box",
+    "bgColor": "#000000",
+    "bgOp": 45,
+    "bgRad": 14,
+    "strokeOn": false,
+    "strokeColor": "#000000",
+    "strokeW": 3,
+    "shOn": true,
+    "shColor": "#000000",
+    "shBlur": 26,
+    "shOp": 60,
+    "shY": 4
+   }
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+  "rules": {
+    "g": {
+      "$code": {
+        ".read": true,
+        ".write": "auth != null && auth.token.email === 'edson4krn@gmail.com' && auth.token.email_verified === true"
+      }
+    },
+    "av": {
+      "$code": {
+        ".read": "auth != null && auth.token.email === 'edson4krn@gmail.com' && auth.token.email_verified === true",
+        ".write": "auth != null && auth.token.email === 'edson4krn@gmail.com' && auth.token.email_verified === true",
+        "$mes": {
+          "$id": {
+            ".write": "root.child('g').child($code).exists() && $mes.matches(/^[0-9]{4}-[0-9]{2}$/) && $id.matches(/^m[a-z0-9]{3,10}$/)",
+            ".validate": "newData.hasChildren(['c','d']) && newData.child('c').isNumber()",
+            "c": {},
+            "d": {
+              "$dia": {
+                ".validate": "$dia.matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/) && (newData.val() === 0 || newData.val() === 1)"
+              }
+            },
+            "$outro": {
+              ".validate": false
+            }
+          }
+        }
+      }
+    },
+    "cf": {
+      "$code": {
+        ".read": true,
+        ".write": "auth != null && auth.token.email === 'edson4krn@gmail.com' && auth.token.email_verified === true",
+        "$mes": {
+          "$dia": {
+            "$id": {
+              ".write": "root.child('g').child($code).child('es').child($mes).child('sc').child($dia).child($id).exists() && $mes.matches(/^[0-9]{4}-[0-9]{2}$/) && $dia.matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/) && $id.matches(/^m[a-z0-9]{3,10}$/)",
+              ".validate": "newData.isNumber() && (newData.val() === 0 || newData.val() === 1)"
+            }
+          }
+        }
+      }
+    }
+  }
+}
