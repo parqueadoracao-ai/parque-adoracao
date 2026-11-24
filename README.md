@@ -6,14 +6,16 @@ Projetos do Ministério de Louvor Parque Adoração, criados com a ajuda do Clau
 
 | Pasta | O que é | Situação |
 |---|---|---|
-| `apps/cifras-worship-pro/` | **Cifras Worship Pro (Músico)**: app para os músicos abrirem cifras, montar playlists, transpor tom, rolagem automática, metrônomo, afinador, caneta de anotações e modo DM (dirigente controla a tela de todos via Firebase). | `index.html` = versão 1.8 (estável). `teste-v1.9.html` = versão 1.9 em teste (editor de cifra para o DM, link do YouTube, afinador com notas de referência). |
+| `apps/cifras-worship-pro/` | **Cifras Worship Pro (Músico)**: app dos músicos (cifras, playlists, transposição, rolagem, metrônomo, afinador, caneta, modo DM pelo Firebase). É o pacote publicado no **Netlify** (`index.html`, `sw.js`, `manifest.webmanifest`, ícones). `firebase-regras.json` = regras do Firebase. | Versão 2.2.2. Versões 1.1, 1.8 e 1.9 em `versoes-antigas/`. |
 | `apps/cifras-editor/` | **Cifras Worship Pro 2026 (Editor)**: editor de cifras no computador. Importa PDF/TXT, formata em A4 com seções coloridas, transpõe, gera PDF e salva o arquivo `.html` que o app do músico abre. | Versão 1.8. |
-| `apps/parque-adoracao/` | **Parque Adoração**: página do ministério com sugestões e confirmações de presença. | Usa o banco de dados e o login dos Artefatos do Claude, então só funciona completo publicado como Artefato. |
+| `apps/parque-adoracao/` | **Parque Adoração**: site do ministério (instalável no celular), com dados no **Supabase**. | Versão 1.2. A versão antiga, feita como Artefato do Claude, está em `versoes-antigas/`. |
 | `apps/lumen/` | **Lumen**: app de projeção para o culto (estilo Holyrics), com letras, Bíblia, mídias, temas animados, cronômetro, avisos e telas de projeção e de retorno. Feito para o computador. | Versão 2.4.0. |
 | `apps/lumina-wave/` | **Lumina Wave**: editor de áudio para preparar músicas (cortar, fades, volume, normalizar, limiter, espectro) e exportar. Feito para o computador. | Versão 1.0.1. |
-| `apps/editor-de-video/` | **Editor de Vídeo** (ainda sem nome definitivo): editor de vídeo para uso pessoal no PC, com projetos em formato horizontal (1920×1080) ou vertical (1080×1920). | Versão 1.0.3. |
+| `apps/lumina-cut/` | **Lumina Cut**: editor de vídeo para o computador, com projetos horizontais (1920×1080) ou verticais (1080×1920). | Versão 1.0.10. A 1.0.3 está em `versoes-antigas/`. |
+| `apps/lumina-tracks/` | **Lumina Tracks** (ainda com o título "Player Multitracks 1.0"): player de multitracks. | Versão 1.0. |
 | `icones/` | **Ícones** de todos os apps, no mesmo modelo, prontos para a Mesa do Mac e para o celular. | Aprovados em 24/11/2026. |
 | `dados/cifras/` | **Cifras editadas** no Editor de cifras (arquivos `.html` que o app do músico abre). Os PDFs não ficam aqui porque dá para gerar de novo pelo Editor. | 10 cifras. |
+| `dados/temas-lumen/` | Temas exportados do Lumen. | 1 tema. |
 | `design/player-multitracks/` | **Player Multitracks**: protótipo visual (versão PC) de um player de multitracks com mixer e roteamento L/R. | Só o desenho. O app ainda não foi construído. |
 
 ## Organizar os apps no Mac (atalhos com ícone)
@@ -51,7 +53,8 @@ Tudo foi recuperado dos Artefatos publicados no chat do Claude em 24/11/2026:
 | Player Multitracks (design) | https://claude.ai/artifact/K579MFsqMB9Wu6XvhtgJUw |
 | Lumen 2.3.0 | https://claude.ai/artifact/VXexXJRRKiB2avrdYXb1wv |
 | Lumina Wave 1.0.1 | https://claude.ai/artifact/R2hHfWtXaYFym2yZemswCn |
-| Editor de Vídeo 1.0.3 | https://claude.ai/artifact/Rib4XF1GRJy6bhKTBPJnBJ |
+| Editor de Vídeo 1.0.3 (antigo) | https://claude.ai/artifact/Rib4XF1GRJy6bhKTBPJnBJ |
+| Cifras 2.2.2, Lumina Cut 1.0.10, Lumina Tracks 1.0, site Parque Adoração 1.2 | Resgatados da pasta Downloads do Mac em 24/11/2026 |
 
 ## Pendências conhecidas
 
