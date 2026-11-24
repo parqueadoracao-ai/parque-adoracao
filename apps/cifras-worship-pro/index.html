@@ -472,7 +472,7 @@ input[type=range]{width:100%;accent-color:#ff9a3d}
 </div>
 <div id="fab"><button id="nbtn" onclick="bar(true)" style="display:none" aria-label="Mostrar menu">☰</button><button id="sfl" aria-label="Rolagem automática"><span id="sfI">▶</span><small id="sfs"></small></button><button id="mfl" onclick="mToggle(false)" aria-label="Desligar metrônomo"><span>■</span><small id="mflb"></small></button></div></div>
 <script>
-const VER='2.2.2',$=id=>document.getElementById(id);
+const VER='2.2.3',$=id=>document.getElementById(id);
 ['cfg','nvm','esm','rpm','cfm','fxm','dmt'].forEach(i=>{const e=$(i);if(e)document.body.appendChild(e)});
 const ICON=`<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2f7a"/><stop offset="1" stop-color="#9a3fb4"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="url(#g1)"/><rect x="3" y="3" width="114" height="114" rx="25" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/><path d="M40 30H27v60h13M80 30h13v60H80" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/><ellipse cx="55" cy="75" rx="10" ry="7.5" transform="rotate(-20 55 75)" fill="url(#g2)"/><path d="M63.5 72V40c10 1 15 7 13 17" fill="none" stroke="url(#g2)" stroke-width="5" stroke-linecap="round"/></svg>`;
 $('si').innerHTML=ICON;$('spv').textContent='Versão '+VER;
@@ -819,12 +819,17 @@ function gShape(pc,q){
  return{fr:b.t.map(v=>v<0?-1:v+b.f),f:b.f||1,bar:b.f>0?b.f:0,bi:Math.max(0,b.t.findIndex(v=>v===0))}}
 var CC={el:null,name:'',lp:0};let cm=get('cmode')||'g';
 function gSVG(sh){
- const x0=22,dx=17,y0=14,dy=22,base=sh.f,GB='#4fb53a',bI=sh.inv?sh.fr.findIndex(n=>n>=0):-1,my=y0+5*dy+16;let h='<svg viewBox="0 0 120 160">';
- h+=base<=1?`<rect x="${x0-1}" y="${y0-4}" width="${5*dx+2}" height="4" fill="#ddd"/>`:`<text x="1" y="${y0+15}" font-size="12" fill="#ccc">${base}</text>`;
+ // Até a 5ª casa o desenho mostra sempre as casas 1 a 5 (com a pestana de cima, sem número).
+ // Se o acorde passa da 5ª casa, o desenho começa na menor casa usada e mostra o número dela.
+ const x0=22,dx=17,y0=14,dy=22,GB='#4fb53a',OR='#ff9a3d',bI=sh.inv?sh.fr.findIndex(n=>n>=0):-1,my=y0+5*dy+16;
+ const ps=sh.fr.filter(n=>n>0),all=sh.bar?[...ps,sh.bar]:ps,mx=all.length?Math.max(...all):0,base=mx<=5?1:Math.min(...all),be=sh.be==null?5:sh.be;
+ let h='<svg viewBox="0 0 120 160">';
+ h+=base===1?`<rect x="${x0-1}" y="${y0-4}" width="${5*dx+2}" height="4" fill="#ddd"/>`:`<text x="1" y="${y0+15}" font-size="12" fill="#ccc">${base}</text>`;
  for(let i=0;i<6;i++)h+=`<line x1="${x0+i*dx}" y1="${y0}" x2="${x0+i*dx}" y2="${y0+5*dy}" stroke="#888" stroke-width="1.5"/>`;
  for(let j=0;j<=5;j++)h+=`<line x1="${x0}" y1="${y0+j*dy}" x2="${x0+5*dx}" y2="${y0+j*dy}" stroke="#888" stroke-width="1.5"/>`;
- if(sh.bar)h+=`<rect x="${x0+sh.bi*dx-6}" y="${y0+dy/2-6}" width="${(5-sh.bi)*dx+12}" height="12" rx="6" fill="#ff9a3d"/>`;
- sh.fr.forEach((n,s)=>{const cx=x0+s*dx,cl=s===bI?GB:'#ff9a3d';if(n<0)h+=`<text x="${cx}" y="${my+4}" font-size="14" text-anchor="middle" fill="#bbb">×</text>`;else if(n===0)h+=`<circle cx="${cx}" cy="${my}" r="5" fill="none" stroke="${s===bI?GB:'#bbb'}" stroke-width="${s===bI?2.5:1.5}"/>`;else{const cy=y0+(n-base)*dy+dy/2;if(cy<y0+5*dy)h+=`<circle cx="${cx}" cy="${cy}" r="7.5" fill="${cl}"/>`}});
+ const onBar=(n,s)=>sh.bar&&n===sh.bar&&s>=sh.bi&&s<=be;
+ if(sh.bar){const y=y0+(sh.bar-base)*dy+dy/2;if(y<y0+5*dy)h+=`<rect x="${x0+sh.bi*dx-5}" y="${y-3.5}" width="${(be-sh.bi)*dx+10}" height="7" rx="3.5" fill="${OR}"/>`}
+ sh.fr.forEach((n,s)=>{const cx=x0+s*dx,cl=s===bI?GB:OR;if(n<0)h+=`<text x="${cx}" y="${my+4}" font-size="14" text-anchor="middle" fill="#bbb">×</text>`;else if(n===0)h+=`<circle cx="${cx}" cy="${my}" r="5" fill="none" stroke="${s===bI?GB:'#bbb'}" stroke-width="${s===bI?2.5:1.5}"/>`;else{const cy=y0+(n-base)*dy+dy/2;if(cy>=y0+5*dy)return;if(onBar(n,s)){if(s===bI)h+=`<circle cx="${cx}" cy="${cy}" r="4.5" fill="${GB}"/>`;return}h+=`<circle cx="${cx}" cy="${cy}" r="7.5" fill="${cl}"/>`}});
  return h+'</svg>'}
 const pcOf=x=>{const i=SH.indexOf(x);return i<0?FL.indexOf(x):i};
 const SLN={'D/F#':'2x0232','G/B':'x20003','C/E':'032010','C/G':'332010','A/C#':'x42220','F/A':'x03211','Am/C':'x32210','Am/G':'302210','Em/G':'322000','E/G#':'422100','D/A':'x00232','G/D':'xx0003','Dm/F':'1x0231','Dm/A':'x00231','A/E':'002220','E/B':'x22100'};
@@ -841,7 +846,7 @@ function cRender(){
  const r=pcOf(m[1]),bp=m[3]?pcOf(m[3]):null,fl=/b/.test(m[1])||(m[3]&&/b/.test(m[3])),v=iv(m[2]),NM=x=>(fl?FL:SH)[x%12],nm=v.map(x=>NM(r+x)),bs=bp===null?r:bp;
  let h,tx;
  if(cm==='k'){h=kSVG(r,v,bs);tx='Mão esquerda: <b style="color:#4fb53a">'+NM(bs)+'</b><br>Mão direita: <b style="color:#a98bf0">'+nm.join(' · ')+'</b>'}
- else{let sh=null,al='';const cu=CUM[pcOf(m[1])+'|'+nq(m[2])+'|'+(bp===null?'':bp)];if(cu)sh=chShape(cu,bp!==null&&bp!==r);else if(bp!==null&&bp!==r){const o=SL[r+'|'+nq(m[2])+'|'+bp];if(o)sh={fr:o,f:1,bar:0,bi:0,inv:1};else{sh=gShape(r,nq(m[2]));al='Forma sem inversão (baixo: '+NM(bp)+')'}}else sh=gShape(r,nq(m[2]));
+ else{let sh=null,al='';const cu=CUM[pcOf(m[1])+'|'+nq(m[2])+'|'+(bp===null?'':bp)];if(cu)sh=chShape(cu.fr,bp!==null&&bp!==r,cu.b);else if(bp!==null&&bp!==r){const o=SL[r+'|'+nq(m[2])+'|'+bp];if(o)sh={fr:o,f:1,bar:0,bi:0,inv:1};else{sh=gShape(r,nq(m[2]));al='Forma sem inversão (baixo: '+NM(bp)+')'}}else sh=gShape(r,nq(m[2]));
   h=sh?gSVG(sh):'<p class="lb">Desenho do violão indisponível para este acorde. Use o teclado.</p>';tx=(al?al+'<br>':'')+(sh&&sh.inv?'Baixo: <b style="color:#4fb53a">'+NM(bs)+'</b><br>':'')+'Notas: '+nm.join(' · ')}
  $('ccd').innerHTML=h+'<div class="lb" style="margin-top:4px">'+tx+'</div>'+(canDM&&cm==='g'?'<button class="lk" style="margin-top:4px;width:100%" onclick="chAsk()">✏️ Cadastrar forma deste acorde</button>':'');
  $('ccn').textContent=n;$('cg').classList.toggle('p',cm==='g');$('ck').classList.toggle('p',cm==='k')}
@@ -1117,8 +1122,10 @@ try{CU=JSON.parse(localStorage.getItem('cu')||'{}')||{}}catch(e){CU={}}
 function chKey(n){const m=String(n).trim().match(/^([A-G][#b]?)([^/]*)(?:\/([A-G][#b]?))?$/);if(!m)return null;const r=pcOf(m[1]),b=m[3]?pcOf(m[3]):'';if(r<0||b===-1)return null;return r+'|'+nq(m[2])+'|'+b}
 function chId(k){return String(k).replace(/[^A-Za-z0-9]/g,c=>'_'+c.charCodeAt(0).toString(16))}
 function chParse(t){const r=[];String(t).replace(/\((\d+)\)|(\d)|([xX])/g,(a,b,c,d)=>{r.push(d?-1:+(b||c));return a});return r.length===6&&r.every(v=>v<=24)?r:null}
-function chShape(fr,inv){const ps=fr.filter(v=>v>0);return{fr,f:ps.length?Math.min(...ps):1,bar:0,bi:0,inv:inv?1:0}}
-function chBuild(){CUM={};for(const k in CU){const e=CU[k]||{},key=chKey(e.n),fr=chParse(e.s);if(key&&fr)CUM[key]=fr}}
+// pestana: "casa:da corda-até a corda" (cordas 6 = mais grave … 1 = mais aguda), ex.: "2:6-1"
+function chBar(b){const m=String(b||'').match(/^(\d{1,2}):([1-6])-([1-6])$/);if(!m||+m[1]<1)return null;const a=6-(+m[2]),z=6-(+m[3]);return{f:+m[1],bi:Math.min(a,z),be:Math.max(a,z)}}
+function chShape(fr,inv,b){const ps=fr.filter(v=>v>0),B=chBar(b);return{fr,f:ps.length?Math.min(...ps):1,bar:B?B.f:0,bi:B?B.bi:0,be:B?B.be:5,inv:inv?1:0}}
+function chBuild(){CUM={};for(const k in CU){const e=CU[k]||{},key=chKey(e.n),fr=chParse(e.s);if(key&&fr)CUM[key]={fr,b:e.b||''}}}
 // CHFN>>
 chBuild();
 async function chAsk(){
@@ -1129,7 +1136,7 @@ async function chAsk(){
  if(!s)return;
  try{
   if(s.toLowerCase()==='apagar'){await FB.chPut(gcode,id,null);delete CU[id]}
-  else{if(!chParse(s)){alert('Forma inválida. Use 6 posições, por exemplo 2x2210.');return}await FB.chPut(gcode,id,{n:CC.name,s,u:Date.now()});CU[id]={n:CC.name,s}}
+  else{if(!chParse(s)){alert('Forma inválida. Use 6 posições, por exemplo 2x2210.');return}const ob=(CU[id]||{}).b,keep=ob&&(CU[id]||{}).s===s,o={n:CC.name,s,u:Date.now()};if(keep)o.b=ob;await FB.chPut(gcode,id,o);CU[id]=keep?{n:CC.name,s,b:ob}:{n:CC.name,s}}
   save('cu',CU);chBuild();cRender();banner('✅ Forma salva para todos os músicos.');
  }catch(e){alert('Não foi possível salvar. Confira o login de DM e a internet.')}
 }
