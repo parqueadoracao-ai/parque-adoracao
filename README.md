@@ -28,7 +28,7 @@ Na pasta baixada do GitHub (**Code › Download ZIP**), abra **`Organizar apps (
 
 Ele não apaga nem move nenhum arquivo. Para **atualizar** esses apps depois, baixe o ZIP de novo e rode o organizador outra vez: os arquivos são trocados pela versão nova e os atalhos continuam funcionando.
 
-O Lumen e o Louvor Play ficam de fora: o Lumen tem o abridor próprio (pasta `projeção`) e o Louvor Play está no repositório `louvor-play`.
+O Lumen e o Louvor Play não são copiados (o Lumen tem o abridor próprio na pasta `projeção` e o Louvor Play está no repositório `louvor-play`), mas se existirem atalhos chamados **Lumen** e **Louvor Play** na Mesa, o organizador reaplica os ícones deles.
 
 ## Lumen: montar num computador novo
 
