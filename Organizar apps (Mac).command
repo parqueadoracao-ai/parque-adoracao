@@ -48,6 +48,7 @@ app() {
 app "Lumina Cut"    "apps/lumina-cut/index.html"    "07 - LUMINA CUT"          "Lumina Cut.html"    "lumina-cut"
 app "Cifras Editor" "apps/cifras-editor/index.html"   "01 - CIFRAS WORSHIP PRO"  "Cifras Editor.html" "cifras-editor"
 app "Lumina Wave"   "apps/lumina-wave/index.html"     "05 - LUMINA WAVE"         "Lumina Wave.html"   "lumina-wave"
+app "Lumina Tracks" "apps/lumina-tracks/index.html"  "08 - LUMINA TRACKS"       "Lumina Tracks.html" "lumina-tracks"
 
 # subpastas do Lumina Cut
 mkdir -p "$DOC/07 - LUMINA CUT/01 - PROJETOS" "$DOC/07 - LUMINA CUT/02 - VÍDEOS EXPORTADOS"
