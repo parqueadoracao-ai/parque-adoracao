@@ -45,7 +45,7 @@ app() {
   ok=$((ok+1))
 }
 
-app "Lumina Cut"    "apps/editor-de-video/index.html" "07 - LUMINA CUT"          "Lumina Cut.html"    "lumina-cut"
+app "Lumina Cut"    "apps/lumina-cut/index.html"    "07 - LUMINA CUT"          "Lumina Cut.html"    "lumina-cut"
 app "Cifras Editor" "apps/cifras-editor/index.html"   "01 - CIFRAS WORSHIP PRO"  "Cifras Editor.html" "cifras-editor"
 app "Lumina Wave"   "apps/lumina-wave/index.html"     "05 - LUMINA WAVE"         "Lumina Wave.html"   "lumina-wave"
 
