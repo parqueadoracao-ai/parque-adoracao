@@ -12,6 +12,7 @@ Projetos do Ministério de Louvor Parque Adoração, criados com a ajuda do Clau
 | `apps/lumen/` | **Lumen**: app de projeção para o culto (estilo Holyrics), com letras, Bíblia, mídias, temas animados, cronômetro, avisos e telas de projeção e de retorno. Feito para o computador. | Versão 2.4.0. |
 | `apps/lumina-wave/` | **Lumina Wave**: editor de áudio para preparar músicas (cortar, fades, volume, normalizar, limiter, espectro) e exportar. Feito para o computador. | Versão 1.0.1. |
 | `apps/editor-de-video/` | **Editor de Vídeo** (ainda sem nome definitivo): editor de vídeo para uso pessoal no PC, com projetos em formato horizontal (1920×1080) ou vertical (1080×1920). | Versão 1.0.3. |
+| `icones/` | **Ícones** de todos os apps, no mesmo modelo, prontos para a Mesa do Mac e para o celular. | Aprovados em 24/11/2026. |
 | `dados/cifras/` | **Cifras editadas** no Editor de cifras (arquivos `.html` que o app do músico abre). Os PDFs não ficam aqui porque dá para gerar de novo pelo Editor. | 10 cifras. |
 | `design/player-multitracks/` | **Player Multitracks**: protótipo visual (versão PC) de um player de multitracks com mixer e roteamento L/R. | Só o desenho. O app ainda não foi construído. |
 
@@ -42,5 +43,5 @@ Tudo foi recuperado dos Artefatos publicados no chat do Claude em 24/11/2026:
 
 ## Pendências conhecidas
 
-- O app do músico aponta para `manifest.webmanifest`, `apple-touch-icon.png` e `icon-192.png` (para instalar como app no celular), mas esses arquivos não estavam nos Artefatos.
+- Ícones: todos os apps têm ícone padrão na pasta `icones/` (veja `icones/README.md`). O app do músico já ganhou `manifest.webmanifest`, `apple-touch-icon.png`, `icon-192.png` e `icon-512.png`.
 - O app do músico usa o Firebase (projeto `cifras-worship-pro`) para o modo DM. A configuração já está no código.
