@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-frame-refused-watch="" data-theme="dark" style="color-scheme: dark;"><head><!-- frame-runtime --><!-- /frame-runtime -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CIFRAS WORSHIP PRO 2026</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{--bg:#f3f1ec;--panel:#fff;--ink:#1d1b18;--mut:#6b665e;--line:#ddd8cf;--acc:#b4531a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17161a;--panel:#232126;--ink:#ece8e1;--mut:#9a948a;--line:#3a3740;--acc:#f0a066;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17161a;--panel:#232126;--ink:#ece8e1;--mut:#9a948a;--line:#3a3740;--acc:#f0a066;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.app{max-width:1500px;margin:0 auto;padding:20px}
+h1{font-size:22px;letter-spacing:.14em;margin:0 0 16px;text-align:center}
+h1 span{color:var(--acc)}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;overflow:hidden;height:78vh;min-height:440px}
+.bh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
+.bh b{margin-right:auto;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+button{font:inherit;font-size:13px;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--acc)}
+button.p{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+textarea{flex:1;width:100%;border:0;padding:14px;resize:none;background:transparent;color:var(--ink);font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;outline:none;white-space:pre;overflow:auto}
+.edw{position:relative;flex:1;min-height:0;display:flex}
+#hl,#ed{padding:14px;margin:0;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre;border:0;tab-size:4}
+#hl{position:absolute;inset:0;overflow:hidden;pointer-events:none;color:var(--ink)}
+.hc{color:#ee7a14;font-weight:700}
+#ed{position:relative;z-index:1;flex:1;width:100%;resize:none;background:transparent;color:transparent;caret-color:var(--ink);outline:none;overflow:auto}
+#ed::placeholder{color:var(--mut);opacity:1}
+.hint{padding:8px 12px;border-top:1px solid var(--line);font-size:12px;color:var(--mut)}
+.scroll{flex:1;overflow:auto;padding:14px;background:var(--bg)}
+#paper{width:210mm;margin:0 auto;font-family:"Open Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:#111}
+.page{width:210mm;height:297mm;background:#fff;padding:18mm;display:flex;flex-direction:column;overflow:hidden;margin-bottom:16px;box-shadow:0 1px 6px rgba(0,0,0,.25)}
+.exp .page{margin:0;box-shadow:none;height:296.8mm}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;flex:none}
+.t{font-size:26px;font-weight:800;line-height:1.1}.t.s{font-size:20px}
+.a{font-size:12px;color:#999;margin-top:6px}
+.r{font-size:11px;color:#999;text-align:right;line-height:1.7}.r b{color:#888}.r .m span{margin-left:14px}
+.strip{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 22px;flex:none}
+.bd{position:relative;display:inline-flex;width:22px;height:22px;border:2px solid;border-radius:50%;align-items:center;justify-content:center;font-size:9.5px;font-weight:800;background:#fff;flex:none}
+.bd sup{position:absolute;top:-8px;right:-5px;font-size:8px;line-height:1}
+.cols{flex:1;min-height:0;display:flex;gap:28px;margin-top:14px}
+.strip+.cols{margin-top:0}
+.col{flex:1;min-width:0;overflow:hidden;padding-top:12px}
+.sb{position:relative;border:1.5px solid #8b8f96;border-radius:14px;padding:16px 14px 6px;margin-bottom:20px}
+.sh{position:absolute;top:-12px;left:12px;background:#fff;padding:0 6px;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.nt{position:absolute;top:5px;right:10px;font-size:11px;color:#999;text-align:right;line-height:1.35}
+.ln{font-size:13px;line-height:1.4;margin-bottom:8px}
+.ln.c{line-height:1.3}
+.sg{display:inline-flex;flex-direction:column;vertical-align:top}
+.ch{display:block;font-weight:800;font-size:12.5px;line-height:1.35;height:1.35em;padding-right:.4em;color:#000}
+.sg.e .ch{padding-right:1em}
+.lt{display:block;white-space:pre;min-height:1.4em}
+.sp{height:8px}
+.ver{font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--mut);margin-left:10px;vertical-align:middle}
+.box.info{height:auto;min-height:0;margin-bottom:16px;overflow:visible}
+.fl{display:flex;flex-wrap:wrap;gap:10px;padding:12px;align-items:flex-end}
+.fl label{display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--mut);flex:2 1 180px}
+.fl label.s{flex:1 1 90px}
+.fl input{font:inherit;font-size:14px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.tp{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--mut);flex:1 1 100%}
+.tp b{min-width:70px;text-align:center;color:var(--ink)}
+.ft{flex:none;margin-top:8px;padding-top:6px;border-top:1px solid #ddd;text-align:center;font-size:11px;color:#888;letter-spacing:.04em}
+#msg{text-align:center;font-size:13px;color:var(--mut);margin-top:8px;min-height:18px}
+@media print{.info,#msg{display:none}}
+.bar{display:flex;gap:12px;justify-content:center;margin-top:16px}
+.bar button{padding:11px 26px;font-size:15px}
+@page{size:A4;margin:18mm}
+@media print{
+ html,body{margin:0;padding:0;background:#fff}
+ h1,.bar,.ed,.bh{display:none}
+ .app{padding:0;max-width:none}.grid{display:block}
+ .box{height:auto;border:0;border-radius:0;overflow:visible}
+ .scroll{padding:0;overflow:visible;background:none}
+ #paper{zoom:1!important;width:174mm}
+ .page{margin:0;box-shadow:none;width:174mm;height:260mm;padding:0;break-after:page;break-inside:avoid}
+ .page:last-child{break-after:auto}
+}
+</style>
+</head>
+<body class="">
+<div class="app">
+<h1>CIFRAS <span>WORSHIP PRO</span> 2026<small class="ver">Versão 1.3</small></h1>
+<div class="box info"><div class="bh"><b>Dados da música</b><button onclick="newSong()">+ Nova música</button></div>
+<div class="fl">
+ <label>Título<input id="fTitulo" value="SENHOR, TE QUERO"></label>
+ <label>Autor<input id="fAutor" value="Vineyard"></label>
+ <label>Intérprete<input id="fInterprete" value=""></label>
+ <label class="s">Tom<input id="fTom" placeholder="G" value=""></label>
+ <label class="s">BPM<input id="fBpm" inputmode="numeric" value="125"></label>
+ <label class="s">Compasso<input id="fCompasso" placeholder="4/4" value=""></label>
+ <label>Rodapé (ministério)<input id="fRodape" value="Ministério de Louvor Parque Adoração" placeholder="Nome do ministério de louvor"></label>
+ <input id="fVer" type="hidden" value="4">
+ <div class="tp"><span>Transpor tom:</span><button onclick="tp(-1)">−</button><b id="trv">0</b><button onclick="tp(1)">+</button><button onclick="tp(0)">Original</button><button onclick="applyTr()">Aplicar no editor</button></div>
+</div></div>
+<div class="grid">
+ <div class="box ed">
+  <div class="bh"><b>Editor</b>
+   <button class="p" onclick="document.getElementById('f').click()">⬆ Upload PDF/TXT</button>
+   <button onclick="document.getElementById('fo').click()">📂 Abrir cifra salva</button>
+   <input id="fo" type="file" accept=".html,.htm,text/html" hidden="">
+   <button onclick="setEx()">Exemplo</button>
+   <button onclick="if(confirm('Limpar o editor?')){ed.value='';draw()}">Limpar</button>
+   <input id="f" type="file" accept=".pdf,.txt,.cho,.md,text/plain,application/pdf" hidden="">
+  </div>
+  <div class="edw"><pre id="hl" aria-hidden="true"># INTRO
+<span class="hc">[G]</span> <span class="hc">[C]</span> <span class="hc">[Em]</span> <span class="hc">[D]</span> <span class="hc">[C]</span>
+
+# VERSO 1
+<span class="hc">[G]</span> Eu te busco te procuro, ó <span class="hc">[C]</span>Deus
+<span class="hc">[Em]</span>No silêncio <span class="hc">[D]</span>Tu es<span class="hc">[C]</span>tás.
+<span class="hc">[G]</span> Eu te busco toda hora es<span class="hc">[C]</span>pero em ti
+<span class="hc">[Em]</span>Conhecer-te eu <span class="hc">[D]</span>quero <span class="hc">[C]</span>mais.
+
+# REFRÃO
+<span class="hc">[G]</span> Senhor Te <span class="hc">[D]</span>quero
+<span class="hc">[Em]</span>Quero ou<span class="hc">[C]</span>vir Tua voz
+<span class="hc">[G]</span> Senhor te <span class="hc">[D]</span>quero <span class="hc">[C]</span>mais
+<span class="hc">[G]</span>Quero <span class="hc">[D]</span>Tocar-Te
+<span class="hc">[Em]</span>Tua face eu <span class="hc">[C]</span>quero <span class="hc">[G]</span>ver
+Senhor Te <span class="hc">[D]</span>quero <span class="hc">[C]</span>mais.
+
+# VERSO 2
+<span class="hc">[G]</span> Prosseguindo para o alvo eu <span class="hc">[C]</span>vou
+<span class="hc">[Em]</span> A coroa <span class="hc">[D]</span>conquis<span class="hc">[C]</span>tar
+<span class="hc">[G]</span> Vou lutando nada pode <span class="hc">[C]</span>me impedir
+Eu vou te seguir
+<span class="hc">[Em]</span>Conhecer-te eu <span class="hc">[D]</span>quero <span class="hc">[C]</span>mais
+
+# REFRÃO
+<span class="hc">[G]</span> Senhor Te <span class="hc">[D]</span>quero
+<span class="hc">[Em]</span>Quero ou<span class="hc">[C]</span>vir Tua voz
+<span class="hc">[G]</span> Senhor te <span class="hc">[D]</span>quero <span class="hc">[C]</span>mais
+<span class="hc">[G]</span>Quero <span class="hc">[D]</span>Tocar-Te
+<span class="hc">[Em]</span>Tua face eu <span class="hc">[C]</span>quero <span class="hc">[G]</span>ver
+Senhor Te <span class="hc">[D]</span>quero <span class="hc">[C]</span>mais.
+
+
+# INSTRUMENTAL
+<span class="hc">[D]</span> <span class="hc">[C]</span> <span class="hc">[G]</span>
+<span class="hc">[D]</span> <span class="hc">[C]</span> <span class="hc">[G]</span>
+<span class="hc">[F]</span> <span class="hc">[C]</span> <span class="hc">[F]</span> <span class="hc">[C]</span> <span class="hc">[G]</span>
+</pre><textarea id="ed" spellcheck="false" placeholder="COMANDOS DO EDITOR
+
+# NOME DA SEÇÃO → começa uma seção (ex.: # VERSO 1, # REFRÃO, # PONTE)
+[G] → acorde antes da sílaba onde ele toca (ex.: Só um Nome [G/B]há)
+[G] [C] [D] → linha só de acordes (intro, instrumental)
+> texto → observação/dinâmica no canto da caixa
+| → quebra de linha dentro da observação (ex.: > Suave | Violão)
+linha em branco → espaço entre as linhas
+
+Cole ou digite a cifra aqui. Título, autor, tom, BPM e compasso vão na caixa Dados da música."># INTRO
+[G] [C] [Em] [D] [C]
+
+# VERSO 1
+[G] Eu te busco te procuro, ó [C]Deus
+[Em]No silêncio [D]Tu es[C]tás.
+[G] Eu te busco toda hora es[C]pero em ti
+[Em]Conhecer-te eu [D]quero [C]mais.
+
+# REFRÃO
+[G] Senhor Te [D]quero
+[Em]Quero ou[C]vir Tua voz
+[G] Senhor te [D]quero [C]mais
+[G]Quero [D]Tocar-Te
+[Em]Tua face eu [C]quero [G]ver
+Senhor Te [D]quero [C]mais.
+
+# VERSO 2
+[G] Prosseguindo para o alvo eu [C]vou
+[Em] A coroa [D]conquis[C]tar
+[G] Vou lutando nada pode [C]me impedir
+Eu vou te seguir
+[Em]Conhecer-te eu [D]quero [C]mais
+
+# REFRÃO
+[G] Senhor Te [D]quero
+[Em]Quero ou[C]vir Tua voz
+[G] Senhor te [D]quero [C]mais
+[G]Quero [D]Tocar-Te
+[Em]Tua face eu [C]quero [G]ver
+Senhor Te [D]quero [C]mais.
+
+
+# INSTRUMENTAL
+[D] [C] [G]
+[D] [C] [G]
+[F] [C] [F] [C] [G]</textarea></div>
+  <div class="hint"># inicia uma seção (ex.: # VERSO 1) · [G] marca o acorde antes da sílaba · &gt; vira observação no canto da caixa (use | para quebrar linha)</div>
+ </div>
+ <div class="box">
+  <div class="bh"><b>Visualização</b></div>
+  <div class="scroll" id="sc"><div id="paper"></div></div>
+ </div>
+</div>
+<div class="bar">
+ <button class="p" onclick="dl()">⬇ Download PDF</button>
+ <button onclick="saveHtml()">💾 Salvar no PC</button>
+ <button onclick="pickDir()">📁 Pasta de salvamento</button>
+ <button onclick="pr()">🖨 Imprimir</button>
+</div>
+<div id="msg"></div>
+</div>
+<script>
+const ed=document.getElementById('ed'),paper=document.getElementById('paper'),sc=document.getElementById('sc');
+const EX=`# INTRODUÇÃO
+> Piano, teclados, synths e loop.
+> Dinâmica baixa.
+[G] [G/B] [C]
+
+# VERSO 1
+[G] Só um Nome [G/B]há, o Nome de Je[C]sus
+Nome que traz cura, salva[G]ção
+Só um Nome [G/B]há, o nome de Je[C]sus
+Todas as nações vão decla[Am]rar
+
+# PRÉ REFRÃO
+[Am]O Pai O exaltou, [G/B]Seu Nome colocou
+[C]acima de todo [D]poder
+No [Am]nome de Jesus [G/B]cadeias vão cair
+Pois toda autori[C]dade [D]tem
+
+# RAMPA
+> Preparação para o Refrão.
+[D]
+
+# REFRÃO 1
+> Sai piano. Dinâmica baixa.
+Em Seu [C]Nome o inferno [D]treme
+Em Seu [C]Nome os coxos [D]andam
+
+# REFRÃO 2
+E em Seu [C]Nome os cegos [D]veem
+E em Seu [C]Nome os mortos [D]vivem
+
+# TURNAROUND
+> Entra baixo, bateria e piano.
+> Dinâmica média.
+[G] [G/B] [C]
+
+# VERSO 2
+> Bateria nos tons.
+[G] Só um Nome [G/B]há, o Nome de Je[C]sus
+Nome que traz cura, salva[G]ção
+
+# PONTE
+> Entra bumbo.
+Há [C]poder em Seu Nome Jesus
+Pra curar, liber[D]tar
+`;
+const COL={I:'#1f7a8c',V:'#5b3a9a',Pr:'#8a7a14',Rp:'#a33a2a',R:'#9b3d1a',R1:'#9b3d1a',R2:'#9b3d1a',To:'#3a7a2a',In:'#4f8a2a',P:'#8a2a4a',F:'#1f7a8c'};
+const col=c=>COL[c]||'#555';
+const CH=/^[A-G][#b]?(maj|min|m|M|dim|aug|sus|add)?\d*(sus\d?|add\d+)?(\([^)]*\))?(\/[A-G][#b]?)?$/;
+const isChord=l=>{const t=l.trim().split(/\s+/);return l.trim()&&t.every(x=>CH.test(x))};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function codeOf(h){
+ const m=h.match(/^(I|V|Pr|Rp|R1|R2|To|In|P|F)\s+(.+)$/);
+ if(m)return{code:m[1],name:m[2]};
+ const u=h.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');let c;
+ if(/^INTRO/.test(u))c='I';else if(/^VERSO/.test(u))c='V';else if(/^PRE[- ]?REFRAO/.test(u))c='Pr';
+ else if(/^RAMPA/.test(u))c='Rp';else if(/^REFRAO/.test(u))c='R'+((u.match(/\d+/)||[''])[0]);
+ else if(/^TURNAROUND/.test(u))c='To';else if(/^INSTRUMENTAL/.test(u))c='In';else if(/^PONTE/.test(u))c='P';
+ else if(/^FINAL/.test(u))c='F';else c=h.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+ const d=h.match(/\s(\d+)$/);if(d&&!/\d/.test(c))c+=d[1];
+ return{code:c,name:h};
+}
+function lineHtml(l){
+ if(/^>/.test(l))return `<div class="nt">${esc(l.replace(/^>\s*/,''))}</div>`;
+ if(!l.trim())return '<div class="sp"></div>';
+ if(!/\[[^\]]+\]/.test(l))return `<div class="ln">${esc(l)}</div>`;
+ const p=l.split(/\[([^\]]+)\]/),segs=[];
+ if(p[0])segs.push(['',p[0]]);
+ for(let i=1;i<p.length;i+=2){const t=p[i+1]||'';if(/^\s/.test(t)&&t.trim()){segs.push([p[i],'']);segs.push(['',t.replace(/^\s+/,'')])}else segs.push([p[i],t])}
+ return '<div class="ln c">'+segs.map(([c,t])=>`<span class="sg${t?'':' e'}"><span class="ch">${esc(c)}</span><span class="lt">${esc(t)}</span></span>`).join('')+'</div>';
+}
+function notesHtml(ls){
+ const n=ls.filter(l=>/^>/.test(l)).flatMap(l=>l.replace(/^>\s*/,'').split('|').map(x=>x.trim()).filter(Boolean));
+ return n.length?`<div class="nt">${n.map(esc).join('<br>')}</div>`:'';
+}
+function draw(){hl();
+ const k=tr,fl=flat(),tom=v('fTom'),shown=tom?trChord(tom,k,fl):'';
+ const meta={titulo:v('fTitulo'),artista:[v('fAutor')&&'Autor: '+v('fAutor'),v('fInterprete')&&'Intérprete: '+v('fInterprete')].filter(Boolean).join('  ·  '),tom:shown,andamento:v('fBpm'),compasso:v('fCompasso')},secs=[];let cur=null;
+ document.getElementById('trv').textContent=(k>0?'+':'')+k+(shown?' → '+shown:'');
+ for(const raw of ed.value.split('\n')){
+  const l=raw.replace(/\s+$/,'');
+  const m=!cur&&l.match(/^(t[ií]tulo|artista|tom|andamento|compasso):\s*(.*)$/i);
+  if(m)continue;
+  if(/^#/.test(l)){cur={...codeOf(l.replace(/^#+\s*/,'').trim()),lines:[]};secs.push(cur);continue}
+  if(!cur){if(!l.trim())continue;cur={code:'G',name:'GERAL',lines:[]};secs.push(cur)}
+  cur.lines.push(l);
+ }
+ paper.innerHTML='';paper.style.zoom=1;
+ const title=esc(meta.titulo||'Sem título');
+ const st=[];for(const s of secs){const x=st[st.length-1];if(x&&x.k===s.name)x.n++;else st.push({c:s.code,k:s.name,n:1})}
+ const strip=st.map(x=>`<span class="bd" style="color:${col(x.c)}">${esc(x.c)}${x.n>1?`<sup>${x.n}</sup>`:''}</span>`).join('');
+ const info=[['Tom',meta.tom],['BPM',meta.andamento],['Compasso',meta.compasso]].filter(x=>x[1]).map(x=>`<span><b>${x[0]}:</b> ${esc(x[1])}</span>`).join('');
+ const pages=[];let ci=0;
+ const newPage=()=>{
+  const first=!pages.length,p=document.createElement('div');p.className='page';
+  p.innerHTML=first?`<div class="hd"><div><div class="t">${title}</div><div class="a">${esc(meta.artista||'')}</div></div><div class="r"><div><b>Página:</b> <span class="pn"></span></div><div class="m">${info}</div></div></div><div class="strip">${strip}</div><div class="cols"><div class="col"></div><div class="col"></div></div>`
+  :`<div class="hd"><div class="t s">${title}</div><div class="r"><b>Página:</b> <span class="pn"></span></div></div><div class="cols"><div class="col"></div><div class="col"></div></div>`;
+  const rod=v('fRodape');if(rod){const f=document.createElement('div');f.className='ft';f.textContent=rod;p.appendChild(f)}
+  paper.appendChild(p);pages.push(p);ci=0;
+ };
+ newPage();
+ const cl=()=>pages[pages.length-1].querySelectorAll('.col')[ci];
+ for(const s of secs){
+  const b=document.createElement('div');b.className='sb';b.style.borderColor=col(s.code);
+  b.innerHTML=`<div class="sh"><span class="bd" style="color:${col(s.code)}">${esc(s.code)}</span>${esc(s.name)}</div>`+notesHtml(s.lines)+s.lines.filter(l=>!/^>/.test(l)).map(l=>lineHtml(k?trLine(l,k,fl):l)).join('');
+  for(;;){
+   const c=cl();c.appendChild(b);
+   if(c.scrollHeight<=c.clientHeight+1||c.children.length===1)break;
+   c.removeChild(b);
+   if(ci===0)ci=1;else newPage();
+  }
+ }
+ pages.forEach((p,i)=>p.querySelector('.pn').textContent=(i+1)+'/'+pages.length);
+ fit();
+}
+function fit(){paper.style.zoom=Math.min(1,(sc.clientWidth-28)/794)}
+window.addEventListener('resize',fit);
+let tr=0;
+const v=i=>document.getElementById(i).value.trim();
+const SH=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],FL=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
+const FLATK=new Set(['F','Bb','Eb','Ab','Db','Gb','Dm','Gm','Cm','Fm','Bbm','Ebm']);
+function tn(n,k,fl){let i=SH.indexOf(n);if(i<0)i=FL.indexOf(n);return i<0?n:(fl?FL:SH)[(i+k+120)%12]}
+function trChord(c,k,fl){return c.replace(/^([A-G][#b]?)([^/]*)(?:\/([A-G][#b]?))?(.*)$/,(m,r,q,b,x)=>tn(r,k,fl)+q+(b?'/'+tn(b,k,fl):'')+x)}
+function trLine(l,k,fl){return l.replace(/\[([^\]]+)\]/g,(m,c)=>'['+trChord(c,k,fl)+']')}
+function flat(){const t=v('fTom');return t?FLATK.has(trChord(t,tr,true)):/\[[A-G]b/.test(ed.value)}
+function tp(d){tr=d?tr+d:0;draw()}
+function applyTr(){if(!tr)return;const fl=flat(),t=v('fTom');ed.value=ed.value.split('\n').map(l=>trLine(l,tr,fl)).join('\n');if(t)document.getElementById('fTom').value=trChord(t,tr,fl);tr=0;draw()}
+const msg=t=>{const m=document.getElementById('msg');m.textContent=t;clearTimeout(msg.t);msg.t=setTimeout(()=>m.textContent='',7000)};
+function pr(){msg('Abrindo a impressão… Se a janela não abrir, use o Download PDF e imprima o arquivo.');try{window.print()}catch(e){}}
+function setText(t){
+ const f={},keep=[];
+ for(const l of t.split('\n')){const m=l.match(/^(t[ií]tulo|artista|tom|andamento|compasso):\s*(.*)$/i);if(m&&!keep.some(x=>/^#/.test(x)))f[m[1].toLowerCase().replace('í','i')]=m[2].trim();else keep.push(l)}
+ const s=(i,x)=>{if(x)document.getElementById(i).value=x};
+ s('fTitulo',f.titulo);s('fAutor',f.artista);s('fTom',f.tom);s('fBpm',f.andamento);s('fCompasso',f.compasso);
+ ed.value=keep.join('\n').replace(/^\s+/,'');document.getElementById('fVer').value='0';tr=0;draw();
+}
+function setEx(){
+ const s=(i,x)=>document.getElementById(i).value=x;
+ s('fTitulo','Em Seu Nome');s('fAutor','André Aquino');s('fInterprete','');s('fTom','G');s('fBpm','68');s('fCompasso','4/4');
+ ed.value=EX;tr=0;draw();
+}
+ed.addEventListener('input',draw);
+ed.addEventListener('scroll',()=>{const h=document.getElementById('hl');h.scrollTop=ed.scrollTop;h.scrollLeft=ed.scrollLeft});
+ed.addEventListener('dblclick',()=>{
+ const t=ed.value,p=ed.selectionStart,a=t.lastIndexOf('[',p),b=t.indexOf(']',Math.max(p,a));
+ if(a<0||b<0||p>b||/[\n\[\]]/.test(t.slice(a+1,b)))return;
+ ed.setSelectionRange(a,b+1);
+ const ch=t.slice(a,b+1);let ok=false;
+ try{ok=document.execCommand('copy')}catch(e){}
+ if(!ok&&navigator.clipboard)navigator.clipboard.writeText(ch).catch(()=>{});
+ const h=document.querySelector('.ed .hint'),o=h.dataset.o||h.innerHTML;h.dataset.o=o;
+ h.textContent='✔ Acorde '+ch+' copiado — cole com Ctrl+V (ou Cmd+V) onde quiser';clearTimeout(h.t);h.t=setTimeout(()=>{h.innerHTML=o},2500);
+});
+document.querySelectorAll('.info input').forEach(i=>i.addEventListener('input',draw));
+let lastOk=false,dir=null,clean='';
+const snap=()=>ed.value+'|'+['fTitulo','fAutor','fInterprete','fTom','fBpm','fCompasso','fRodape'].map(v).join('|');
+const dirty=()=>ed.value.trim()&&snap()!==clean;
+function hl(){const h=document.getElementById('hl');h.innerHTML=esc(ed.value).replace(/\[[^\]\n]*\]/g,m=>'<span class="hc">'+m+'</span>')+'\n';h.scrollTop=ed.scrollTop;h.scrollLeft=ed.scrollLeft}
+const kv=(m,k,x)=>new Promise((ok,no)=>{const r=indexedDB.open('cwp',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onerror=()=>no(r.error);r.onsuccess=()=>{const s=r.result.transaction('k',m==='get'?'readonly':'readwrite').objectStore('k'),q=m==='get'?s.get(k):s.put(x,k);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}});
+async function pickDir(){
+ if(!window.showDirectoryPicker){msg('Este navegador ou modo não permite escolher a pasta. Use o Chrome ou o Edge no PC.');return}
+ try{dir=await showDirectoryPicker({id:'cwp',mode:'readwrite',startIn:'documents'});try{await kv('put','dir',dir)}catch(e){}msg('Pasta definida: '+dir.name)}catch(e){if(!e||e.name!=='AbortError')msg('Não foi possível usar a pasta neste modo.')}
+}
+async function getDir(){
+ if(dir)return dir;
+ try{const h=await kv('get','dir');if(h&&((await h.queryPermission({mode:'readwrite'}))==='granted'||(await h.requestPermission({mode:'readwrite'}))==='granted'))dir=h}catch(e){}
+ return dir;
+}
+window.addEventListener('beforeunload',e=>{if(dirty()){e.preventDefault();e.returnValue=''}});
+async function saveFile(name,blob){
+ const d=window.claude?await claude.use('downloads'):null;
+ if(d){await d.save({filename:name,data:blob});return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+async function saveHtml(){
+ lastOk=false;
+ try{
+  const c=document.documentElement.cloneNode(true);
+  c.querySelectorAll('script').forEach(s=>{const ok=(s.src&&/cdnjs\.cloudflare\.com/.test(s.src))||(!s.src&&s.textContent.includes('const ed='));if(!ok)s.remove()});
+  c.querySelectorAll('style').forEach(s=>{if(!s.textContent.includes('--bg:'))s.remove()});
+  c.querySelectorAll('meta[http-equiv],base').forEach(m=>m.remove());
+  const p=c.querySelector('#paper');p.innerHTML='';p.removeAttribute('style');
+  c.querySelector('body').className='';c.querySelector('#msg').textContent='';
+  const fl=flat(),t=tr?ed.value.split('\n').map(l=>trLine(l,tr,fl)).join('\n'):ed.value;
+  c.querySelector('#ed').textContent=t;
+  c.querySelectorAll('.info input').forEach(i=>i.setAttribute('value',i.value));
+  if(tr&&v('fTom'))c.querySelector('#fTom').setAttribute('value',trChord(v('fTom'),tr,fl));
+  const n=(v('fTitulo')||'cifra').replace(/[\\/:*?"<>|]/g,'');
+  const ver=(+v('fVer')||0)+1;c.querySelector('#fVer').setAttribute('value',ver);
+  const fn=n+' - v'+String(ver).padStart(2,'0')+'.html',bl=new Blob(['<!DOCTYPE html>\n'+c.outerHTML],{type:'text/html'}),d=await getDir();let ok=false;
+  if(d){try{const fh=await d.getFileHandle(fn,{create:true}),w=await fh.createWritable();await w.write(bl);await w.close();ok=true;msg('Salvo na pasta "'+d.name+'": '+fn)}catch(e){dir=null}}
+  if(!ok){await saveFile(fn,bl);msg('Arquivo salvo: '+fn)}
+  document.getElementById('fVer').value=ver;clean=snap();lastOk=true;
+ }catch(e){msg(e&&e.code==='declined'?'Salvamento cancelado.':'Não foi possível salvar o arquivo.')}
+}
+document.getElementById('fo').addEventListener('change',async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{
+  const d=new DOMParser().parseFromString(await f.text(),'text/html'),t=d.getElementById('ed');
+  if(!t){alert('Este arquivo não é uma cifra salva pelo Editor.');return}
+  if(dirty())await saveHtml();
+  ed.value=t.textContent;
+  ['fTitulo','fAutor','fInterprete','fTom','fBpm','fCompasso','fRodape','fVer'].forEach(i=>{const x=d.getElementById(i);if(x)document.getElementById(i).value=x.getAttribute('value')||''});
+  const nm=f.name.match(/ - v(\d+)(?: \(\d+\))?\.html?$/i);if(nm)document.getElementById('fVer').value=Math.max(+v('fVer')||0,+nm[1]);
+  tr=0;draw();clean=snap();msg('Cifra aberta: '+(v('fTitulo')||f.name));
+ }catch(err){alert('Não foi possível abrir o arquivo.')}
+});
+async function newSong(){
+ if(dirty()){await saveHtml();if(!lastOk&&!confirm('Não foi possível salvar a música atual. Começar uma nova mesmo assim?'))return}
+ ed.value='';['fTitulo','fAutor','fInterprete','fTom','fBpm','fCompasso'].forEach(i=>document.getElementById(i).value='');document.getElementById('fVer').value='0';tr=0;draw();clean=snap();
+}
+async function put(fn,bl){const d=await getDir();if(d){try{const fh=await d.getFileHandle(fn,{create:true}),w=await fh.createWritable();await w.write(bl);await w.close();return d.name}catch(e){dir=null}}await saveFile(fn,bl);return ''}
+async function dl(){return dl2()}
+async function dl2(){
+ if(!ed.value.trim()){msg('Não há cifra para gerar o PDF.');return}
+ if(dirty()||!(+v('fVer'))){await saveHtml();if(!lastOk){msg('Salve o HTML para gerar o PDF com o mesmo nome.');return}}
+ const n=(v('fTitulo')||'cifra').replace(/[\\/:*?"<>|]/g,'');
+ msg('Gerando PDF…');
+ window.scrollTo(0,0);
+ const W=document.createElement('div');
+ W.style.cssText='position:fixed;left:0;top:0;width:210mm;height:297mm;overflow:hidden;z-index:99999;background:#fff;font-family:"Open Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:#111';
+ document.body.appendChild(W);
+ try{
+  const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait'});
+  const pgs=[...paper.querySelectorAll('.page')];
+  for(let i=0;i<pgs.length;i++){
+   const c=pgs[i].cloneNode(true);c.style.margin='0';c.style.boxShadow='none';
+   W.innerHTML='';W.appendChild(c);
+   await new Promise(r=>setTimeout(r,60));
+   const cv=await html2canvas(W,{scale:2,backgroundColor:'#fff',scrollX:0,scrollY:0,windowWidth:Math.max(innerWidth,1000),windowHeight:Math.max(innerHeight,1300)});
+   if(i)pdf.addPage('a4','portrait');
+   pdf.addImage(cv.toDataURL('image/jpeg',.95),'JPEG',0,0,210,297);
+  }
+  W.remove();
+  const r=await put(n+' - v'+String(+v('fVer')||1).padStart(2,'0')+'.pdf',pdf.output('blob'));msg(r?'PDF salvo na pasta "'+r+'".':'PDF salvo.');
+ }catch(e){W.remove();msg(e&&e.code==='declined'?'Download cancelado.':'Não foi possível gerar o PDF.')}
+}
+async function dlOld(){
+ const n=(v('fTitulo')||'cifra').replace(/[\\/:*?"<>|]/g,'');
+ msg('Gerando PDF…');
+ document.body.classList.add('exp');paper.style.zoom=1;window.scrollTo(0,0);sc.scrollTop=0;await new Promise(r=>setTimeout(r,80));
+ const done=()=>{document.body.classList.remove('exp');fit()};
+ try{
+  const blob=await html2pdf().set({margin:0,image:{type:'jpeg',quality:.98},html2canvas:{scale:2,backgroundColor:'#fff',scrollX:0,scrollY:0},jsPDF:{unit:'mm',format:'a4'},pagebreak:{mode:['css']}}).from(paper).outputPdf('blob');
+  done();
+  await saveFile(n+'.pdf',blob);msg('PDF salvo.');
+ }catch(e){done();msg(e&&e.code==='declined'?'Download cancelado.':'Não foi possível gerar o PDF.')}
+}
+document.getElementById('f').addEventListener('change',async e=>{
+ const f=e.target.files[0];if(!f)return;
+ if(dirty())await saveHtml();
+ try{
+  if(/\.pdf$/i.test(f.name)||f.type==='application/pdf')setText(await readPdf(await f.arrayBuffer()));
+  else setText(await f.text());
+ }catch(err){alert('Não foi possível ler o arquivo.')}
+ e.target.value='';draw();
+});
+function merge(ls){
+ const o=[];
+ for(let i=0;i<ls.length;i++){
+  const l=ls[i],n=ls[i+1];
+  if(isChord(l)){
+   if(n!==undefined&&n.trim()&&!isChord(n)&&!/^[#>]/.test(n)&&!/^(T[ií]tulo|Artista|Tom|Andamento|Compasso):/.test(n)){
+    let t=n;
+    for(const m of [...l.matchAll(/\S+/g)].reverse()){const p=Math.min(m.index,t.length);t=t.slice(0,p)+'['+m[0]+']'+t.slice(p)}
+    o.push(t);i++;continue;
+   }
+   o.push(l.trim().split(/\s+/).map(c=>'['+c+']').join(' '));continue;
+  }
+  o.push(l);
+ }
+ return o;
+}
+async function readPdf(buf){
+ const pdf=await pdfjsLib.getDocument({data:buf}).promise;const out=[];
+ for(let p=1;p<=pdf.numPages;p++){
+  const tc=await (await pdf.getPage(p)).getTextContent();
+  const items=tc.items.filter(i=>i.str.trim()).map(i=>({s:i.str,x:i.transform[4],y:i.transform[5]}));
+  items.sort((a,b)=>b.y-a.y||a.x-b.x);
+  const rows=[];
+  for(const it of items){const r=rows.find(r=>Math.abs(r.y-it.y)<3);r?r.it.push(it):rows.push({y:it.y,it:[it]})}
+  rows.sort((a,b)=>b.y-a.y);
+  for(const r of rows){
+   r.it.sort((a,b)=>a.x-b.x);let s='';
+   for(const it of r.it){const c=Math.round(it.x/4.6);if(c>s.length)s=s.padEnd(c);else if(s&&!/\s$/.test(s))s+=' ';s+=it.s}
+   out.push(s.replace(/\s+$/,''));
+  }
+ }
+ const res=[];let tit=0;
+ for(const l of out){
+  if(/P[áa]gina:|MultiTracks|Compositores:|©|mtID/.test(l))continue;
+  const tm=l.match(/Tom:\s*(\S+)/);
+  if(tm){const a=l.match(/Andamento:\s*(\d+)\b(?!\/)/),c=l.match(/(\d+\/\d+)/);
+   res.splice(2,0,'Tom: '+tm[1],...(a?['Andamento: '+a[1]]:[]),...(c?['Compasso: '+c[1]]:[]));continue}
+  if(tit<2&&l.trim()){res.push((tit?'Artista: ':'Título: ')+l.trim());tit++;continue}
+  const sm=l.match(/^(I|V|Pr|Rp|R1|R2|To|P|F|In|Pt|B)\s+([A-ZÀ-Ú][A-ZÀ-Ú0-9 ]+)$/);
+  if(sm){res.push('','# '+sm[2]);continue}
+  res.push(l);
+ }
+ return merge(res).join('\n');
+}
+draw();clean=snap();
+</script>
+
+
+</body></html>
