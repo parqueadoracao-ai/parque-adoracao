@@ -1,2 +1,29 @@
-# parque-adoracao
-Site do Parque Adoração
+# Parque Adoração
+
+Projetos do Ministério de Louvor Parque Adoração, criados com a ajuda do Claude.
+
+## O que tem aqui
+
+| Pasta | O que é | Situação |
+|---|---|---|
+| `apps/cifras-worship-pro/` | **Cifras Worship Pro (Músico)**: app para os músicos abrirem cifras, montar playlists, transpor tom, rolagem automática, metrônomo, afinador, caneta de anotações e modo DM (dirigente controla a tela de todos via Firebase). | `index.html` = versão 1.8 (estável). `teste-v1.9.html` = versão 1.9 em teste (editor de cifra para o DM, link do YouTube, afinador com notas de referência). |
+| `apps/cifras-editor/` | **Cifras Worship Pro 2026 (Editor)**: editor de cifras no computador. Importa PDF/TXT, formata em A4 com seções coloridas, transpõe, gera PDF e salva o arquivo `.html` que o app do músico abre. | Versão 1.8. |
+| `apps/parque-adoracao/` | **Parque Adoração**: página do ministério com sugestões e confirmações de presença. | Usa o banco de dados e o login dos Artefatos do Claude, então só funciona completo publicado como Artefato. |
+| `design/player-multitracks/` | **Player Multitracks**: protótipo visual (versão PC) de um player de multitracks com mixer e roteamento L/R. | Só o desenho. O app ainda não foi construído. |
+
+## De onde veio
+
+Tudo foi recuperado dos Artefatos publicados no chat do Claude em 24/11/2026:
+
+| Projeto | Artefato original |
+|---|---|
+| Cifras Worship Pro 1.8 | https://claude.ai/artifact/TdDHAgMBfD4BkxJLtK4AdV |
+| Cifras Worship Pro 1.9 (teste) | https://claude.ai/artifact/GB8btvmND58aUfxRxkTRJ9 |
+| Editor (Cifras Worship Pro 2026) | https://claude.ai/artifact/AmXcEjTRfMtrALLctPxuhs |
+| Parque Adoração | https://claude.ai/artifact/VJcz8D7bMGKeLUGDMxcnbS |
+| Player Multitracks (design) | https://claude.ai/artifact/K579MFsqMB9Wu6XvhtgJUw |
+
+## Pendências conhecidas
+
+- O app do músico aponta para `manifest.webmanifest`, `apple-touch-icon.png` e `icon-192.png` (para instalar como app no celular), mas esses arquivos não estavam nos Artefatos.
+- O app do músico usa o Firebase (projeto `cifras-worship-pro`) para o modo DM. A configuração já está no código.

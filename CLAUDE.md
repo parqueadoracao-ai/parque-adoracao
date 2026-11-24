@@ -1,0 +1,10 @@
+# Instruções para o Claude neste repositório
+
+- Fale sempre em português do Brasil, de forma simples: o dono do projeto está aprendendo programação.
+- Cada app é um único arquivo HTML (HTML + CSS + JS juntos), sem etapa de build. Mantenha assim, a menos que o dono peça outra coisa.
+- Estrutura: `apps/<nome>/index.html` para cada app e `design/` para protótipos visuais. Veja o README.md.
+- Ao mudar um app, atualize a constante de versão (ex.: `const VER='1.9'`) e o título/rodapé onde a versão aparece.
+- Os apps são usados no celular durante os cultos: teste sempre em largura de celular e toque (botões grandes, nada de passar o mouse).
+- O app do músico usa Firebase (modo DM) e o e-mail do administrador do DM está no código: não mude sem pedir.
+- Antes de mudanças grandes, mostre um plano curto e espere o OK.
+- Depois de testar, faça commit com mensagem em português explicando o que mudou.
