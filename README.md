@@ -6,7 +6,7 @@ Projetos do Ministério de Louvor Parque Adoração, criados com a ajuda do Clau
 
 | Pasta | O que é | Situação |
 |---|---|---|
-| `apps/cifras-worship-pro/` | **Cifras Worship Pro (Músico)**: app dos músicos (cifras, playlists, transposição, rolagem, metrônomo, afinador, caneta, modo DM pelo Firebase). É o pacote publicado no **Netlify** (`index.html`, `sw.js`, `manifest.webmanifest`, ícones). `firebase-regras.json` = regras do Firebase. | Versão 2.2.3. Versões 1.1, 1.8 e 1.9 em `versoes-antigas/`. |
+| `apps/cifras-worship-pro/` | **Cifras Worship Pro (Músico)**: app dos músicos (cifras, playlists, transposição, rolagem, metrônomo, afinador, caneta, modo DM pelo Firebase). É o pacote publicado no **Netlify** (`index.html`, `sw.js`, `manifest.webmanifest`, ícones). `firebase-regras.json` = regras do Firebase. | Versão 2.2.4. Versões 1.1, 1.8 e 1.9 em `versoes-antigas/`. |
 | `apps/cifras-editor/` | **Cifras Worship Pro · Editor** (ferramenta do DM): editor de cifras com PDF em A4, biblioteca e cadastro de acordes (com pestana) sincronizados pelo Firebase. Publicado no Netlify em https://super-sopapillas-a98e8c.netlify.app/ (com senha). | Versão 2.1.1. A 1.8 está em `versoes-antigas/`. |
 | `apps/parque-adoracao/` | **Parque Adoração**: site do ministério (instalável no celular), com dados no **Supabase**. | Versão 1.2. A versão antiga, feita como Artefato do Claude, está em `versoes-antigas/`. |
 | `apps/lumen/` | **Lumen**: app de projeção para o culto (estilo Holyrics), com letras, Bíblia, mídias, temas animados, cronômetro, avisos e telas de projeção e de retorno. Feito para o computador. | Versão 2.4.0. |

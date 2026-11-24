@@ -156,6 +156,16 @@ body.pen .pc{pointer-events:auto;touch-action:none}
 
 #edm{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.82);display:none;overflow:auto;padding:10px}
 #edm.on{display:block}
+#chq{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.82);display:none;overflow:auto;padding:10px}
+#chq.on{display:block}
+#chq .edb{max-width:460px}
+#chq input,#chq select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:18px}
+#chqs{width:100%;box-sizing:border-box;letter-spacing:.12em}
+#chqbf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:15px}
+#chqbf[hidden]{display:none}
+#chqp{width:180px;margin:10px auto 0}
+#chqp svg{width:100%;height:auto;display:block}
+#chqst{min-height:18px;text-align:center;color:#ff8a80;font-size:14px;margin-top:6px}
 .edb{max-width:900px;margin:0 auto;background:var(--bar);border:2px solid var(--or);border-radius:14px;padding:12px}
 .edb h3{margin:0 0 8px;color:var(--or)}
 .edg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:8px}
@@ -413,16 +423,9 @@ input[type=range]{width:100%;accent-color:#ff9a3d}
 <div id="fxb" onclick="fxAsk()"></div>
 <div id="fxm"><div class="mb"><h3>🔔 Cifra corrigida pelo DM</h3><p id="fxt" style="margin:6px 0"></p><div class="mr"><button class="p" onclick="fxApply()">✅ Atualizar agora</button><button onclick="fxLater()">Depois</button></div></div></div>
 <div id="nvm"><div class="mb"><h3>✨ Novidades da versão <span id="nvv"></span></h3><ul>
-<li><b>📅 Escala:</b> o DM cadastra os cultos do mês e você informa se <b>pode</b> ou <b>não pode</b> em cada um (na última semana do mês, para o mês seguinte). O app avisa toda vez que você abrir até você enviar.</li>
-<li><b>🔔 Convite de escala:</b> quando o DM publicar um culto e escalar você, aparece o convite na tela inicial e ao abrir o app. Confirme ou diga que não poderá, culto por culto. Também dá para ver o repertório.</li>
-<li><b>📥 Playlist do próximo culto:</b> um toque baixa o repertório do próximo culto cadastrado pelo DM.</li>
-<li><b>🏠 Tela inicial nova</b>, mais limpa e elegante. O app sempre abre nela. Botão Início com destaque.</li>
-<li><b>🎙 DM:</b> o mapa das seções fica fixo na parte de baixo da tela, para enviar o comando de voltar ao verso 1 com um toque.</li>
-<li><b>📈 Estatística:</b> quantas vezes cada música foi tocada no mês, trimestre, semestre e ano (Configurações › Histórico).</li>
-<li><b>⚙ Configurações</b> separadas em abas. Deslizar para a direita volta à tela anterior; puxar para baixo não reinicia mais o app.</li>
-<li><b>🎸 Acorde solto:</b> segure o traço do acorde (sem letra) para abrir o desenho.</li>
-<li><b>🎨 Fundo e borda da seção em destaque</b> ajustáveis de Sem até 50%, em Configurações › Aparência.</li>
-<li><b>🔐 DM:</b> troca do código do grupo por um código novo, em Configurações.</li>
+<li><b>🎸 Desenho dos acordes:</b> o violão aparece sempre a partir da 1ª casa (casas 1 a 5). O número da casa só aparece quando o acorde passa da 5ª casa.</li>
+<li><b>🎸 Pestana:</b> a pestana agora é uma barra fina, sem bolinhas por cima das cordas.</li>
+<li><b>🎙 DM:</b> ao cadastrar a forma de um acorde, dá para marcar a <b>pestana</b> (casa e de qual corda até qual corda), vendo o desenho na hora. Todos os músicos recebem automaticamente.</li>
 </ul><p class="lb" style="margin:10px 0 0">Depois de ler, toque no botão abaixo para ir para a tela principal do app.</p><div class="mr"><button class="p" onclick="nvClose()">🏠 Ir para a tela principal</button></div></div></div>
 <div id="esm"><div class="mb"><h3 id="esmt">📅 Escala</h3><p id="esmx" style="margin:8px 0 14px;line-height:1.45"></p><button class="big pr" onclick="esRemindGo()">Informar agora</button><button class="big" onclick="$('esm').classList.remove('on')">Depois</button></div></div>
 <div id="cfm"><div class="mb"><h3 id="cfmt"></h3><div id="cfmb"></div></div></div>
@@ -439,6 +442,7 @@ input[type=range]{width:100%;accent-color:#ff9a3d}
  <div class="cfp" id="cfp3"><div class="cfs"><button class="big" id="cdm" onclick="cfgDM()">🎙 Entrar como DM</button><button class="big" onclick="askCode()">🔑 Código do grupo</button><button class="big" id="ccd" style="display:none" onclick="cfgCode()">🔐 Trocar código do grupo (DM)</button></div></div>
  <div class="cfp" id="cfp4"><div class="cfs"><p class="lb" id="cfv"></p><button class="big" onclick="closeApp()">✖ Fechar app</button></div></div>
 </div></div>
+<div id="chq"><div class="edb"><h3>✏️ Forma de <span id="chqn"></span></h3><input id="chqs" placeholder="Ex.: 244222" autocapitalize="off" autocorrect="off" spellcheck="false" oninput="chqDraw()"><div class="lb" style="margin-top:6px">As 6 cordas, da mais grave para a mais aguda. x = não toca. Casa 10 ou mais: entre parênteses.</div><div class="edr"><button id="chqbt" onclick="chqBar()">🎸 Pestana: não</button></div><div id="chqbf" hidden>Casa <select id="chqc" onchange="chqDraw()"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option></select> da corda <select id="chqa" onchange="chqDraw()"><option>6</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select> até a corda <select id="chqz" onchange="chqDraw()"><option>6</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div><div id="chqp"></div><div id="chqst"></div><div class="edr"><button class="p" onclick="chqSave()">💾 Salvar</button><button onclick="chqDel()">🗑 Apagar forma</button><button onclick="chqClose()">✖ Cancelar</button></div></div></div>
 <div id="edm"><div class="edb"><h3>✏️ Editar cifra (somente DM)</h3><div class="edg"><label>Título<input id="eT"></label><label>Tom<input id="eTom"></label><label>Autor<input id="eA"></label><label>Intérprete<input id="eI"></label><label>BPM<input id="eB"></label><label>Compasso<input id="eC"></label><label class="w">Link do YouTube<input id="eY" placeholder="https://youtu.be/..."></label></div><textarea id="eX" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea><div class="edr"><button class="p" onclick="edSave()">💾 Salvar</button><button onclick="edSave(true)">📚 Salvar na Biblioteca</button><button onclick="edDown()">⬇ Arquivo para o Editor</button><button onclick="edClose()">✖ Cancelar</button></div></div></div>
 <div id="ytp"><div class="yh"><button id="ytpp" onclick="ytPP()" aria-label="Tocar ou pausar">⏸</button><span id="ytt">🎵 Música de referência</span><button id="ytx" onclick="ytTog()" aria-label="Mostrar ou esconder vídeo">▾ Vídeo</button><button onclick="ytClose()" aria-label="Fechar">✖</button></div><div id="ytv"><iframe id="ytf" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div>
 <div id="fp"><div id="pp"><button id="pbp" class="p" onclick="pTool('pen')">✏️ Caneta</button><button id="pbe" onclick="pTool('er')">🧽 Borracha</button><button onclick="pUndo()">↶</button><button onclick="pClear()">🗑</button><button id="pall" onclick="pAll()" style="display:none"></button><button style="flex-basis:100%" onclick="pOff()">▾ Recolher</button></div>
@@ -472,7 +476,7 @@ input[type=range]{width:100%;accent-color:#ff9a3d}
 </div>
 <div id="fab"><button id="nbtn" onclick="bar(true)" style="display:none" aria-label="Mostrar menu">☰</button><button id="sfl" aria-label="Rolagem automática"><span id="sfI">▶</span><small id="sfs"></small></button><button id="mfl" onclick="mToggle(false)" aria-label="Desligar metrônomo"><span>■</span><small id="mflb"></small></button></div></div>
 <script>
-const VER='2.2.3',$=id=>document.getElementById(id);
+const VER='2.2.4',$=id=>document.getElementById(id);
 ['cfg','nvm','esm','rpm','cfm','fxm','dmt'].forEach(i=>{const e=$(i);if(e)document.body.appendChild(e)});
 const ICON=`<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2f7a"/><stop offset="1" stop-color="#9a3fb4"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="url(#g1)"/><rect x="3" y="3" width="114" height="114" rx="25" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/><path d="M40 30H27v60h13M80 30h13v60H80" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/><ellipse cx="55" cy="75" rx="10" ry="7.5" transform="rotate(-20 55 75)" fill="url(#g2)"/><path d="M63.5 72V40c10 1 15 7 13 17" fill="none" stroke="url(#g2)" stroke-width="5" stroke-linecap="round"/></svg>`;
 $('si').innerHTML=ICON;$('spv').textContent='Versão '+VER;
@@ -1128,17 +1132,25 @@ function chShape(fr,inv,b){const ps=fr.filter(v=>v>0),B=chBar(b);return{fr,f:ps.
 function chBuild(){CUM={};for(const k in CU){const e=CU[k]||{},key=chKey(e.n),fr=chParse(e.s);if(key&&fr)CUM[key]={fr,b:e.b||''}}}
 // CHFN>>
 chBuild();
+// janela de cadastro de acorde (DM): forma + pestana, com desenho ao vivo
+var CQ=null;
+function chqInv(n){const m=String(n).match(/^([A-G][#b]?)[^/]*(?:\/([A-G][#b]?))?/);return !!(m&&m[2]&&pcOf(m[2])!==pcOf(m[1]))}
+function chqBarStr(){if($('chqbf').hidden)return'';return $('chqc').value+':'+$('chqa').value+'-'+$('chqz').value}
+function chqBarSet(b){const B=String(b||'').match(/^(\d{1,2}):([1-6])-([1-6])$/);$('chqbf').hidden=!B;$('chqbt').textContent='🎸 Pestana: '+(B?'sim':'não');$('chqbt').classList.toggle('p',!!B);if(B){$('chqc').value=B[1];$('chqa').value=B[2];$('chqz').value=B[3]}}
+function chqBar(){if(!$('chqbf').hidden)chqBarSet('');else{const fr=chParse($('chqs').value.trim());let b='1:6-1';if(fr){const ps=fr.filter(v=>v>0);if(ps.length){const mn=Math.min(...ps),ix=fr.map((v,i)=>v===mn?i:-1).filter(i=>i>=0);b=Math.min(mn,15)+':'+(6-ix[0])+'-'+(6-ix[ix.length-1])}}chqBarSet(b)}chqDraw()}
+function chqDraw(){if(!CQ)return;const fr=chParse($('chqs').value.trim());$('chqst').textContent='';$('chqp').innerHTML=fr?gSVG(chShape(fr,chqInv(CQ.n),chqBarStr())):'<div class="lb" style="text-align:center">Digite as 6 posições para ver o desenho.</div>'}
+function chqOpen(n){const key=chKey(n);if(!key){alert('Não foi possível reconhecer este acorde.');return}const id=chId(key),e=CU[id]||{};CQ={n,id};$('chqn').textContent=n;$('chqs').value=e.s||'';chqBarSet(e.b||'');$('chq').classList.add('on');chqDraw()}
+function chqClose(){CQ=null;$('chq').classList.remove('on')}
+async function chqSave(){if(!CQ)return;const s=$('chqs').value.trim();if(!chParse(s)){$('chqst').textContent='Forma inválida. Use 6 posições, por exemplo 244222.';return}
+ const b=chqBarStr(),o={n:CQ.n,s,u:Date.now()};if(b)o.b=b;
+ try{await FB.chPut(gcode,CQ.id,o);CU[CQ.id]=b?{n:CQ.n,s,b}:{n:CQ.n,s};save('cu',CU);chBuild();cRender();chqClose();banner('✅ Forma salva para todos os músicos.')}
+ catch(e){$('chqst').textContent='Não foi possível salvar. Confira o login de DM e a internet.'}}
+async function chqDel(){if(!CQ)return;if(!CU[CQ.id]){$('chqst').textContent='Este acorde não tem forma cadastrada.';return}if(!confirm('Apagar a forma cadastrada de '+CQ.n+'?'))return;
+ try{await FB.chPut(gcode,CQ.id,null);delete CU[CQ.id];save('cu',CU);chBuild();cRender();chqClose();banner('Forma apagada.')}
+ catch(e){$('chqst').textContent='Não foi possível apagar. Confira o login de DM e a internet.'}}
 async function chAsk(){
  if(!canDM||!window.FB||!gcode||!CC.name)return;
- const key=chKey(CC.name);if(!key){alert('Não foi possível reconhecer este acorde.');return}
- const id=chId(key),cur=(CU[id]||{}).s||'';
- const s=(prompt('Forma do violão para '+CC.name+'\nDigite as 6 cordas, da mais grave para a mais aguda.\nx = não toca. Casa 10 ou mais: entre parênteses.\nExemplo: 2x2210\n(Digite "apagar" para remover a forma cadastrada.)',cur)||'').trim();
- if(!s)return;
- try{
-  if(s.toLowerCase()==='apagar'){await FB.chPut(gcode,id,null);delete CU[id]}
-  else{if(!chParse(s)){alert('Forma inválida. Use 6 posições, por exemplo 2x2210.');return}const ob=(CU[id]||{}).b,keep=ob&&(CU[id]||{}).s===s,o={n:CC.name,s,u:Date.now()};if(keep)o.b=ob;await FB.chPut(gcode,id,o);CU[id]=keep?{n:CC.name,s,b:ob}:{n:CC.name,s}}
-  save('cu',CU);chBuild();cRender();banner('✅ Forma salva para todos os músicos.');
- }catch(e){alert('Não foi possível salvar. Confira o login de DM e a internet.')}
+ chqOpen(CC.name);
 }
 
 
