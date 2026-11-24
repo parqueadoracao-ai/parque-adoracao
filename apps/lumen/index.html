@@ -766,6 +766,23 @@ textarea{resize:vertical;line-height:1.55}
 .tecard .st{color:var(--accent);font-size:13px}
 .tecard .st.fv{color:#FF6B8B}
 .tehead{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding:10px 6px 4px}
+/* pastas de temas */
+.tgh{display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none;border-radius:8px;margin-top:4px;padding:8px 6px}
+.tgh:hover{color:var(--text);background:var(--hover)}
+.tgh .tgv{display:grid;place-items:center;transition:transform .15s}
+.tgh.shut .tgv{transform:rotate(-90deg)}
+.tgh .tgn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tgh .tgc{font-weight:600;letter-spacing:0;color:var(--dim)}
+.tgh.dir{color:#C9CDD3}
+.tgh .tgf{display:grid;place-items:center;color:var(--accent)}
+.tgh .tgm{width:24px;height:22px;display:grid;place-items:center;border-radius:6px;letter-spacing:0;font-size:15px;color:var(--muted)}
+.tgh .tgm:hover{background:var(--panel2);color:var(--text)}
+.tgh.drop{background:rgba(215,255,58,.12);color:var(--accent);box-shadow:inset 0 0 0 1px rgba(215,255,58,.5)}
+.tgb.dir{margin-left:10px;padding-left:6px;border-left:1px solid var(--line2)}
+.tge{padding:4px 8px 8px;font-size:11.5px}
+.tecard.dragging{opacity:.4}
+.thview{padding:3px 6px;font-size:11.5px;max-width:110px;border-radius:7px}
+.tedir{padding:4px 6px;font-size:12px;max-width:150px;border-radius:8px}
 .tename{flex:1;min-width:0;background:transparent;border:1px solid transparent;border-radius:8px;padding:6px 8px;font:700 15px Inter,system-ui,sans-serif;color:#fff}
 .tename:hover{border-color:var(--line2)}
 .tename:focus{border-color:var(--accent);outline:none;background:var(--panel2)}
@@ -1361,7 +1378,7 @@ body.glow-on .panel.inuse,body.glow-on .crcol.inuse{border-color:rgba(215,255,58
       </section>
       <div class="row2" id="row2">
         <section class="panel collapsible" data-col="themes">
-          <div class="ph"><h3>Temas</h3><span class="sp"></span><span class="th-info" id="thInfo"></span></div>
+          <div class="ph"><h3>Temas</h3><select id="thView" class="thview" title="Mostrar só os temas de uma pasta"></select><span class="sp"></span><span class="th-info" id="thInfo"></span></div>
           <div class="pb"><div class="themes" id="themes"></div></div>
         </section>
         <section class="panel collapsible" data-col="display">
@@ -1370,6 +1387,7 @@ body.glow-on .panel.inuse,body.glow-on .crcol.inuse{border-color:rgba(215,255,58
             <div class="frm">Linhas<div class="seg" id="segLines"></div></div>
             <div class="frm">Fonte<select id="selFont"></select></div>
             <div class="frm">Tamanho <span id="scaleVal" style="margin-left:auto;color:var(--dim);font-size:11px"></span><input type="range" id="rngScale" min="0.6" max="1.5" step="0.05"></div>
+            <label class="tg" title="A letra fica maior quando o trecho é curto e menor quando é longo, sem nunca sair da tela (como na Bíblia). O controle Tamanho continua valendo.">Tamanho automático<input type="checkbox" id="chkAuto"><i></i></label>
             <label class="tg">Caixa alta<input type="checkbox" id="chkUpper"><i></i></label>
             <div style="display:flex;gap:6px;margin-top:2px">
               <button class="btn sm" id="btnEdit2" style="flex:1">Editar</button>
@@ -1606,7 +1624,7 @@ body.glow-on .panel.inuse,body.glow-on .crcol.inuse{border-color:rgba(215,255,58
   <main class="tview" id="themeView" hidden>
     <div class="col">
       <section class="panel" style="flex:1">
-        <div class="ph"><h3>Temas</h3><span class="sp"></span><button class="btn sm primary" id="teNew"><span data-i="plus" data-s="12"></span>Novo</button></div>
+        <div class="ph"><h3>Temas</h3><span class="sp"></span><button class="btn sm" id="teNewDir" title="Criar uma pasta para organizar os temas"><span data-i="folder" data-s="12"></span>Pasta</button><button class="btn sm primary" id="teNew"><span data-i="plus" data-s="12"></span>Novo</button></div>
         <div class="pb" id="teList"></div>
         <div class="pf">
           <div style="display:flex;gap:6px"><button class="btn sm" id="teExp" title="Salvar os temas num arquivo (para levar a outro computador)"><span data-i="download" data-s="12"></span>Exportar</button><button class="btn sm" id="teImp" title="Trazer temas de um arquivo"><span data-i="upload" data-s="12"></span>Importar</button></div>
@@ -1901,7 +1919,7 @@ const P = {
 const icon = (n, s=16) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[n]||''}</svg>`;
 function hydrateIcons(root=document){ root.querySelectorAll('[data-i]').forEach(el=>{ el.insertAdjacentHTML('afterbegin', icon(el.dataset.i, +(el.dataset.s||16))); el.removeAttribute('data-i'); }); }
 
-const VERSION = '2.3.0';
+const VERSION = '2.4.0';
 let toastT;
 function toast(msg, ms=2600){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),ms); }
 
@@ -1952,7 +1970,7 @@ function defaultOrder(){
 const DEF = {
   songs:[DEMO, ...TITLES.map(t=>({id:uid(),title:t,artist:'',sections:[]}))],
   order:defaultOrder(), notes:'', cur:'demo',
-  set:{theme:'oceano', lines:2, font:'moderna', scale:1, upper:false},
+  set:{theme:'oceano', lines:2, font:'moderna', scale:1, upper:false, autoSize:true},
   tm:{base:40, to:{ret:true, proj:false, out:false}, full:false,
       mode:'down', until:'19:00', lbl:'', cur:null,
       warn:5, crit:1, bell:true, bellEvery:1,
@@ -1989,6 +2007,11 @@ if(typeof S.set.prevAnim!=='boolean') S.set.prevAnim=true;
 if(typeof S.set.fxOff!=='boolean') S.set.fxOff=false;
 if(!Array.isArray(S.anims)) S.anims=[];
 if(!Array.isArray(S.favTh)) S.favTh=[];
+// pastas de temas: as pastas criadas, em qual pasta está cada tema e quais grupos estão fechados na lista
+if(!Array.isArray(S.thDirs)) S.thDirs=[];
+if(!S.thIn || typeof S.thIn!=='object') S.thIn={};
+if(!S.thClosed || typeof S.thClosed!=='object') S.thClosed={};
+if(typeof S.thView!=='string') S.thView='all';
 const FX_TEXT=[0,250,500,1000,1500,2000];
 if(!FX_TEXT.includes(S.fx.text)) S.fx.text = FX_TEXT.reduce((a,b)=>Math.abs(b-S.fx.text)<Math.abs(a-S.fx.text)?b:a);
 S.ui = {col:{...DEF.ui.col, ...(S.ui?.col||{})}};
@@ -2824,7 +2847,10 @@ function renderThemes(){
   $('#thInfo').innerHTML = !L ? '<span>padrão</span>'
     : ov ? `<button class="btn sm primary" data-savetheme title="Salvar este tema em “${esc(L.title)}”">Salvar na música</button>`
     : L.theme ? '<span class="th-tag">♪ tema da música</span>' : '<span>padrão</span>';
-  $('#themes').innerHTML = Object.entries(THEMES).map(([k,t])=>`<button class="sw ${!R.bgImg&&cur===k?'on':''}" data-theme="${k}" style="background:${t.css}" title="${t.n}${S.set.theme===k?' · padrão':''}"><span>${t.n}</span>${S.set.theme===k?'<i class="def">★</i>':''}</button>`).join('')
+  if(S.thView!=='all' && !['fav','mine','ready'].includes(S.thView) && !S.thDirs.some(d=>d.id===S.thView)) S.thView='all';
+  const vo=`<option value="all">Todos</option>${S.favTh.length?'<option value="fav">★ Favoritos</option>':''}${S.thDirs.map(d=>`<option value="${d.id}">📁 ${esc(d.name)}</option>`).join('')}<option value="mine">Meus temas</option><option value="ready">Prontos</option>`;
+  const sv=$('#thView'); if(sv._h!==vo){ sv.innerHTML=vo; sv._h=vo; } sv.value=S.thView; if(sv.value!==S.thView){ S.thView='all'; sv.value='all'; }
+  $('#themes').innerHTML = Object.entries(THEMES).filter(([k])=>thInView(k)).map(([k,t])=>`<button class="sw ${!R.bgImg&&cur===k?'on':''}" data-theme="${k}" style="background:${t.css}" title="${t.n}${S.set.theme===k?' · padrão':''}"><span>${t.n}</span>${S.set.theme===k?'<i class="def">★</i>':''}</button>`).join('')
     + (R.bgImg ? `<button class="sw on" data-bgx="1" style="background-image:url('${R.bgImg}')" title="Clique para remover"><span>Imagem ✕</span></button>`
                : `<button class="sw add" data-bg="1" title="Usar uma imagem como fundo">${icon('plus',16)}</button>`);
 }
@@ -2833,6 +2859,7 @@ function renderDisplay(){
   $('#selFont').innerHTML=Object.entries(FONTS).map(([k,f])=>`<option value="${k}" ${S.set.font===k?'selected':''}>${f.n}</option>`).join('');
   $('#rngScale').value=S.set.scale; $('#scaleVal').textContent=Math.round(S.set.scale*100)+'%';
   $('#chkUpper').checked=S.set.upper;
+  $('#chkAuto').checked=S.set.autoSize!==false;
 }
 
 /* ---------- cronômetro ---------- */
@@ -3041,9 +3068,54 @@ function themeMenu(k, x, y){
   ctxMenu(x, y, [{head:THEMES[k].n},
     {label:'Copiar', icon:'copy', run:()=>copyTheme(k)},
     {label:isFav(k)?'Tirar dos favoritos':'Favoritar tema', icon:'star', run:()=>toggleFav(k)},
+    {label:thDir(k)?'Mover para outra pasta…':'Mover para pasta…', icon:'folder', run:()=>moveMenu(k, x, y)},
     ...(custTheme(k)?['-',{label:'Apagar tema', icon:'trash', danger:true, run:()=>askDelTheme(k)}]:[])]);
 }
 const custTheme = k => THEMES[k]?.custom || null;
+/* ---------- pastas de temas ---------- */
+const thDir = k => { const d=S.thIn[k]; return d && S.thDirs.some(x=>x.id===d) ? d : null; };
+function thRefresh(){ save(); renderTE(true); renderThemes(); }
+function moveTheme(k, d){
+  const f=S.thDirs.find(x=>x.id===d);
+  if(f){ S.thIn[k]=f.id; delete S.thClosed[f.id]; } else delete S.thIn[k];
+  thRefresh(); toast(f?`“${THEMES[k].n}” foi para a pasta “${f.name}”`:`“${THEMES[k].n}” saiu da pasta`);
+}
+function newThDir(k){
+  modal({title:'Nova pasta de temas', ok:'Criar', body:'<label>Nome da pasta<input id="fTd" placeholder="Ex.: Natal, Santa Ceia, Jovens, Páscoa"></label>',
+    onOk:m=>{ const v=m.querySelector('#fTd').value.trim(); if(!v) return false;
+      const d={id:'td-'+uid(), name:v}; S.thDirs.push(d); if(k) S.thIn[k]=d.id;
+      thRefresh(); toast(k?`Pasta “${v}” criada com “${THEMES[k].n}” dentro`:`Pasta “${v}” criada. Arraste temas para ela.`); }});
+}
+function renThDir(d){
+  modal({title:'Renomear pasta', ok:'Salvar', body:`<label>Nome da pasta<input id="fTd" value="${esc(d.name)}"></label>`,
+    onOk:m=>{ const v=m.querySelector('#fTd').value.trim(); if(!v) return false; d.name=v; thRefresh(); }});
+}
+function delThDir(d){
+  const n=Object.keys(THEMES).filter(k=>thDir(k)===d.id).length;
+  modal({title:'Apagar pasta', ok:'Apagar pasta', body:`<p style="margin:0;line-height:1.6">Apagar a pasta <b>“${esc(d.name)}”</b>?${n?`<br><span class="teinfo">${n>1?`Os ${n} temas`:'O tema'} de dentro não ${n>1?'são apagados':'é apagado'}: ${n>1?'voltam':'volta'} para “Meus temas” ou “Prontos”.</span>`:''}</p>`,
+    onOk:()=>{ S.thDirs=S.thDirs.filter(x=>x!==d); for(const k in S.thIn) if(S.thIn[k]===d.id) delete S.thIn[k];
+      delete S.thClosed[d.id]; if(S.thView===d.id) S.thView='all'; thRefresh(); toast('Pasta apagada'); }});
+  setTimeout(()=>{ const b=$('#modal [data-ok]'); if(b) b.classList.add('danger'); },0);
+}
+function dirMenu(d, x, y){
+  ctxMenu(x, y, [{head:d.name}, {label:'Renomear pasta', icon:'edit', run:()=>renThDir(d)}, '-', {label:'Apagar pasta', icon:'trash', danger:true, run:()=>delThDir(d)}]);
+}
+function moveMenu(k, x, y){
+  const cur=thDir(k);
+  ctxMenu(x, y, [{head:`Mover “${THEMES[k].n}” para…`},
+    ...S.thDirs.filter(d=>d.id!==cur).map(d=>({label:d.name, icon:'folder', run:()=>moveTheme(k,d.id)})),
+    {label:'Nova pasta…', icon:'plus', run:()=>newThDir(k)},
+    ...(cur?['-',{label:'Tirar da pasta', icon:'x', run:()=>moveTheme(k,null)}]:[])]);
+}
+// filtro do painel Temas (Principal)
+function thInView(k){
+  const v=S.thView;
+  if(v==='fav') return isFav(k);
+  if(v==='mine') return !!custTheme(k) && !thDir(k);
+  if(v==='ready') return !!BUILTIN[k] && !thDir(k);
+  if(S.thDirs.some(d=>d.id===v)) return thDir(k)===v;
+  return true;
+}
 function themeSwatch(t){
   const b=t.bg;
   if(b.type==='solid') return b.solid;
@@ -3215,12 +3287,34 @@ function txCss(x, famOverride){
   return c;
 }
 const boxCss = x => `background:${hexA(x.bgColor,x.bgOp/100)};border-radius:${x.bgRad}px;padding:${x.bgMode==='line'?'.06em .32em':'.35em .6em'};`;
+// ---- tamanho da letra que se adequa (mesma ideia da Bíblia)
+// Quanto mais texto no slide, menor a letra; trecho curto fica maior. Depois mede o texto de verdade
+// e garante que a linha mais comprida cabe na largura e que todas as linhas cabem na altura da tela.
+const _mctx=document.createElement('canvas').getContext('2d'), _mw=new Map();
+document.fonts?.addEventListener?.('loadingdone',()=>_mw.clear());     // fonte nova carregada: medir de novo
+function textEm(t, fam, wt, ital){
+  const k=fam+'|'+wt+'|'+ital+'|'+t; let w=_mw.get(k);
+  if(w==null){ _mctx.font=`${ital?'italic ':''}${wt} 100px ${fam}`; w=_mctx.measureText(t).width/100; if(_mw.size>5000) _mw.clear(); _mw.set(k,w); }
+  return w;
+}
+function lyricSize(lines, o){
+  const n=Math.max(1,lines.length);
+  if(S.set.autoSize===false) return Math.round(86*o.mul*Math.min(1, 4.5/Math.max(4.5,n)));   // jeito antigo: só pelo número de linhas
+  const L=lines.map(l=>o.upper?l.toLocaleUpperCase('pt-BR'):l), chars=L.reduce((a,l)=>a+l.length,0);
+  const base=Math.min(110, 86*Math.sqrt(60/Math.max(40,chars)))*o.mul;   // ~60 letras = tamanho de sempre (86)
+  const widest=Math.max(.5, ...L.map(l=>textEm(l,o.fam,o.wt,o.ital)+o.ls*l.length)) + o.padEm;
+  const wCap=(1920-o.padX)*.95/widest, hCap=o.H*.95/(n*o.lh+o.padEmV);
+  return Math.round(Math.max(Math.min(base,wCap,hCap), Math.min(40,hCap)));
+}
 function lyricHTML(lines, T){
   const n=lines.length;
-  let size=Math.round(86*S.set.scale*Math.min(1, 4.5/Math.max(4.5,n)));
+  let size;
   if(!T){ const f=FONTS[S.set.font]||FONTS.moderna;
+    size=lyricSize(lines,{fam:f.css, wt:f.w, ital:false, upper:S.set.upper, ls:-.01, lh:1.22, mul:S.set.scale, padX:300, padEm:0, padEmV:0, H:900});
     return `<div class="lyr" style="font-family:${f.css};font-weight:${f.w};font-size:${size}px;${S.set.upper?'text-transform:uppercase;':''}">${lines.map(esc).join('<br>')}</div>`; }
-  const x=T.tx; size=Math.round(size*x.size/100);
+  const x=T.tx, bm=x.bgOn?x.bgMode:'';
+  size=lyricSize(lines,{fam:fontCss(x), wt:x.weight, ital:x.italic, upper:x.upper||S.set.upper, ls:x.ls/100, lh:x.lh/100, mul:S.set.scale*x.size/100,
+    padX:2*x.mx, padEm:bm==='box'?1.2:bm==='line'?.64:0, padEmV:bm==='box'?.7:bm==='band'?.8:0, H:940});
   const ai={left:'flex-start',center:'center',right:'flex-end'}[x.align], jc={top:'flex-start',center:'center',bottom:'flex-end'}[x.pos];
   const box = x.bgOn && x.bgMode==='box' ? boxCss(x) : '';
   const inner = x.bgOn && x.bgMode==='line' ? lines.map(l=>`<span class="ln" style="${boxCss(x)}">${esc(l)}</span>`).join('<br>') : lines.map(esc).join('<br>');
@@ -3259,11 +3353,17 @@ function drawTP(){
 }
 function renderTEList(){
   const k=teSelKey();
-  const card=(id,t,custom)=>`<button class="tecard ${k===id?'on':''}" data-te="${id}"><span class="sw" style="background:${t.css}"></span><span class="nm">${esc(t.n)}<span class="tg2">${custom?(custom.fx.filter(f=>f.on).map(f=>FXT[f.type].n.split(' ')[0]).join(' · ')||({grad:'Gradiente',solid:'Cor sólida',video:'Vídeo',image:'Imagem'}[custom.bg.type])):'Pronto · só leitura'}</span></span>${isFav(id)?'<span class="st fv" title="Favorito">♥</span>':''}${S.set.theme===id?'<span class="st" title="Tema padrão">★</span>':''}</button>`;
+  const card=(id,t,custom)=>`<button class="tecard ${k===id?'on':''}" data-te="${id}" draggable="true"><span class="sw" style="background:${t.css}"></span><span class="nm">${esc(t.n)}<span class="tg2">${custom?(custom.fx.filter(f=>f.on).map(f=>FXT[f.type].n.split(' ')[0]).join(' · ')||({grad:'Gradiente',solid:'Cor sólida',video:'Vídeo',image:'Imagem'}[custom.bg.type])):'Pronto · só leitura'}</span></span>${isFav(id)?'<span class="st fv" title="Favorito">♥</span>':''}${S.set.theme===id?'<span class="st" title="Tema padrão">★</span>':''}</button>`;
   const fav=S.favTh.filter(x=>THEMES[x]);
-  const h=`${fav.length?`<div class="tehead">★ Favoritos</div>${fav.map(id=>card(id,THEMES[id],THEMES[id].custom)).join('')}`:''}
-    <div class="tehead">Meus temas</div>${S.themes.filter(t=>!isFav(t.id)).map(t=>card(t.id,THEMES[t.id],t)).join('')||(S.themes.length?'':'<div class="teinfo" style="padding:6px">Nenhum ainda. Clique em Novo.</div>')}
-    <div class="tehead">Prontos</div>${Object.entries(BUILTIN).filter(([id])=>!isFav(id)).map(([id,t])=>card(id,t,null)).join('')}`;
+  // cada grupo abre e fecha com um clique no título; as pastas vêm logo depois dos Favoritos
+  const grp=(g, title, ids, empty, dir)=>{ const shut=!!S.thClosed[g];
+    return `<div class="tehead tgh${dir?' dir':''}${shut?' shut':''}" data-tg="${g}" title="${shut?'Abrir':'Fechar'}"><span class="tgv">${icon('chev',11)}</span>${dir?`<span class="tgf">${icon('folder',13)}</span>`:''}<span class="tgn">${title}</span><span class="tgc">${ids.length}</span>${dir?`<span class="tgm" data-dm="${g}" title="Opções da pasta">⋯</span>`:''}</div>`
+      + (shut?'':`<div class="tgb${dir?' dir':''}" data-tgb="${g}">${ids.length?ids.map(id=>card(id,THEMES[id],THEMES[id].custom)).join(''):empty}</div>`); };
+  const free = id => !isFav(id) && !thDir(id);
+  const h = (fav.length?grp('fav','★ Favoritos',fav,''):'')
+    + S.thDirs.map(d=>grp(d.id, esc(d.name), Object.keys(THEMES).filter(id=>!isFav(id)&&thDir(id)===d.id), '<div class="teinfo tge">Pasta vazia. Arraste um tema para cá ou clique com o botão direito no tema › Mover para pasta.</div>', true)).join('')
+    + grp('mine','Meus temas', S.themes.map(t=>t.id).filter(free), S.themes.length?'':'<div class="teinfo tge">Nenhum ainda. Clique em Novo.</div>')
+    + grp('ready','Prontos', Object.keys(BUILTIN).filter(free), '');
   const el=$('#teList'); if(el._h!==h){ el.innerHTML=h; el._h=h; }
 }
 function renderTE(force){
@@ -3275,12 +3375,15 @@ function renderTE(force){
   $$('#teSample [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===(R.teSample||'song')));
   $$('#teTabs [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===(R.teTab||'bg')));
   const songs=S.songs.filter(x=>x.theme===k).length;
-  $('#teAct').innerHTML=`<button class="btn sm primary" data-ta="use" title="Põe este tema nas telas agora">${icon('play',12)}Usar agora</button>
+  const dirSel=`<select class="tedir" data-tdir title="Pasta deste tema"><option value="">Sem pasta</option>${S.thDirs.map(d=>`<option value="${d.id}" ${thDir(k)===d.id?'selected':''}>📁 ${esc(d.name)}</option>`).join('')}<option value="+">+ Nova pasta…</option></select>`;
+  const actH=`<button class="btn sm primary" data-ta="use" title="Põe este tema nas telas agora">${icon('play',12)}Usar agora</button>
     <button class="btn sm" data-ta="def" ${S.set.theme===k?'disabled':''}>${icon('star',13)}${S.set.theme===k?'É o padrão':'Definir como padrão'}</button>
     ${R.live?.type==='text'?`<button class="btn sm" data-ta="song" title="Salvar este tema na música que está no ar">${icon('music',13)}Salvar na música no ar</button>`:''}
     <span class="sp" style="flex:1"></span>
     <button class="btn sm" data-ta="dup">${icon('copy',13)}${T?'Duplicar':'Criar cópia editável'}</button>
+    ${dirSel}
     ${T?`<button class="btn sm" data-ta="exp1" title="Exportar só este tema">${icon('download',13)}</button><button class="btn sm danger" data-ta="del" title="Excluir tema">${icon('trash',13)}</button>`:''}`;
+  const ta=$('#teAct'); if(ta._h!==actH){ ta.innerHTML=actH; ta._h=actH; }
   $('#teSaveRow').innerHTML=`<button class="btn sm" data-ta="saveanim" ${T&&T.fx.length?'':'disabled'} title="Guarda a combinação de efeitos para usar em outros temas">${icon('spark',13)}Salvar animação</button>
     <button class="btn sm primary" data-ta="savetheme">${icon('star',13)}Salvar tema</button>
     <button class="btn sm ${isFav(k)?'fav':''}" data-ta="fav" title="Favoritos aparecem primeiro em todas as listas de temas">${isFav(k)?'♥ Favorito':'♡ Favoritar'}</button>
@@ -3515,11 +3618,30 @@ function bindTE(){
     toast(sg.theme===k ? `“${sg.title}” vai usar “${THEMES[k].n}”` : `“${sg.title}” voltou ao tema padrão`); };
   $('#teEd').addEventListener('contextmenu',e=>{ const b=e.target.closest('[data-ta="animuse"]'); if(!b) return; e.preventDefault(); const an=S.anims.find(x=>x.id===b.dataset.id);
     ctxMenu(e.clientX,e.clientY,[{label:`Excluir “${an.name}”`,icon:'trash',danger:true,run:()=>{ S.anims=S.anims.filter(x=>x!==an); save(); renderTE(true); }}]); });
-  $('#teList').oncontextmenu=e=>{ const b=e.target.closest('[data-te]'); e.preventDefault(); if(!b) return; R.teSel=b.dataset.te; renderTE(true); themeMenu(b.dataset.te, e.clientX, e.clientY); };
+  $('#teList').oncontextmenu=e=>{ e.preventDefault(); const hd=e.target.closest('[data-tg]'); if(hd){ const d=S.thDirs.find(x=>x.id===hd.dataset.tg); if(d) dirMenu(d, e.clientX, e.clientY); return; } const b=e.target.closest('[data-te]'); if(!b) return; R.teSel=b.dataset.te; renderTE(true); themeMenu(b.dataset.te, e.clientX, e.clientY); };
   $('#tePrev').oncontextmenu=e=>{ e.preventDefault(); themeMenu(teSelKey(), e.clientX, e.clientY); };
   $('#themes').addEventListener('contextmenu',e=>{ const b=e.target.closest('[data-theme]'); if(!b) return; e.preventDefault(); themeMenu(b.dataset.theme, e.clientX, e.clientY); });
-  $('#teList').onclick=e=>{ const b=e.target.closest('[data-te]'); if(!b) return; R.teSel=b.dataset.te; R.teOpen=null; renderTE(true); };
-  $('#teList').ondblclick=e=>{ const b=e.target.closest('[data-te]'); if(b && custTheme(b.dataset.te)){ $('#teName').focus(); $('#teName').select(); } };
+  $('#teList').onclick=e=>{
+    const dm=e.target.closest('[data-dm]'); if(dm){ const d=S.thDirs.find(x=>x.id===dm.dataset.dm); if(d){ const r=dm.getBoundingClientRect(); dirMenu(d, r.left, r.bottom+4); } return; }
+    const hd=e.target.closest('[data-tg]'); if(hd){ const g=hd.dataset.tg; if(S.thClosed[g]) delete S.thClosed[g]; else S.thClosed[g]=1; save(); renderTEList(); return; }
+    const b=e.target.closest('[data-te]'); if(!b) return; R.teSel=b.dataset.te; R.teOpen=null; renderTE(true); };
+  $('#teList').ondblclick=e=>{ const hd=e.target.closest('[data-tg]'); if(hd){ const d=S.thDirs.find(x=>x.id===hd.dataset.tg); if(d) renThDir(d); return; } const b=e.target.closest('[data-te]'); if(b && custTheme(b.dataset.te)){ $('#teName').focus(); $('#teName').select(); } };
+  $('#teNewDir').onclick=()=>newThDir();
+  $('#teAct').addEventListener('change',e=>{ const s=e.target.closest('[data-tdir]'); if(!s) return; const k=teSelKey();
+    if(s.value==='+'){ s.value=thDir(k)||''; return newThDir(k); } moveTheme(k, s.value||null); });
+  // arrastar um tema para uma pasta (ou de volta para Meus temas / Prontos)
+  { const tl=$('#teList'), MT='application/x-theme';
+    const target=e=>{ const g=e.target.closest('[data-tg]')||e.target.closest('[data-tgb]'); if(!g || !R.thDrag) return null;
+      const id=g.dataset.tg||g.dataset.tgb, k=R.thDrag;
+      if(S.thDirs.some(d=>d.id===id)) return thDir(k)===id ? null : id;
+      if((id==='mine' && custTheme(k)) || (id==='ready' && BUILTIN[k])) return thDir(k) ? id : null;
+      return null; };
+    const clear=()=>$$('#teList .drop').forEach(x=>x.classList.remove('drop'));
+    tl.addEventListener('dragstart',e=>{ const b=e.target.closest('[data-te]'); if(!b) return; R.thDrag=b.dataset.te; b.classList.add('dragging'); e.dataTransfer.effectAllowed='move'; try{ e.dataTransfer.setData(MT, b.dataset.te); }catch(_){} });
+    tl.addEventListener('dragend',()=>{ R.thDrag=null; clear(); $$('#teList .dragging').forEach(x=>x.classList.remove('dragging')); });
+    tl.addEventListener('dragover',e=>{ clear(); const id=target(e); if(!id) return; e.preventDefault(); e.dataTransfer.dropEffect='move'; $(`#teList [data-tg="${id}"]`)?.classList.add('drop'); });
+    tl.addEventListener('drop',e=>{ const id=target(e); clear(); if(!id) return; e.preventDefault(); const k=R.thDrag; R.thDrag=null; moveTheme(k, S.thDirs.some(d=>d.id===id)?id:null); });
+  }
   $('#teNew').onclick=()=>{ const t=mkTheme('Novo tema', {}, [{type:'particles', n:40, op:50, dir:'fl', speed:30, size:3}]); S.themes.unshift(t); syncThemes(); R.teSel=t.id; R.teTab='bg'; save(); renderTE(true); renderThemes(); setTimeout(()=>{ $('#teName').focus(); $('#teName').select(); },30); toast('Tema criado. Dê um nome e personalize.'); };
   $('#teName').oninput=e=>{ const T=teCur(); if(!T) return; T.name=e.target.value.replace(/[<>"]/g,'').trim()||'Sem nome'; teChanged(); };
   $('#teName').onkeydown=e=>{ if(e.key==='Enter') e.target.blur(); };
@@ -5753,6 +5875,8 @@ function bind(){
   $('#selFont').onchange=e=>{ S.set.font=e.target.value; save(); paint(); };
   $('#rngScale').oninput=e=>{ S.set.scale=+e.target.value; $('#scaleVal').textContent=Math.round(S.set.scale*100)+'%'; save(); paint(); };
   $('#chkUpper').onchange=e=>{ S.set.upper=e.target.checked; save(); paint(); };
+  $('#chkAuto').onchange=e=>{ S.set.autoSize=e.target.checked; save(); paint(); toast(e.target.checked?'Tamanho da letra automático':'Tamanho da letra fixo'); };
+  $('#thView').onchange=e=>{ S.thView=e.target.value; save(); renderThemes(); };
 
   // telas
   $$('[data-open]').forEach(b=>b.onclick=()=>openWin(b.dataset.open));
