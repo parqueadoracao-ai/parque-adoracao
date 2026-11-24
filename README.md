@@ -6,13 +6,14 @@ Projetos do Ministério de Louvor Parque Adoração, criados com a ajuda do Clau
 
 | Pasta | O que é | Situação |
 |---|---|---|
-| `apps/cifras-worship-pro/` | **Cifras Worship Pro (Músico)**: app dos músicos (cifras, playlists, transposição, rolagem, metrônomo, afinador, caneta, modo DM pelo Firebase). É o pacote publicado no **Netlify** (`index.html`, `sw.js`, `manifest.webmanifest`, ícones). `firebase-regras.json` = regras do Firebase. | Versão 2.2.2. Versões 1.1, 1.8 e 1.9 em `versoes-antigas/`. |
-| `apps/cifras-editor/` | **Cifras Worship Pro 2026 (Editor)**: editor de cifras no computador. Importa PDF/TXT, formata em A4 com seções coloridas, transpõe, gera PDF e salva o arquivo `.html` que o app do músico abre. | Versão 1.8. |
+| `apps/cifras-worship-pro/` | **Cifras Worship Pro (Músico)**: app dos músicos (cifras, playlists, transposição, rolagem, metrônomo, afinador, caneta, modo DM pelo Firebase). É o pacote publicado no **Netlify** (`index.html`, `sw.js`, `manifest.webmanifest`, ícones). `firebase-regras.json` = regras do Firebase. | Versão 2.2.3. Versões 1.1, 1.8 e 1.9 em `versoes-antigas/`. |
+| `apps/cifras-editor/` | **Cifras Worship Pro · Editor** (ferramenta do DM): editor de cifras com PDF em A4, biblioteca e cadastro de acordes (com pestana) sincronizados pelo Firebase. Publicado no Netlify em https://super-sopapillas-a98e8c.netlify.app/ (com senha). | Versão 2.1.1. A 1.8 está em `versoes-antigas/`. |
 | `apps/parque-adoracao/` | **Parque Adoração**: site do ministério (instalável no celular), com dados no **Supabase**. | Versão 1.2. A versão antiga, feita como Artefato do Claude, está em `versoes-antigas/`. |
 | `apps/lumen/` | **Lumen**: app de projeção para o culto (estilo Holyrics), com letras, Bíblia, mídias, temas animados, cronômetro, avisos e telas de projeção e de retorno. Feito para o computador. | Versão 2.4.0. |
 | `apps/lumina-wave/` | **Lumina Wave**: editor de áudio para preparar músicas (cortar, fades, volume, normalizar, limiter, espectro) e exportar. Feito para o computador. | Versão 1.0.1. |
 | `apps/lumina-cut/` | **Lumina Cut**: editor de vídeo para o computador, com projetos horizontais (1920×1080) ou verticais (1080×1920). | Versão 1.0.10. A 1.0.3 está em `versoes-antigas/`. |
 | `apps/lumina-tracks/` | **Lumina Tracks**: player de multitracks para o culto, com setlist, músicas salvas, mixer com saída L (fones dos músicos: click e guia) e tracks no centro, buses, mapa da música, voz guia, voz de dinâmica e botão de pânico. Antes se chamava **Tracks Worship Pro**; o logo e o ícone originais estão em `marca-original/`. | Versão 1.0.1. As anteriores estão em `versoes-antigas/`. |
+| `netlify/` | **ZIPs prontos para arrastar no Netlify** (app do músico e editor). Veja `netlify/LEIA-ME.md`. | |
 | `icones/` | **Ícones** de todos os apps, no mesmo modelo, prontos para a Mesa do Mac e para o celular. | Aprovados em 24/11/2026. |
 | `dados/cifras/` | **Cifras editadas** no Editor de cifras (arquivos `.html` que o app do músico abre). Os PDFs não ficam aqui porque dá para gerar de novo pelo Editor. | 10 cifras. |
 | `dados/temas-lumen/` | Temas exportados do Lumen. | 1 tema. |
@@ -23,7 +24,8 @@ Projetos do Ministério de Louvor Parque Adoração, criados com a ajuda do Clau
 Na pasta baixada do GitHub (**Code › Download ZIP**), abra **`Organizar apps (Mac).command`** com o botão direito › **Abrir** › **Abrir**. Ele:
 
 - cria `Documentos › 07 - LUMINA CUT` (com as subpastas `01 - PROJETOS` e `02 - VÍDEOS EXPORTADOS`);
-- copia a versão do GitHub de cada app para a pasta dele: `Lumina Cut.html`, `Cifras Editor.html` (em `01 - CIFRAS WORSHIP PRO`) e `Lumina Wave.html` (em `05 - LUMINA WAVE`) e `Lumina Tracks.html` (em `08 - LUMINA TRACKS`);
+- cria o atalho **Cifras Editor**, que abre o editor no Netlify (ele precisa de internet e do login do Google);
+- copia a versão do GitHub de cada app para a pasta dele: `Lumina Cut.html` e `Lumina Wave.html` (em `05 - LUMINA WAVE`) e `Lumina Tracks.html` (em `08 - LUMINA TRACKS`);
 - cria na Mesa os atalhos **Lumina Cut**, **Cifras Editor**, **Lumina Wave** e **Lumina Tracks** já com os ícones.
 
 Ele não apaga nem move nenhum arquivo. Para **atualizar** esses apps depois, baixe o ZIP de novo e rode o organizador outra vez: os arquivos são trocados pela versão nova e os atalhos continuam funcionando.

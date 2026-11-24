@@ -45,8 +45,26 @@ app() {
   ok=$((ok+1))
 }
 
+# web <nome na Mesa> <endereço> <ícone>: atalho que abre um site (apps que precisam de internet e login)
+web() {
+  local nome="$1" url="$2" icone="$REPO/icones/$3/$3-mac.png" arq="$MESA/$1.webloc"
+  echo "• $nome (abre o site)"
+  if { [ -e "$MESA/$nome" ] || [ -L "$MESA/$nome" ]; } && [ ! -d "$MESA/$nome" ]; then
+    osascript -e "tell application \"Finder\" to delete (POSIX file \"$MESA/$nome\" as alias)" >/dev/null 2>&1 \
+      && echo "   o atalho antigo (versão do computador) foi para o Lixo"
+  fi
+  cat > "$arq" <<PLIST
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict><key>URL</key><string>$url</string></dict></plist>
+PLIST
+  osascript -e "tell application \"Finder\" to set extension hidden of (POSIX file \"$arq\" as alias) to true" >/dev/null 2>&1
+  echo "   atalho criado na Mesa"
+  [ "$(por_icone "$icone" "$arq")" = "ok" ] && { echo "   ícone aplicado"; ok=$((ok+1)); } || { echo "   não consegui aplicar o ícone"; erro=$((erro+1)); }
+}
+
 app "Lumina Cut"    "apps/lumina-cut/index.html"    "07 - LUMINA CUT"          "Lumina Cut.html"    "lumina-cut"
-app "Cifras Editor" "apps/cifras-editor/index.html"   "01 - CIFRAS WORSHIP PRO"  "Cifras Editor.html" "cifras-editor"
+web "Cifras Editor" "https://super-sopapillas-a98e8c.netlify.app/" "cifras-editor"
 app "Lumina Wave"   "apps/lumina-wave/index.html"     "05 - LUMINA WAVE"         "Lumina Wave.html"   "lumina-wave"
 app "Lumina Tracks" "apps/lumina-tracks/index.html"  "08 - LUMINA TRACKS"       "Lumina Tracks.html" "lumina-tracks"
 
