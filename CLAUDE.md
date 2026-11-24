@@ -9,3 +9,4 @@
 - Antes de mudanças grandes, mostre um plano curto e espere o OK.
 - Depois de testar, faça commit com mensagem em português explicando o que mudou.
 - O app do músico (`apps/cifras-worship-pro`) e o Editor (`apps/cifras-editor`) publicam sozinhos no Netlify quando entram na `main`: não gere ZIP. No app do músico, a cada versão nova atualize também o nome do cache no `sw.js` (ex.: `cwp-v2.2.4`) e a lista de "Novidades da versão".
+- Faça os commits com o autor `parqueadoracao-ai <parqueadoracao@gmail.com>` (autorizado pelo dono): o plano gratuito do Netlify bloqueia a publicação quando aparece outro autor num repositório privado.
