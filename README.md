@@ -23,8 +23,8 @@ Projetos do Ministério de Louvor Parque Adoração, criados com a ajuda do Clau
 Na pasta baixada do GitHub (**Code › Download ZIP**), abra **`Organizar apps (Mac).command`** com o botão direito › **Abrir** › **Abrir**. Ele:
 
 - cria `Documentos › 07 - LUMINA CUT` (com as subpastas `01 - PROJETOS` e `02 - VÍDEOS EXPORTADOS`);
-- copia a versão do GitHub de cada app para a pasta dele: `Lumina Cut.html`, `Cifras Editor.html` (em `01 - CIFRAS WORSHIP PRO`) e `Lumina Wave.html` (em `05 - LUMINA WAVE`);
-- cria na Mesa os atalhos **Lumina Cut**, **Cifras Editor** e **Lumina Wave** já com os ícones.
+- copia a versão do GitHub de cada app para a pasta dele: `Lumina Cut.html`, `Cifras Editor.html` (em `01 - CIFRAS WORSHIP PRO`) e `Lumina Wave.html` (em `05 - LUMINA WAVE`) e `Lumina Tracks.html` (em `08 - LUMINA TRACKS`);
+- cria na Mesa os atalhos **Lumina Cut**, **Cifras Editor**, **Lumina Wave** e **Lumina Tracks** já com os ícones.
 
 Ele não apaga nem move nenhum arquivo. Para **atualizar** esses apps depois, baixe o ZIP de novo e rode o organizador outra vez: os arquivos são trocados pela versão nova e os atalhos continuam funcionando.
 
