@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Player Multitracks</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+body{margin:0;background:#0E1014;font-family:Inter,sans-serif;color:#E8EAEE}
+button{font-family:inherit;cursor:pointer}
+.app{display:grid;grid-template-columns:260px 1fr 300px;height:900px;background:#0E1014}
+.side{background:#12151B;border-right:1px solid #232932;padding:28px 20px;display:flex;flex-direction:column;gap:20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand b{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;display:block}
+.brand span{font-size:12px;color:#8B93A1}
+.lbl{font-size:11px;letter-spacing:.12em;color:#8B93A1;font-weight:600;text-transform:uppercase}
+.song{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:transparent;border:0;border-radius:12px;padding:12px;color:#E8EAEE}
+.song.on{background:#1D222B}
+.song .n{width:24px;font-family:'Space Grotesk',sans-serif;color:#8B93A1;font-size:14px}
+.song.on .n{color:#F5B544}
+.song strong{display:block;font-size:14px;font-weight:500}
+.song small{font-size:12px;color:#8B93A1}
+.add{margin-top:auto;background:transparent;border:1px dashed #3A4250;color:#B6BDC9;border-radius:12px;padding:12px;font-size:13px}
+.main{padding:32px 36px;display:flex;flex-direction:column;gap:24px;min-width:0}
+.h1{font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:600;margin:6px 0 12px;letter-spacing:-.01em}
+.chip{display:inline-block;background:#1D222B;border-radius:999px;padding:6px 14px;font-size:13px;color:#C9CFD9;margin-right:8px}
+.tl{position:relative;height:84px;display:flex;gap:4px}
+.tl div.sec{border-radius:10px;background:#181D25;padding:10px 12px;font-size:12px;color:#8B93A1;box-sizing:border-box}
+.prog{position:absolute;left:0;top:0;bottom:0;width:41%;background:rgba(245,181,68,.16);border-radius:10px;pointer-events:none}
+.head{position:absolute;left:41%;top:-6px;bottom:-6px;width:2px;background:#F5B544}
+.times{display:flex;justify-content:space-between;font-size:12px;color:#8B93A1;margin-top:8px;font-variant-numeric:tabular-nums}
+.tr{display:flex;align-items:center;justify-content:center;gap:20px}
+.tb{width:48px;height:48px;border-radius:50%;background:#1D222B;border:0;color:#E8EAEE;display:flex;align-items:center;justify-content:center}
+.play{width:68px;height:68px;border-radius:50%;background:#F5B544;border:0;color:#1A1304;display:flex;align-items:center;justify-content:center}
+.mixh{display:flex;justify-content:space-between;align-items:center}
+.leg span{font-size:12px;color:#C9CFD9;margin-left:16px}
+.leg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.mix{display:grid;grid-template-columns:repeat(9,1fr);gap:10px;flex:1}
+.strip{background:#161A21;border:1px solid #232932;border-radius:16px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.l{--c:#4FD1C5}
+.r{--c:#F5B544}
+.nm{font-size:12px;font-weight:600;color:#E8EAEE}
+.rt{font-size:11px;font-weight:600;color:var(--c);border:1px solid var(--c);border-radius:6px;padding:2px 8px}
+.fx{display:flex;gap:12px;flex:1;min-height:150px}
+.meter{width:8px;background:#222833;border-radius:4px;position:relative;overflow:hidden}
+.meter i{position:absolute;left:0;right:0;bottom:0;background:var(--c);border-radius:4px}
+.fader{width:6px;background:#2A313C;border-radius:3px;position:relative}
+.fader b{position:absolute;left:-9px;width:24px;height:12px;border-radius:4px;background:#E8EAEE;margin-bottom:-6px}
+.ms{display:flex;gap:6px}
+.ms button{width:32px;height:32px;border-radius:8px;border:0;background:#222833;color:#C9CFD9;font-size:12px;font-weight:600}
+.side2{background:#12151B;border-left:1px solid #232932;padding:28px 20px;display:flex;flex-direction:column;gap:20px}
+.card{background:#161A21;border:1px solid #232932;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.dev{display:flex;align-items:center;gap:10px;font-size:14px}
+.dot{width:8px;height:8px;border-radius:50%;background:#5FD38D}
+.route{display:flex;align-items:center;gap:12px;font-size:13px}
+.route em{font-style:normal;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;color:#14110A;background:var(--c)}
+.route small{display:block;color:#8B93A1;font-size:12px}
+.hbar{height:6px;background:#2A313C;border-radius:3px;position:relative}
+.hbar i{position:absolute;left:0;top:0;bottom:0;width:78%;background:#E8EAEE;border-radius:3px}
+</style>
+</helmet>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#F5B544"/><path d="M9 22v-8M14 25V11M19 21v-6M24 26V10M29 20v-4" stroke="#1A1304" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <div><b>Multitracks</b><span>Parque Adoração</span></div>
+    </div>
+    <div>
+      <div class="lbl">Setlist</div>
+      <div style="font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:500;margin:6px 0 10px">Culto de domingo</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <button class="song"><span class="n">1</span><span><strong>Título da música 1</strong><small>Tom D · 68 BPM</small></span></button>
+      <button class="song on"><span class="n">2</span><span><strong>Título da música 2</strong><small>Tom G · 72 BPM</small></span></button>
+      <button class="song"><span class="n">3</span><span><strong>Título da música 3</strong><small>Tom A · 80 BPM</small></span></button>
+      <button class="song"><span class="n">4</span><span><strong>Título da música 4</strong><small>Tom E · 64 BPM</small></span></button>
+    </div>
+    <button class="add">+ Adicionar música</button>
+  </aside>
+
+  <main class="main">
+    <div>
+      <div class="lbl" style="color:#F5B544">Tocando agora</div>
+      <h1 class="h1">Título da música 2</h1>
+      <span class="chip">Tom G</span><span class="chip">72 BPM</span><span class="chip">4/4</span><span class="chip">Com contagem</span>
+    </div>
+    <div>
+      <div class="tl">
+        <div class="sec" style="flex:1">Intro</div>
+        <div class="sec" style="flex:3">Verso 1</div>
+        <div class="sec" style="flex:3">Refrão</div>
+        <div class="sec" style="flex:3">Verso 2</div>
+        <div class="sec" style="flex:3">Ponte</div>
+        <div class="sec" style="flex:2">Final</div>
+        <div class="prog"></div><div class="head"></div>
+      </div>
+      <div class="times"><span>1:46</span><span>4:12</span></div>
+    </div>
+    <div class="tr">
+      <button class="tb" aria-label="Música anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5L9 12l10 7zM5 5v14"/></svg></button>
+      <button class="tb" aria-label="Parar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></button>
+      <button class="play" aria-label="Pausar"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+      <button class="tb" aria-label="Próxima música"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l10 7-10 7zM19 5v14"/></svg></button>
+    </div>
+    <div class="mixh">
+      <div class="lbl">Mixer</div>
+      <div class="leg"><span><i style="background:#4FD1C5"></i>Canal L · Fones</span><span><i style="background:#F5B544"></i>Canal R · PA</span></div>
+    </div>
+    <div class="mix">
+      <div class="strip l"><div class="nm">Click</div><div class="rt">L</div><div class="fx"><div class="meter"><i style="height:55%"></i></div><div class="fader"><b style="bottom:65%"></b></div></div><div class="ms"><button aria-label="Mudo Click">M</button><button aria-label="Solo Click">S</button></div></div>
+      <div class="strip l"><div class="nm">Guia</div><div class="rt">L</div><div class="fx"><div class="meter"><i style="height:40%"></i></div><div class="fader"><b style="bottom:55%"></b></div></div><div class="ms"><button aria-label="Mudo Guia">M</button><button aria-label="Solo Guia">S</button></div></div>
+      <div class="strip r"><div class="nm">Bateria</div><div class="rt">R</div><div class="fx"><div class="meter"><i style="height:72%"></i></div><div class="fader"><b style="bottom:75%"></b></div></div><div class="ms"><button aria-label="Mudo Bateria">M</button><button aria-label="Solo Bateria">S</button></div></div>
+      <div class="strip r"><div class="nm">Baixo</div><div class="rt">R</div><div class="fx"><div class="meter"><i style="height:60%"></i></div><div class="fader"><b style="bottom:70%"></b></div></div><div class="ms"><button aria-label="Mudo Baixo">M</button><button aria-label="Solo Baixo">S</button></div></div>
+      <div class="strip r"><div class="nm">Violão</div><div class="rt">R</div><div class="fx"><div class="meter"><i style="height:45%"></i></div><div class="fader"><b style="bottom:60%"></b></div></div><div class="ms"><button aria-label="Mudo Violão">M</button><button aria-label="Solo Violão">S</button></div></div>
+      <div class="strip r"><div class="nm">Teclado</div><div class="rt">R</div><div class="fx"><div class="meter"><i style="height:50%"></i></div><div class="fader"><b style="bottom:62%"></b></div></div><div class="ms"><button aria-label="Mudo Teclado">M</button><button aria-label="Solo Teclado">S</button></div></div>
+      <div class="strip r"><div class="nm">Pad</div><div class="rt">R</div><div class="fx"><div class="meter"><i style="height:35%"></i></div><div class="fader"><b style="bottom:50%"></b></div></div><div class="ms"><button aria-label="Mudo Pad">M</button><button aria-label="Solo Pad">S</button></div></div>
+      <div class="strip r"><div class="nm">Guitarra</div><div class="rt">R</div><div class="fx"><div class="meter"><i style="height:48%"></i></div><div class="fader"><b style="bottom:58%"></b></div></div><div class="ms"><button aria-label="Mudo Guitarra">M</button><button aria-label="Solo Guitarra">S</button></div></div>
+      <div class="strip r"><div class="nm">Vozes</div><div class="rt">R</div><div class="fx"><div class="meter"><i style="height:58%"></i></div><div class="fader"><b style="bottom:68%"></b></div></div><div class="ms"><button aria-label="Mudo Vozes">M</button><button aria-label="Solo Vozes">S</button></div></div>
+    </div>
+  </main>
+
+  <aside class="side2">
+    <div class="lbl">Saída de áudio</div>
+    <div class="card">
+      <div class="dev"><span class="dot"></span>Focusrite · 2 canais</div>
+      <div style="font-size:12px;color:#8B93A1">Interface conectada e pronta</div>
+    </div>
+    <div class="lbl">Roteamento</div>
+    <div class="card">
+      <div class="route l"><em>L</em><span>Click + Guia<small>Fones dos músicos</small></span></div>
+      <div class="route r"><em>R</em><span>Tracks em mono<small>PA via mesa</small></span></div>
+    </div>
+    <div class="lbl">Volume geral</div>
+    <div class="card"><div class="hbar"><i></i></div></div>
+    <div class="card" style="margin-top:auto">
+      <div class="dev"><span class="dot"></span>Pronto para tocar offline</div>
+    </div>
+  </aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
