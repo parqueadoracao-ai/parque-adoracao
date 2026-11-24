@@ -1,0 +1,11 @@
+<svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ícone Lumina Rec">
+   <defs><linearGradient id="i49bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a0910"/><stop offset="1" stop-color="#86182c"/></linearGradient>
+   <radialGradient id="i49hl" cx=".22" cy=".12" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+   <clipPath id="i49cp"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath></defs>
+   <g clip-path="url(#i49cp)"><rect x="100" y="100" width="824" height="824" fill="url(#i49bg)"/><rect x="100" y="100" width="824" height="824" fill="url(#i49hl)"/></g>
+   <rect x="108" y="108" width="808" height="808" rx="177" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="6"/>
+   <g transform="translate(512 512) scale(0.86) translate(-512 -512)">
+   <rect x="262" y="318" width="500" height="324" rx="36" fill="none" stroke="#ffffff" stroke-width="26"/>
+   <path d="M452 706H572M512 646V706" stroke="#ffffff" stroke-width="26" stroke-linecap="round"/>
+   <circle cx="512" cy="480" r="88" fill="#ff4d5e"/>
+   <circle cx="512" cy="480" r="118" fill="none" stroke="#ff8a96" stroke-opacity=".6" stroke-width="12"/></g></svg>

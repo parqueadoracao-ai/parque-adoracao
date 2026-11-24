@@ -1,0 +1,10 @@
+<svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ícone Cifras · Editor">
+   <defs><linearGradient id="i59bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3a48"/><stop offset="1" stop-color="#2c9480"/></linearGradient>
+   <radialGradient id="i59hl" cx=".22" cy=".12" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+   <clipPath id="i59cp"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath></defs>
+   <g clip-path="url(#i59cp)"><rect x="100" y="100" width="824" height="824" fill="url(#i59bg)"/><rect x="100" y="100" width="824" height="824" fill="url(#i59hl)"/></g>
+   <rect x="108" y="108" width="808" height="808" rx="177" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="6"/>
+   <g transform="translate(512 512) scale(0.86) translate(-512 -512)">
+   <defs><linearGradient id="i59g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs>
+   <path d="M392 282H302V742H392M632 282H722V742H632" fill="none" stroke="#ffffff" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".92"/>
+   <g transform="rotate(40 512 512)"><rect x="472" y="318" width="80" height="300" rx="14" fill="url(#i59g)"/><path d="M472 618H552L512 700Z" fill="#ffe8c2"/><rect x="472" y="318" width="80" height="44" rx="14" fill="#fff" fill-opacity=".85"/></g></g></svg>

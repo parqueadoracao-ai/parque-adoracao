@@ -1,0 +1,7 @@
+<svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ícone Louvor Play">
+   <defs><linearGradient id="i62bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a0c18"/><stop offset="1" stop-color="#1e2758"/></linearGradient>
+   <radialGradient id="i62hl" cx=".22" cy=".12" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+   <clipPath id="i62cp"><rect x="0" y="0" width="1024" height="1024" rx="0"/></clipPath></defs>
+   <g clip-path="url(#i62cp)"><rect x="0" y="0" width="1024" height="1024" fill="url(#i62bg)"/><rect x="0" y="0" width="1024" height="1024" fill="url(#i62hl)"/></g>
+   
+   <g transform="translate(512 512) scale(0.98) translate(-512 -512)"><rect x="255" y="442" width="34" height="140" rx="17" fill="#3b82f6"/><rect x="315" y="397" width="34" height="230" rx="17" fill="#6366f1"/><rect x="375" y="352" width="34" height="320" rx="17" fill="#8b5cf6"/><rect x="435" y="412" width="34" height="200" rx="17" fill="#a855f7"/><rect x="555" y="412" width="34" height="200" rx="17" fill="#ec4899"/><rect x="615" y="352" width="34" height="320" rx="17" fill="#f43f5e"/><rect x="675" y="397" width="34" height="230" rx="17" fill="#f97316"/><rect x="735" y="442" width="34" height="140" rx="17" fill="#f59e0b"/><circle cx="512" cy="512" r="104" fill="#ff1f3d"/><path d="M484 460L564 512L484 564Z" fill="#fff" stroke="#fff" stroke-width="14" stroke-linejoin="round"/></g></svg>
