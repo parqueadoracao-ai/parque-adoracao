@@ -10,6 +10,7 @@ Projetos do Ministério de Louvor Parque Adoração, criados com a ajuda do Clau
 | `apps/cifras-editor/` | **Cifras Worship Pro 2026 (Editor)**: editor de cifras no computador. Importa PDF/TXT, formata em A4 com seções coloridas, transpõe, gera PDF e salva o arquivo `.html` que o app do músico abre. | Versão 1.8. |
 | `apps/parque-adoracao/` | **Parque Adoração**: página do ministério com sugestões e confirmações de presença. | Usa o banco de dados e o login dos Artefatos do Claude, então só funciona completo publicado como Artefato. |
 | `apps/lumen/` | **Lumen**: app de projeção para o culto (estilo Holyrics), com letras, Bíblia, mídias, temas animados, cronômetro, avisos e telas de projeção e de retorno. Feito para o computador. | Versão 2.3.0. |
+| `apps/lumina-wave/` | **Lumina Wave**: editor de áudio para preparar músicas (cortar, fades, volume, normalizar, limiter, espectro) e exportar. Feito para o computador. | Versão 1.0.1. |
 | `design/player-multitracks/` | **Player Multitracks**: protótipo visual (versão PC) de um player de multitracks com mixer e roteamento L/R. | Só o desenho. O app ainda não foi construído. |
 
 ## De onde veio
@@ -24,6 +25,7 @@ Tudo foi recuperado dos Artefatos publicados no chat do Claude em 24/11/2026:
 | Parque Adoração | https://claude.ai/artifact/VJcz8D7bMGKeLUGDMxcnbS |
 | Player Multitracks (design) | https://claude.ai/artifact/K579MFsqMB9Wu6XvhtgJUw |
 | Lumen 2.3.0 | https://claude.ai/artifact/VXexXJRRKiB2avrdYXb1wv |
+| Lumina Wave 1.0.1 | https://claude.ai/artifact/R2hHfWtXaYFym2yZemswCn |
 
 ## Pendências conhecidas
 
