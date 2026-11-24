@@ -58,7 +58,8 @@ web() {
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict><key>URL</key><string>$url</string></dict></plist>
 PLIST
-  osascript -e "tell application \"Finder\" to set extension hidden of (POSIX file \"$arq\" as alias) to true" >/dev/null 2>&1
+  # esconde o ".webloc" do nome (sem precisar do Finder)
+  osascript -l JavaScript -e 'function run(a){ObjC.import("Foundation");$.NSFileManager.defaultManager.setAttributesOfItemAtPathError($({NSFileExtensionHidden:true}),a[0],null);return "ok"}' "$arq" >/dev/null 2>&1
   echo "   atalho criado na Mesa"
   [ "$(por_icone "$icone" "$arq")" = "ok" ] && { echo "   ícone aplicado"; ok=$((ok+1)); } || { echo "   não consegui aplicar o ícone"; erro=$((erro+1)); }
 }
