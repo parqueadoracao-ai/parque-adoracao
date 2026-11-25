@@ -765,6 +765,11 @@ textarea{resize:vertical;line-height:1.55}
 .tecard .tg2{font-size:10px;color:var(--dim);font-weight:500;display:block;margin-top:2px}
 .tecard .st{color:var(--accent);font-size:13px}
 .tecard .st.fv{color:#FF6B8B}
+.lbc-list{max-height:46vh;overflow:auto;display:flex;flex-direction:column;gap:4px}
+.lbc-i{display:flex!important;flex-direction:row!important;align-items:center;gap:10px!important;padding:8px 10px;border:1px solid var(--line2);border-radius:9px;cursor:pointer;color:var(--text)!important}
+.lbc-i input{width:18px;height:18px;flex:none}
+.lbc-i span{display:flex;flex-direction:column}
+.lbc-i small{color:var(--dim)}
 .tehead{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding:10px 6px 4px}
 /* pastas de temas */
 .tgh{display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none;border-radius:8px;margin-top:4px;padding:8px 6px}
@@ -1329,7 +1334,8 @@ body.glow-on .panel.inuse,body.glow-on .crcol.inuse{border-color:rgba(215,255,58
     <div class="col">
       <section class="panel" style="flex:1.6">
         <div class="ph"><h3>Músicas</h3><span class="count" id="songCount"></span><span class="sp"></span>
-          <button class="icon-btn" id="btnImpCifra" title="Importar músicas do Cifras Worship Pro (arquivos .html do Editor)" data-i="upload"></button>
+          <button class="icon-btn" id="btnLibCifra" title="Importar da Biblioteca do Cifras Worship Pro (precisa de internet)" data-i="book"></button>
+          <button class="icon-btn" id="btnImpCifra" title="Importar arquivos .html salvos pelo Editor de cifras" data-i="upload"></button>
           <button class="icon-btn" id="btnNewSong" title="Nova música" data-i="plus"></button></div>
         <div class="search"><span data-i="search" data-s="14"></span><input id="songSearch" placeholder="Pesquisar título ou trecho…" autocomplete="off"></div>
         <div class="pb" id="songList"></div>
@@ -1921,7 +1927,7 @@ const P = {
 const icon = (n, s=16) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[n]||''}</svg>`;
 function hydrateIcons(root=document){ root.querySelectorAll('[data-i]').forEach(el=>{ el.insertAdjacentHTML('afterbegin', icon(el.dataset.i, +(el.dataset.s||16))); el.removeAttribute('data-i'); }); }
 
-const VERSION = '2.5.0';
+const VERSION = '2.6.0';
 let toastT;
 function toast(msg, ms=2600){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),ms); }
 
@@ -2147,6 +2153,26 @@ async function readCifraFile(f){
   }
   return cifraToSong(t, {title:''});
 }
+function cifraTitle(t){
+  t=String(t||'').trim();
+  if(t && t===t.toLocaleUpperCase('pt-BR')){        // "MIL MOTIVOS" → "Mil Motivos", como as outras músicas
+    const pq=new Set(['a','o','as','os','e','é','de','da','do','das','dos','em','na','no','nas','nos','ao','aos','à','que','por','pra','para','com','um','uma']);
+    t=t.toLocaleLowerCase('pt-BR').split(' ').map((w,i)=>i&&pq.has(w)?w:w.charAt(0).toLocaleUpperCase('pt-BR')+w.slice(1)).join(' ');
+  }
+  return t;
+}
+// grava a música no Lumen: se já existe uma com o mesmo título, atualiza a letra e mantém o tema
+function upsertSong(r){
+  r.title=cifraTitle(r.title);
+  const ex=S.songs.find(x=>norm(x.title)===norm(r.title));
+  if(ex){ ex.sections=r.sections; if(r.artist) ex.artist=r.artist; return 'atual'; }
+  S.songs.push({id:uid(), title:r.title, artist:r.artist, sections:r.sections, theme:null}); return 'nova';
+}
+function cifraDone(novas, atual, ruins){
+  save(); renderLib(); renderSong(); renderOrder(); paint();
+  const ok=[novas&&`${novas} nova${novas>1?'s':''}`, atual&&`${atual} atualizada${atual>1?'s':''}`].filter(Boolean).join(', ');
+  toast((ok?'Músicas do Cifras: '+ok+'.':'Nenhuma música importada.')+(ruins.length?` Não reconhecido: ${ruins.slice(0,3).join(', ')}${ruins.length>3?'…':''}`:''), 6000);
+}
 async function importCifras(files){
   let novas=0, atual=0; const ruins=[];
   for(const f of files){
@@ -2154,17 +2180,50 @@ async function importCifras(files){
     const nome=f.name.replace(/\.[^.]+$/,'');
     if(!r || !r.sections.length){ ruins.push(nome); continue; }
     if(!r.title) r.title=nome.replace(/\s*-\s*v\d+.*$/i,'').trim()||nome;
-    if(r.title===r.title.toLocaleUpperCase('pt-BR')){        // "MIL MOTIVOS" → "Mil Motivos", como as outras músicas
-      const pq=new Set(['a','o','as','os','e','é','de','da','do','das','dos','em','na','no','nas','nos','ao','aos','à','que','por','pra','para','com','um','uma']);
-      r.title=r.title.toLocaleLowerCase('pt-BR').split(' ').map((w,i)=>i&&pq.has(w)?w:w.charAt(0).toLocaleUpperCase('pt-BR')+w.slice(1)).join(' ');
-    }
-    const ex=S.songs.find(x=>norm(x.title)===norm(r.title));
-    if(ex){ ex.sections=r.sections; if(r.artist) ex.artist=r.artist; atual++; }      // mesma música: atualiza a letra, mantém o tema
-    else { S.songs.push({id:uid(), title:r.title, artist:r.artist, sections:r.sections, theme:null}); novas++; }
+    if(upsertSong(r)==='nova') novas++; else atual++;
   }
-  save(); renderLib(); renderSong(); renderOrder(); paint();
-  const ok=[novas&&`${novas} nova${novas>1?'s':''}`, atual&&`${atual} atualizada${atual>1?'s':''}`].filter(Boolean).join(', ');
-  toast((ok?'Músicas do Cifras: '+ok+'.':'Nenhuma música importada.')+(ruins.length?` Não reconhecido: ${ruins.slice(0,3).join(', ')}${ruins.length>3?'…':''}`:''), 6000);
+  cifraDone(novas, atual, ruins);
+}
+/* ---------- Biblioteca do Cifras (Firebase, só leitura, precisa do código do grupo) ---------- */
+const CWP_DB='https://cifras-worship-pro-default-rtdb.firebaseio.com';
+const cwpGet=async(code,path)=>{ const r=await fetch(`${CWP_DB}/g/${encodeURIComponent(code)}/${path}.json`,{cache:'no-store'}); if(!r.ok) throw new Error('http '+r.status); return r.json(); };
+function libCifras(){
+  let IDX=null;
+  const lista=()=>{
+    const q=norm($('#lbcQ')?.value||'');
+    const rows=Object.entries(IDX||{}).filter(([id,m])=>m&&m.s==='p'&&(!q||norm((m.t||'')+' '+(m.i||'')+' '+(m.a||'')).includes(q))).sort((x,y)=>String(x[1].t).localeCompare(String(y[1].t),'pt'));
+    $('#lbcList').innerHTML = rows.length ? rows.map(([id,m])=>{ const tem=S.songs.some(x=>norm(x.title)===norm(cifraTitle(m.t)));
+      return `<label class="lbc-i"><input type="checkbox" value="${esc(id)}"><span><b>${esc(cifraTitle(m.t))}</b><small>${esc(m.i||m.a||'')}${tem?' · já está no Lumen (será atualizada)':''}</small></span></label>`; }).join('')
+      : `<p class="teinfo" style="margin:8px 0">${IDX?'Nenhuma música publicada encontrada.':''}</p>`;
+  };
+  const carregar=async m=>{
+    const code=m.querySelector('#lbcCode').value.trim(); if(!code){ $('#lbcSt').textContent='Digite o código do grupo.'; return; }
+    $('#lbcSt').textContent='Carregando a Biblioteca…';
+    try{ IDX=await cwpGet(code,'li'); }catch(e){ IDX=null; $('#lbcSt').textContent='Sem conexão com a Biblioteca. Confira a internet.'; return; }
+    if(!IDX){ $('#lbcSt').textContent='Nada encontrado com esse código. Confira o código do grupo.'; lista(); return; }
+    S.cwpCode=code; save();
+    $('#lbcSt').textContent=Object.values(IDX).filter(x=>x&&x.s==='p').length+' músicas publicadas. Marque as que quer trazer.'; $('#lbcQ').hidden=false; lista();
+  };
+  modal({title:'Importar da Biblioteca do Cifras', ok:'Importar marcadas',
+    body:`<label>Código do grupo <small>O mesmo que os músicos usam no app. Fica salvo neste computador.</small>
+      <span style="display:flex;gap:8px"><input id="lbcCode" value="${esc(S.cwpCode||'')}" autocomplete="off" style="flex:1"><button type="button" class="btn" data-lbc="load">Carregar</button></span></label>
+      <div id="lbcSt" class="teinfo"></div>
+      <input id="lbcQ" placeholder="Pesquisar título ou artista…" hidden>
+      <div id="lbcList" class="lbc-list"></div>
+      <p class="teinfo" style="margin:0">Entram só as letras, nas seções da cifra, sem acordes. Músicas que já existem no Lumen são atualizadas e mantêm o tema.</p>`,
+    onClick:(e,m)=>{ if(e.target.closest('[data-lbc="load"]')){ carregar(m); return true; } return false; },
+    onOk:m=>{
+      const ids=[...m.querySelectorAll('#lbcList input:checked')].map(x=>x.value);
+      if(!ids.length){ $('#lbcSt').textContent=IDX?'Marque pelo menos uma música.':'Clique em Carregar primeiro.'; return false; }
+      const code=S.cwpCode;
+      (async()=>{ let novas=0, atual=0; const ruins=[]; toast('Importando '+ids.length+' música'+(ids.length>1?'s':'')+'…', 3000);
+        for(const id of ids){ const meta=IDX[id]||{};
+          try{ const txt=await cwpGet(code,'lt/'+id); const r=cifraToSong(txt||'',{title:meta.t, artist:meta.i||meta.a});
+            if(!r.sections.length){ ruins.push(meta.t||id); continue; } if(upsertSong(r)==='nova') novas++; else atual++; }
+          catch(e){ ruins.push(meta.t||id); } }
+        cifraDone(novas, atual, ruins); })();
+    }});
+  setTimeout(()=>{ const i=$('#lbcCode'); if(i){ i.addEventListener('input',()=>{}); if(S.cwpCode) carregar($('#modal')); } $('#lbcQ')?.addEventListener('input',lista); i?.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); e.stopPropagation(); carregar($('#modal')); } }); },40);
 }
 
 /* =========================================================
@@ -5765,6 +5824,7 @@ function bind(){
   $('#songList').ondblclick=e=>{ const b=e.target.closest('.li'); if(b){ openSong(b.dataset.id); goLive(0); } };
   $('#btnNewSong').onclick=()=>songModal(null);
   $('#btnImpCifra').onclick=()=>$('#fCifra').click();
+  $('#btnLibCifra').onclick=()=>libCifras();
   $('#fCifra').onchange=async e=>{ const fl=[...e.target.files]; e.target.value=''; if(fl.length) await importCifras(fl); };
   $('#btnNew2').onclick=()=>songModal(null);
   $('#btnEditSong').onclick=()=>{ const s=getSong(S.cur); if(s) songModal(s); };
