@@ -1329,6 +1329,7 @@ body.glow-on .panel.inuse,body.glow-on .crcol.inuse{border-color:rgba(215,255,58
     <div class="col">
       <section class="panel" style="flex:1.6">
         <div class="ph"><h3>Músicas</h3><span class="count" id="songCount"></span><span class="sp"></span>
+          <button class="icon-btn" id="btnImpCifra" title="Importar músicas do Cifras Worship Pro (arquivos .html do Editor)" data-i="upload"></button>
           <button class="icon-btn" id="btnNewSong" title="Nova música" data-i="plus"></button></div>
         <div class="search"><span data-i="search" data-s="14"></span><input id="songSearch" placeholder="Pesquisar título ou trecho…" autocomplete="off"></div>
         <div class="pb" id="songList"></div>
@@ -1838,6 +1839,7 @@ body.glow-on .panel.inuse,body.glow-on .crcol.inuse{border-color:rgba(215,255,58
 <input type="file" id="fVid" accept=".mp4,video/mp4" multiple hidden>
 <input type="file" id="fImg" accept="image/*" multiple hidden>
 <input type="file" id="fAud" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" multiple hidden>
+<input type="file" id="fCifra" accept=".html,.htm,.txt,text/html,text/plain" multiple hidden>
 <input type="file" id="fBg" accept="image/*" hidden>
 <div id="crView" hidden>
   <div class="crtop">
@@ -1919,7 +1921,7 @@ const P = {
 const icon = (n, s=16) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[n]||''}</svg>`;
 function hydrateIcons(root=document){ root.querySelectorAll('[data-i]').forEach(el=>{ el.insertAdjacentHTML('afterbegin', icon(el.dataset.i, +(el.dataset.s||16))); el.removeAttribute('data-i'); }); }
 
-const VERSION = '2.4.0';
+const VERSION = '2.5.0';
 let toastT;
 function toast(msg, ms=2600){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),ms); }
 
@@ -2104,6 +2106,65 @@ function parseLyrics(t){
     out.push({label, text:lines.join('\n'), named});
   });
   return out.map(({label,text})=>({label,text}));
+}
+
+/* ---------- importar do Cifras Worship Pro ----------
+   Lê os arquivos .html salvos pelo Editor de cifras (ou .txt no mesmo formato):
+   "# NOME DA SEÇÃO" abre uma seção, [G] são acordes, "> texto" é observação dos músicos.
+   Fica só a letra, nas seções e na ordem da cifra. Seções sem letra (intro, instrumental…) são puladas. */
+function cifraToSong(raw, meta){
+  const m={...meta}, secs=[]; let cur=null, started=false;
+  // linha que só tem notas/acordes escritos à mão (ex.: "SOLO: D C# B A") não é letra
+  const NOTE=/^[A-G][#b]?(m|maj|min|dim|aug|sus|add|°)?\d*(\([^)]*\))?(\/[A-G][#b]?)?$/;
+  const notesOnly=t=>{ const k=t.replace(/[()]/g,' ').split(/\s+/).filter(Boolean); return k.length>0 && k.every(w=>NOTE.test(w)||/^(solo|riff|base|intro|instrumental):?$/i.test(w)||/^[|\-–x0-9().:]+$/i.test(w)); };
+  for(const line of String(raw).replace(/\r/g,'').split('\n')){
+    const kv=!started && line.match(/^(t[ií]tulo|artista|autor|int[eé]rprete):\s*(.*)$/i);
+    if(kv){ const k=kv[1].toLowerCase(); if(/^t/.test(k)) m.title=m.title||kv[2].trim(); else m.artist=m.artist||kv[2].trim(); continue; }
+    if(/^\s*#/.test(line)){
+      started=true;
+      let name=line.replace(/[\u200b-\u200d\ufeff]/g,'').replace(/^\s*#+\s*/,'').replace(/\s*[(\[]?\s*\d+\s*[xX]\s*[)\]]?\s*$/,'').trim();
+      name=name.toLocaleLowerCase('pt-BR'); name=name.charAt(0).toLocaleUpperCase('pt-BR')+name.slice(1);
+      name=name.replace(/^pr[eé][\s-]?refr[aã]o/i,'Pré-refrão');
+      cur={label:name||'Parte', lines:[]}; secs.push(cur); continue;
+    }
+    if(/^\s*>/.test(line)) continue;                                   // observação para os músicos
+    let t=line.replace(/[\u200b-\u200d\ufeff]/g,'').replace(/\[[^\]]*\]/g,'').replace(/\s{2,}/g,' ').trim();   // tira os acordes
+    if(notesOnly(t)) t='';
+    if(!cur){ if(!t) continue; started=true; cur={label:'Parte', lines:[]}; secs.push(cur); }
+    if(t) cur.lines.push(t);
+    else if(cur.lines.length && cur.lines[cur.lines.length-1]!=='' && line.trim()==='') cur.lines.push('');   // linha em branco = quebra de tela
+  }
+  const sections=secs.map(x=>({label:x.label, text:x.lines.join('\n').replace(/\n{3,}/g,'\n\n').trim()})).filter(x=>x.text);
+  return {title:(m.title||'').trim(), artist:(m.artist||'').trim(), sections};
+}
+async function readCifraFile(f){
+  const t=await f.text();
+  if(/<textarea|<html/i.test(t)){
+    const d=new DOMParser().parseFromString(t,'text/html'), ed=d.getElementById('ed');
+    if(!ed) return null;
+    const g=i=>{ const x=d.getElementById(i); return x?(x.getAttribute('value')||'').trim():''; };
+    return cifraToSong(ed.textContent, {title:g('fTitulo'), artist:g('fInterprete')||g('fAutor')});
+  }
+  return cifraToSong(t, {title:''});
+}
+async function importCifras(files){
+  let novas=0, atual=0; const ruins=[];
+  for(const f of files){
+    let r=null; try{ r=await readCifraFile(f); }catch(e){}
+    const nome=f.name.replace(/\.[^.]+$/,'');
+    if(!r || !r.sections.length){ ruins.push(nome); continue; }
+    if(!r.title) r.title=nome.replace(/\s*-\s*v\d+.*$/i,'').trim()||nome;
+    if(r.title===r.title.toLocaleUpperCase('pt-BR')){        // "MIL MOTIVOS" → "Mil Motivos", como as outras músicas
+      const pq=new Set(['a','o','as','os','e','é','de','da','do','das','dos','em','na','no','nas','nos','ao','aos','à','que','por','pra','para','com','um','uma']);
+      r.title=r.title.toLocaleLowerCase('pt-BR').split(' ').map((w,i)=>i&&pq.has(w)?w:w.charAt(0).toLocaleUpperCase('pt-BR')+w.slice(1)).join(' ');
+    }
+    const ex=S.songs.find(x=>norm(x.title)===norm(r.title));
+    if(ex){ ex.sections=r.sections; if(r.artist) ex.artist=r.artist; atual++; }      // mesma música: atualiza a letra, mantém o tema
+    else { S.songs.push({id:uid(), title:r.title, artist:r.artist, sections:r.sections, theme:null}); novas++; }
+  }
+  save(); renderLib(); renderSong(); renderOrder(); paint();
+  const ok=[novas&&`${novas} nova${novas>1?'s':''}`, atual&&`${atual} atualizada${atual>1?'s':''}`].filter(Boolean).join(', ');
+  toast((ok?'Músicas do Cifras: '+ok+'.':'Nenhuma música importada.')+(ruins.length?` Não reconhecido: ${ruins.slice(0,3).join(', ')}${ruins.length>3?'…':''}`:''), 6000);
 }
 
 /* =========================================================
@@ -5703,6 +5764,8 @@ function bind(){
     ]); };
   $('#songList').ondblclick=e=>{ const b=e.target.closest('.li'); if(b){ openSong(b.dataset.id); goLive(0); } };
   $('#btnNewSong').onclick=()=>songModal(null);
+  $('#btnImpCifra').onclick=()=>$('#fCifra').click();
+  $('#fCifra').onchange=async e=>{ const fl=[...e.target.files]; e.target.value=''; if(fl.length) await importCifras(fl); };
   $('#btnNew2').onclick=()=>songModal(null);
   $('#btnEditSong').onclick=()=>{ const s=getSong(S.cur); if(s) songModal(s); };
   $('#btnEdit2').onclick=()=>{ const s=getSong(S.cur); if(s) songModal(s); };
