@@ -10,3 +10,5 @@
 - Depois de testar, faça commit com mensagem em português explicando o que mudou.
 - O app do músico (`apps/cifras-worship-pro`) e o Editor (`apps/cifras-editor`) publicam sozinhos no Netlify quando entram na `main`: não gere ZIP. No app do músico, a cada versão nova atualize também o nome do cache no `sw.js` (ex.: `cwp-v2.2.4`) e a lista de "Novidades da versão".
 - Faça os commits com o autor `parqueadoracao-ai <parqueadoracao@gmail.com>` (autorizado pelo dono): o plano gratuito do Netlify bloqueia a publicação quando aparece outro autor num repositório privado.
+- Lumen no Mac: tudo fica em `Documentos › 02 - Lumen`, montado pelo `Organizar Lumen (Mac).command` (o `Organizar apps (Mac).command` chama ele). Arquivo novo do Lumen deve entrar nesse organizador, não em outra pasta.
+- A cada versão nova do Lumen, publique `apps/lumen/index.html` no Artefato de sempre (https://claude.ai/artifact/VXexXJRRKiB2avrdYXb1wv), atualizando o mesmo link, e avise o dono. É só uma cópia de segurança: o culto usa o arquivo do Mac.

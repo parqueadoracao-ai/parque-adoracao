@@ -70,4 +70,4 @@ else
   echo "     $DEST/servidor.log"
 fi
 echo ""
-read -n 1 -s -r -p "  Aperte qualquer tecla para fechar"
+[ -z "$LUMEN_SEM_PAUSA" ] && read -n 1 -s -r -p "  Aperte qualquer tecla para fechar"
