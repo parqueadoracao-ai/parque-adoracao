@@ -1939,7 +1939,7 @@ const P = {
 const icon = (n, s=16) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[n]||''}</svg>`;
 function hydrateIcons(root=document){ root.querySelectorAll('[data-i]').forEach(el=>{ el.insertAdjacentHTML('afterbegin', icon(el.dataset.i, +(el.dataset.s||16))); el.removeAttribute('data-i'); }); }
 
-const VERSION = '2.7.0';
+const VERSION = '2.7.1';
 let toastT;
 function toast(msg, ms=2600){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),ms); }
 
@@ -2294,6 +2294,35 @@ async function cwpRun(){
   save();
   if(vieram.length){ renderLib(); toast((vieram.length>1?'Novas músicas do Cifras: ':'Nova música do Cifras: ')+vieram.join(', ')+'. Faça o ajuste fino quando puder.', 7000); }
   cwpSt(`Ligado. ${pub.length} música${pub.length===1?'':'s'} na Biblioteca.`+(vieram.length?` Última que entrou: ${vieram[vieram.length-1]}.`:' Esperando novas publicações…'));
+}
+
+// botão "Trazer agora as que faltam": todas as publicadas que não estão no Lumen (não mexe nas que já existem)
+async function cwpFaltam(btn){
+  const st=t=>{ const e=$('#cwpAllSt'); if(e) e.textContent=t; };
+  const code=(($('#cwpCode')?.value)||S.cwpCode||'').trim();
+  if(!code){ st('Digite o código do grupo primeiro.'); return; }
+  if(code!==(S.cwpCode||'')){ S.cwpCode=code; save(); if(S.cwpAuto) cwpStart(); }
+  if(btn) btn.disabled=true;
+  st('Carregando a Biblioteca…');
+  let idx; try{ idx=await cwpGet(code,'li'); }catch(e){ st('Sem conexão com a Biblioteca. Confira a internet.'); if(btn) btn.disabled=false; return; }
+  if(!idx){ st('Nada encontrado com esse código. Confira o código do grupo.'); if(btn) btn.disabled=false; return; }
+  const tem=t=>S.songs.some(x=>norm(x.title)===norm(cifraTitle(t)));
+  const falta=Object.entries(idx).filter(([id,m])=>m&&m.s==='p'&&m.t&&!tem(m.t));
+  if(!falta.length){ st('Nada faltando: todas as músicas publicadas já estão no Lumen.'); if(btn) btn.disabled=false; return; }
+  const vieram=[], ruins=[];
+  for(const [id,m] of falta){
+    st(`Trazendo ${vieram.length+ruins.length+1} de ${falta.length}…`);
+    try{ const txt=await cwpGet(code,'lt/'+id); const r=cifraToSong(txt||'',{title:m.t, artist:m.i||m.a});
+      if(!r.sections.length){ ruins.push(cifraTitle(m.t)); continue; }
+      r.title=cifraTitle(r.title||m.t); if(tem(r.title)) continue;
+      S.songs.push({id:uid(), title:r.title, artist:r.artist, sections:r.sections, theme:null}); vieram.push(r.title);
+      if(S.cwpSeen && typeof S.cwpSeen==='object') S.cwpSeen[id]=1;
+    }catch(e){ ruins.push(cifraTitle(m.t)); }
+  }
+  save(); renderLib();
+  st((vieram.length?`Pronto: ${vieram.length} música${vieram.length>1?'s':''} trazida${vieram.length>1?'s':''}.`:'Nenhuma música nova para trazer.')+(ruins.length?` Ficaram de fora (sem letra ou com erro): ${ruins.join(', ')}.`:''));
+  if(vieram.length) toast(`${vieram.length} música${vieram.length>1?'s':''} do Cifras na janela Músicas. Faça o ajuste fino quando puder.`, 6000);
+  if(btn) btn.disabled=false;
 }
 
 /* =========================================================
@@ -6748,7 +6777,11 @@ function renderCfg(){
         <div class="teinfo">Quando você <b>publica</b> uma música nova na Biblioteca do Cifras, ela aparece aqui em poucos segundos (ou quando o Lumen abrir). Entram só as letras, nas seções da cifra. <b>Músicas que já existem no Lumen não são mexidas</b>, para não perder o seu ajuste fino: para atualizar uma delas, use o botão do livro na janela Músicas. Música apagada no Lumen não volta sozinha.</div>
         <div class="frm">Código do grupo<input type="text" id="cwpCode" value="${esc(S.cwpCode||'')}" autocomplete="off" placeholder="O mesmo dos músicos"></div>
         <label class="tg">Ligado<input type="checkbox" id="cwpAuto" ${S.cwpAuto?'checked':''}><i></i></label>
-        <div class="teinfo" id="cwpSt">${esc(CWP.st)}</div></div>`;
+        <div class="teinfo" id="cwpSt">${esc(CWP.st)}</div></div>
+      <div class="cfgcard"><h3>Trazer agora as que faltam</h3>
+        <div class="teinfo">Traz de uma vez todas as músicas publicadas na Biblioteca que ainda não estão no Lumen (inclusive as que você apagou). As que já existem aqui não são mexidas. Funciona com o automático ligado ou desligado.</div>
+        <button class="btn primary" data-cwp="all" style="align-self:flex-start">${icon('download',14)}Trazer agora as que faltam</button>
+        <div class="teinfo" id="cwpAllSt"></div></div>`;
   }
   if(sec==='atalhos'){ B.innerHTML=''; B.appendChild($('#keysBox')||R.keysBox); R.keysBox=$('#keysBox'); renderKeys(); return; }
   B.innerHTML=h; hydrateIcons?.(B);
@@ -6761,6 +6794,7 @@ function bindCfg(){
       S.cwpCode=c; S.cwpAuto=e.target.checked; save(); cwpStart(); }
     if(e.target.id==='cwpCode'){ const c=e.target.value.trim(); if(c===(S.cwpCode||'')) return; S.cwpCode=c; save(); if(S.cwpAuto) cwpStart(); }
   });
+  B.addEventListener('click',e=>{ if(e.target.closest('[data-cwp="all"]')) cwpFaltam(e.target.closest('[data-cwp]')); });
   B.addEventListener('click',e=>{ const b=e.target.closest('[data-cfa]'); if(b?.dataset.cfa==='tips') splashStart({tipsNow:true}); });
   B.addEventListener('input',e=>{
     if(e.target.id==='cfgQ'){ R.cfgQ=e.target.value; const pos=e.target.selectionStart; renderCfg(); const i=$('#cfgQ'); i.focus(); i.setSelectionRange(pos,pos); return; }
