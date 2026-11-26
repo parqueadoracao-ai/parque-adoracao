@@ -23,7 +23,9 @@ PREPARAR UM COMPUTADOR (faz uma vez só)
      (Windows: marque "redes privadas").
 
 ATUALIZAR O APP
-  Mac: baixe o ZIP novo do GitHub e rode o "Organizar Lumen (Mac)".
+  Mac: com a chave configurada ("Configurar atualização automática (Mac)",
+       passo a passo no README do GitHub), o ícone Lumen se atualiza sozinho.
+       Sem a chave: baixe o ZIP novo e rode o "Organizar Lumen (Mac)".
   Windows:
   Jogue o arquivo novo (ex.: Lumen_v2.0.0.html) dentro desta pasta.
   O ícone abre sempre a versão mais nova. Pode apagar as antigas.

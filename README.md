@@ -54,7 +54,19 @@ No Mac, **tudo do Lumen fica em Documentos › 02 - Lumen**. Quem coloca os arqu
    - religa o servidor das TVs e refaz o ícone **Lumen** na Mesa, apontando para a pasta nova.
 3. Na primeira vez, o Node.js precisa estar instalado (veja o `LEIA-ME.txt`).
 
-Para **atualizar** o Lumen depois: baixe o ZIP novo e rode o `Organizar Lumen (Mac)` (ou o `Organizar apps (Mac)`, que faz o mesmo junto com os outros apps).
+### Atualização automática (Mac)
+
+Com a chave configurada, **o ícone Lumen da Mesa se atualiza sozinho**: ao abrir, ele compara com a `main` do GitHub e baixa o que mudou (o app e o servidor das TVs). Guarda a versão anterior em **Versões antigas** e mostra um aviso no canto da tela. Sem internet, abre a versão que já está no Mac.
+
+Para configurar (uma vez só por Mac):
+
+1. No GitHub: foto (canto de cima à direita) › **Settings** › **Developer settings** › **Personal access tokens** › **Fine-grained tokens** › **Generate new token**.
+2. Preencha: nome **Lumen Mac**; **Expiration**: o maior prazo que aparecer; **Repository access**: *Only select repositories* › **parque-adoracao**; **Permissions** › **Contents**: **Read-only**. Clique em **Generate token** e copie a chave (começa com `github_pat_`). Não cole a chave em chat nenhum.
+3. Em **Documentos › 02 - Lumen**, botão direito em **Configurar atualização automática (Mac)** › **Abrir** › **Abrir**, cole a chave e aperte Enter.
+
+A chave só consegue **ler** este repositório e fica no arquivo escondido `.chave-github` dentro de 02 - Lumen. Quando ela vencer, o Lumen avisa: é só criar outra e rodar o configurador de novo. Para desligar, rode o configurador e aperte Enter sem colar nada.
+
+Sem a chave, para **atualizar** o Lumen: baixe o ZIP novo e rode o `Organizar Lumen (Mac)` (ou o `Organizar apps (Mac)`, que faz o mesmo junto com os outros apps).
 
 A pasta antiga **Documentos › projeção** não é apagada: depois de conferir que o Lumen abre certo pela Mesa, pode apagá-la. As músicas, a ordem do culto e os ajustes ficam guardados no Chrome, não na pasta.
 
