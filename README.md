@@ -38,19 +38,31 @@ Na pasta baixada do GitHub (**Code › Download ZIP**), abra **`Organizar apps (
 - copia a versão do GitHub de cada app para a pasta dele: `Lumina Cut.html` e `Lumina Wave.html` (em `05 - LUMINA WAVE`) e `Lumina Tracks.html` (em `08 - LUMINA TRACKS`);
 - cria na Mesa os atalhos **Lumina Cut**, **Cifras Editor**, **Lumina Wave** e **Lumina Tracks** já com os ícones.
 
-Ele não apaga nem move nenhum arquivo. Para **atualizar** esses apps depois, baixe o ZIP de novo e rode o organizador outra vez: os arquivos são trocados pela versão nova e os atalhos continuam funcionando.
+Ele não apaga nenhum arquivo. Para **atualizar** esses apps depois, baixe o ZIP de novo e rode o organizador outra vez: os arquivos são trocados pela versão nova e os atalhos continuam funcionando.
 
-O Lumen e o Louvor Play não são copiados (o Lumen tem o abridor próprio na pasta `projeção` e o Louvor Play está no repositório `louvor-play`), mas se existirem atalhos chamados **Lumen** e **Louvor Play** na Mesa, o organizador reaplica os ícones deles.
+O organizador também cuida do **Lumen**, do mesmo jeito que o `Organizar Lumen (Mac).command` (veja abaixo). O Louvor Play não é copiado, porque está no repositório `louvor-play`, mas se existir um atalho chamado **Louvor Play** na Mesa, o organizador reaplica o ícone dele.
 
-## Lumen: montar num computador novo
+## Lumen: pasta no Mac (Documentos › 02 - Lumen)
 
-A pasta `apps/lumen/` tem tudo o que o Lumen precisa: o app (`index.html`), o servidor das TVs (`server.js` e `tela.html`), os instaladores e o guia do operador.
+No Mac, **tudo do Lumen fica em Documentos › 02 - Lumen**. Quem coloca os arquivos lá é o **`Organizar Lumen (Mac).command`**, na raiz deste repositório:
 
-1. Baixe a pasta `apps/lumen/` do GitHub (botão **Code › Download ZIP** na página inicial do repositório) e coloque o conteúdo de `apps/lumen/` em **Documentos › projeção**.
-2. **Renomeie `index.html` para `Lumen_vX.html`** (ex.: `Lumen_v2.4.0.html`). O atalho só abre arquivos com "Lumen" no nome e escolhe sempre o mais novo.
-3. Siga o `LEIA-ME.txt` (instalar o Node.js e rodar o "Instalar" do Mac ou do Windows).
+1. Baixe o ZIP do GitHub (**Code › Download ZIP**) e abra a pasta baixada.
+2. Botão direito em **`Organizar Lumen (Mac).command`** › **Abrir** › **Abrir**. Ele:
+   - copia o app já com o nome da versão (ex.: `Lumen_v2.7.0.html`), o servidor das TVs (`server.js` e `tela.html`), os instaladores, o `LEIA-ME.txt` e o guia em PDF;
+   - copia os temas de `dados/temas-lumen/` para a subpasta **Temas**;
+   - guarda as versões antigas do app na subpasta **Versões antigas** (não apaga nada);
+   - religa o servidor das TVs e refaz o ícone **Lumen** na Mesa, apontando para a pasta nova.
+3. Na primeira vez, o Node.js precisa estar instalado (veja o `LEIA-ME.txt`).
 
-Para **atualizar** o Lumen num computador que já funciona: baixe o `index.html` novo, renomeie para `Lumen_vX.html` com a versão nova e coloque na pasta **projeção**.
+Para **atualizar** o Lumen depois: baixe o ZIP novo e rode o `Organizar Lumen (Mac)` (ou o `Organizar apps (Mac)`, que faz o mesmo junto com os outros apps).
+
+A pasta antiga **Documentos › projeção** não é apagada: depois de conferir que o Lumen abre certo pela Mesa, pode apagá-la. As músicas, a ordem do culto e os ajustes ficam guardados no Chrome, não na pasta.
+
+**Cópia de segurança nos Artefatos:** a versão mais nova do Lumen também fica publicada em https://claude.ai/artifact/VXexXJRRKiB2avrdYXb1wv (sempre o mesmo link; o histórico de versões fica no próprio Artefato). Ela serve só para guardar e consultar: para o culto use o arquivo do Mac, que abre as telas e fala com o servidor das TVs.
+
+### Windows
+
+No Windows, coloque o conteúdo de `apps/lumen/` numa pasta fixa (ex.: Documentos › Lumen), **renomeie `index.html` para `Lumen_vX.html`** (ex.: `Lumen_v2.7.0.html`) e siga o `LEIA-ME.txt`. Para atualizar, troque só o arquivo `Lumen_vX.html` pelo novo.
 
 ## De onde veio
 
@@ -63,7 +75,7 @@ Tudo foi recuperado dos Artefatos publicados no chat do Claude em 24/11/2026:
 | Editor (Cifras Worship Pro 2026) | https://claude.ai/artifact/AmXcEjTRfMtrALLctPxuhs |
 | Parque Adoração | https://claude.ai/artifact/VJcz8D7bMGKeLUGDMxcnbS |
 | Player Multitracks (design) | https://claude.ai/artifact/K579MFsqMB9Wu6XvhtgJUw |
-| Lumen 2.3.0 | https://claude.ai/artifact/VXexXJRRKiB2avrdYXb1wv |
+| Lumen 2.3.0 (hoje atualizado com a versão mais nova) | https://claude.ai/artifact/VXexXJRRKiB2avrdYXb1wv |
 | Lumina Wave 1.0.1 | https://claude.ai/artifact/R2hHfWtXaYFym2yZemswCn |
 | Editor de Vídeo 1.0.3 (antigo) | https://claude.ai/artifact/Rib4XF1GRJy6bhKTBPJnBJ |
 | Cifras 2.2.2, Lumina Cut 1.0.10, Lumina Tracks 1.0, site Parque Adoração 1.2 | Resgatados da pasta Downloads do Mac em 24/11/2026 |

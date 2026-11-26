@@ -11,7 +11,10 @@ PREPARAR UM COMPUTADOR (faz uma vez só)
   1. Instale o Node.js (versão LTS) em https://nodejs.org/pt
      • Mac com macOS 12 (Monterey) ou mais antigo: use a versão 22
        https://nodejs.org/dist/latest-v22.x/  (arquivo que termina em .pkg)
-  2. Coloque esta pasta "Lumen" num lugar fixo (Documentos, por exemplo).
+  2. Coloque esta pasta num lugar fixo.
+     • Mac: Documentos › 02 - Lumen. O "Organizar Lumen (Mac)", que vem no
+       ZIP do GitHub, faz isso sozinho e já roda o passo 3.
+     • Windows: Documentos › Lumen, por exemplo.
   3. Rode o instalador:
      • Mac: botão direito em "Instalar (Mac)" → Abrir → Abrir
      • Windows: dois cliques em "Instalar (Windows)"
@@ -20,6 +23,8 @@ PREPARAR UM COMPUTADOR (faz uma vez só)
      (Windows: marque "redes privadas").
 
 ATUALIZAR O APP
+  Mac: baixe o ZIP novo do GitHub e rode o "Organizar Lumen (Mac)".
+  Windows:
   Jogue o arquivo novo (ex.: Lumen_v2.0.0.html) dentro desta pasta.
   O ícone abre sempre a versão mais nova. Pode apagar as antigas.
   (Se um dia eu mandar um server.js novo: troque o arquivo e rode o
