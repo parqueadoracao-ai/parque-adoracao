@@ -38,6 +38,8 @@ Na pasta baixada do GitHub (**Code › Download ZIP**), abra **`Organizar apps (
 - copia a versão do GitHub de cada app para a pasta dele: `Lumina Cut.html` e `Lumina Wave.html` (em `05 - LUMINA WAVE`) e `Lumina Tracks.html` (em `08 - LUMINA TRACKS`);
 - cria na Mesa os atalhos **Lumina Cut**, **Cifras Editor**, **Lumina Wave** e **Lumina Tracks** já com os ícones.
 
+**Lumina Tracks com atualização automática:** o atalho **Lumina Tracks** da Mesa abre o `Abrir Lumina Tracks (Mac).command` (copiado para `08 - LUMINA TRACKS`). Antes de abrir o app, ele confere a `main` do GitHub e, se tiver versão nova, baixa sozinho, guarda a anterior em **08 - LUMINA TRACKS › Versões antigas** e mostra um aviso no canto da tela. Ele usa **a mesma chave do Lumen** (`02 - Lumen/.chave-github`, veja "Atualização automática" abaixo): não precisa configurar nada a mais. Sem internet ou sem a chave, abre a versão que já está no Mac.
+
 Ele não apaga nenhum arquivo. Para **atualizar** esses apps depois, baixe o ZIP de novo e rode o organizador outra vez: os arquivos são trocados pela versão nova e os atalhos continuam funcionando.
 
 O organizador também cuida do **Lumen**, do mesmo jeito que o `Organizar Lumen (Mac).command` (veja abaixo). O Louvor Play não é copiado, porque está no repositório `louvor-play`, mas se existir um atalho chamado **Louvor Play** na Mesa, o organizador reaplica o ícone dele.
