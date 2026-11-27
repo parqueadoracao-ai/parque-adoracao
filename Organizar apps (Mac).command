@@ -46,6 +46,36 @@ app() {
   ok=$((ok+1))
 }
 
+# app_auto <nome na Mesa> <pasta no GitHub> <pasta em Documentos> <nome do arquivo> <ícone> <abridor>
+# igual ao app(), mas o atalho da Mesa aponta para o abridor (.command), que
+# procura versão nova no GitHub antes de abrir (atualização automática)
+app_auto() {
+  local nome="$1" orig="$REPO/$2" pasta="$DOC/$3" arq="$4" icone="$REPO/icones/$5/$5-mac.png" abridor="$6"
+  local atalho="$MESA/$nome"
+  echo "• $nome (com atualização automática)"
+  if [ ! -f "$orig/index.html" ] || [ ! -f "$orig/$abridor" ]; then echo "   não achei o app em $2 na pasta do GitHub"; erro=$((erro+1)); return; fi
+  mkdir -p "$pasta"
+  if [ -f "$pasta/$arq" ] && ! cmp -s "$orig/index.html" "$pasta/$arq"; then
+    local velha; velha="$(grep -o "<title>$nome [^<]*" "$pasta/$arq" | head -1 | sed "s/<title>$nome //")"
+    mkdir -p "$pasta/Versões antigas" && mv -f "$pasta/$arq" "$pasta/Versões antigas/$nome ${velha:-anterior}.html"
+    echo "   versão antiga guardada: Versões antigas"
+  fi
+  cp "$orig/index.html" "$pasta/$arq" && echo "   app copiado para Documentos › $3 › $arq"
+  cp "$orig/$abridor" "$pasta/$abridor"
+  chmod +x "$pasta/$abridor"; xattr -d com.apple.quarantine "$pasta/$abridor" >/dev/null 2>&1
+  # refaz o atalho para apontar para o abridor (o antigo vai para o Lixo)
+  if [ -e "$atalho" ] || [ -L "$atalho" ]; then
+    osascript -e "tell application \"Finder\" to delete (POSIX file \"$atalho\" as alias)" >/dev/null 2>&1
+  fi
+  osascript -e "tell application \"Finder\" to make new alias file at (POSIX file \"$MESA\" as alias) to (POSIX file \"$pasta/$abridor\" as alias) with properties {name:\"$nome\"}" >/dev/null 2>&1 \
+    && echo "   atalho criado na Mesa (abre já procurando versão nova)" \
+    || { echo "   não consegui criar o atalho (veja o aviso no fim)"; erro=$((erro+1)); return; }
+  [ "$(por_icone "$icone" "$atalho")" = "ok" ] && echo "   ícone aplicado" || { echo "   não consegui aplicar o ícone"; erro=$((erro+1)); return; }
+  [ -s "$DOC/02 - Lumen/.chave-github" ] && echo "   atualização automática: ligada (usa a chave do Lumen)" \
+    || echo "   atualização automática: desligada até configurar a chave do Lumen"
+  ok=$((ok+1))
+}
+
 # web <nome na Mesa> <endereço> <ícone>: atalho que abre um site (apps que precisam de internet e login)
 web() {
   local nome="$1" url="$2" icone="$REPO/icones/$3/$3-mac.png" arq="$MESA/$1.webloc"
@@ -68,7 +98,7 @@ PLIST
 app "Lumina Cut"    "apps/lumina-cut/index.html"    "07 - LUMINA CUT"          "Lumina Cut.html"    "lumina-cut"
 web "Cifras Editor" "https://super-sopapillas-a98e8c.netlify.app/" "cifras-editor"
 app "Lumina Wave"   "apps/lumina-wave/index.html"     "05 - LUMINA WAVE"         "Lumina Wave.html"   "lumina-wave"
-app "Lumina Tracks" "apps/lumina-tracks/index.html"  "08 - LUMINA TRACKS"       "Lumina Tracks.html" "lumina-tracks"
+app_auto "Lumina Tracks" "apps/lumina-tracks"        "08 - LUMINA TRACKS"       "Lumina Tracks.html" "lumina-tracks" "Abrir Lumina Tracks (Mac).command"
 
 # Louvor Play tem atalho próprio: aqui só (re)aplica o ícone se o atalho existir na Mesa
 so_icone() {
