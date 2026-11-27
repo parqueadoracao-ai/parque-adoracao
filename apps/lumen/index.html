@@ -653,11 +653,14 @@ textarea{resize:vertical;line-height:1.55}
 .pcc.ins{box-shadow:-5px 0 0 -1px var(--accent)}
 .pcloop.ins{box-shadow:-5px 0 0 -1px var(--accent)}
 .pcth{height:62px;background:#000 center/cover no-repeat;position:relative}
-.pcau{position:absolute;right:5px;top:5px;background:rgba(0,0,0,.7);color:var(--accent);border-radius:5px;padding:2px 4px;display:grid;place-items:center}
+.pcau{position:absolute;z-index:3;right:5px;top:5px;background:rgba(0,0,0,.7);color:var(--accent);border-radius:5px;padding:2px 4px;display:grid;place-items:center}
 .pcex{position:absolute;left:5px;top:5px;background:#E5484D;color:#fff;font-size:9.5px;font-weight:700;border-radius:4px;padding:1px 5px}
 .pcn{font-size:11px;font-weight:600;color:#E9EBEE;padding:5px 9px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pcd{font-size:10.5px;color:var(--dim);padding:0 9px;font-variant-numeric:tabular-nums}
 .pch{position:absolute;top:0;bottom:0;width:9px;cursor:ew-resize;z-index:2;touch-action:none}
+/* último quadro esticado: faixa listrada no fim do bloco */
+.pchold{position:absolute;right:0;top:0;height:62px;min-width:14px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;font-size:10px;font-weight:700;color:#cfe9ff;white-space:nowrap;overflow:hidden;z-index:1;pointer-events:none;border-left:2px solid #7cc4ff;background:repeating-linear-gradient(135deg,rgba(124,196,255,.38) 0 6px,rgba(10,20,34,.55) 6px 12px);text-shadow:0 1px 3px #000}
+.pchq{display:flex;gap:6px;flex-wrap:wrap}
 .pch.l{left:0}.pch.r{right:0}
 .pch::after{content:"";position:absolute;top:50%;width:3px;height:26px;margin-top:-13px;border-radius:2px;background:rgba(255,255,255,.35);left:3px}
 .pch:hover::after,.pcc.sel .pch::after{background:var(--accent)}
@@ -1592,7 +1595,7 @@ body.glow-on .panel.inuse,body.glow-on .crcol.inuse{border-color:rgba(215,255,58
           <div class="screen" data-kind="proj" id="pcLivePrev" hidden></div>
           <div class="pcth2">Linha do tempo<span class="count" id="pcTot" style="letter-spacing:0;text-transform:none"></span><span class="sp" style="flex:1"></span>Zoom<input type="range" id="pcZoom" min="5" max="40" value="14"></div>
           <div class="pctl" id="pcTl"></div>
-          <div class="teinfo">Arraste para reordenar. Puxe as bordas de cada item para cortar o começo ou o fim (nas cartelas, a borda muda o tempo na tela). Clique para ver os detalhes à direita · botão direito: duplicar, mover, tirar da linha do tempo.</div>
+          <div class="teinfo">Arraste para reordenar. Puxe as bordas de cada item para cortar o começo ou o fim (nas cartelas, a borda muda o tempo na tela). Clique para ver os detalhes à direita · botão direito: esticar o último quadro, duplicar, mover, tirar da linha do tempo.</div>
         </div>
       </section>
     </div>
@@ -1939,7 +1942,7 @@ const P = {
 const icon = (n, s=16) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[n]||''}</svg>`;
 function hydrateIcons(root=document){ root.querySelectorAll('[data-i]').forEach(el=>{ el.insertAdjacentHTML('afterbegin', icon(el.dataset.i, +(el.dataset.s||16))); el.removeAttribute('data-i'); }); }
 
-const VERSION = '2.7.2';
+const VERSION = '2.8.0';
 let toastT;
 function toast(msg, ms=2600){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),ms); }
 
@@ -4378,7 +4381,10 @@ const todayIso = () => repIso(new Date());
 const pcValid = c => !c.until || c.until>=todayIso();
 const pcItem = c => c.kind==='cria' ? (crFind(c.ref)?.scene || null) : (c.kind==='image'?R.images:R.videos).find(x=>x.name===c.name) || null;
 const pcClips = () => pcSet().clips.filter(c=>pcValid(c) && pcItem(c));
-const pcLen = c => c.kind!=='video' ? (c.dur||8) : Math.max(.5, (c.out ?? c.srcDur ?? 10) - (c.in||0));
+const pcLen = c => c.kind!=='video' ? (c.dur||8) : Math.max(.5, (c.out ?? c.srcDur ?? 10) - (c.in||0)) + (c.hold||0);
+// "esticar o último quadro": o vídeo para no fim e fica parado nesse quadro por c.hold segundos
+const pcHold = c => c.kind==='video' ? Math.max(0, +c.hold||0) : 0;
+function pcFreeze(){ if(!R.pc) return; allVideos().forEach(v=>{ if(!R.live?.pc || v.dataset.n===String(R.live.pc.n)) v.pause(); }); }
 function pcTarget(){ const [h,m]=(S.pc.start||'18:00').split(':').map(Number); const d=new Date(); d.setHours(h||0,m||0,0,0); return d.getTime(); }
 const pcBegin = () => pcTarget() - (S.pc.ante||0)*60000;
 const fmtMS = ms => { const s=Math.max(0,Math.ceil(ms/1000)), h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60; return h ? h+':'+pad(m)+':'+pad(x) : m+':'+pad(x); };
@@ -4415,7 +4421,7 @@ function pcStart(auto, setId){
 }
 function pcPlayClip(c){
   const it=pcItem(c); if(!it) return;
-  R.pc.n++; R.pc.t0=Date.now(); R.pc.clip=c;
+  R.pc.n++; R.pc.t0=Date.now(); R.pc.clip=c; R.pc.holdT=0;
   R.live={type:c.kind, src:it.src, name:it.name, id:it.id, ...(c.kind==='cria'?{scene:it.id}:{}), pc:{in:c.in||0, out:c.out, audio:!!c.audio, n:R.pc.n}}; R.lastType=c.kind; R.tOv=null;
   if(NET.up && !it.up) setTimeout(netUpload,0);
   paint(); markLive(); markMediaLive(); renderOrder();
@@ -4463,7 +4469,7 @@ function pcPause(){
   if(!R.pc?.on) return; R.pc.paused=!R.pc.paused;
   const vids=allVideos();
   if(R.pc.paused){ vids.forEach(v=>v.pause()); if(!AU.paused){ pcFade(0,.6); setTimeout(()=>AU.pause(),650); } R.pc.pauseAt=Date.now(); }
-  else { vids.forEach(v=>v.play().catch(()=>{})); R.pc.t0+=Date.now()-R.pc.pauseAt; if(!R.pc.ducked){ AU.play().catch(()=>{}); pcFade(1,.8); } }
+  else { const dt=Date.now()-R.pc.pauseAt; if(R.pc.holdT) R.pc.holdT+=dt; else vids.forEach(v=>v.play().catch(()=>{})); R.pc.t0+=dt; if(!R.pc.ducked){ AU.play().catch(()=>{}); pcFade(1,.8); } }
   toast(R.pc.paused?'Pré-culto pausado':'Pré-culto continuando'); renderPC(); renderPCBar();
 }
 // roda junto com o relógio do app (4x por segundo)
@@ -4482,7 +4488,8 @@ function pcTick(){
     if(left<=0) return pcWelcome();
     const c=R.pc.clip; if(!c) return;
     if(c.kind!=='video'){ if(now-R.pc.t0 >= (c.dur||8)*1000) pcNextClip(); }
-    else { const v=mainVideo(); if(now-R.pc.t0>1200 && v){ const end=c.out ?? v.duration; if(v.ended || (isFinite(end) && v.currentTime>=end-.08)) pcNextClip(); } else if(now-R.pc.t0>20000) pcNextClip(); }
+    else if(R.pc.holdT){ if(now-R.pc.holdT >= pcHold(c)*1000) pcNextClip(); }   // último quadro congelado
+    else { const v=mainVideo(); if(now-R.pc.t0>1200 && v){ const end=c.out ?? v.duration; if(v.ended || (isFinite(end) && v.currentTime>=end-.08)){ if(pcHold(c)>0){ R.pc.holdT=now; pcFreeze(); } else pcNextClip(); } } else if(now-R.pc.t0>20000+pcHold(c)*1000) pcNextClip(); }
   }
   if(R.tab==='preculto') renderPCStatus();
   if(R.tab==='principal') renderPCBar();
@@ -4548,7 +4555,7 @@ function renderPCTimeline(){
     const cf=c.kind==='cria'?crFind(c.ref):null;
     return `<div class="pcc ${c.kind==='cria'?'cria':''} ${R.pcSel===c.id?'sel':''} ${!it?'miss':''} ${exp?'exp':''} ${live===c?'live':''}" data-pcc="${c.id}" data-i="${i}" draggable="true" style="width:${w}px">
       <div class="pcth" style="${th?`background-image:url('${th}')`:cf?`background:${crThumbBg(cf.kit)}`:''}">${cf?'✦ Criativo':''}${c.kind==='video'&&c.audio?`<span class="pcau" title="Usa o som deste vídeo">${icon('vol',11)}</span>`:''}${exp?'<span class="pcex">vencido</span>':''}</div>
-      <div class="pcn">${esc(c.name)}</div><div class="pcd">${fmt1(pcLen(c))} s</div>
+      ${pcHold(c)?`<span class="pchold" style="width:${Math.min(w-20, pcHold(c)*PX_S())}px" title="Último quadro parado por ${fmt1(pcHold(c))} s">❄ ${fmt1(pcHold(c))} s</span>`:''}<div class="pcn">${esc(c.name)}</div><div class="pcd">${fmt1(pcLen(c))} s</div>
       <i class="pch l" data-h="l" title="Arraste para cortar o começo"></i><i class="pch r" data-h="r" title="${c.kind==='image'?'Arraste para mudar o tempo na tela':'Arraste para cortar o fim'}"></i></div>`; }).join('') + `<div class="pcloop" title="Volta ao começo">${icon('loop',14)}</div>`;
 }
 function renderPCSide(){
@@ -4559,7 +4566,8 @@ function renderPCSide(){
     h+=`<div class="bsec">Item selecionado</div><div class="pcsel"><b>${esc(c.name)}</b>${!it?'<span class="teinfo">arquivo não encontrado na pasta</span>':''}</div>`;
     if(c.kind==='video'){ const d=c.srcDur||0;
       h+=`<div class="frow2"><label>Começa em (s)<input type="number" min="0" step="0.1" data-pcf="in" value="${f1(c.in||0)}"></label><label>Termina em (s)<input type="number" min="0" step="0.1" data-pcf="out" value="${f1(c.out??d)}"></label></div>
-        <div class="teinfo">Vídeo inteiro: ${d?fmt1(d)+' s':'…'} · neste pré-culto: <b>${fmt1(pcLen(c))} s</b></div>
+        <label>Esticar o último quadro (s) <small>o vídeo para no fim e fica parado nesse quadro; 0 = não estica</small><input type="number" min="0" max="600" step="0.5" data-pcf="hold" value="${f1(pcHold(c))}"></label>
+        <div class="teinfo">Vídeo inteiro: ${d?fmt1(d)+' s':'…'} · neste pré-culto: <b>${fmt1(pcLen(c))} s</b>${pcHold(c)?` (com ${fmt1(pcHold(c))} s parado no fim)`:''}</div>
         <label class="tg">Usar o som deste vídeo (a música abaixa)<input type="checkbox" data-pcf="audio" ${c.audio?'checked':''}><i></i></label>`; }
     else h+=`<label>Tempo na tela (s)<input type="number" min="1" step="0.5" data-pcf="dur" value="${c.dur||8}"></label>`;
     h+=`<label>Mostrar até (opcional) <small>depois dessa data o aviso sai sozinho</small><input type="date" data-pcf="until" value="${c.until||''}"></label>
@@ -4637,9 +4645,21 @@ function pcRehearse(){
     if(c.kind!=='video'){ M.innerHTML = c.kind==='cria' ? criaHTML(crFind(c.ref).kit, it) : `<img src="${it.src}" alt="">`; M._h=null; R.pcRh.t=setTimeout(next, (c.dur||8)*(c.kind==='cria'?400:250)); return; }
     M.innerHTML=`<video src="${it.src}" muted playsinline></video>`; M._h=null; const v=M.querySelector('video');
     v.onloadedmetadata=()=>{ v.currentTime=c.in||0; v.playbackRate=4; v.play().catch(()=>{}); };
-    v.ontimeupdate=()=>{ const end=c.out??v.duration; if(v.currentTime>=end-.1){ v.ontimeupdate=null; next(); } }; v.onended=next; };
+    const fim=()=>{ v.ontimeupdate=null; v.onended=null; v.pause(); const h=pcHold(c); if(h>0) R.pcRh.t=setTimeout(next, h*250); else next(); };
+    v.ontimeupdate=()=>{ const end=c.out??v.duration; if(v.currentTime>=end-.1) fim(); }; v.onended=fim; };
   const next=()=>{ if(!R.pcRh) return; R.pcRh.k++; if(R.pcRh.k>=clips.length){ R.pcRh=null; toast('Ensaio concluído'); $('#pcRh').innerHTML=`${icon('play',12)}Ensaio 4x`; drawPCPrev(); return; } play(); };
   play();
+}
+function pcHoldModal(c){
+  modal({title:'Esticar o último quadro', ok:'Aplicar',
+    body:`<label>Por quantos segundos o último quadro fica parado na tela?<small>O vídeo toca até o fim (ou até o corte) e congela nesse quadro. Depois passa para o próximo item.</small>
+      <input type="number" id="pcHoldIn" min="0" max="600" step="0.5" value="${f1(pcHold(c)||5)}"></label>
+      <div class="pchq">${[3,5,10,15,30].map(n=>`<button type="button" class="btn sm" data-hq="${n}">${n} s</button>`).join('')}</div>
+      <p class="teinfo" style="margin:0">Use 0 para não esticar.</p>`,
+    onClick:(e,m)=>{ const b=e.target.closest('[data-hq]'); if(b){ m.querySelector('#pcHoldIn').value=b.dataset.hq; return true; } return false; },
+    onOk:m=>{ const v=parseFloat(m.querySelector('#pcHoldIn').value); if(isNaN(v)||v<0) return false;
+      c.hold=Math.min(600, Math.round(v*2)/2); save(); renderPC(); toast(c.hold?`Último quadro de “${c.name}” fica ${fmt1(c.hold)} s na tela`:'O último quadro não estica mais'); }});
+  setTimeout(()=>{ const i=$('#pcHoldIn'); if(i){ i.focus(); i.select(); } },40);
 }
 function pcAddClip(name, kind, at){
   const set=pcSet(), c={id:uid(), kind, name, in:0, out:null, dur:kind==='image'?8:undefined, audio:false, until:''};
@@ -4683,7 +4703,9 @@ function bindPC(){
     const move=to=>{ set.clips.splice(set.clips.indexOf(c),1); set.clips.splice(to,0,c); redo(); };
     ctxMenu(e.clientX, e.clientY, [{head:c.name},
       ...(c.kind==='cria'?[{label:'Editar no Criativo',icon:'edit',run:()=>crOpen(c.ref)}]:[]),
-      ...(c.kind==='video'?[{label:c.audio?'Tirar o som deste vídeo':'Usar o som deste vídeo',icon:c.audio?'mute':'vol',run:()=>{ c.audio=!c.audio; redo(); }}]:[]),
+      ...(c.kind==='video'?[{label:c.audio?'Tirar o som deste vídeo':'Usar o som deste vídeo',icon:c.audio?'mute':'vol',run:()=>{ c.audio=!c.audio; redo(); }},
+        {label:pcHold(c)?`Esticar o último quadro (agora: ${fmt1(pcHold(c))} s)…`:'Esticar o último quadro…',icon:'pause',run:()=>pcHoldModal(c)},
+        ...(pcHold(c)?[{label:'Não esticar mais o último quadro',icon:'x',run:()=>{ c.hold=0; redo(); }}]:[])]:[]),
       {label:'Duplicar',icon:'copy',run:()=>{ const d={...structuredClone(c), id:uid()}; set.clips.splice(set.clips.indexOf(c)+1,0,d); R.pcSel=d.id; redo(); }},
       ...(i>0?[{label:'Mover para o começo',icon:'prev',run:()=>move(0)}]:[]),
       ...(i<set.clips.length-1?[{label:'Mover para o fim',icon:'next',run:()=>move(set.clips.length-1)}]:[]),
@@ -4733,7 +4755,7 @@ function bindPC(){
   V.addEventListener('change',e=>{ const x=e.target;
     if(x.id==='pcMusSel'){ if(x.value){ pcSet().music.push(x.value); save(); loadDurations(); renderPCSide(); } return; }
     if(x.dataset.pcf){ const c=C(); if(!c) return; const k=x.dataset.pcf;
-      if(k==='audio') c.audio=x.checked; else if(k==='until') c.until=x.value; else { const v=parseFloat(x.value); if(isNaN(v)) return; if(k==='in') c.in=Math.max(0,Math.min(v,(c.out??c.srcDur??v+1)-.5)); if(k==='out') c.out=Math.max((c.in||0)+.5, c.srcDur?Math.min(v,c.srcDur):v); if(k==='dur') c.dur=Math.max(1,v); }
+      if(k==='audio') c.audio=x.checked; else if(k==='until') c.until=x.value; else { const v=parseFloat(x.value); if(isNaN(v)) return; if(k==='in') c.in=Math.max(0,Math.min(v,(c.out??c.srcDur??v+1)-.5)); if(k==='out') c.out=Math.max((c.in||0)+.5, c.srcDur?Math.min(v,c.srcDur):v); if(k==='dur') c.dur=Math.max(1,v); if(k==='hold') c.hold=Math.max(0,Math.min(600,Math.round(v*2)/2)); }
       save(); renderPCTimeline(); x.blur(); renderPCSide(); return; }
     if(x.dataset.pco){ const k=x.dataset.pco; let v = x.type==='checkbox' ? x.checked : x.type==='number' ? parseFloat(x.value)||0 : x.value;
       setPath(S.pc, k, v); if(k==='auto' && v && S.pc.lastRun===todayIso() && Date.now()<pcBegin()) S.pc.lastRun='';
@@ -6851,7 +6873,8 @@ const TIPS = () => [
   {t:'Atalhos do seu jeito', p:`Todos os atalhos de teclado podem ser trocados em <b>Config › Atalhos do teclado</b>: clique na tecla e aperte a combinação nova.`},
   {t:'Mais espaço na tela Principal', p:`Depois de montar o culto, clique na setinha <b>‹</b> ao lado de <b>Músicas</b>: a coluna de Músicas, Vídeos e Fotos vira uma faixa fina e as outras colunas crescem. Clique na faixa para ela voltar.`},
   {t:'Músicas do Cifras chegam sozinhas', p:`Em <b>Config › Cifras Worship Pro</b>, ligue “Trazer músicas novas automaticamente”: cada música que você publicar no Editor de cifras aparece na janela Músicas. As que já existem no Lumen não são mexidas, para não perder o seu ajuste fino.`},
-  {t:'O Lumen se atualiza sozinho', p:`No Mac, com a chave configurada, o ícone <b>Lumen</b> da Mesa procura versão nova no GitHub toda vez que abre. Quando acha, baixa, guarda a anterior em <b>Versões antigas</b> e mostra um aviso no canto da tela. Sem internet, abre a versão que já está no computador.`}
+  {t:'O Lumen se atualiza sozinho', p:`No Mac, com a chave configurada, o ícone <b>Lumen</b> da Mesa procura versão nova no GitHub toda vez que abre. Quando acha, baixa, guarda a anterior em <b>Versões antigas</b> e mostra um aviso no canto da tela. Sem internet, abre a versão que já está no computador.`},
+  {t:'Esticar o fim de um vídeo', p:`Na aba <b>Pré-culto</b>, clique com o botão direito num vídeo da linha do tempo e escolha <b>Esticar o último quadro…</b>: o vídeo para no fim e o último quadro fica na tela pelos segundos que você escolher. No bloco aparece uma faixa listrada ❄ com esse tempo.`}
 ];
 function splashStart(o={}){
   if($('#splash')) return;
