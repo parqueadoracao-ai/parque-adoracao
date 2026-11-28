@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lumina Wave — Editor de Áudio</title>
+<title>Lumina Wave 1.1.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -164,6 +164,15 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
 .switch span::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#9aa3b8;transition:.2s}
 .switch input:checked+span{background:linear-gradient(90deg,rgba(56,225,255,.5),rgba(139,92,255,.5));border-color:rgba(56,225,255,.6)}
 .switch input:checked+span::after{left:18px;background:#fff;box-shadow:0 0 8px var(--cy)}
+.bpmBig{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin:2px 0 10px}
+.bpmBig b{font:700 30px var(--mono);color:#c9ffe6;text-shadow:0 0 16px rgba(61,255,168,.45);line-height:1}
+.bpmBig span{font:700 10px var(--mono);color:var(--gr);letter-spacing:.1em}
+.bpmBig em{flex-basis:100%;font:500 10.5px var(--mono);font-style:normal;color:var(--mut)}
+.btn.go{background:linear-gradient(135deg,#3dffa8,#38e1ff);color:#04100c;border:none;font-weight:700;box-shadow:0 6px 20px rgba(61,255,168,.25)}
+.btn.go:hover{filter:brightness(1.08)}
+.clkProg{display:none;margin-top:8px}.clkProg.show{display:block}
+.clkProg .bar i{background:linear-gradient(90deg,var(--gr),var(--cy))}
+.chip.click{color:#04100c;background:var(--gr);border-color:var(--gr);box-shadow:0 0 12px rgba(61,255,168,.45)}
 .note{font-size:10.5px;color:var(--dim);line-height:1.5;margin-top:6px}
 
 /* ===== Overlays ===== */
@@ -227,7 +236,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
       <div class="logo"><svg width="18" height="18" viewBox="0 0 18 18"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ff3ff"/><stop offset="1" stop-color="#8b5cff"/></linearGradient></defs>
         <rect x="1" y="5" width="2.2" height="8" rx="1.1" fill="url(#lg)"/><rect x="4.6" y="2" width="2.2" height="14" rx="1.1" fill="url(#lg)"/><rect x="8.2" y="4" width="2.2" height="10" rx="1.1" fill="url(#lg)"/><rect x="11.8" y="1" width="2.2" height="16" rx="1.1" fill="url(#lg)"/><rect x="15.2" y="6" width="2.2" height="6" rx="1.1" fill="url(#lg)"/></svg></div>
       <div class="bname">Lumina<b>Wave</b></div>
-      <div class="ver">v1.0.1</div>
+      <div class="ver">v1.1.0</div>
     </div>
     <div class="fileTitle" id="fileTitle">Novo projeto</div>
     <span class="chip act" id="autoChip" title="Salvamento automático: grava o projeto 2 s depois de cada alteração" style="display:none">AUTO</span>
@@ -258,6 +267,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
         <span class="chip" id="chipState"><i></i>PARADO</span>
         <span class="chip" id="chipLoop">LOOP</span>
         <span class="chip act" id="chipLim">LIMITER</span>
+        <span class="chip" id="chipBpm">♩ —</span>
       </div>
     </div>
     <div class="specBox"><div class="lbl specLbl">Espectro</div><canvas id="spec"></canvas></div>
@@ -300,6 +310,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
     <div class="sep"></div>
     <div class="tgroup">
       <button class="btn sm" id="tLoop" title="Repetir (L)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>Loop</button>
+      <button class="btn sm" id="tClick" title="Ouvir o click (C)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l4 18H5z"/><path d="m12 15 5-9"/></svg>Click</button>
       <button class="btn sm on" id="tSnap" title="Ímã: cortes grudam na agulha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v8a6 6 0 0 0 12 0V3"/><path d="M6 7h4M14 7h4"/></svg>Ímã</button>
     </div>
     <div class="zoomBox">
@@ -326,6 +337,26 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
         <div class="row"><label>Formato</label><div class="kv" id="iFmt">—</div></div>
         <div class="row"><label>Taxa · Canais</label><div class="kv" id="iSr">—</div></div>
         <div class="row"><label>Duração original</label><div class="kv" id="iDur">—</div></div>
+      </div>
+      <div class="sec" id="secClick">
+        <h3><i style="background:var(--gr)"></i>Click inteligente<label class="switch r" title="Ouvir o click junto com a música (C)"><input type="checkbox" id="clkOn"><span></span></label></h3>
+        <div class="bpmBig"><b id="bpmVal">—</b><span>BPM</span><em id="bpmInfo">Importe uma música</em></div>
+        <button class="btn go sm" id="bDetect" style="width:100%;justify-content:center;height:32px" disabled>✦ Detectar BPM e tempos</button>
+        <div class="clkProg" id="clkProg"><div class="bar"><i id="clkBar"></i></div></div>
+        <div class="btnRow">
+          <button class="btn sm" id="bHalf" title="Metade do andamento">÷2</button>
+          <button class="btn sm" id="bDouble" title="Dobro do andamento">×2</button>
+          <button class="btn sm" id="bOne" title="O tempo mais perto da agulha vira o tempo 1 (tecla 1)">Tempo 1 aqui</button>
+        </div>
+        <div class="row"><label>Compasso</label><select class="inp" id="clkMeter"><option value="4">4/4</option><option value="3">3/4</option><option value="6">6/8</option><option value="2">2/4</option></select></div>
+        <div class="row"><label>Seguir variações</label><select class="inp" id="clkFlex"><option value="400">Pouco</option><option value="100">Médio</option><option value="30">Muito</option></select></div>
+        <div class="row"><label>Som</label><select class="inp" id="clkSound"><option value="wood">Madeira</option><option value="beep">Bip</option><option value="stick">Baqueta</option></select></div>
+        <div class="row"><label>Volume</label><input type="range" id="clkVol" min="-30" max="0" step="1" value="-6"><span class="val" id="clkVolVal">−6 dB</span></div>
+        <div class="btnRow">
+          <button class="btn sm" id="bClickExp">Exportar click (WAV)</button>
+          <button class="btn sm" id="bClkClear" style="flex:0 0 auto" title="Apagar o click">✕</button>
+        </div>
+        <div class="note">Feito para músicas gravadas sem click. "Seguir variações: Muito" acompanha músicas ao vivo que aceleram ou seguram.</div>
       </div>
       <div class="sec">
         <h3><i style="background:var(--cy)"></i>Corte</h3>
@@ -412,6 +443,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
         <kbd>I</kbd><span>Marca o início do corte na agulha</span>
         <kbd>O</kbd><span>Marca o fim do corte na agulha</span>
         <kbd>L</kbd><span>Liga/desliga o loop</span>
+        <kbd>C</kbd><span>Liga/desliga o click</span>
+        <kbd>1</kbd><span>Tempo 1 do compasso na agulha</span>
         <kbd>Home / End</kbd><span>Vai para o início / fim do corte</span>
         <kbd>← →</kbd><span>Move a agulha 1 s (⇧ = 5 s · ⌥ = 0,1 s)</span>
         <kbd>+ / −</kbd><span>Zoom na timeline</span>
@@ -429,6 +462,24 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
   </div>
 </div>
 
+<div class="ov" id="ovClick">
+  <div class="modal" style="width:480px">
+    <div class="mHead">
+      <div class="logo" style="width:34px;height:34px;border-color:rgba(61,255,168,.45)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3dffa8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l4 18H5z"/><path d="m12 15 5-9"/></svg></div>
+      <div><h2>Exportar click</h2><div class="note" style="margin:2px 0 0">Arquivo WAV mono, só com o click.</div></div>
+      <button class="btn icon x" id="ckClose">✕</button>
+    </div>
+    <div class="mBody">
+      <div class="field"><label class="lbl">Nome do arquivo</label><input class="inp" id="ckName" spellcheck="false"></div>
+      <div class="grid2">
+        <div class="field"><label class="lbl">Taxa de amostragem</label><select class="inp" id="ckSr" style="width:100%"><option value="44100" selected>44,1 kHz</option><option value="48000">48 kHz</option></select></div>
+        <div class="field"><label class="lbl">Resolução</label><select class="inp" id="ckBits" style="width:100%"><option value="16">16 bits</option><option value="24" selected>24 bits</option></select></div>
+      </div>
+      <div class="readout" id="ckInfo"></div>
+    </div>
+    <div class="mFoot"><button class="btn" id="ckCancel">Cancelar</button><button class="btn go" id="ckGo">Salvar click…</button></div>
+  </div>
+</div>
 <div class="ov" id="ovAsk">
   <div class="modal" style="width:420px">
     <div class="mHead"><h2 id="askT">Confirmar</h2></div>
@@ -444,8 +495,9 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
 
 <script>
 'use strict';
+const VER = '1.1.0';
 /* =====================================================================
-   Lumina Wave 1.0.1 — editor de áudio
+   Lumina Wave 1.1.0 — editor de áudio
    ===================================================================== */
 const $ = s => document.querySelector(s);
 const clamp = (v,a,b) => v<a?a:v>b?b:v;
@@ -578,6 +630,7 @@ function curPos(){
 }
 function stopSource(){
   if(src){ const s = src; src = null; s.onended = null; try{ s.stop(); }catch(e){} try{ s.disconnect(); }catch(e){} }
+  stopClicks();
 }
 function play(){
   if(!state.buffer) return;
@@ -601,7 +654,9 @@ function play(){
     if(state.loop){ state.playhead = state.trimStart; play(); }
     else { state.playing = false; state.playhead = state.trimEnd; uiPlay(); }
   };
-  src = s; playT0 = t0; playP0 = p; state.playhead = p; state.playing = true; uiPlay();
+  src = s; playT0 = t0; playP0 = p; state.playhead = p; state.playing = true;
+  scheduleClicks(t0, p);
+  uiPlay();
 }
 function pause(){ if(!state.playing) return; state.playhead = curPos(); stopSource(); state.playing = false; uiPlay(); }
 function togglePlay(){ state.playing ? pause() : play(); }
@@ -736,10 +791,13 @@ async function loadAudioBytes(bytes, info, edits){
     state.chData = []; for(let c=0;c<Math.min(2,buf.numberOfChannels);c++) state.chData.push(buf.getChannelData(c));
     computePeaks();
     Object.assign(state, {trimStart:0, trimEnd:buf.duration, fadeIn:0, fadeOut:0, fadeInCurve:'s', fadeOutCurve:'s', gainDb:0, playhead:0});
+    { const on=state.click.on, so=state.click.sound, vo=state.click.vol; state.click = Object.assign(CLICK_DEF(), {on, sound:so, vol:vo}); }
+    ANA = null;
     if(edits){
       const e = edits;
       Object.assign(state, {trimStart:e.trimStart, trimEnd:e.trimEnd, fadeIn:e.fadeIn, fadeOut:e.fadeOut, fadeInCurve:e.fadeInCurve, fadeOutCurve:e.fadeOutCurve, gainDb:e.gainDb, playhead:e.playhead||e.trimStart, loop:!!e.loop, snap:e.snap!==false});
       if(e.lim) state.lim = Object.assign({on:true, ceiling:-1, release:80}, e.lim);
+      if(e.click) state.click = Object.assign(CLICK_DEF(), e.click);
       clampEdits();
     }
     hist.u = []; hist.r = []; updHistBtns();
@@ -780,15 +838,15 @@ function updateProjUI(){
   $('#btnSave').disabled = !state.buffer; $('#btnSaveAs').disabled = !state.buffer;
   $('#autoChip').classList.toggle('act', proj.auto);
   $('#autoChip').style.display = proj.handle ? '' : 'none';
-  document.title = (proj.dirty && state.buffer ? '• ' : '') + (state.buffer ? proj.name+' — ' : '') + 'Lumina Wave 1.0.1';
+  document.title = (proj.dirty && state.buffer ? '• ' : '') + (state.buffer ? proj.name+' — ' : '') + 'Lumina Wave '+VER;
 }
 function packProject(){
   const s = state;
   const meta = {
-    app:'LuminaWave', format:1, appVersion:'1.0.1', savedAt:new Date().toISOString(), name:proj.name,
+    app:'LuminaWave', format:1, appVersion:VER, savedAt:new Date().toISOString(), name:proj.name,
     file:s.file,
     edits:{trimStart:s.trimStart, trimEnd:s.trimEnd, fadeIn:s.fadeIn, fadeOut:s.fadeOut, fadeInCurve:s.fadeInCurve, fadeOutCurve:s.fadeOutCurve,
-      gainDb:s.gainDb, lim:s.lim, loop:s.loop, snap:s.snap, playhead:curPos(), view:{pps:s.view.pps, scroll:s.view.scroll}}
+      gainDb:s.gainDb, lim:s.lim, click:s.click, loop:s.loop, snap:s.snap, playhead:curPos(), view:{pps:s.view.pps, scroll:s.view.scroll}}
   };
   const json = new TextEncoder().encode(JSON.stringify(meta));
   const head = new Uint8Array(12); head.set([76,87,65,86,69,49,0,0]); // "LWAVE1"
@@ -861,6 +919,7 @@ async function newProject(){
   pause(); stopSource(); clearTimeout(autoTimer);
   Object.assign(state, {buffer:null, file:null, chData:[], peaks:null, fileBytes:null, trimStart:0, trimEnd:0, fadeIn:0, fadeOut:0,
     fadeInCurve:'s', fadeOutCurve:'s', gainDb:0, lim:{on:true, ceiling:-1, release:80}, loop:false, playhead:0, hover:null, regionPeak:0});
+  state.click = Object.assign(CLICK_DEF(), {sound:state.click.sound, vol:state.click.vol}); ANA = null;
   state.view.scroll = 0;
   Object.assign(proj, {name:'Sem título', handle:null, named:false, dirty:false});
   hist.u = []; hist.r = []; updHistBtns();
@@ -899,10 +958,11 @@ function calcRegionPeak(){
    HISTÓRICO (desfazer / refazer)
    ===================================================================== */
 const hist = {u:[], r:[]};
-function snap(){ const s=state; return JSON.stringify({a:s.trimStart,b:s.trimEnd,fi:s.fadeIn,fo:s.fadeOut,fic:s.fadeInCurve,foc:s.fadeOutCurve,g:s.gainDb,l:s.lim}); }
+function snap(){ const s=state; return JSON.stringify({a:s.trimStart,b:s.trimEnd,fi:s.fadeIn,fo:s.fadeOut,fic:s.fadeInCurve,foc:s.fadeOutCurve,g:s.gainDb,l:s.lim,c:{b:s.click.beats,m:s.click.meter,d:s.click.down}}); }
 function restore(j){
   const o = JSON.parse(j), s = state;
   s.trimStart=o.a; s.trimEnd=o.b; s.fadeIn=o.fi; s.fadeOut=o.fo; s.fadeInCurve=o.fic; s.fadeOutCurve=o.foc; s.gainDb=o.g; s.lim=Object.assign({},o.l);
+  if(o.c){ s.click.beats=o.c.b.slice(); s.click.meter=o.c.m; s.click.down=o.c.d; }
   afterEdit(true); markDirty();
 }
 function commit(before){
@@ -1120,6 +1180,8 @@ function drawTrack(){
   g.setLineDash([4,4]); g.strokeStyle='rgba(255,255,255,.10)'; g.lineWidth=1; g.stroke(); g.setLineDash([]);
   if(rx0 > xa) drawWave(g, xa, rx0, wt, wb-wt, false);
   if(xb > rx1) drawWave(g, rx1, xb, wt, wb-wt, false);
+  if(rx0 > xa) drawBeats(g, xa, rx0, wt, wb, true);
+  if(xb > rx1) drawBeats(g, rx1, xb, wt, wb, true);
   // região ativa
   g.save();
   rr(g, rx0, top, rx1-rx0, bot-top, 8);
@@ -1147,6 +1209,7 @@ function drawTrack(){
     g.beginPath(); pts.forEach((p,i)=> i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));
     g.strokeStyle='rgba(255,220,160,.95)'; g.lineWidth=1.6; g.shadowColor='rgba(255,181,71,.8)'; g.shadowBlur=6; g.stroke(); g.shadowBlur=0;
   };
+  drawBeats(g, rx0, rx1, wt, wb, false);
   drawFade(true); drawFade(false);
   // linha de volume
   const vy = volY(s.gainDb);
@@ -1432,6 +1495,7 @@ function resetTrim(){ edit(()=>{ state.trimStart=0; state.trimEnd=state.buffer.d
 function setRangeP(el){ const p = (el.value - el.min)/(el.max - el.min)*100; el.style.setProperty('--p', p+'%'); }
 function setIf(el, v){ if(document.activeElement !== el) el.value = v; }
 function updateInspector(){
+  updateClickUI();
   const s = state, has = !!s.buffer;
   if(has){
     $('#clipBadge').textContent = s.buffer.numberOfChannels>1 ? 'ESTÉREO' : 'MONO'; $('#clipBadge').style.color='var(--cy)';
@@ -1534,12 +1598,12 @@ window.addEventListener('keydown', e=>{
   const tag = (document.activeElement && document.activeElement.tagName) || '';
   const typing = tag==='INPUT' && !['range','checkbox'].includes(document.activeElement.type) || tag==='SELECT' || tag==='TEXTAREA';
   const mod = e.metaKey || e.ctrlKey;
-  if(e.key==='Escape'){ hideCtx(); $('#ovKeys').classList.remove('show'); if(!exporting) $('#ovExport').classList.remove('show'); return; }
+  if(e.key==='Escape'){ hideCtx(); $('#ovKeys').classList.remove('show'); $('#ovClick').classList.remove('show'); if(!exporting) $('#ovExport').classList.remove('show'); return; }
   if(mod && e.key.toLowerCase()==='o'){ e.preventDefault(); openProject(); return; }
   if(mod && e.key.toLowerCase()==='i'){ e.preventDefault(); $('#fileIn').click(); return; }
   if(mod && e.key.toLowerCase()==='s'){ e.preventDefault(); saveProject(e.shiftKey); return; }
   if(mod && e.key.toLowerCase()==='e'){ e.preventDefault(); openExport(); return; }
-  if(typing || $('#ovExport').classList.contains('show') || $('#ovAsk').classList.contains('show')) return;
+  if(typing || $('#ovExport').classList.contains('show') || $('#ovClick').classList.contains('show') || $('#ovAsk').classList.contains('show')) return;
   if(mod && e.key.toLowerCase()==='z'){ e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
   if(mod && e.key.toLowerCase()==='y'){ e.preventDefault(); redo(); return; }
   if(mod) return;
@@ -1549,6 +1613,8 @@ window.addEventListener('keydown', e=>{
     case 'o': case 'O': if(state.buffer) setOut(curPos()); break;
     case 'l': case 'L': $('#tLoop').click(); break;
     case 'f': case 'F': fitView(); break;
+    case 'c': case 'C': $('#tClick').click(); break;
+    case '1': if(state.buffer) setDownHere(); break;
     case 'Home': e.preventDefault(); $('#tStart').click(); break;
     case 'End': e.preventDefault(); $('#tEnd').click(); break;
     case 'ArrowLeft': case 'ArrowRight': {
@@ -1890,13 +1956,355 @@ function encodeWav(chs, sr, bits){
   return new Blob([buf], {type:'audio/wav'});
 }
 
+
+/* =====================================================================
+   CLICK INTELIGENTE (1.1.0)
+   Detecta o andamento e os tempos da música aqui mesmo, sem internet:
+   1) mede onde a música "ataca" (bumbo, caixa, palhetada) a cada 10 ms
+   2) acha o BPM mais provável (autocorrelação)
+   3) segue os tempos ao longo da música, aceitando pequenas variações
+      (programação dinâmica — o mesmo método dos apps profissionais)
+   4) acha o tempo 1 do compasso pelos graves (bumbo/baixo)
+   ===================================================================== */
+const CLICK_DEF = () => ({beats:[], meter:4, down:0, flex:100, on:false, sound:'wood', vol:-6});
+state.click = CLICK_DEF();
+let ANA = null;               // análise guardada (por música)
+let clickSrcs = [];
+
+function makeFFT(N){
+  const lev = Math.log2(N), rev = new Uint32Array(N);
+  for(let i=0;i<N;i++){ let r=0, x=i; for(let k=0;k<lev;k++){ r=(r<<1)|(x&1); x>>=1; } rev[i]=r; }
+  const co = new Float64Array(N/2), si = new Float64Array(N/2);
+  for(let i=0;i<N/2;i++){ co[i]=Math.cos(2*Math.PI*i/N); si[i]=Math.sin(2*Math.PI*i/N); }
+  return (re, im) => {
+    for(let i=0;i<N;i++){ const j=rev[i]; if(j>i){ let t=re[i]; re[i]=re[j]; re[j]=t; t=im[i]; im[i]=im[j]; im[j]=t; } }
+    for(let size=2; size<=N; size<<=1){
+      const half=size>>1, step=N/size;
+      for(let i=0;i<N;i+=size){
+        for(let j=0,k=0;j<half;j++,k+=step){
+          const a=i+j, b=a+half;
+          const tr = re[b]*co[k] + im[b]*si[k], ti = im[b]*co[k] - re[b]*si[k];
+          re[b]=re[a]-tr; im[b]=im[a]-ti; re[a]+=tr; im[a]+=ti;
+        }
+      }
+    }
+  };
+}
+function detrendNorm(a, W){
+  const n=a.length, ps=new Float64Array(n+1);
+  for(let i=0;i<n;i++) ps[i+1]=ps[i]+a[i];
+  const o=new Float32Array(n); let s2=0;
+  for(let i=0;i<n;i++){ const lo=Math.max(0,i-W), hi=Math.min(n,i+W+1); const m=(ps[hi]-ps[lo])/(hi-lo); const v=a[i]-m; o[i]=v>0?v:0; s2+=o[i]*o[i]; }
+  const sd = Math.sqrt(s2/n) || 1; for(let i=0;i<n;i++) o[i]/=sd;
+  return o;
+}
+async function analyzeAudio(prog){
+  const b = state.buffer, sr = b.sampleRate;
+  const ds = sr >= 32000 ? 2 : 1, sr2 = sr/ds, n2 = Math.floor(b.length/ds);
+  const c0 = b.getChannelData(0), c1 = b.numberOfChannels>1 ? b.getChannelData(1) : c0;
+  const x = new Float32Array(n2);
+  for(let i=0;i<n2;i++){ let s=0; for(let k=0;k<ds;k++){ const j=i*ds+k; s+=c0[j]+c1[j]; } x[i]=s/(2*ds); }
+  const N = 1024, hop = Math.round(sr2/100), fr = sr2/hop;
+  const frames = Math.max(1, Math.floor((n2-N)/hop)+1);
+  const win = new Float64Array(N); for(let i=0;i<N;i++) win[i]=0.5-0.5*Math.cos(2*Math.PI*i/N);
+  const fft = makeFFT(N), re = new Float64Array(N), im = new Float64Array(N);
+  const binHz = sr2/N, maxBin = Math.min(N/2, Math.round(8000/binHz)), lowBin = Math.max(2, Math.round(160/binHz));
+  const prev = new Float64Array(maxBin+1), flux = new Float32Array(frames), lflux = new Float32Array(frames);
+  for(let f=0; f<frames; f++){
+    const off = f*hop;
+    for(let i=0;i<N;i++){ re[i]=x[off+i]*win[i]; im[i]=0; }
+    fft(re, im);
+    let s=0, sl=0;
+    for(let k=1;k<=maxBin;k++){
+      const m = Math.log1p(20*Math.sqrt(re[k]*re[k]+im[k]*im[k]));
+      const d = m - prev[k]; prev[k] = m;
+      if(d>0){ s+=d; if(k<=lowBin) sl+=d; }
+    }
+    flux[f]=s; lflux[f]=sl;
+    if(f % 600 === 0){ prog(0.05 + 0.75*f/frames); await new Promise(r=>setTimeout(r,0)); }
+  }
+  flux[0]=0; lflux[0]=0;
+  const W = Math.round(fr*0.5);
+  const onset = detrendNorm(flux, W), low = detrendNorm(lflux, W);
+  // envelope fina (≈1,5 ms) para encostar cada tempo no ataque real
+  const fh = 32, fw = 64, nf = Math.max(1, Math.floor((n2-fw)/fh));
+  const fe = new Float32Array(nf);
+  for(let i=0;i<nf;i++){ let e=0; const o=i*fh; for(let k=0;k<fw;k++){ const v=x[o+k]; e+=v*v; } fe[i]=Math.log(e+1e-9); }
+  // onde a música começa e termina (acima de -45 dB)
+  const thr = Math.pow(10,-45/20); let ms=0, me=n2-1;
+  while(ms<n2 && Math.abs(x[ms])<thr) ms++;
+  while(me>ms && Math.abs(x[me])<thr) me--;
+  prog(0.85);
+  return {onset, low, fr, hop, N, sr2, fe, fh, musicStart: ms/sr2, musicEnd: me/sr2};
+}
+const frameT = (A, f) => (f*A.hop + A.N/2)/A.sr2;
+function estimateBPM(o, fr){
+  const lagMin = Math.floor(fr*60/210), lagMax = Math.ceil(fr*60/48), n = o.length;
+  const ac = new Float64Array(lagMax+2);
+  for(let L=lagMin-1; L<=lagMax+1; L++){ let s=0; for(let i=L;i<n;i++) s+=o[i]*o[i-L]; ac[L]=s/(n-L); }
+  let best=-1, bl=lagMin;
+  for(let L=lagMin; L<=lagMax; L++){
+    const bpm = 60*fr/L, w = Math.exp(-0.5*Math.pow(Math.log2(bpm/110)/0.9,2));
+    const v = ac[L]*w; if(v>best){ best=v; bl=L; }
+  }
+  const a=ac[bl-1], c=ac[bl], d=ac[bl+1], den=a-2*c+d;
+  const lag = bl + (den<0 ? 0.5*(a-d)/den : 0);
+  return 60*fr/lag;
+}
+function trackBeats(A, bpm, alpha){
+  const o = A.onset, n = o.length, P = 60*A.fr/bpm;
+  const half = Math.max(1, Math.ceil(P/32*3)), w = [];
+  for(let i=-half;i<=half;i++) w.push(Math.exp(-0.5*Math.pow(i*32/P,2)));
+  const ls = new Float32Array(n);
+  for(let t=0;t<n;t++){ let s=0; for(let i=-half;i<=half;i++){ const k=t+i; if(k>=0&&k<n) s+=o[k]*w[i+half]; } ls[t]=s; }
+  const dMin = Math.max(1, Math.round(P/2)), dMax = Math.round(2*P);
+  const cost = new Float32Array(dMax+1); for(let d=dMin; d<=dMax; d++) cost[d] = -alpha*Math.pow(Math.log(d/P),2);
+  const sc = new Float32Array(n), bk = new Int32Array(n).fill(-1);
+  for(let t=0;t<n;t++){
+    let best=-Infinity, bi=-1; const lo=Math.max(0,t-dMax);
+    for(let p=t-dMin; p>=lo; p--){ const v=sc[p]+cost[t-p]; if(v>best){ best=v; bi=p; } }
+    if(bi>=0 && best>0){ sc[t]=ls[t]+best; bk[t]=bi; } else sc[t]=ls[t];
+  }
+  const peaks=[]; for(let t=1;t<n-1;t++) if(sc[t]>sc[t-1] && sc[t]>=sc[t+1]) peaks.push(t);
+  if(!peaks.length) return [];
+  const sv = peaks.map(t=>sc[t]).sort((a,b)=>a-b), med = sv[Math.floor(sv.length/2)];
+  let tail = peaks[peaks.length-1]; for(let i=peaks.length-1;i>=0;i--) if(sc[peaks[i]] > 0.5*med){ tail=peaks[i]; break; }
+  const fb=[]; for(let t=tail; t>=0; t=bk[t]) fb.push(t); fb.reverse();
+  let m2=0; for(const f of fb) m2+=ls[f]*ls[f]; const th = 0.5*Math.sqrt(m2/Math.max(1,fb.length));
+  while(fb.length>2 && ls[fb[0]]<=th) fb.shift();
+  while(fb.length>2 && ls[fb[fb.length-1]]<=th) fb.pop();
+  // tempo em segundos + ajuste fino no ataque (±20 ms)
+  const out = [], R = Math.round(0.020*A.sr2/A.fh), R2 = Math.round(0.06*A.sr2/A.fh), lag = 3, fe = A.fe;
+  for(const f of fb){
+    let t = frameT(A, f);
+    const c = Math.round(t*A.sr2/A.fh);
+    let bv=-Infinity, bi=-1; const loc=[];
+    for(let i=Math.max(lag,c-R2); i<=Math.min(fe.length-1,c+R2); i++){
+      const d = fe[i]-fe[i-lag]; loc.push(d);
+      if(Math.abs(i-c)<=R && d>bv){ bv=d; bi=i; }
+    }
+    if(bi>=0 && loc.length){ loc.sort((a,b)=>a-b); const md=loc[loc.length>>1]; if(bv > md+1.2) t = (bi-lag/2)*A.fh/A.sr2 + 0.0015; }
+    out.push(t);
+  }
+  // completa o começo e o fim da música no mesmo andamento
+  if(out.length>4){
+    const iv = a => { const d=[]; for(let i=1;i<a.length;i++) d.push(a[i]-a[i-1]); d.sort((x,y)=>x-y); return d[d.length>>1]; };
+    const p0 = iv(out.slice(0,9)), p1 = iv(out.slice(-9));
+    while(out[0]-p0 >= A.musicStart-0.03) out.unshift(out[0]-p0);
+    while(out[out.length-1]+p1 <= A.musicEnd+0.03) out.push(out[out.length-1]+p1);
+  }
+  return out;
+}
+/* andamento rápido demais (ex.: contou as colcheias do chimbal)? se um tempo sim,
+   outro não, é bem mais fraco, fica só com os fortes (metade do BPM) */
+function fixOctave(A, beats){
+  const d = []; for(let i=1;i<beats.length;i++) d.push(beats[i]-beats[i-1]); d.sort((a,b)=>a-b);
+  const bpm = 60/d[d.length>>1]; if(bpm < 120) return beats;
+  const o = A.onset, at = t => { const f=Math.round((t*A.sr2 - A.N/2)/A.hop); let v=0; for(let k=f-2;k<=f+2;k++) if(k>=0&&k<o.length&&o[k]>v) v=o[k]; return v; };
+  let e=0, od=0; beats.forEach((t,i)=>{ if(i%2) od+=at(t); else e+=at(t); });
+  const strong = e>=od ? 0 : 1, ratio = Math.max(e,od)/Math.max(1e-9,Math.min(e,od));
+  if(ratio < 1.5) return beats;
+  return beats.filter((t,i)=> i%2===strong);
+}
+function findDownbeat(A, beats, m){
+  const L = A.low; let best=-Infinity, bp=0;
+  const at = t => { const f=Math.round((t*A.sr2 - A.N/2)/A.hop); let v=0; for(let k=f-2;k<=f+2;k++) if(k>=0&&k<L.length&&L[k]>v) v=L[k]; return v; };
+  const vals = beats.map(at);
+  for(let ph=0; ph<m; ph++){ let s=0,c=0; for(let i=ph;i<vals.length;i+=m){ s+=vals[i]; c++; } const v=c?s/c:0; if(v>best){ best=v; bp=ph; } }
+  return bp;
+}
+function beatRole(i){ const c=state.click, m=c.meter; const k=((i-c.down)%m+m)%m; return k===0 ? 2 : (m===6 && k===3) ? 1 : 0; }
+function clickStats(){
+  const b = state.click.beats; if(b.length<3) return null;
+  const d=[]; for(let i=1;i<b.length;i++) d.push(b[i]-b[i-1]);
+  const s=[...d].sort((x,y)=>x-y), med=s[s.length>>1];
+  const loc=[]; for(let i=0;i+4<=d.length;i+=2){ let a=0; for(let k=0;k<4;k++) a+=d[i+k]; loc.push(240/a); }
+  loc.sort((x,y)=>x-y);
+  return {bpm:60/med, lo:loc.length?loc[Math.floor(loc.length*0.1)]:60/med, hi:loc.length?loc[Math.floor(loc.length*0.9)]:60/med};
+}
+
+async function detectClick(){
+  if(!state.buffer){ toast('Importe uma música primeiro.', 'err'); return; }
+  const btn = $('#bDetect'); if(btn.disabled) return;
+  btn.disabled = true; $('#clkProg').classList.add('show');
+  const prog = f => { $('#clkBar').style.width = Math.round(f*100)+'%'; };
+  const before = snap();
+  try{
+    if(!ANA || ANA.buf !== state.buffer){ ANA = await analyzeAudio(prog); ANA.buf = state.buffer; ANA.bpm = estimateBPM(ANA.onset, ANA.fr); }
+    prog(0.9); await new Promise(r=>setTimeout(r,0));
+    const c = state.click;
+    c.flex = +$('#clkFlex').value;
+    let beats = trackBeats(ANA, ANA.bpm, c.flex);
+    if(beats.length < 8) throw new Error('Não encontrei um pulso claro nesta música.');
+    beats = fixOctave(ANA, beats);
+    c.beats = beats; c.down = findDownbeat(ANA, beats, c.meter);
+    prog(1);
+    afterEdit(true); commit(before);
+    const st = clickStats();
+    toast('✓ '+fmtNum(st.bpm,1)+' BPM · '+beats.length+' tempos encontrados', 'ok');
+  }catch(err){ console.error(err); toast(err.message||'Não consegui detectar o andamento.', 'err'); }
+  finally{ btn.disabled = false; setTimeout(()=>$('#clkProg').classList.remove('show'), 600); }
+}
+function retrack(){
+  if(!ANA || ANA.buf !== state.buffer || !state.click.beats.length) return;
+  const st = clickStats(); const bpm = st ? st.bpm : ANA.bpm;
+  edit(()=>{ const c=state.click; c.flex=+$('#clkFlex').value; c.beats = trackBeats(ANA, bpm, c.flex); c.down = findDownbeat(ANA, c.beats, c.meter); });
+  toast('Tempos recalculados');
+}
+function halveBeats(){
+  const c = state.click; if(c.beats.length<4) return;
+  edit(()=>{ const nb=[]; let nd=0; c.beats.forEach((t,i)=>{ if(((i-c.down)%2+2)%2===0){ if(i===c.down) nd=nb.length; nb.push(t); } }); c.beats=nb; c.down=nd; });
+  toast('Andamento ÷2: '+fmtNum(clickStats().bpm,1)+' BPM');
+}
+function doubleBeats(){
+  const c = state.click; if(c.beats.length<2) return;
+  edit(()=>{ const nb=[]; c.beats.forEach((t,i)=>{ nb.push(t); if(i<c.beats.length-1) nb.push((t+c.beats[i+1])/2); }); c.beats=nb; c.down=c.down*2; });
+  toast('Andamento ×2: '+fmtNum(clickStats().bpm,1)+' BPM');
+}
+function setDownHere(){
+  const c = state.click; if(!c.beats.length){ toast('Detecte o BPM primeiro.', 'err'); return; }
+  const p = curPos(); let bi=0, bd=Infinity; c.beats.forEach((t,i)=>{ const d=Math.abs(t-p); if(d<bd){ bd=d; bi=i; } });
+  edit(()=>{ c.down = bi; }); toast('Tempo 1 marcado em '+fmtT(c.beats[bi],2));
+}
+function clearClick(){ edit(()=>{ state.click.beats=[]; state.click.down=0; }); toast('Click apagado'); }
+
+/* ---------- som do click ---------- */
+const clickCache = {};
+function clickSamples(sr, kind){
+  const key = sr+'/'+kind; if(clickCache[key]) return clickCache[key];
+  const mk = (f, amp) => {
+    const n = Math.round(sr*0.07), a = new Float32Array(n);
+    let seed = 12345; const rnd = () => (seed = (seed*16807)%2147483647)/2147483647*2-1;
+    for(let i=0;i<n;i++){
+      const t = i/sr, at = Math.min(1, t/0.0006);
+      let v;
+      if(kind==='beep') v = Math.sin(2*Math.PI*f*t)*Math.exp(-t/0.022);
+      else if(kind==='stick') v = (0.55*rnd()*Math.exp(-t/0.0035) + 0.6*Math.sin(2*Math.PI*f*1.6*t)*Math.exp(-t/0.009));
+      else v = (Math.sin(2*Math.PI*f*t) + 0.35*Math.sin(2*Math.PI*f*2.76*t)*Math.exp(-t/0.004))*Math.exp(-t/0.013);
+      a[i] = v*at;
+    }
+    let pk=0; for(const v of a) pk=Math.max(pk,Math.abs(v)); for(let i=0;i<n;i++) a[i]*=amp/pk;
+    return a;
+  };
+  const base = kind==='beep' ? 1000 : kind==='stick' ? 1700 : 1150;
+  return clickCache[key] = [mk(base, 0.55), mk(base*1.2, 0.72), mk(base*1.5, 0.95)];   // normal, meio (6/8), tempo 1
+}
+const clickBufCache = {};
+function clickBuffers(){
+  const k = state.click.sound+'/'+actx.sampleRate; if(clickBufCache[k]) return clickBufCache[k];
+  return clickBufCache[k] = clickSamples(actx.sampleRate, state.click.sound).map(a=>{ const b=actx.createBuffer(1,a.length,actx.sampleRate); b.copyToChannel(a,0); return b; });
+}
+function stopClicks(){ for(const s of clickSrcs){ try{ s.stop(); }catch(e){} try{ s.disconnect(); }catch(e){} } clickSrcs = []; }
+function scheduleClicks(t0, p){
+  stopClicks();
+  const c = state.click; if(!c.on || !c.beats.length) return;
+  if(!N.clickG){ N.clickG = actx.createGain(); N.clickG.connect(N.mon); }
+  N.clickG.gain.value = dbToLin(c.vol);
+  const bufs = clickBuffers();
+  c.beats.forEach((b,i)=>{
+    if(b < p - 0.001 || b >= state.trimEnd) return;
+    const s = actx.createBufferSource(); s.buffer = bufs[beatRole(i)]; s.connect(N.clickG);
+    s.start(t0 + (b - p)); clickSrcs.push(s);
+  });
+}
+function renderClick(sr){
+  const s = state, c = s.click, n = Math.round((s.trimEnd - s.trimStart)*sr);
+  const out = new Float32Array(n), smp = clickSamples(sr, c.sound), g = dbToLin(c.vol);
+  c.beats.forEach((b,i)=>{
+    if(b < s.trimStart - 0.0005 || b >= s.trimEnd) return;
+    const a = smp[beatRole(i)], o = Math.round((b - s.trimStart)*sr);
+    for(let k=0;k<a.length && o+k<n;k++) if(o+k>=0) out[o+k] += a[k]*g;
+  });
+  return out;
+}
+async function exportClickWav(){
+  const c = state.click;
+  if(!state.buffer || !c.beats.length){ toast('Detecte o BPM primeiro.', 'err'); return; }
+  const sr = +$('#ckSr').value, bits = +$('#ckBits').value;
+  let name = ($('#ckName').value||'').trim().replace(/[\\/:*?"<>|]+/g,'-').replace(/\.wav$/i,'') || 'click';
+  let handle = null;
+  if(!FRAMED && window.showSaveFilePicker){
+    try{ handle = await window.showSaveFilePicker({suggestedName:name+'.wav', types:[{description:'Áudio WAV', accept:{'audio/wav':['.wav']}}]}); }
+    catch(err){ if(err && err.name==='AbortError') return; handle = null; }
+  }
+  try{
+    const blob = encodeWav([renderClick(sr)], sr, bits);
+    if(handle){ const wr = await handle.createWritable(); await wr.write(blob); await wr.close(); toast('✓ Click salvo: '+handle.name, 'ok'); }
+    else if(!(await offerFile(blob, name+'.wav'))) return;
+    $('#ovClick').classList.remove('show');
+  }catch(err){ console.error(err); toast('Erro ao exportar o click: '+err.message, 'err'); }
+}
+function openClickExport(){
+  if(!state.buffer || !state.click.beats.length){ toast('Detecte o BPM primeiro.', 'err'); return; }
+  pause();
+  const st = clickStats();
+  $('#ckName').value = proj.name + ' - Click ' + Math.round(st.bpm) + ' BPM';
+  $('#ckInfo').textContent = 'Começa no Início do corte ('+fmtT(state.trimStart,2)+') e tem a mesma duração da música exportada ('+fmtT(state.trimEnd-state.trimStart,1)+'). Coloque os dois no mesmo ponto da timeline.';
+  $('#ovClick').classList.add('show');
+  setTimeout(()=>{ $('#ckName').focus(); $('#ckName').select(); }, 50);
+}
+function updateClickUI(){
+  const c = state.click, st = clickStats(), has = !!state.buffer;
+  $('#bpmVal').textContent = st ? fmtNum(st.bpm,1) : '—';
+  $('#bpmInfo').textContent = !has ? 'Importe uma música' : !st ? 'Ainda não detectado' :
+    (st.hi - st.lo < 1.5 ? 'Andamento firme' : 'Varia de '+fmtNum(st.lo,0)+' a '+fmtNum(st.hi,0)+' BPM') + ' · ' + c.beats.length + ' tempos';
+  $('#clkOn').checked = c.on;
+  $('#clkMeter').value = String(c.meter); $('#clkFlex').value = String(c.flex); $('#clkSound').value = c.sound;
+  setIf($('#clkVol'), c.vol); setRangeP($('#clkVol')); $('#clkVolVal').textContent = fmtDb(c.vol,0).replace('+','');
+  ['#bHalf','#bDouble','#bOne','#bClickExp','#bClkClear'].forEach(id=>$(id).disabled = !st);
+  $('#bDetect').disabled = !has;
+  const ch = $('#chipBpm'); ch.textContent = st ? '♩ '+fmtNum(st.bpm,1) : '♩ —'; ch.className = 'chip'+(st && c.on ? ' click' : st ? ' act' : '');
+  $('#tClick').classList.toggle('on', c.on);
+}
+function drawBeats(g, x0, x1, top, bot, dim){
+  const c = state.click; if(!c.beats.length) return;
+  const W = C.track.w, lo = Math.max(0,x0), hi = Math.min(W,x1);
+  const sp = c.beats.length>1 ? (X(c.beats[1])-X(c.beats[0])) : 99;
+  const showAll = sp > 5, showNum = sp*c.meter > 28;
+  g.font = '700 9px JetBrains Mono, monospace'; g.textBaseline = 'top';
+  c.beats.forEach((b,i)=>{
+    const x = X(b); if(x < lo-1 || x > hi+1) return;
+    const r = beatRole(i);
+    if(r===2){
+      g.fillStyle = dim ? 'rgba(61,255,168,.25)' : 'rgba(61,255,168,.75)'; g.fillRect(Math.round(x)-0.5, top, 1.5, bot-top);
+      if(showNum && !dim){ const bar = Math.floor((i-c.down)/c.meter)+1; g.fillStyle='rgba(61,255,168,.95)'; g.fillText(String(bar), x+3, top+2); }
+    } else if(showAll){
+      g.fillStyle = dim ? 'rgba(61,255,168,.08)' : (r===1 ? 'rgba(61,255,168,.38)' : 'rgba(61,255,168,.22)');
+      g.fillRect(Math.round(x), top, 1, bot-top);
+    }
+  });
+}
+
+/* ---------- ligações do click ---------- */
+$('#bDetect').onclick = detectClick;
+$('#bHalf').onclick = halveBeats;
+$('#bDouble').onclick = doubleBeats;
+$('#bOne').onclick = setDownHere;
+$('#bClkClear').onclick = clearClick;
+$('#bClickExp').onclick = openClickExport;
+$('#ckGo').onclick = exportClickWav;
+$('#ckClose').onclick = $('#ckCancel').onclick = ()=>$('#ovClick').classList.remove('show');
+$('#ckName').addEventListener('keydown', e=>{ if(e.key==='Enter') exportClickWav(); });
+function toggleClick(on){
+  state.click.on = on; updateClickUI();
+  if(state.playing) refreshPlayback();
+  if(on && !state.click.beats.length) toast('Clique em “Detectar BPM e tempos” para gerar o click.');
+}
+$('#clkOn').addEventListener('change', e=>toggleClick(e.target.checked));
+$('#tClick').onclick = ()=>toggleClick(!state.click.on);
+$('#clkMeter').addEventListener('change', e=>{ const m=+e.target.value; edit(()=>{ state.click.meter=m; if(ANA && ANA.buf===state.buffer && state.click.beats.length) state.click.down=findDownbeat(ANA, state.click.beats, m); }); });
+$('#clkFlex').addEventListener('change', e=>{ state.click.flex=+e.target.value; if(state.click.beats.length){ if(ANA && ANA.buf===state.buffer) retrack(); else toast('Clique em Detectar de novo para aplicar.'); } });
+$('#clkSound').addEventListener('change', e=>{ state.click.sound=e.target.value; markDirty(); if(state.playing) refreshPlayback(); });
+$('#clkVol').addEventListener('input', e=>{ state.click.vol=+e.target.value; setRangeP(e.target); $('#clkVolVal').textContent = fmtDb(state.click.vol,0).replace('+',''); if(N.clickG) N.clickG.gain.setTargetAtTime(dbToLin(state.click.vol), actx.currentTime, 0.02); });
+$('#clkVol').addEventListener('change', ()=>markDirty());
+
 /* ---------- início ---------- */
 resizeAll(); updateInspector(); uiPlay(); updateProjUI();
 if(FRAMED){ $('#exNote').textContent = 'Aqui no Claude o arquivo vem dentro de um .zip — é só dar dois cliques nele no Mac.'; $('#btnSave').title='Salvar projeto (baixa um .zip com o .lwave)'; $('#btnSaveAs').title='Salvar como (baixa um .zip com o .lwave)'; } syncZoomSlider(); setRangeP($('#monVol'));
 requestAnimationFrame(loop);
 setTimeout(()=>loadLame().catch(()=>{}), 1500);
 // para testes automáticos
-window.__lw = {makeZip, unzipFirst, state, proj, packProject, openProjectFile, newProject, loadFile, renderOutput, limitBuffer, encodeWav};
+window.__lw = {analyzeAudio, estimateBPM, trackBeats, renderClick, detectClick, clickStats, makeZip, unzipFirst, state, proj, packProject, openProjectFile, newProject, loadFile, renderOutput, limitBuffer, encodeWav};
 </script>
 </body>
 </html>
