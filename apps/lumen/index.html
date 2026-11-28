@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -1942,7 +1943,7 @@ const P = {
 const icon = (n, s=16) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[n]||''}</svg>`;
 function hydrateIcons(root=document){ root.querySelectorAll('[data-i]').forEach(el=>{ el.insertAdjacentHTML('afterbegin', icon(el.dataset.i, +(el.dataset.s||16))); el.removeAttribute('data-i'); }); }
 
-const VERSION = '2.8.0';
+const VERSION = '2.8.1';
 let toastT;
 function toast(msg, ms=2600){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),ms); }
 
@@ -6769,9 +6770,138 @@ function glowInit(){
   }, true);
 }
 
+/* ---------- Backup e restauração (Config) ----------
+   Copia tudo o que o Lumen guarda no navegador (localStorage + IndexedDB) para um arquivo .json, e traz de volta.
+   Imagens/arquivos guardados viram texto (base64). Ligações com pastas do computador não dão para copiar e ficam de fora. */
+const BK={busy:false};
+const bkB64=u8=>{ let s=''; for(let i=0;i<u8.length;i+=0x8000) s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000)); return btoa(s); };
+const bkU8=b=>{ const s=atob(b), u=new Uint8Array(s.length); for(let i=0;i<s.length;i++) u[i]=s.charCodeAt(i); return u; };
+const bkMB=n=>n>=1048576 ? (n/1048576).toFixed(1).replace('.',',')+' MB' : Math.max(1,Math.round(n/1024))+' KB';
+async function bkEnc(v,o){
+  if(v===null || typeof v!=='object') return (typeof v==='function'||typeof v==='symbol') ? undefined : v;
+  if(v instanceof Date) return {__lb:'date', v:v.getTime()};
+  if(typeof Blob!=='undefined' && v instanceof Blob){ if(!o.media){ o.row=true; o.skipMedia++; return {__lb:'skip'}; } return {__lb:'blob', type:v.type, name:v.name||null, lm:v.lastModified||null, d:bkB64(new Uint8Array(await v.arrayBuffer()))}; }
+  if(v instanceof ArrayBuffer) return {__lb:'ab', d:bkB64(new Uint8Array(v))};
+  if(ArrayBuffer.isView(v)) return {__lb:'ta', k:v.constructor.name, d:bkB64(new Uint8Array(v.buffer, v.byteOffset, v.byteLength))};
+  if(v instanceof Map){ const a=[]; for(const [k,x] of v) a.push([await bkEnc(k,o), await bkEnc(x,o)]); return {__lb:'map', v:a}; }
+  if(v instanceof Set){ const a=[]; for(const x of v) a.push(await bkEnc(x,o)); return {__lb:'set', v:a}; }
+  if(Array.isArray(v)){ const a=[]; for(const x of v) a.push(await bkEnc(x,o)); return a; }
+  const pr=Object.getPrototypeOf(v);
+  if(pr!==Object.prototype && pr!==null){ o.row=true; o.skip++; return {__lb:'skip'}; }
+  const r={}; for(const k of Object.keys(v)){ const x=await bkEnc(v[k],o); if(x!==undefined) r[k]=x; } return r;
+}
+function bkDec(v){
+  if(v===null || typeof v!=='object') return v;
+  if(Array.isArray(v)) return v.map(bkDec);
+  switch(v.__lb){
+    case 'date': return new Date(v.v);
+    case 'blob': { const u=bkU8(v.d); return v.name ? new File([u], v.name, {type:v.type, lastModified:v.lm||Date.now()}) : new Blob([u], {type:v.type}); }
+    case 'ab': return bkU8(v.d).buffer;
+    case 'ta': { const u=bkU8(v.d), C=(typeof self[v.k]==='function' && self[v.k].BYTES_PER_ELEMENT) ? self[v.k] : Uint8Array; return new C(u.buffer, 0, u.byteLength/C.BYTES_PER_ELEMENT); }
+    case 'map': return new Map(v.v.map(([k,x])=>[bkDec(k), bkDec(x)]));
+    case 'set': return new Set(v.v.map(bkDec));
+    case 'skip': return null;
+  }
+  const r={}; for(const k of Object.keys(v)) r[k]=bkDec(v[k]); return r;
+}
+const bkReq=r=>new Promise((ok,no)=>{ r.onsuccess=()=>ok(r.result); r.onerror=()=>no(r.error); });
+function bkOpen(name, ver, up){ return new Promise((ok,no)=>{ const r = ver ? indexedDB.open(name, ver) : indexedDB.open(name);
+  r.onupgradeneeded=()=>{ if(up) up(r.result); }; r.onsuccess=()=>ok(r.result); r.onerror=()=>no(r.error); r.onblocked=()=>no(new Error('banco ocupado')); }); }
+async function bkDbList(){ try{ if(indexedDB.databases) return (await indexedDB.databases()).filter(d=>d.name); }catch(e){} return []; }
+async function bkMake(media){
+  const o={media, skip:0, skipMedia:0, row:false};
+  save();
+  const ls={}; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); ls[k]=localStorage.getItem(k); }
+  const dbs=[];
+  for(const d of await bkDbList()){
+    let db; try{ db=await bkOpen(d.name); }catch(e){ continue; }
+    const out={name:d.name, version:db.version, stores:[]};
+    for(const sn of [...db.objectStoreNames]){
+      const st=db.transaction(sn,'readonly').objectStore(sn);
+      const meta={name:sn, keyPath:st.keyPath, autoIncrement:st.autoIncrement,
+        indexes:[...st.indexNames].map(n=>{ const ix=st.index(n); return {name:n, keyPath:ix.keyPath, unique:ix.unique, multiEntry:ix.multiEntry}; }), rows:[]};
+      const [keys, vals] = await Promise.all([bkReq(st.getAllKeys()), bkReq(st.getAll())]);
+      for(let i=0;i<vals.length;i++){ o.row=false; const k=await bkEnc(keys[i],o), v=await bkEnc(vals[i],o); meta.rows.push([k, o.row ? {__lb:'skip'} : v]); }
+      out.stores.push(meta);
+    }
+    db.close(); dbs.push(out);
+  }
+  return {o, data:{app:'Lumen', kind:'backup', format:1, version:VERSION, created:new Date().toISOString(), media, ls, dbs}};
+}
+async function bkSaveFile(data){
+  const d=new Date();
+  const fn=`Lumen-backup_${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}_${pad(d.getHours())}h${pad(d.getMinutes())}.json`;
+  const blob=new Blob([JSON.stringify(data)], {type:'application/json'});
+  if(window.showSaveFilePicker){
+    try{ const h=await showSaveFilePicker({suggestedName:fn, types:[{description:'Backup do Lumen', accept:{'application/json':['.json']}}]});
+      const w=await h.createWritable(); await w.write(blob); await w.close(); return {fn:h.name||fn, size:blob.size}; }
+    catch(e){ if(e && e.name==='AbortError') return null; }
+  }
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=fn; document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 5000);
+  return {fn, size:blob.size};
+}
+async function bkRestore(obj){
+  const have=new Set((await bkDbList()).map(d=>d.name));
+  for(const d of obj.dbs||[]){
+    let db;
+    try{
+      db = have.has(d.name) ? await bkOpen(d.name) : await bkOpen(d.name, d.version||1, ndb=>{
+        for(const s of d.stores){ if(ndb.objectStoreNames.contains(s.name)) continue;
+          const st=ndb.createObjectStore(s.name, s.keyPath!=null ? {keyPath:s.keyPath, autoIncrement:!!s.autoIncrement} : {autoIncrement:!!s.autoIncrement});
+          for(const ix of s.indexes||[]) try{ st.createIndex(ix.name, ix.keyPath, {unique:ix.unique, multiEntry:ix.multiEntry}); }catch(e){} } });
+    }catch(e){ continue; }
+    for(const s of d.stores){
+      if(!db.objectStoreNames.contains(s.name)) continue;
+      const skip=s.rows.some(r=>r[1] && r[1].__lb==='skip');
+      await new Promise((ok,no)=>{ const tx=db.transaction(s.name,'readwrite'), st=tx.objectStore(s.name);
+        if(!skip) st.clear();   // com itens que não dão para copiar, mantém os que já estão aqui
+        for(const [k,v] of s.rows){ if(v && v.__lb==='skip') continue; const val=bkDec(v); if(st.keyPath!=null) st.put(val); else st.put(val, bkDec(k)); }
+        tx.oncomplete=ok; tx.onerror=()=>no(tx.error); tx.onabort=()=>no(tx.error); });
+    }
+    db.close();
+  }
+  const ls=obj.ls||{};
+  for(const k of Object.keys(ls)){ try{ localStorage.setItem(k, ls[k]); }catch(e){ throw new Error('sem espaço para gravar as configurações'); } }
+  // o estado em uso passa a ser o do backup, para nenhum salvamento automático gravar o antigo por cima
+  if(ls[KEY]){ try{ const n=JSON.parse(ls[KEY]); for(const k of Object.keys(S)) delete S[k]; Object.assign(S, n); }catch(e){} }
+}
+async function bkLoadFile(file){
+  const st=$('#bkSt2'), say=t=>{ if(st) st.textContent=t; };
+  say('Lendo o arquivo…');
+  let obj; try{ obj=JSON.parse(await file.text()); }catch(e){ obj=null; }
+  if(!obj || obj.app!=='Lumen' || obj.kind!=='backup') return say('Esse arquivo não é um backup do Lumen.');
+  say('');
+  const when=obj.created ? new Date(obj.created).toLocaleString('pt-BR') : 'data desconhecida';
+  modal({title:'Restaurar backup', ok:'Restaurar', body:`<p style="margin:0 0 8px">Backup de <b>${esc(when)}</b>, feito no Lumen <b>v${esc(obj.version||'?')}</b>.</p><p style="margin:0">O que está no Lumen agora vai ser <b>substituído</b> pelo que está no arquivo, e o app reabre no final. Quer continuar?</p>`,
+    onOk:()=>{ bkRun(obj); }});
+}
+async function bkRun(obj){
+  BK.busy=true; toast('Restaurando o backup…', 6000);
+  try{ await bkRestore(obj); toast('Backup restaurado. O Lumen vai reabrir…', 3000); setTimeout(()=>location.reload(), 1500); }
+  catch(e){ BK.busy=false; const st=$('#bkSt2'); if(st) st.textContent='Não foi possível restaurar: '+(e?.message||e); toast('Erro ao restaurar o backup'); }
+}
+async function bkAction(a){
+  if(BK.busy) return;
+  if(a==='load') return crPickFile('.json,application/json', bkLoadFile);
+  if(a!=='save') return;
+  BK.busy=true; const say=t=>{ const st=$('#bkSt'); if(st) st.textContent=t; };
+  say('Preparando o backup…');
+  try{
+    const media=$('#bkMedia') ? $('#bkMedia').checked : S.bkMedia!==false;
+    const {o, data}=await bkMake(media);
+    const r=await bkSaveFile(data);
+    if(!r) return say('Backup cancelado.');
+    S.bkMedia=media; S.bkLast={at:Date.now(), fn:r.fn}; save();
+    say(`Backup salvo: ${r.fn} (${bkMB(r.size)})`+(o.skip?` · ${o.skip} ligação(ões) com pastas do computador ficaram de fora`:'')+(o.skipMedia?` · ${o.skipMedia} imagem(ns) ficaram de fora`:''));
+    toast('Backup salvo');
+  }catch(e){ say('Não foi possível fazer o backup: '+(e?.message||e)); }
+  finally{ BK.busy=false; }
+}
+
 /* ---------- Configurações: Ajuda e Aparência ---------- */
-const CFG_SECS=[['ajuda','Ajuda','book'],['aparencia','Aparência','spark'],['atalhos','Atalhos do teclado','keyboard'],['cifras','Cifras Worship Pro','music']];
-const CFG_SOON=[['Igreja e logo'],['Telas e saídas'],['Backup e restauração'],['Rede e Retorno'],['Atualizações']];
+const CFG_SECS=[['ajuda','Ajuda','book'],['aparencia','Aparência','spark'],['atalhos','Atalhos do teclado','keyboard'],['cifras','Cifras Worship Pro','music'],['backup','Backup e restauração','download']];
+const CFG_SOON=[['Igreja e logo'],['Telas e saídas'],['Rede e Retorno'],['Atualizações']];
 function renderCfg(){
   const sec=R.cfgSec||'ajuda';
   $('#cfgNav').innerHTML=CFG_SECS.map(([k,n,ic])=>`<button class="${sec===k?'on':''}" data-cfg="${k}">${icon(ic,15)}${n}</button>`).join('')
@@ -6805,6 +6935,19 @@ function renderCfg(){
         <button class="btn primary" data-cwp="all" style="align-self:flex-start">${icon('download',14)}Trazer agora as que faltam</button>
         <div class="teinfo" id="cwpAllSt"></div></div>`;
   }
+  if(sec==='backup'){
+    const last=S.bkLast;
+    h=`<div class="cfghero"><div style="font-size:34px;color:#e8c77a">⤓</div><div><h2>Backup e restauração</h2><p>Guarde num arquivo tudo o que foi configurado no Lumen e traga de volta neste ou em outro computador.</p></div></div>
+      <div class="cfgcard"><h3>Fazer backup</h3>
+        <div class="teinfo">Salva num arquivo .json: músicas e letras, ordem do culto, temas, pré-culto e Criativo, relatórios, contadores, playlists, atalhos, aparência e as Bíblias importadas. <b>Vídeos e músicas da pasta de mídia não entram</b>: eles já ficam como arquivos no computador. Se for trocar de máquina, copie essa pasta junto.</div>
+        <label class="tg">Incluir as imagens guardadas no app (logos, fundos, referências do Criativo)<input type="checkbox" id="bkMedia" ${S.bkMedia!==false?'checked':''}><i></i></label>
+        <button class="btn primary" data-bk="save" style="align-self:flex-start">${icon('download',14)}Fazer backup agora</button>
+        <div class="teinfo" id="bkSt">${last?`Último backup: ${esc(new Date(last.at).toLocaleString('pt-BR'))} · ${esc(last.fn)}`:'Nenhum backup feito ainda neste computador.'}</div></div>
+      <div class="cfgcard"><h3>Restaurar</h3>
+        <div class="teinfo">Escolha um arquivo de backup do Lumen. Antes de trocar, o Lumen pede confirmação: <b>o que está no app agora é substituído</b> pelo que está no arquivo, e o app reabre no final. Faça isso fora do horário do culto.</div>
+        <button class="btn" data-bk="load" style="align-self:flex-start">${icon('upload',14)}Restaurar de um arquivo…</button>
+        <div class="teinfo" id="bkSt2"></div></div>`;
+  }
   if(sec==='atalhos'){ B.innerHTML=''; B.appendChild($('#keysBox')||R.keysBox); R.keysBox=$('#keysBox'); renderKeys(); return; }
   B.innerHTML=h; hydrateIcons?.(B);
 }
@@ -6817,6 +6960,8 @@ function bindCfg(){
     if(e.target.id==='cwpCode'){ const c=e.target.value.trim(); if(c===(S.cwpCode||'')) return; S.cwpCode=c; save(); if(S.cwpAuto) cwpStart(); }
   });
   B.addEventListener('click',e=>{ if(e.target.closest('[data-cwp="all"]')) cwpFaltam(e.target.closest('[data-cwp]')); });
+  B.addEventListener('click',e=>{ const b=e.target.closest('[data-bk]'); if(b) bkAction(b.dataset.bk); });
+  B.addEventListener('change',e=>{ if(e.target.id==='bkMedia'){ S.bkMedia=e.target.checked; save(); } });
   B.addEventListener('click',e=>{ const b=e.target.closest('[data-cfa]'); if(b?.dataset.cfa==='tips') splashStart({tipsNow:true}); });
   B.addEventListener('input',e=>{
     if(e.target.id==='cfgQ'){ R.cfgQ=e.target.value; const pos=e.target.selectionStart; renderCfg(); const i=$('#cfgQ'); i.focus(); i.setSelectionRange(pos,pos); return; }
@@ -6874,7 +7019,8 @@ const TIPS = () => [
   {t:'Mais espaço na tela Principal', p:`Depois de montar o culto, clique na setinha <b>‹</b> ao lado de <b>Músicas</b>: a coluna de Músicas, Vídeos e Fotos vira uma faixa fina e as outras colunas crescem. Clique na faixa para ela voltar.`},
   {t:'Músicas do Cifras chegam sozinhas', p:`Em <b>Config › Cifras Worship Pro</b>, ligue “Trazer músicas novas automaticamente”: cada música que você publicar no Editor de cifras aparece na janela Músicas. As que já existem no Lumen não são mexidas, para não perder o seu ajuste fino.`},
   {t:'O Lumen se atualiza sozinho', p:`No Mac, com a chave configurada, o ícone <b>Lumen</b> da Mesa procura versão nova no GitHub toda vez que abre. Quando acha, baixa, guarda a anterior em <b>Versões antigas</b> e mostra um aviso no canto da tela. Sem internet, abre a versão que já está no computador.`},
-  {t:'Esticar o fim de um vídeo', p:`Na aba <b>Pré-culto</b>, clique com o botão direito num vídeo da linha do tempo e escolha <b>Esticar o último quadro…</b>: o vídeo para no fim e o último quadro fica na tela pelos segundos que você escolher. No bloco aparece uma faixa listrada ❄ com esse tempo.`}
+  {t:'Esticar o fim de um vídeo', p:`Na aba <b>Pré-culto</b>, clique com o botão direito num vídeo da linha do tempo e escolha <b>Esticar o último quadro…</b>: o vídeo para no fim e o último quadro fica na tela pelos segundos que você escolher. No bloco aparece uma faixa listrada ❄ com esse tempo.`},
+  {t:'Backup do Lumen', p:`Em <b>Config › Backup e restauração</b>, o botão <b>Fazer backup agora</b> guarda num arquivo tudo o que foi configurado (músicas, temas, pré-culto, relatórios). Para trazer de volta, neste ou em outro computador, use <b>Restaurar de um arquivo</b>.`}
 ];
 function splashStart(o={}){
   if($('#splash')) return;
@@ -6984,3 +7130,5 @@ init();
 </script>
 </body>
 </html>
+
+</body></html>
