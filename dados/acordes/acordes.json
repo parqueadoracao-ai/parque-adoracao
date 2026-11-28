@@ -1,7 +1,7 @@
 {
  "formato": "parque-adoracao/acordes",
  "versao": 1,
- "atualizado": "2026-11-28T23:33:31.739Z",
+ "atualizado": "2026-11-28T23:48:02.409Z",
  "acordes": {
   "9|9|": {
    "n": "A9",
@@ -25,6 +25,12 @@
    "n": "E/G#",
    "s": "4(2)x2(1)4(3)5(4)0",
    "u": 1795908208849,
+   "app": "Louvor Play"
+  },
+  "6|m7|": {
+   "n": "F#m7",
+   "s": "2(1)x2(2)2(3)2(4)0",
+   "u": 1795909681770,
    "app": "Louvor Play"
   }
  }
