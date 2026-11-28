@@ -16,6 +16,7 @@ Projetos do Ministério de Louvor Parque Adoração, criados com a ajuda do Clau
 | `icones/` | **Ícones** de todos os apps, no mesmo modelo, prontos para a Mesa do Mac e para o celular. | Aprovados em 24/11/2026. |
 | `dados/cifras/` | **Cifras editadas** no Editor de cifras (arquivos `.html` que o app do músico abre). Os PDFs não ficam aqui porque dá para gerar de novo pelo Editor. | 10 cifras. |
 | `dados/temas-lumen/` | Temas exportados do Lumen. | 1 tema. |
+| `dados/acordes/` | **Acordes de todos os apps** (`acordes.json`): digitação, dedos e pestana editados à mão. Veja o README da pasta. | Desde 28/11/2026 (Louvor Play 1.7.0). |
 | `design/player-multitracks/` | **Player Multitracks**: protótipo visual (versão PC) de um player de multitracks com mixer e roteamento L/R. | Só o desenho. O app ainda não foi construído. |
 
 ## Publicação no Netlify (automática)
