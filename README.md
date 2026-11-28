@@ -10,7 +10,7 @@ Projetos do Ministério de Louvor Parque Adoração, criados com a ajuda do Clau
 | `apps/cifras-editor/` | **Cifras Worship Pro · Editor** (ferramenta do DM): editor de cifras com PDF em A4, biblioteca e cadastro de acordes (com pestana) sincronizados pelo Firebase. Publicado no Netlify em https://super-sopapillas-a98e8c.netlify.app/ (com senha). | Versão 2.1.1. A 1.8 está em `versoes-antigas/`. |
 | `apps/parque-adoracao/` | **Parque Adoração**: site do ministério (instalável no celular), com dados no **Supabase**. | Versão 1.2. A versão antiga, feita como Artefato do Claude, está em `versoes-antigas/`. |
 | `apps/lumen/` | **Lumen**: app de projeção para o culto (estilo Holyrics), com letras, Bíblia, mídias, temas animados, cronômetro, avisos e telas de projeção e de retorno. Feito para o computador. | Versão 2.8.1 (Backup e restauração na aba Config). |
-| `apps/lumina-wave/` | **Lumina Wave**: editor de áudio para preparar músicas (cortar, fades, volume, normalizar, limiter, espectro) e exportar em MP3 ou WAV. Tem o **click inteligente**: detecta o BPM e os tempos da música (sem internet) e exporta o click alinhado em WAV. Feito para o computador. | Versão 1.1.0 (click inteligente + atualização automática no Mac). |
+| `apps/lumina-wave/` | **Lumina Wave**: editor de áudio para preparar músicas (cortar, fades, volume, normalizar, limiter, espectro) e exportar em MP3 ou WAV. Tem o **click inteligente**: detecta o BPM e os tempos da música (sem internet) e exporta o click alinhado em WAV. Feito para o computador. | Versão 1.1.1 (recolher Posição/Espectro, parar o click com fade, silenciar trecho). |
 | `apps/lumina-cut/` | **Lumina Cut**: editor de vídeo para o computador, com projetos horizontais (1920×1080) ou verticais (1080×1920). | Versão 1.0.10. A 1.0.3 está em `versoes-antigas/`. |
 | `apps/lumina-tracks/` | **Lumina Tracks**: player de multitracks para o culto, com setlist, músicas salvas, mixer com saída L (fones dos músicos: click e guia) e tracks no centro, buses, mapa da música, voz guia, voz de dinâmica e botão de pânico. Antes se chamava **Tracks Worship Pro**; o logo e o ícone originais estão em `marca-original/`. | Versão 1.0.2 (ícone novo + janela Ensaio, que exporta mix aumentada e mix diminuída de cada instrumento em MP3). As anteriores estão em `versoes-antigas/`. |
 | `icones/` | **Ícones** de todos os apps, no mesmo modelo, prontos para a Mesa do Mac e para o celular. | Aprovados em 24/11/2026. |
@@ -92,7 +92,7 @@ Tudo foi recuperado dos Artefatos publicados no chat do Claude em 24/11/2026:
 | Parque Adoração | https://claude.ai/artifact/VJcz8D7bMGKeLUGDMxcnbS |
 | Player Multitracks (design) | https://claude.ai/artifact/K579MFsqMB9Wu6XvhtgJUw |
 | Lumen 2.3.0 (hoje atualizado com a versão mais nova) | https://claude.ai/artifact/VXexXJRRKiB2avrdYXb1wv |
-| Lumina Wave 1.0.1 | https://claude.ai/artifact/R2hHfWtXaYFym2yZemswCn |
+| Lumina Wave 1.1.1 | https://claude.ai/artifact/R2hHfWtXaYFym2yZemswCn |
 | Editor de Vídeo 1.0.3 (antigo) | https://claude.ai/artifact/Rib4XF1GRJy6bhKTBPJnBJ |
 | Cifras 2.2.2, Lumina Cut 1.0.10, Lumina Tracks 1.0, site Parque Adoração 1.2 | Resgatados da pasta Downloads do Mac em 24/11/2026 |
 

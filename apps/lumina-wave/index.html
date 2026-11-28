@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lumina Wave 1.1.0</title>
+<title>Lumina Wave 1.1.1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -66,6 +66,20 @@ body.playing .logo rect{animation-duration:.55s}
 .btn.on{border-color:rgba(56,225,255,.7);background:rgba(56,225,255,.14);color:var(--cy)}
 .btn.sm{height:28px;font-size:11px;padding:0 10px}
 .sep{width:1px;height:22px;background:var(--line2)}
+
+/* ===== Display recolhido (1.1.1) ===== */
+.dispTog{position:absolute;top:8px;right:8px;z-index:3;width:24px;height:22px;border-radius:7px;border:1px solid var(--line2);background:rgba(5,7,12,.6);color:var(--mut);cursor:pointer;display:grid;place-items:center;transition:.15s}
+.dispTog:hover{color:var(--cy);border-color:rgba(56,225,255,.5)}
+.dispTog svg{width:13px;height:13px;transition:transform .2s}
+.app.dmin{grid-template-rows:52px 44px minmax(170px,1fr) 46px 58px}
+.app.dmin .display{grid-template-columns:minmax(0,1fr)}
+.app.dmin .specBox,.app.dmin .meterBox{display:none}
+.app.dmin .tcBox{flex-direction:row;align-items:center;gap:16px;padding:0 44px 0 16px;border-right:none}
+.app.dmin .tcBox>.lbl,.app.dmin #fmtLine{display:none}
+.app.dmin .tc{font-size:21px}.app.dmin .tc small{font-size:13px}
+.app.dmin .chips{margin:0 0 0 auto;flex-wrap:nowrap}
+.app.dmin .dispTog{top:10px}
+.app.dmin .dispTog svg{transform:rotate(180deg)}
 
 /* ===== Display ===== */
 .display{grid-column:1;grid-row:2;display:grid;grid-template-columns:250px minmax(0,1fr) 150px}
@@ -236,7 +250,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
       <div class="logo"><svg width="18" height="18" viewBox="0 0 18 18"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ff3ff"/><stop offset="1" stop-color="#8b5cff"/></linearGradient></defs>
         <rect x="1" y="5" width="2.2" height="8" rx="1.1" fill="url(#lg)"/><rect x="4.6" y="2" width="2.2" height="14" rx="1.1" fill="url(#lg)"/><rect x="8.2" y="4" width="2.2" height="10" rx="1.1" fill="url(#lg)"/><rect x="11.8" y="1" width="2.2" height="16" rx="1.1" fill="url(#lg)"/><rect x="15.2" y="6" width="2.2" height="6" rx="1.1" fill="url(#lg)"/></svg></div>
       <div class="bname">Lumina<b>Wave</b></div>
-      <div class="ver">v1.1.0</div>
+      <div class="ver">v1.1.1</div>
     </div>
     <div class="fileTitle" id="fileTitle">Novo projeto</div>
     <span class="chip act" id="autoChip" title="Salvamento automático: grava o projeto 2 s depois de cada alteração" style="display:none">AUTO</span>
@@ -272,13 +286,14 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
     </div>
     <div class="specBox"><div class="lbl specLbl">Espectro</div><canvas id="spec"></canvas></div>
     <div class="meterBox" title="Clique para zerar os indicadores de clip"><canvas id="meters"></canvas></div>
+    <button class="dispTog" id="dispTog" title="Recolher / mostrar Posição e Espectro (P)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></button>
   </section>
 
   <!-- TIMELINE -->
   <section class="panel timeline">
     <div class="tlHead">
       <span class="trk">A1</span><span style="font-weight:600">Música</span>
-      <span class="hint" id="tlHint">Arraste as bordas para cortar · alças no topo para fade · linha laranja para volume</span>
+      <span class="hint" id="tlHint">Arraste as bordas para cortar · alças no topo para fade · linha laranja para volume · ⌥ arrastar seleciona trecho</span>
     </div>
     <div class="tlWrap" id="tlWrap">
       <canvas id="ruler"></canvas>
@@ -452,7 +467,10 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
         <kbd>⌘ + rolagem / pinça</kbd><span>Zoom no ponto do mouse</span>
         <kbd>Duplo clique</kbd><span>Na linha de volume: volta a 0 dB · na alça de fade: remove o fade</span>
         <kbd>⇧ arrastando</kbd><span>Desliga o ímã temporariamente</span>
-        <kbd>Botão direito</kbd><span>Menu do clipe (curvas de fade, normalizar…)</span>
+        <kbd>Botão direito</kbd><span>Menu do clipe (curvas de fade, parar click, silenciar…)</span>
+        <kbd>⌥ arrastando</kbd><span>Seleciona um trecho na timeline</span>
+        <kbd>S</kbd><span>Silencia o trecho selecionado</span>
+        <kbd>P</kbd><span>Recolhe / mostra Posição e Espectro</span>
         <kbd>⌘Z / ⇧⌘Z</kbd><span>Desfazer / refazer</span>
         <kbd>⌘S / ⇧⌘S</kbd><span>Salvar / salvar como</span>
         <kbd>⌘O</kbd><span>Abrir projeto</span>
@@ -495,9 +513,9 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
 
 <script>
 'use strict';
-const VER = '1.1.0';
+const VER = '1.1.1';
 /* =====================================================================
-   Lumina Wave 1.1.0 — editor de áudio
+   Lumina Wave 1.1.1 — editor de áudio
    ===================================================================== */
 const $ = s => document.querySelector(s);
 const clamp = (v,a,b) => v<a?a:v>b?b:v;
@@ -528,8 +546,30 @@ const state = {
   loop:false, snap:true,
   view:{pps:50, scroll:0},
   playhead:0, playing:false,
-  hover:null, drag:null, dirty:false, regionPeak:0
+  hover:null, drag:null, dirty:false, regionPeak:0,
+  mutes:[], sel:null          // 1.1.1: trechos silenciados [{a,b}] e seleção atual
 };
+
+/* ---------- 1.1.1: trechos silenciados ---------- */
+const MUTE_R = 0.02;           // rampa de 20 ms nas bordas (sem estalo)
+function muteGain(t){
+  let g = 1;
+  for(const m of state.mutes){
+    if(t <= m.a - MUTE_R || t >= m.b + MUTE_R) continue;
+    let v;
+    if(t >= m.a && t <= m.b) v = 0;
+    else if(t < m.a) v = (m.a - t)/MUTE_R;
+    else v = (t - m.b)/MUTE_R;
+    v = (1-Math.cos(Math.PI*v))/2;
+    if(v < g) g = v;
+  }
+  return g;
+}
+function mergeMutes(list){
+  const a = list.filter(m=>m.b-m.a>0.005).map(m=>({a:m.a,b:m.b})).sort((x,y)=>x.a-y.a), out = [];
+  for(const m of a){ const l = out[out.length-1]; if(l && m.a <= l.b + 0.001) l.b = Math.max(l.b, m.b); else out.push(m); }
+  return out;
+}
 
 /* ---------- formatação de tempo ---------- */
 const p2 = n => String(n).padStart(2,'0');
@@ -619,6 +659,7 @@ function envAt(t){
   let g = 1;
   if(s.fadeIn>0 && t < s.trimStart + s.fadeIn) g *= curveF(s.fadeInCurve, (t - s.trimStart)/s.fadeIn);
   if(s.fadeOut>0 && t > s.trimEnd - s.fadeOut) g *= curveF(s.fadeOutCurve, (s.trimEnd - t)/s.fadeOut);
+  if(s.mutes.length) g *= muteGain(t);
   return g;
 }
 
@@ -790,7 +831,7 @@ async function loadAudioBytes(bytes, info, edits){
     state.buffer = buf; state.file = {name:info.name, size:info.size, type:info.type||''}; state.fileBytes = keep;
     state.chData = []; for(let c=0;c<Math.min(2,buf.numberOfChannels);c++) state.chData.push(buf.getChannelData(c));
     computePeaks();
-    Object.assign(state, {trimStart:0, trimEnd:buf.duration, fadeIn:0, fadeOut:0, fadeInCurve:'s', fadeOutCurve:'s', gainDb:0, playhead:0});
+    Object.assign(state, {trimStart:0, trimEnd:buf.duration, fadeIn:0, fadeOut:0, fadeInCurve:'s', fadeOutCurve:'s', gainDb:0, playhead:0, mutes:[], sel:null});
     { const on=state.click.on, so=state.click.sound, vo=state.click.vol; state.click = Object.assign(CLICK_DEF(), {on, sound:so, vol:vo}); }
     ANA = null;
     if(edits){
@@ -798,6 +839,7 @@ async function loadAudioBytes(bytes, info, edits){
       Object.assign(state, {trimStart:e.trimStart, trimEnd:e.trimEnd, fadeIn:e.fadeIn, fadeOut:e.fadeOut, fadeInCurve:e.fadeInCurve, fadeOutCurve:e.fadeOutCurve, gainDb:e.gainDb, playhead:e.playhead||e.trimStart, loop:!!e.loop, snap:e.snap!==false});
       if(e.lim) state.lim = Object.assign({on:true, ceiling:-1, release:80}, e.lim);
       if(e.click) state.click = Object.assign(CLICK_DEF(), e.click);
+      if(Array.isArray(e.mutes)) state.mutes = mergeMutes(e.mutes);
       clampEdits();
     }
     hist.u = []; hist.r = []; updHistBtns();
@@ -846,7 +888,7 @@ function packProject(){
     app:'LuminaWave', format:1, appVersion:VER, savedAt:new Date().toISOString(), name:proj.name,
     file:s.file,
     edits:{trimStart:s.trimStart, trimEnd:s.trimEnd, fadeIn:s.fadeIn, fadeOut:s.fadeOut, fadeInCurve:s.fadeInCurve, fadeOutCurve:s.fadeOutCurve,
-      gainDb:s.gainDb, lim:s.lim, click:s.click, loop:s.loop, snap:s.snap, playhead:curPos(), view:{pps:s.view.pps, scroll:s.view.scroll}}
+      gainDb:s.gainDb, lim:s.lim, click:s.click, mutes:s.mutes, loop:s.loop, snap:s.snap, playhead:curPos(), view:{pps:s.view.pps, scroll:s.view.scroll}}
   };
   const json = new TextEncoder().encode(JSON.stringify(meta));
   const head = new Uint8Array(12); head.set([76,87,65,86,69,49,0,0]); // "LWAVE1"
@@ -918,7 +960,7 @@ async function newProject(){
   if(state.buffer && proj.dirty && !(await askConfirm('Começar um novo projeto?','As alterações não salvas de “'+proj.name+'” serão perdidas.','Novo projeto'))) return;
   pause(); stopSource(); clearTimeout(autoTimer);
   Object.assign(state, {buffer:null, file:null, chData:[], peaks:null, fileBytes:null, trimStart:0, trimEnd:0, fadeIn:0, fadeOut:0,
-    fadeInCurve:'s', fadeOutCurve:'s', gainDb:0, lim:{on:true, ceiling:-1, release:80}, loop:false, playhead:0, hover:null, regionPeak:0});
+    fadeInCurve:'s', fadeOutCurve:'s', gainDb:0, lim:{on:true, ceiling:-1, release:80}, loop:false, playhead:0, hover:null, regionPeak:0, mutes:[], sel:null});
   state.click = Object.assign(CLICK_DEF(), {sound:state.click.sound, vol:state.click.vol}); ANA = null;
   state.view.scroll = 0;
   Object.assign(proj, {name:'Sem título', handle:null, named:false, dirty:false});
@@ -958,11 +1000,12 @@ function calcRegionPeak(){
    HISTÓRICO (desfazer / refazer)
    ===================================================================== */
 const hist = {u:[], r:[]};
-function snap(){ const s=state; return JSON.stringify({a:s.trimStart,b:s.trimEnd,fi:s.fadeIn,fo:s.fadeOut,fic:s.fadeInCurve,foc:s.fadeOutCurve,g:s.gainDb,l:s.lim,c:{b:s.click.beats,m:s.click.meter,d:s.click.down}}); }
+function snap(){ const s=state; return JSON.stringify({a:s.trimStart,b:s.trimEnd,fi:s.fadeIn,fo:s.fadeOut,fic:s.fadeInCurve,foc:s.fadeOutCurve,g:s.gainDb,l:s.lim,c:{b:s.click.beats,m:s.click.meter,d:s.click.down,st:s.click.stopAt,sf:s.click.stopFade},mu:s.mutes}); }
 function restore(j){
   const o = JSON.parse(j), s = state;
   s.trimStart=o.a; s.trimEnd=o.b; s.fadeIn=o.fi; s.fadeOut=o.fo; s.fadeInCurve=o.fic; s.fadeOutCurve=o.foc; s.gainDb=o.g; s.lim=Object.assign({},o.l);
-  if(o.c){ s.click.beats=o.c.b.slice(); s.click.meter=o.c.m; s.click.down=o.c.d; }
+  if(o.c){ s.click.beats=o.c.b.slice(); s.click.meter=o.c.m; s.click.down=o.c.d; s.click.stopAt=o.c.st==null?null:o.c.st; s.click.stopFade=o.c.sf||0; }
+  s.mutes = (o.mu||[]).map(m=>({a:m.a,b:m.b}));
   afterEdit(true); markDirty();
 }
 function commit(before){
@@ -1211,6 +1254,17 @@ function drawTrack(){
   };
   drawBeats(g, rx0, rx1, wt, wb, false);
   drawFade(true); drawFade(false);
+  // 1.1.1: trechos silenciados
+  for(const m of s.mutes){
+    const mx0 = X(m.a), mx1 = X(m.b); if(mx1 < 0 || mx0 > w) continue;
+    g.fillStyle = 'rgba(4,6,12,.62)'; g.fillRect(mx0, wt, mx1-mx0, wb-wt);
+    g.save(); g.beginPath(); g.rect(mx0, wt, mx1-mx0, wb-wt); g.clip();
+    g.strokeStyle = 'rgba(255,77,109,.22)'; g.lineWidth = 1;
+    for(let xx = mx0 - (wb-wt); xx < mx1; xx += 9){ g.beginPath(); g.moveTo(xx, wb); g.lineTo(xx+(wb-wt), wt); g.stroke(); }
+    g.restore();
+    g.fillStyle = 'rgba(255,77,109,.85)'; g.fillRect(mx0, wt, 1.5, wb-wt); g.fillRect(mx1-1.5, wt, 1.5, wb-wt);
+    if(mx1 - mx0 > 64){ g.font='700 9px JetBrains Mono, monospace'; g.textBaseline='top'; g.fillStyle='#ff9fb0'; g.fillText('🔇 SILÊNCIO', Math.max(mx0,0)+6, wt+4); }
+  }
   // linha de volume
   const vy = volY(s.gainDb);
   const hot = s.hover==='gain' || (s.drag && s.drag.type==='gain');
@@ -1236,6 +1290,28 @@ function drawTrack(){
     g.fillStyle='rgba(5,7,12,.7)'; const cy=(top+HEAD_H+bot)/2; for(let i=-1;i<=1;i++) g.fillRect(x-(act?1:0.5), cy+i*5, act?2:1, 2);
   };
   edge(rx0,'trimStart'); edge(rx1,'trimEnd');
+  // 1.1.1: seleção (⌥ arrastar)
+  if(s.sel && s.sel.b > s.sel.a){
+    const sx0 = X(s.sel.a), sx1 = X(s.sel.b);
+    g.fillStyle = 'rgba(255,255,255,.10)'; g.fillRect(sx0, top, sx1-sx0, bot-top);
+    g.fillStyle = 'rgba(255,255,255,.75)'; g.fillRect(sx0, top, 1, bot-top); g.fillRect(sx1-1, top, 1, bot-top);
+    g.font='600 10px JetBrains Mono, monospace'; g.textBaseline='bottom'; g.fillStyle='#fff';
+    const lt = fmtNum(s.sel.b-s.sel.a,2)+' s · S silencia'; if(sx1-sx0 > g.measureText(lt).width+10) g.fillText(lt, sx0+5, bot-4);
+  }
+  // 1.1.1: ponto de parada do click
+  if(s.click.stopAt!=null && s.click.beats.length){
+    const cx = X(s.click.stopAt);
+    if(s.click.stopFade > 0){
+      const fx = X(s.click.stopAt - s.click.stopFade);
+      const gr2 = g.createLinearGradient(fx,0,cx,0); gr2.addColorStop(0,'rgba(61,255,168,0)'); gr2.addColorStop(1,'rgba(61,255,168,.18)');
+      g.fillStyle = gr2; g.fillRect(fx, wt, cx-fx, wb-wt);
+      g.strokeStyle='rgba(61,255,168,.8)'; g.lineWidth=1.2; g.beginPath(); g.moveTo(fx, wt+2); g.lineTo(cx, wb-2); g.stroke();
+    }
+    g.fillStyle = '#3dffa8'; g.fillRect(Math.round(cx)-1, top, 2, bot-top);
+    g.font='700 9px JetBrains Mono, monospace'; g.textBaseline='top';
+    const lb = '■ CLICK PARA', lw2 = g.measureText(lb).width + 8;
+    rr(g, cx+3, wt+2, lw2, 14, 3); g.fillStyle='rgba(5,12,9,.85)'; g.fill(); g.fillStyle='#3dffa8'; g.fillText(lb, cx+7, wt+5);
+  }
   // alças de fade
   const handle = (x, key, len) => {
     const act = s.hover===key || (s.drag && s.drag.type===key);
@@ -1347,7 +1423,8 @@ trackCv.addEventListener('mousedown', e=>{
   if(!state.buffer){ $('#fileIn').click(); return; }
   const [x,y] = evXY(e, trackCv);
   const type = hitTest(x,y);
-  if(type==='seek'){ seek(T(x)); startDrag(e, 'seek'); return; }
+  if(type==='seek' && e.altKey){ const t0 = clamp(T(x),0,state.buffer.duration); state.sel = {a:t0, b:t0, o:t0}; startDrag(e, 'sel'); return; }
+  if(type==='seek'){ if(state.sel){ state.sel = null; needDraw = true; } seek(T(x)); startDrag(e, 'seek'); return; }
   startDrag(e, type);
 });
 trackCv.addEventListener('dblclick', e=>{
@@ -1380,6 +1457,11 @@ function onDrag(e){
       if(!s.playing){ updatePlayhead(); updateTC(); }
       showTip(e, fmtT(t)); break;
     }
+    case 'sel': {
+      const t = clamp(T(x), 0, s.buffer.duration), o = s.sel.o;
+      s.sel.a = Math.min(o,t); s.sel.b = Math.max(o,t);
+      showTip(e, 'Seleção '+fmtT(s.sel.a,2)+' → '+fmtT(s.sel.b,2)+'  ·  '+fmtNum(s.sel.b-s.sel.a,2)+' s'); break;
+    }
     case 'trimStart': {
       s.trimStart = clamp(snapT(T(x),e), 0, s.trimEnd - 0.05);
       clampEdits(); showTip(e, 'Início '+fmtT(s.trimStart)+'  ·  Duração '+fmtT(len(),1)); break;
@@ -1406,7 +1488,7 @@ function onDrag(e){
       showTip(e, 'Volume '+fmtDb(s.gainDb)+(fine<1?' (fino)':'')); break;
     }
   }
-  if(d.type!=='seek'){ calcRegionPeak(); updateInspector(); }
+  if(d.type!=='seek' && d.type!=='sel'){ calcRegionPeak(); updateInspector(); }
   needDraw = true;
 }
 function endDrag(){
@@ -1414,6 +1496,7 @@ function endDrag(){
   const d = state.drag; state.drag = null; hideTip(); needDraw = true;
   if(!d) return;
   if(d.type==='seek'){ if(state.playing) play(); return; }
+  if(d.type==='sel'){ if(state.sel && state.sel.b - state.sel.a < 0.02) state.sel = null; else if(state.sel) toast('Trecho selecionado · tecla S ou botão direito para silenciar'); return; }
   commit(d.before);
   if(d.type!=='gain') refreshPlayback();
   updateInspector();
@@ -1467,6 +1550,24 @@ trackCv.addEventListener('contextmenu', e=>{
   CURVES.forEach(([v,l])=> it(l, ()=>edit(()=>state.fadeInCurve=v), '', state.fadeInCurve===v));
   items.push({hr:1},{hd:'Curva do Fade Out'});
   CURVES.forEach(([v,l])=> it(l, ()=>edit(()=>state.fadeOutCurve=v), '', state.fadeOutCurve===v));
+  // 1.1.1: click
+  if(state.click.beats.length){
+    items.push({hr:1},{hd:'Click'});
+    it('Parar click aqui · fade de 1 compasso', ()=>stopClickAt(t, 1));
+    it('Parar click aqui · fade de 2 compassos', ()=>stopClickAt(t, 2));
+    it('Parar click aqui · sem fade', ()=>stopClickAt(t, 0));
+    if(state.click.stopAt!=null) it('Click até o fim (remover parada)', clearClickStop);
+  }
+  // 1.1.1: silenciar
+  items.push({hr:1},{hd:'Silenciar'});
+  const sl = state.sel;
+  if(sl && sl.b > sl.a) it('Silenciar seleção ('+fmtNum(sl.b-sl.a,2)+' s)', silenceSel, 'S');
+  const ph = curPos();
+  if(Math.abs(ph - t) > 0.05) it('Silenciar daqui até a agulha', ()=>silenceRange(Math.min(ph,t), Math.max(ph,t)));
+  const mi = state.mutes.findIndex(m=> t >= m.a && t <= m.b);
+  if(mi >= 0) it('Remover este silêncio', ()=>removeMute(mi));
+  if(state.mutes.length) it('Remover todos os silêncios ('+state.mutes.length+')', clearMutes);
+  if(!(sl && sl.b > sl.a) && Math.abs(ph - t) <= 0.05 && mi < 0) items.push({hd:'⌥ arraste na onda para selecionar um trecho'});
   items.push({hr:1});
   it('Remover fades', ()=>edit(()=>{state.fadeIn=0; state.fadeOut=0;}));
   it('Normalizar', normalize);
@@ -1486,6 +1587,31 @@ trackCv.addEventListener('contextmenu', e=>{
   ctxEl.style.top = Math.min(e.clientY, innerHeight - r.height - 8)+'px';
 });
 document.addEventListener('mousedown', e=>{ if(!ctxEl.contains(e.target)) hideCtx(); });
+/* ---------- 1.1.1: silenciar trecho ---------- */
+function silenceRange(a, b){
+  if(!state.buffer || b - a < 0.02){ toast('Trecho curto demais para silenciar.', 'err'); return; }
+  edit(()=>{ state.mutes = mergeMutes(state.mutes.concat([{a, b}])); });
+  state.sel = null; needDraw = true;
+  toast('🔇 Silenciado: '+fmtT(a,2)+' → '+fmtT(b,2)+' ('+fmtNum(b-a,2)+' s)', 'ok');
+}
+function silenceSel(){ const sl = state.sel; if(!sl || sl.b <= sl.a){ toast('Selecione um trecho: ⌥ + arrastar na onda.', 'err'); return; } silenceRange(sl.a, sl.b); }
+function removeMute(i){ edit(()=>{ state.mutes.splice(i,1); state.mutes = state.mutes.slice(); }); toast('Silêncio removido'); }
+function clearMutes(){ edit(()=>{ state.mutes = []; }); toast('Todos os silêncios removidos'); }
+/* ---------- 1.1.1: parar o click com fade ---------- */
+function stopClickAt(t, bars){
+  const c = state.click; if(!c.beats.length) return;
+  const st = clickStats(), beat = st ? 60/st.bpm : 0.5;
+  const fade = bars>0 ? beat*c.meter*bars : 0;
+  edit(()=>{ c.stopAt = t; c.stopFade = Math.min(fade, Math.max(0, t - state.trimStart)); });
+  toast('Click para em '+fmtT(t,2)+(bars>0 ? ' · fade de '+bars+' compasso'+(bars>1?'s':'')+' ('+fmtNum(fade,1)+' s)' : ' · sem fade'), 'ok');
+}
+function clearClickStop(){ edit(()=>{ state.click.stopAt = null; state.click.stopFade = 0; }); toast('Click volta a tocar até o fim'); }
+/* ---------- 1.1.1: recolher Posição / Espectro ---------- */
+function setDispMin(on){
+  document.querySelector('.app').classList.toggle('dmin', on);
+  try{ localStorage.setItem('lw.dispMin', on?'1':'0'); }catch(e){}
+  requestAnimationFrame(()=>resizeAll());
+}
 function resetTrim(){ edit(()=>{ state.trimStart=0; state.trimEnd=state.buffer.duration; }); toast('Corte restaurado: arquivo inteiro'); }
 
 /* =====================================================================
@@ -1598,7 +1724,7 @@ window.addEventListener('keydown', e=>{
   const tag = (document.activeElement && document.activeElement.tagName) || '';
   const typing = tag==='INPUT' && !['range','checkbox'].includes(document.activeElement.type) || tag==='SELECT' || tag==='TEXTAREA';
   const mod = e.metaKey || e.ctrlKey;
-  if(e.key==='Escape'){ hideCtx(); $('#ovKeys').classList.remove('show'); $('#ovClick').classList.remove('show'); if(!exporting) $('#ovExport').classList.remove('show'); return; }
+  if(e.key==='Escape'){ if(state.sel){ state.sel = null; needDraw = true; } hideCtx(); $('#ovKeys').classList.remove('show'); $('#ovClick').classList.remove('show'); if(!exporting) $('#ovExport').classList.remove('show'); return; }
   if(mod && e.key.toLowerCase()==='o'){ e.preventDefault(); openProject(); return; }
   if(mod && e.key.toLowerCase()==='i'){ e.preventDefault(); $('#fileIn').click(); return; }
   if(mod && e.key.toLowerCase()==='s'){ e.preventDefault(); saveProject(e.shiftKey); return; }
@@ -1615,6 +1741,8 @@ window.addEventListener('keydown', e=>{
     case 'f': case 'F': fitView(); break;
     case 'c': case 'C': $('#tClick').click(); break;
     case '1': if(state.buffer) setDownHere(); break;
+    case 's': case 'S': if(state.buffer) silenceSel(); break;
+    case 'p': case 'P': $('#dispTog').click(); break;
     case 'Home': e.preventDefault(); $('#tStart').click(); break;
     case 'End': e.preventDefault(); $('#tEnd').click(); break;
     case 'ArrowLeft': case 'ArrowRight': {
@@ -1647,6 +1775,7 @@ function buildBands(){
 }
 function drawSpectrum(now){
   const {g,w,h} = C.spec;
+  if(h < 60) return;                      // 1.1.1: painel recolhido
   if(bandsDirty) buildBands();
   g.clearRect(0,0,w,h);
   const L = 14, R = w-14, top = 30, bot = h-22, H = bot-top;
@@ -1700,6 +1829,7 @@ const M = {L:-120, R:-120, hL:-120, hR:-120, tL:0, tR:0, clipL:false, clipR:fals
 function peakOf(an, buf){ an.getFloatTimeDomainData(buf); let p=0; for(let i=0;i<buf.length;i++){ const v = buf[i]<0?-buf[i]:buf[i]; if(v>p)p=v; } return linToDb(p); }
 function drawMeters(now){
   const {g,w,h} = C.meters;
+  if(h < 60) return;                      // 1.1.1: painel recolhido
   g.clearRect(0,0,w,h);
   let dL = -120, dR = -120;
   if(state.playing && actx){ dL = peakOf(N.anL, N.tdL); dR = state.buffer.numberOfChannels>1 ? peakOf(N.anR, N.tdR) : dL; }
@@ -1873,6 +2003,10 @@ async function renderOutput(targetSr, outCh){
     for(let i=0;i<nIn;i++) arr[i] *= curveF(s.fadeInCurve, i/nIn);
     for(let i=0;i<nOut;i++) arr[n-1-i] *= curveF(s.fadeOutCurve, i/nOut);
   }
+  for(const m of s.mutes){                       // 1.1.1: trechos silenciados
+    const i0 = Math.max(0, Math.floor((m.a - MUTE_R - s.trimStart)*sr)), i1 = Math.min(n, Math.ceil((m.b + MUTE_R - s.trimStart)*sr));
+    for(let i=i0;i<i1;i++){ const k = muteGain(s.trimStart + i/sr); if(k<1){ L[i]*=k; if(R) R[i]*=k; } }
+  }
   let chs;
   if(outCh===1){ if(R){ for(let i=0;i<n;i++) L[i] = (L[i]+R[i])*0.5; } chs = [L]; }
   else chs = [L, R || L.slice()];
@@ -1966,7 +2100,15 @@ function encodeWav(chs, sr, bits){
       (programação dinâmica — o mesmo método dos apps profissionais)
    4) acha o tempo 1 do compasso pelos graves (bumbo/baixo)
    ===================================================================== */
-const CLICK_DEF = () => ({beats:[], meter:4, down:0, flex:100, on:false, sound:'wood', vol:-6});
+const CLICK_DEF = () => ({beats:[], meter:4, down:0, flex:100, on:false, sound:'wood', vol:-6, stopAt:null, stopFade:0});
+/* 1.1.1: parada do click com fade — ganho de cada tempo (1 = normal, 0 = mudo) */
+function clickGainAt(t){
+  const c = state.click; if(c.stopAt==null) return 1;
+  if(t > c.stopAt + 0.0005) return 0;
+  if(!(c.stopFade > 0)) return 1;
+  const u = (c.stopAt - t)/c.stopFade; if(u >= 1) return 1;
+  return Math.max(0, u*u);       // fade suave até o ponto de parada
+}
 state.click = CLICK_DEF();
 let ANA = null;               // análise guardada (por música)
 let clickSrcs = [];
@@ -2203,7 +2345,10 @@ function scheduleClicks(t0, p){
   const bufs = clickBuffers();
   c.beats.forEach((b,i)=>{
     if(b < p - 0.001 || b >= state.trimEnd) return;
-    const s = actx.createBufferSource(); s.buffer = bufs[beatRole(i)]; s.connect(N.clickG);
+    const k = clickGainAt(b); if(k <= 0.001) return;
+    const s = actx.createBufferSource(); s.buffer = bufs[beatRole(i)];
+    if(k < 0.999){ const gn = actx.createGain(); gn.gain.value = k; s.connect(gn); gn.connect(N.clickG); }
+    else s.connect(N.clickG);
     s.start(t0 + (b - p)); clickSrcs.push(s);
   });
 }
@@ -2212,8 +2357,9 @@ function renderClick(sr){
   const out = new Float32Array(n), smp = clickSamples(sr, c.sound), g = dbToLin(c.vol);
   c.beats.forEach((b,i)=>{
     if(b < s.trimStart - 0.0005 || b >= s.trimEnd) return;
-    const a = smp[beatRole(i)], o = Math.round((b - s.trimStart)*sr);
-    for(let k=0;k<a.length && o+k<n;k++) if(o+k>=0) out[o+k] += a[k]*g;
+    const kk = clickGainAt(b); if(kk <= 0.001) return;
+    const a = smp[beatRole(i)], o = Math.round((b - s.trimStart)*sr), gg = g*kk;
+    for(let k=0;k<a.length && o+k<n;k++) if(o+k>=0) out[o+k] += a[k]*gg;
   });
   return out;
 }
@@ -2247,7 +2393,7 @@ function updateClickUI(){
   const c = state.click, st = clickStats(), has = !!state.buffer;
   $('#bpmVal').textContent = st ? fmtNum(st.bpm,1) : '—';
   $('#bpmInfo').textContent = !has ? 'Importe uma música' : !st ? 'Ainda não detectado' :
-    (st.hi - st.lo < 1.5 ? 'Andamento firme' : 'Varia de '+fmtNum(st.lo,0)+' a '+fmtNum(st.hi,0)+' BPM') + ' · ' + c.beats.length + ' tempos';
+    (st.hi - st.lo < 1.5 ? 'Andamento firme' : 'Varia de '+fmtNum(st.lo,0)+' a '+fmtNum(st.hi,0)+' BPM') + ' · ' + c.beats.length + ' tempos' + (c.stopAt!=null ? ' · para em '+fmtT(c.stopAt,1) : '');
   $('#clkOn').checked = c.on;
   $('#clkMeter').value = String(c.meter); $('#clkFlex').value = String(c.flex); $('#clkSound').value = c.sound;
   setIf($('#clkVol'), c.vol); setRangeP($('#clkVol')); $('#clkVolVal').textContent = fmtDb(c.vol,0).replace('+','');
@@ -2262,9 +2408,11 @@ function drawBeats(g, x0, x1, top, bot, dim){
   const sp = c.beats.length>1 ? (X(c.beats[1])-X(c.beats[0])) : 99;
   const showAll = sp > 5, showNum = sp*c.meter > 28;
   g.font = '700 9px JetBrains Mono, monospace'; g.textBaseline = 'top';
+  const dim0 = dim;
   c.beats.forEach((b,i)=>{
     const x = X(b); if(x < lo-1 || x > hi+1) return;
     const r = beatRole(i);
+    const dim = dim0 || clickGainAt(b) <= 0.001;      // 1.1.1: depois da parada fica apagado
     if(r===2){
       g.fillStyle = dim ? 'rgba(61,255,168,.25)' : 'rgba(61,255,168,.75)'; g.fillRect(Math.round(x)-0.5, top, 1.5, bot-top);
       if(showNum && !dim){ const bar = Math.floor((i-c.down)/c.meter)+1; g.fillStyle='rgba(61,255,168,.95)'; g.fillText(String(bar), x+3, top+2); }
@@ -2299,12 +2447,14 @@ $('#clkVol').addEventListener('input', e=>{ state.click.vol=+e.target.value; set
 $('#clkVol').addEventListener('change', ()=>markDirty());
 
 /* ---------- início ---------- */
+$('#dispTog').onclick = ()=>setDispMin(!document.querySelector('.app').classList.contains('dmin'));
+try{ if(localStorage.getItem('lw.dispMin')==='1') document.querySelector('.app').classList.add('dmin'); }catch(e){}
 resizeAll(); updateInspector(); uiPlay(); updateProjUI();
 if(FRAMED){ $('#exNote').textContent = 'Aqui no Claude o arquivo vem dentro de um .zip — é só dar dois cliques nele no Mac.'; $('#btnSave').title='Salvar projeto (baixa um .zip com o .lwave)'; $('#btnSaveAs').title='Salvar como (baixa um .zip com o .lwave)'; } syncZoomSlider(); setRangeP($('#monVol'));
 requestAnimationFrame(loop);
 setTimeout(()=>loadLame().catch(()=>{}), 1500);
 // para testes automáticos
-window.__lw = {analyzeAudio, estimateBPM, trackBeats, renderClick, detectClick, clickStats, makeZip, unzipFirst, state, proj, packProject, openProjectFile, newProject, loadFile, renderOutput, limitBuffer, encodeWav};
+window.__lw = {analyzeAudio, estimateBPM, trackBeats, renderClick, detectClick, clickStats, makeZip, unzipFirst, state, proj, packProject, openProjectFile, newProject, loadFile, renderOutput, limitBuffer, encodeWav, silenceRange, stopClickAt, clearClickStop, setDispMin, muteGain, clickGainAt, undo, redo, unpackProject};
 </script>
 </body>
 </html>
