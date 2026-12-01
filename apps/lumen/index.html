@@ -1343,6 +1343,16 @@ body.glow-on .panel.inuse,body.glow-on .crcol.inuse{border-color:rgba(215,255,58
 .cfgcard{border:1px solid var(--line2);border-radius:14px;background:var(--panel2);padding:18px 20px;display:flex;flex-direction:column;gap:12px;max-width:760px}
 .cfgcard h3{margin:0;font:600 15px Inter,system-ui,sans-serif;color:#fff}
 .cfgdemo{display:flex;gap:14px}
+/* aviso de "Lumen já aberto em outra aba" */
+#oneLumen{position:fixed;inset:0;z-index:200;background:radial-gradient(ellipse at 50% 40%,#141a2e 0,#07080b 70%);display:grid;place-items:center;padding:20px}
+#oneLumen .ol-box{max-width:520px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--muted);font-size:14px;line-height:1.55}
+#oneLumen .ol-ico{width:56px;height:56px;border-radius:16px;background:var(--accent);color:var(--ink);display:grid;place-items:center}
+#oneLumen h2{margin:0;color:#fff;font-size:22px}
+#oneLumen p{margin:0}
+#oneLumen .ol-b{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#oneLumen .ol-b .btn{padding:11px 18px;font-size:14px}
+#oneLumen small{color:var(--dim);font-size:12px}
+#oneLumen .ol-w{color:var(--accent);font-weight:600}
 .tmods{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .tmods button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 4px 7px;border-radius:9px;background:var(--panel2);border:1px solid var(--line2);font-size:11px;font-weight:600;color:var(--muted)}
 .tmods button.on{border-color:var(--accent);color:#fff;box-shadow:0 0 0 2px rgba(215,255,58,.2)}
@@ -1991,7 +2001,7 @@ const P = {
 const icon = (n, s=16) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[n]||''}</svg>`;
 function hydrateIcons(root=document){ root.querySelectorAll('[data-i]').forEach(el=>{ el.insertAdjacentHTML('afterbegin', icon(el.dataset.i, +(el.dataset.s||16))); el.removeAttribute('data-i'); }); }
 
-const VERSION = '2.9.0';
+const VERSION = '2.9.1';
 let toastT;
 function toast(msg, ms=2600){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),ms); }
 
@@ -7195,6 +7205,7 @@ const TIPS = () => [
   {t:'Prévia do tema antes de escolher', p:`No <b>Editar música</b>, pare o mouse meio segundo sobre um tema: aparece uma prévia grande com a letra da música naquele tema. Tire o mouse e ela some.`},
   {t:'Luz RGBW sem sair da Principal', p:`Na coluna da letra, pare o mouse no botão <b>RGBW</b>: aparecem os faders R, G, B e W sugeridos para a mesa de luz, com o tema que está na tela agora.`},
   {t:'Contador com modelos animados', p:`Na aba <b>Contador › Aparência</b>, escolha entre Números, Barra, Anel, Pizza, Ampulheta e Pontos. Em <b>Alertas</b> ficam as cores por tempo e o sininho animado depois do zero.`},
+  {t:'Um Lumen só por vez', p:`Se o Lumen for aberto de novo em outra aba ou janela do Chrome, a nova cópia não liga: aparece um aviso para fechar ou para <b>Usar o Lumen nesta aba</b>, que desliga a outra e fecha o telão dela. No Mac, o ícone da Mesa só traz para a frente o Lumen que já estiver aberto.`},
   {t:'Backup do Lumen', p:`Em <b>Config › Backup e restauração</b>, o botão <b>Fazer backup agora</b> guarda num arquivo tudo o que foi configurado (músicas, temas, pré-culto, relatórios). Para trazer de volta, neste ou em outro computador, use <b>Restaurar de um arquivo</b>.`}
 ];
 function splashStart(o={}){
@@ -7305,7 +7316,50 @@ function init(){
     if(R.live?.type==='video'){ const v=mainVideo(); if(v){ const f=s=>Math.floor(s/60)+':'+pad(Math.floor(s%60)); $('#vTime').textContent=f(v.currentTime)+' / '+(isFinite(v.duration)?f(v.duration):'--:--'); $('#vPlay').innerHTML=icon(v.paused?'play':'pause',13); const pi=v.paused?'play':'pause'; $$('.scr-vc [data-sv="play"]').forEach(b=>{ if(b._i!==pi){ b._i=pi; b.innerHTML=icon(pi,14); } }); } }
   }, 250);
 }
-init();
+/* ---------- uma cópia só do Lumen ----------
+   Duas abas do Lumen ao mesmo tempo dão confusão (cada uma manda no seu telão) e uma pode
+   apagar o que a outra salvou. Ao abrir, esta aba pergunta (pelo armazenamento do navegador)
+   se já existe outra ativa. Se existir, mostra um aviso em vez de abrir o app.
+   "owner" = qual aba está ativa; "ping"/"pong" = pergunta e resposta "você está aí?". */
+function lumenSingle(start){
+  const ME=Math.random().toString(36).slice(2,10), K='lumen.inst.';
+  const get=k=>{ try{ return localStorage.getItem(K+k); }catch(e){ return null; } };
+  const set=(k,v)=>{ try{ localStorage.setItem(K+k,v); }catch(e){} };
+  let active=false, nonce='', pong=false, chk=0;
+  addEventListener('storage',e=>{
+    if(!e.key || !e.key.startsWith(K) || e.newValue==null) return;
+    const k=e.key.slice(K.length);
+    if(k==='ping' && active) set('pong', e.newValue);                     // respondo: estou aqui
+    if(k==='pong' && e.newValue===nonce) pong=true;
+    if(k==='owner' && active && e.newValue!==ME) turnOff();                 // outra aba assumiu
+  });
+  const becomeActive=()=>{ active=true; set('owner',ME); hideBlock(); if(location.hash==='#desligado') history.replaceState(null,'',location.pathname+location.search);
+    clearInterval(chk); chk=setInterval(()=>{ if(active && get('owner') && get('owner')!==ME) turnOff(); }, 2000); start(); };
+  function turnOff(){
+    active=false; clearInterval(chk);
+    try{ for(const k in WIN){ try{ WIN[k]?.close(); }catch(x){} } }catch(x){}      // o telão desta aba fecha; a outra abre o dela
+    location.hash='desligado'; location.reload();
+  }
+  function hideBlock(){ document.getElementById('oneLumen')?.remove(); }
+  function showBlock(off){
+    hideBlock();
+    document.body.insertAdjacentHTML('beforeend',`<div id="oneLumen"><div class="ol-box">
+      <div class="ol-ico">${icon('logo',26)}</div>
+      <h2>${off?'Esta aba do Lumen foi desligada':'O Lumen já está aberto em outra aba'}</h2>
+      <p>${off?'O Lumen passou a ser usado em outra aba ou janela do Chrome. Para não ter dois Lumens mandando ao mesmo tempo, esta aqui parou.':'Para não ter dois Lumens mandando ao mesmo tempo (cada um com o seu telão), use só um.'}</p>
+      <div class="ol-b"><button class="btn primary" data-ol="close">${off?'Fechar esta aba':'Fechar esta aba e usar a outra'}</button>
+      <button class="btn" data-ol="take">Usar o Lumen nesta aba</button></div>
+      <small>“Usar nesta aba” desliga a outra cópia e fecha o telão dela. Depois, abra o telão de novo por aqui.</small></div></div>`);
+    const o=document.getElementById('oneLumen');
+    o.onclick=e=>{ const a=e.target.closest('[data-ol]')?.dataset.ol; if(!a) return;
+      if(a==='close'){ window.close(); setTimeout(()=>{ o.querySelector('small').textContent='O Chrome não deixou fechar sozinho: feche esta aba no X dela, lá em cima.'; },300); }
+      if(a==='take'){ o.querySelector('.ol-b').innerHTML='<span class="ol-w">Desligando a outra cópia…</span>'; set('owner',ME); setTimeout(becomeActive, 900); } };
+  }
+  if(location.hash==='#desligado'){ showBlock(true); return; }
+  nonce=ME+':'+Date.now(); set('ping', nonce);
+  setTimeout(()=>{ if(pong) showBlock(false); else becomeActive(); }, 700);
+}
+lumenSingle(init);
 </script>
 </body>
 </html>
