@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -133,6 +132,22 @@ body.pop .stage .media video{filter:contrast(1.001)}
 .tm .tmbar i{display:block;height:100%;border-radius:99px}
 .tm.big .tmbar{width:1100px;height:22px;margin-top:34px}
 .tm .tmring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
+.tm .tmhead{animation:tmPulse 1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes tmPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(1.6)}}
+.tm .tmhand{animation:tmGlow 1s ease-in-out infinite}
+@keyframes tmGlow{0%,100%{opacity:1}50%{opacity:.55}}
+.tm .tmsand{animation:tmSand 1s linear infinite}
+@keyframes tmSand{to{stroke-dashoffset:-14}}
+.tm .tmglass{display:block;margin:0 auto 18px;overflow:visible}
+.tm .tmglass.mini{display:inline-block;margin:0 .22em 0 0;vertical-align:-.08em}
+.tm .tmmini{display:inline-block;margin-right:.22em;vertical-align:-.06em}
+.tm .tmrow{display:inline-flex;align-items:center;white-space:nowrap}
+.tm .tmdots{display:flex;justify-content:center;gap:.09em;margin-top:.16em}
+.tm .tmdots i{width:.13em;height:.13em;min-width:7px;min-height:7px;border-radius:50%;background:rgba(255,255,255,.16)}
+.tm .tmdots i.head{animation:tmPulse 1s ease-in-out infinite}
+.tm.big .tmdots{gap:26px;margin-top:40px}
+.tm.big .tmdots i{width:56px;height:56px}
+.tm.big.has-glass{font-size:calc(200px * var(--ts,1))}
 .tm.has-ring .tmv,.tm.has-ring small,.tm.has-ring .tmbell{position:relative;z-index:1}
 .tm.p-tl{left:48px;right:auto}
 .tm.p-br{top:auto;bottom:40px}
@@ -289,7 +304,8 @@ svg{flex:none}
 /* topo */
 .top{display:flex;align-items:center;gap:20px;padding:0 16px;border-bottom:1px solid var(--line);background:#0C0D11}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;white-space:nowrap;letter-spacing:.01em}
-.logo{width:28px;height:28px;border-radius:9px;background:var(--accent);display:grid;place-items:center;color:var(--ink)}
+.logo{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;overflow:hidden;flex:none}
+.logo svg{width:30px;height:30px;display:block}
 .tabs{display:flex;height:100%}
 .tab{padding:0 13px;height:100%;color:var(--muted);font-weight:500;position:relative;white-space:nowrap}
 .tab:hover{color:var(--text)}
@@ -563,9 +579,8 @@ textarea{resize:vertical;line-height:1.55}
   .top{gap:12px}
   .tab{padding:0 9px;font-size:12.5px}
   .tab.on::after{left:9px;right:9px}
-  .ver{display:none}
 }
-@media (max-width:1400px){ .brand{font-size:0;gap:0} .brand .logo{font-size:13px} }
+@media (max-width:1400px){ .brand{font-size:0;gap:6px} .brand .ver{margin-left:0} }
 @media (max-width:1750px){ .scr-h .wst{font-size:0;gap:0} .scr-h .wst::before{width:8px;height:8px} .scr-h{gap:6px} }
 @media (max-width:1500px){ #mainView .scr-h [data-full]{font-size:0;gap:0;padding:5px 8px} #mainView .scr-h .tag{white-space:nowrap} }
 /* Bíblia */
@@ -1114,6 +1129,32 @@ textarea{resize:vertical;line-height:1.55}
 .th-tag{color:var(--accent)}
 .sw .def{position:absolute;top:3px;right:5px;font-style:normal;font-size:10px;color:var(--accent);text-shadow:0 1px 2px #000}
 .mthemes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+/* prévia grande do tema (60% da tela), só para ver */
+#thHover{position:fixed;left:50%;top:4vh;transform:translateX(-50%);width:60vw;z-index:95;pointer-events:none;border-radius:16px;overflow:hidden;border:1px solid rgba(215,255,58,.45);box-shadow:0 30px 90px rgba(0,0,0,.75);background:#000;animation:mIn .16s ease}
+#thHover .thh-st{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#000}
+#thHover .thh-st .stage{transform-origin:0 0}
+#thHover .thh-n{position:absolute;left:12px;top:12px;font:600 12px Inter,system-ui,sans-serif;color:#fff;background:rgba(10,12,16,.72);border-radius:8px;padding:5px 10px;backdrop-filter:blur(6px)}
+#thHover .thh-n b{color:var(--accent)}
+/* botãozinho de tema na Ordem do culto */
+.it .thb{width:20px;height:20px;border-radius:6px;border:1.5px solid rgba(255,255,255,.28);flex:none;background-size:cover;opacity:.8;transition:.12s;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.it .thb.own{border-color:rgba(215,255,58,.75)}
+.it:hover .thb,.it .thb:hover{opacity:1;transform:scale(1.08)}
+#thPop{position:fixed;z-index:72;width:min(420px,calc(100vw - 16px));background:#15181d;border:1px solid var(--line2);border-radius:14px;box-shadow:0 22px 60px rgba(0,0,0,.65);padding:12px;display:flex;flex-direction:column;gap:10px;animation:mIn .12s ease}
+#thPop .thp-h{display:flex;align-items:flex-start;gap:8px}
+#thPop .thp-h>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#thPop .thp-h b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#thPop .thp-h small{font-size:11px;color:var(--dim)}
+#thPop .thp-list{max-height:min(46vh,330px);overflow:auto;padding:2px}
+#thPop .thp-list .sw{font-size:10.5px}
+#thPop .thp-a{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+/* botão RGBW (coluna da letra) e o painel que abre */
+.rgbwbtn{gap:6px}
+.rgbwi{display:grid;grid-template-columns:repeat(2,5px);gap:1.5px}
+.rgbwi b{width:5px;height:5px;border-radius:1.5px}
+.rgbwi b:nth-child(1){background:#FF4D4F}.rgbwi b:nth-child(2){background:#4ADE80}.rgbwi b:nth-child(3){background:#4C8DFF}.rgbwi b:nth-child(4){background:#F5F5F5}
+#rgbwPop{position:fixed;z-index:72;width:min(560px,calc(100vw - 16px));flex-wrap:wrap;box-shadow:0 22px 60px rgba(0,0,0,.65);animation:mIn .12s ease}
+#rgbwPop .rgbwh{flex-basis:100%;font-size:12px;color:var(--muted)}
+#rgbwPop .rgbwh b{color:#fff}
 .mthemes .sw{font-size:11px}
 .def-sw::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(255,255,255,.05) 6px 12px)}
 .li-th{width:10px;height:10px;border-radius:3px;flex:none;border:1px solid rgba(255,255,255,.2)}
@@ -1138,7 +1179,7 @@ textarea{resize:vertical;line-height:1.55}
 .vctl input[type=range]{width:70px}
 /* cronômetro: destinos */
 .seg.multi button.on{background:rgba(215,255,58,.16);color:var(--accent)}
-.ver{font-size:10px;font-weight:600;color:var(--dim);border:1px solid var(--line2);border-radius:6px;padding:1px 6px;margin-left:2px}
+.ver{font-size:10.5px;font-weight:700;color:var(--muted);border:1px solid var(--line2);border-radius:6px;padding:1px 6px;margin-left:2px;letter-spacing:.02em}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:#1d2127;border:1px solid var(--line2);color:var(--text);padding:10px 16px;border-radius:11px;font-weight:500;box-shadow:0 12px 40px rgba(0,0,0,.5);transition:.25s;z-index:60;pointer-events:none}
 #toast.show{opacity:1;transform:translateX(-50%)}
 
@@ -1264,14 +1305,14 @@ textarea{resize:vertical;line-height:1.55}
 .crbtn{background:linear-gradient(180deg,rgba(232,199,122,.18),rgba(232,199,122,.06))!important;border-color:rgba(232,199,122,.5)!important;color:#f3dc9e!important}
 
 /* prévias da coluna Telas: olho e controles */
-.screen .scr-eye{position:absolute;right:6px;top:6px;z-index:5;width:26px;height:26px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:rgba(10,12,16,.6);color:#fff;display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .2s;backdrop-filter:blur(6px)}
-.screen:hover .scr-eye{opacity:1}
-.screen .scr-on{display:none;position:absolute;inset:0;z-index:6;border:0;background:repeating-linear-gradient(135deg,#0d0f13 0 12px,#101318 12px 24px);color:var(--muted);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:600 12px Inter,system-ui,sans-serif;text-align:center}
-.screen .scr-on small{font-weight:500;color:var(--dim);font-size:10.5px}
-.screen .scr-on:hover{color:#fff}
-.screen.off .scr-on{display:flex}
-.screen.off .stage{visibility:hidden}
-.screen.off .scr-eye,.screen.off .scr-vc{display:none}
+.eyeable .scr-eye{position:absolute;right:6px;top:6px;z-index:5;width:26px;height:26px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:rgba(10,12,16,.6);color:#fff;display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .2s;backdrop-filter:blur(6px)}
+.eyeable:hover .scr-eye{opacity:1}
+.eyeable .scr-on{display:none;position:absolute;inset:0;z-index:6;border:0;background:repeating-linear-gradient(135deg,#0d0f13 0 12px,#101318 12px 24px);color:var(--muted);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:600 12px Inter,system-ui,sans-serif;text-align:center}
+.eyeable .scr-on small{font-weight:500;color:var(--dim);font-size:10.5px}
+.eyeable .scr-on:hover{color:#fff}
+.eyeable.off .scr-on{display:flex}
+.eyeable.off .stage{display:none}
+.eyeable.off .scr-eye,.eyeable.off .scr-vc{display:none}
 .screen .scr-vc{position:absolute;left:50%;bottom:8px;z-index:5;transform:translateX(-50%);display:none;gap:6px;opacity:.0;transition:opacity .2s}
 .screen.vid .scr-vc{display:flex}
 .screen.vid:hover .scr-vc{opacity:1}
@@ -1302,6 +1343,13 @@ body.glow-on .panel.inuse,body.glow-on .crcol.inuse{border-color:rgba(215,255,58
 .cfgcard{border:1px solid var(--line2);border-radius:14px;background:var(--panel2);padding:18px 20px;display:flex;flex-direction:column;gap:12px;max-width:760px}
 .cfgcard h3{margin:0;font:600 15px Inter,system-ui,sans-serif;color:#fff}
 .cfgdemo{display:flex;gap:14px}
+.tmods{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tmods button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 4px 7px;border-radius:9px;background:var(--panel2);border:1px solid var(--line2);font-size:11px;font-weight:600;color:var(--muted)}
+.tmods button.on{border-color:var(--accent);color:#fff;box-shadow:0 0 0 2px rgba(215,255,58,.2)}
+.tmods .tmg{height:38px;display:flex;align-items:center;justify-content:center;font-size:40px}
+.tmods .tmnum{font:800 17px Inter,system-ui;color:#fff;letter-spacing:-.02em}
+.tmods .tmb{width:52px;height:6px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden}.tmods .tmb i{display:block;height:100%;background:var(--accent)}
+.tmods .tmg.tm{position:static;padding:0;background:none;font-size:40px}
 .cfgdemo div{flex:1;height:80px;border-radius:12px;background:var(--panel);border:1px solid rgba(215,255,58,.16);display:grid;place-items:center;font-size:12px;color:var(--dim)}
 </style>
 </head>
@@ -1389,7 +1437,7 @@ body.glow-on .panel.inuse,body.glow-on .crcol.inuse{border-color:rgba(215,255,58
       <section class="panel" id="pSong" style="flex:1">
         <div class="ph song-h">
           <div class="tt"><div class="t" id="songTitle"></div><div class="a" id="songArtist"></div></div>
-          <button class="btn sm" id="btnAddCulto" title="Adicionar à ordem do culto"><span data-i="plus" data-s="13"></span>Culto</button>
+          <button class="btn sm rgbwbtn" id="btnRgbw" title="Luz RGBW do tema que está na tela: pare o mouse aqui"><i class="rgbwi"><b></b><b></b><b></b><b></b></i>RGBW</button>
           <button class="icon-btn" id="btnMax" title="Ver a música em colunas (tela ampla)" data-i="expand"></button>
           <button class="icon-btn" id="btnEditSong" title="Editar letra" data-i="edit"></button>
         </div>
@@ -1943,7 +1991,7 @@ const P = {
 const icon = (n, s=16) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[n]||''}</svg>`;
 function hydrateIcons(root=document){ root.querySelectorAll('[data-i]').forEach(el=>{ el.insertAdjacentHTML('afterbegin', icon(el.dataset.i, +(el.dataset.s||16))); el.removeAttribute('data-i'); }); }
 
-const VERSION = '2.8.1';
+const VERSION = '2.9.0';
 let toastT;
 function toast(msg, ms=2600){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),ms); }
 
@@ -2426,9 +2474,33 @@ function tmPct(ms){
 }
 const defLabel = () => ({down:'Tempo restante', until:'O culto começa em', up:'Tempo', clock:'Hora certa'})[S.tm.mode]||'';
 const tmColor = st => S.tm.mode==='clock' ? (S.tm.look.cClock||'#FFFFFF') : ({ok:S.tm.look.cOk, warn:S.tm.look.cWarn, crit:S.tm.look.cCrit, over:S.tm.look.cOver})[st] || '#FFFFFF';
+/* ---------- modelos do contador (Barra, Anel, Pizza, Ampulheta, Pontos) ----------
+   As animações têm ciclo de 1 s: a tela é redesenhada a cada segundo, então elas emendam sem "pular". */
+const TM_STYLES=[['num','Números'],['bar','Barra'],['ring','Anel'],['pie','Pizza'],['glass','Ampulheta'],['dots','Pontos']];
+const TM_GFX=['ring','pie','glass'];
+function tmPie(p,col,size,cls='tmring'){
+  const a=p*2*Math.PI, x=50+46*Math.sin(a), y=50-46*Math.cos(a), big=p>.5?1:0;
+  const sector = p>=.999 ? `<circle cx="50" cy="50" r="46" fill="${col}" opacity=".32"/>` : p<=.001 ? '' : `<path d="M50 50 L50 4 A46 46 0 ${big} 1 ${x.toFixed(2)} ${y.toFixed(2)} Z" fill="${col}" opacity=".32"/>`;
+  return `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.18)" stroke-width="1.6"/>${sector}<line x1="50" y1="50" x2="${x.toFixed(2)}" y2="${y.toFixed(2)}" stroke="${col}" stroke-width="2.4" stroke-linecap="round" class="tmhand"/><circle cx="50" cy="50" r="2.8" fill="${col}"/></svg>`;
+}
+function tmGlass(p,col,h,cls='tmglass'){
+  const top=Math.max(0,Math.min(1,p)), bot=1-top, f=n=>n.toFixed(1);
+  const hwT=y=>23-21*(y-6)/42, hwB=y=>2+21*(y-52)/42;          // meia-largura das câmaras (centro x=31)
+  const ty=48-42*Math.sqrt(top), by=94-42*(1-Math.sqrt(1-bot));
+  const sandT = top>.002 ? `<polygon points="${f(31-hwT(ty))},${f(ty)} ${f(31+hwT(ty))},${f(ty)} 33,48 29,48" fill="${col}" opacity=".85"/>` : '';
+  const sandB = bot>.002 ? `<polygon points="${f(31-hwB(by))},${f(by)} ${f(31+hwB(by))},${f(by)} 54,94 8,94" fill="${col}" opacity=".85"/>` : '';
+  const fall = top>.002 && bot<.998 ? `<line x1="31" y1="48" x2="31" y2="${f(by)}" stroke="${col}" stroke-width="2.2" stroke-dasharray="3 4" class="tmsand"/>` : '';
+  return `<svg class="${cls}" ${typeof h==='number'?`height="${h}" width="${Math.round(h*.62)}"`:`style="height:${h};width:calc(${h} * .62)"`} viewBox="0 0 62 100">${sandT}${sandB}${fall}
+    <path d="M8 6 H54 L33 48.5 V51.5 L54 94 H8 L29 51.5 V48.5 Z" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2.2" stroke-linejoin="round"/>
+    <rect x="3" y="2" width="56" height="5" rx="2" fill="rgba(255,255,255,.7)"/><rect x="3" y="93" width="56" height="5" rx="2" fill="rgba(255,255,255,.7)"/></svg>`;
+}
+function tmDots(p,col,n=12){
+  const lit=Math.ceil(p*n-1e-6);
+  return `<div class="tmdots">${Array.from({length:n},(_,i)=>`<i class="${i<lit?'on':''}${i===lit-1?' head':''}" style="${i<lit?`background:${col};box-shadow:0 0 .35em ${col}`:''}"></i>`).join('')}</div>`;
+}
 function ringSVG(p,col,size){
   const C=289.03;
-  return `<svg class="tmring" width="${size}" height="${size}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="3.5"/><circle cx="50" cy="50" r="46" fill="none" stroke="${col}" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${(C*p).toFixed(1)} ${C}" transform="rotate(-90 50 50)"/></svg>`;
+  return `<svg class="tmring" width="${size}" height="${size}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="3.5"/><circle cx="50" cy="50" r="46" fill="none" stroke="${col}" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${(C*p).toFixed(1)} ${C}" transform="rotate(-90 50 50)"/>${p>.003?`<circle cx="${(50+46*Math.sin(p*2*Math.PI)).toFixed(2)}" cy="${(50-46*Math.cos(p*2*Math.PI)).toFixed(2)}" r="3.4" fill="${col}" class="tmhead"/>`:''}</svg>`;
 }
 function tmToggle(){
   const t=R.tmr, md=S.tm.mode, now=Date.now();
@@ -2557,11 +2629,15 @@ function timerHTML(k){
   const f = FONTS[L.font]||FONTS.limpa;
   const str = fmtT(ms), val = `<span class="tmv">${L.fmt==='min'&&md!=='clock' ? esc(str) : digits(str)}</span>`;
   const p = tmPct(ms);
-  const ring = big && L.style==='ring' && p!=null;
-  const bar = !ring && (L.style==='bar' || L.style==='ring') && p!=null;
+  const sty = L.style||'num', has = p!=null && sty!=='num';
+  const ring = big && has && (sty==='ring' || sty==='pie');
+  const bar = has && sty==='bar';
+  const dots = has && sty==='dots' ? tmDots(p,col) : '';
+  const glass = has && sty==='glass' ? (big ? tmGlass(p,col,Math.round(380*L.scale)) : tmGlass(p,col,'0.9em','tmglass mini')) : '';
+  const mini = !big && has && (sty==='ring' || sty==='pie') ? (sty==='pie' ? tmPie(p,col,'0.8em','tmmini') : ringSVG(p,col,'0.8em').replace('class="tmring"','class="tmmini"')) : '';
   const bg = full ? (THEMES[L.theme] ? THEMES[L.theme].css : '#000') : big ? 'transparent' : L.bg==='none' ? 'transparent' : L.bg==='solid' ? L.bgColor : 'rgba(0,0,0,.6)';
   const pos = (k==='ret' || big) ? '' : ' p-'+L.pos;
-  return `<div class="tm ${st} ${big?'big':''} ${full?'full':''}${pos} ${ring?'has-ring':''}" style="--tc:${col};--ts:${L.scale};font-family:${f.css};background:${bg}">${ring?ringSVG(p,col,Math.round(900*L.scale)):''}${lbl?`<small>${esc(lbl)}</small>`:''}${val}${bar?`<div class="tmbar"><i style="width:${(p*100).toFixed(1)}%;background:${col}"></i></div>`:''}${t.active&&bellOn(ms)?BELL:''}</div>`;
+  return `<div class="tm ${st} ${big?'big':''} ${full?'full':''}${pos} ${ring||(big&&glass)?'has-ring':''} ${big&&glass?'has-glass':''}" style="--tc:${col};--ts:${L.scale};font-family:${f.css};background:${bg}">${ring?(sty==='pie'?tmPie(p,col,Math.round(900*L.scale)):ringSVG(p,col,Math.round(900*L.scale))):''}${big?glass:''}${lbl?`<small>${esc(lbl)}</small>`:''}${mini||(!big&&glass)?`<span class="tmrow">${mini||glass}${val}</span>`:val}${dots}${bar?`<div class="tmbar"><i style="width:${(p*100).toFixed(1)}%;background:${col}"></i></div>`:''}${t.active&&bellOn(ms)?BELL:''}</div>`;
 }
 
 function stageDims(k){
@@ -2751,7 +2827,8 @@ function popupHTML(k){
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Montserrat:wght@300;500;700;800&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Kaushan+Script&family=Allura&family=Yellowtail&family=Dancing+Script:wght@400;700&family=Parisienne&family=Sacramento&family=Pinyon+Script&family=Alex+Brush&family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Lora:ital,wght@0,400;0,700;1,400&family=Josefin+Sans:wght@300;400;600;700&family=Poppins:wght@300;400;600;800&family=Raleway:wght@300;400;700&family=Bebas+Neue&family=Anton&family=Oswald:wght@400;600&display=swap" rel="stylesheet">
 <style>${$('#stageCss').textContent}
 html,body{margin:0;height:100%;background:#000;overflow:hidden}
-body,body *{cursor:none!important}
+html,body,body *{cursor:none!important}
+html{cursor:url('data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'),none!important}
 #fit{position:absolute;left:0;top:0;transform-origin:0 0}
 #hint{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(20,22,26,.94);color:#fff;font:600 14px Inter,system-ui,sans-serif;padding:11px 18px;border-radius:11px;transition:opacity .5s;white-space:nowrap}
 </style></head><body class="pop"><div id="fit">${skeleton(k)}</div>
@@ -3022,6 +3099,7 @@ function renderOrder(){
       return `<div class="it ${linked?'linked':''} ${r.kind&&!linked?'missing':''} ${R.selIt===it.id?'sel':''} ${air?'onair':''} ${r.kind==='song'&&linked&&r.obj.id===S.cur?'cur':''}" data-it="${it.id}" draggable="true" title="${tip}">
         <span class="ic">${icon(r.kind?KICON[r.kind]:itemIcon(it.text),13)}</span><span class="itx">${esc(it.text)}</span>
         ${air?'<span class="air">NO AR</span>':''}
+        ${r.kind==='song'&&linked?(()=>{ const tk=r.obj.theme&&THEMES[r.obj.theme]?r.obj.theme:S.set.theme, tt=THEMES[tk]||THEMES.oceano; return `<button class="thb ${r.obj.theme?'own':''}" data-act="th" title="Tema: ${esc(tt.n)}${r.obj.theme?'':' (padrão)'} · clique para trocar e ver mais opções" style="background:${tt.css}"></button>`; })():''}
         ${linked?`<button class="go" data-act="go" title="Projetar agora">${icon('play',11)}</button>`:''}
         <button class="rm icon-btn xs" data-act="rm" title="Remover">${icon('x',12)}</button></div>`; }).join('') || '<div class="it-empty">Arraste itens para cá</div>'}
     </div>
@@ -3557,7 +3635,8 @@ function teChanged(full){
 }
 function drawTP(){
   const box=$('#tePrev'); if(!box) return;
-  if(!box._st){ box.innerHTML=skeleton('proj'); box._st=box.firstElementChild; box._st.style.width='1920px'; box._st.style.height='1080px';
+  if(box.classList.contains('off')) return;          // prévia escondida pelo olho
+  if(!box._st){ box.insertAdjacentHTML('afterbegin', skeleton('proj')); box._st=box.firstElementChild; box._st.style.width='1920px'; box._st.style.height='1080px';
     new ResizeObserver(()=>{ box._st.style.transform=`scale(${box.clientWidth/1920})`; }).observe(box); }
   const st=box._st, Q=n=>st.querySelector('.L.'+n), k=teSelKey(), T=custTheme(k);
   if(setL(Q('bg'), bgHTML(k,false))){ const v=Q('bg').querySelector('video'); if(v&&T){ v.playbackRate=T.bg.rate||1; } }
@@ -3662,10 +3741,9 @@ function themeAvgColor(k){
   T.fx.forEach(f=>{ if(f.on && f.type==='aurora' && f.mode!=='blobs') c=mixC(c, hex2rgb(f.color), .18*f.op/100); if(f.on && (f.type==='embers')) c=mixC(c, hex2rgb(f.color), .12*f.op/100); });
   return c;
 }
-function renderDmx(){
-  const box=$('#teDmx'); if(!box) return;
-  const avg=themeAvgColor(teSelKey());
-  if(!avg){ box.innerHTML='<div class="di"><div class="dt">Luz do ambiente · mesa DMX</div><div class="dn">Lendo a cor do primeiro quadro do vídeo/imagem…</div></div>'; return; }
+function dmxHTML(k){
+  const avg=themeAvgColor(k);
+  if(!avg) return '<div class="di"><div class="dt">Luz do ambiente · mesa DMX</div><div class="dn">Lendo a cor do primeiro quadro do vídeo/imagem…</div></div>';
   const mx=Math.max(...avg);
   const full = mx<1 ? [0,0,0] : avg.map(x=>x/mx*255);          // mesma cor, no brilho máximo
   const w=Math.min(...full), rgbw=[full[0]-w, full[1]-w, full[2]-w, w].map(x=>Math.round(x));
@@ -3677,6 +3755,11 @@ function renderDmx(){
       <div class="dsw"><b style="background:${lamp};box-shadow:0 0 18px ${lamp}66"></b>Cor sugerida para a luz</div>
       <div class="dn">Faders 1 a 4 da mesa (R, G, B, W). A cor é aproximada; o brilho fica no master/dimmer${mx<1?'':` — o fundo está com ${bright}% de brilho`}.</div></div>
     <div class="fds">${rgbw.map((v,i)=>{ const pc=Math.round(v/255*100); return `<div class="fd"><span class="fdc" style="background:${cols[i]}">${names[i]}</span><div class="tk"><span class="sc"></span><span class="lv" style="height:calc((100% - 12px) * ${(v/255).toFixed(3)});background:${cols[i]}"></span><span class="cap" style="bottom:calc(6px + (100% - 12px) * ${(v/255).toFixed(3)})"></span></div><span class="v">${v}</span><span class="pc">${pc}%</span></div>`; }).join('')}</div>`;
+  return h;
+}
+function renderDmx(){
+  const box=$('#teDmx'); if(!box) return;
+  const h=dmxHTML(teSelKey());
   if(box._h!==h){ box.innerHTML=h; box._h=h; }
 }
 // controles do editor
@@ -4624,7 +4707,8 @@ function renderPCStatus(){
 // prévia: quando está no ar mostra a projeção; parado, mostra a montagem com o contador (arrastável)
 function drawPCPrev(onlyTimer){
   const box=$('#pcPrev'); if(!box) return;
-  if(!box._st){ box.innerHTML=skeleton('proj'); box._st=box.firstElementChild; box._st.style.width='1920px'; box._st.style.height='1080px';
+  if(box.classList.contains('off') && !R.pcRh) return;   // prévia escondida pelo olho
+  if(!box._st){ box.insertAdjacentHTML('afterbegin', skeleton('proj')); box._st=box.firstElementChild; box._st.style.width='1920px'; box._st.style.height='1080px';
     new ResizeObserver(()=>{ box._st.style.transform=`scale(${box.clientWidth/1920})`; }).observe(box); }
   const st=box._st, Q=n=>st.querySelector('.L.'+n);
   if(R.pc?.on || R.live?.pc){ box.classList.add('live'); box.hidden=true; $('#pcLivePrev').hidden=false; return; }
@@ -5017,9 +5101,9 @@ function renderCounter(force){
       <button class="go" data-ca="loadplay" data-id="${x.id}" title="Carregar e iniciar">${icon('play',12)}</button><button class="icon-btn xs" data-ca="edit" data-id="${x.id}" title="Editar">${icon('dots',14)}</button></div>`; }).join('') || emptyHTML('Nenhum cronômetro salvo');
   const cs=$('#cSaved'); if(cs._h!==svH){ cs.innerHTML=svH; cs._h=svH; }
   renderLog();
-  if(force) renderCfg();
+  if(force) renderTmCfg();
 }
-function renderCfg(){
+function renderTmCfg(){
   if(!$('#cCfg')) return;
   const tab=R.cfgTab||'look', L=S.tm.look, A=S.tm.auto;
   $$('#cCfgTab [data-v]').forEach(b=>b.classList.toggle('on', b.dataset.v===tab));
@@ -5028,7 +5112,10 @@ function renderCfg(){
     const pos=[['tl','↖'],['tc','↑'],['tr','↗'],['',''],['c','●'],['',''],['bl','↙'],['bc','↓'],['br','↘']];
     $('#cCfg').innerHTML=`
       <div class="bsec">Estilo</div>
-      <div class="frm">Mostrar${seg('style',[['num','Números'],['bar','Barra'],['ring','Anel']])}</div>
+      <div class="tmods">${TM_STYLES.map(([v,n])=>{ const c='#D7FF3A', pr=.62;
+        const g = v==='num' ? '<b class="tmnum">40:00</b>' : v==='bar' ? '<span class="tmb"><i style="width:62%"></i></span>' : v==='ring' ? ringSVG(pr,c,'34').replace('class="tmring"','class="tmicon"') : v==='pie' ? tmPie(pr,c,'34','tmicon') : v==='glass' ? tmGlass(pr,c,'36','tmicon') : tmDots(pr,c,6);
+        return `<button data-ca="look" data-k="style" data-v="${v}" class="${(L.style||'num')===v?'on':''}"><span class="tmg ${v==='dots'?'tm':''}">${g}</span>${n}</button>`; }).join('')}</div>
+      <div class="teinfo">Os modelos animados aparecem na contagem regressiva e em “Até um horário”. No Relógio e no progressivo sem limite, ficam só os números.</div>
       <div class="frm">Formato${seg('fmt',[['auto','40:00'],['hms','0:40:00'],['min','40 min']])}</div>
       <label class="tg">Texto acima do número<input type="checkbox" data-cl="showLabel" ${L.showLabel?'checked':''}><i></i></label>
       <div class="frm">Texto<input type="text" data-cs="lbl" value="${esc(S.tm.lbl)}" placeholder="${esc(defLabel())}"></div>
@@ -5157,15 +5244,15 @@ function bindCounter(){
     if(a==='new') return savedModal(null);
     if(a==='logstart') return logStart(false);
     if(a==='logstop'){ if(confirm('Encerrar o registro deste culto?')) logStop(); return; }
-    if(a==='cfgtab'){ R.cfgTab=v; return renderCfg(); }
-    if(a==='look'){ S.tm.look[b.dataset.k]=v; save(); renderCfg(); return tmRefresh(); }
-    if(a==='colreset'){ Object.assign(S.tm.look,{cOk:DEF.tm.look.cOk,cWarn:DEF.tm.look.cWarn,cCrit:DEF.tm.look.cCrit,cOver:DEF.tm.look.cOver,cClock:DEF.tm.look.cClock}); save(); renderCfg(); return tmRefresh(); }
-    if(a==='autoat'){ const m=+v, at=S.tm.auto.at; S.tm.auto.at = at.includes(m) ? at.filter(x=>x!==m) : [...at,m].sort((x,y)=>y-x); save(); return renderCfg(); }
+    if(a==='cfgtab'){ R.cfgTab=v; return renderTmCfg(); }
+    if(a==='look'){ S.tm.look[b.dataset.k]=v; save(); renderTmCfg(); return tmRefresh(); }
+    if(a==='colreset'){ Object.assign(S.tm.look,{cOk:DEF.tm.look.cOk,cWarn:DEF.tm.look.cWarn,cCrit:DEF.tm.look.cCrit,cOver:DEF.tm.look.cOver,cClock:DEF.tm.look.cClock}); save(); renderTmCfg(); return tmRefresh(); }
+    if(a==='autoat'){ const m=+v, at=S.tm.auto.at; S.tm.auto.at = at.includes(m) ? at.filter(x=>x!==m) : [...at,m].sort((x,y)=>y-x); save(); return renderTmCfg(); }
     if(a==='testmsg') return autoMsg(autoText(5));
   });
   V.addEventListener('change',e=>{
     const x=e.target;
-    if(x.dataset.ck){ const k=x.dataset.ck; if(k==='logauto') S.log.auto=x.checked; else S.tm[k]=x.checked; save(); renderLog(); renderCfg(); return tmRefresh(); }
+    if(x.dataset.ck){ const k=x.dataset.ck; if(k==='logauto') S.log.auto=x.checked; else S.tm[k]=x.checked; save(); renderLog(); renderTmCfg(); return tmRefresh(); }
     if(x.dataset.cl){ const k=x.dataset.cl; S.tm.look[k] = x.type==='checkbox' ? x.checked : x.value; save(); return tmRefresh(); }
     if(x.dataset.cs){ S.tm.lbl=x.value.trim(); save(); return tmRefresh(); }
     if(x.dataset.ct){ const n=Math.max(0,parseInt(x.value,10)||0); S.tm[x.dataset.ct] = x.dataset.ct==='bellEvery' ? Math.max(1,n) : n; save(); return tmRefresh(); }
@@ -5517,6 +5604,83 @@ function renderBibleVers(){
     + `<div class="fx-note" style="padding:6px 2px">Formatos aceitos: JSON, XML (Zefania/OSIS) e TXT (“Gn 1:1 texto”). Os arquivos ficam guardados neste navegador.</div>`;
 }
 // ---- importação ----
+/* ---------- RGBW na aba Principal ---------- */
+function rgbwShow(btn){
+  let o=$('#rgbwPop'); if(!o){ document.body.insertAdjacentHTML('beforeend','<div id="rgbwPop" class="dmx" hidden></div>'); o=$('#rgbwPop'); }
+  const draw=()=>{ const k=effTheme(); const h=`<div class="rgbwh">${R.bgImg?'Fundo: imagem escolhida na hora':'Tema na tela: <b>'+esc(THEMES[k]?.n||k)+'</b>'}</div>`+(R.bgImg?'<div class="di"><div class="dn">Com uma imagem de fundo escolhida na hora, use a aba Temas para ver a cor.</div></div>':dmxHTML(k)); if(o._h!==h){ o.innerHTML=h; o._h=h; } };
+  draw(); o.hidden=false;
+  const r=btn.getBoundingClientRect(), w=o.offsetWidth, hh=o.offsetHeight;
+  o.style.left=Math.max(8, Math.min(r.right-w, innerWidth-w-8))+'px'; o.style.top=Math.min(r.bottom+8, innerHeight-hh-8)+'px';
+  clearInterval(R.rgbwI); R.rgbwI=setInterval(draw,700);
+}
+function rgbwHide(){ clearTimeout(R.rgbwT); clearInterval(R.rgbwI); const o=$('#rgbwPop'); if(o) o.hidden=true; }
+
+/* ---------- prévia grande de um tema (60% da tela) ao parar o mouse 0,5 s sobre ele ---------- */
+const thHov={t:0, el:null};
+function thHoverShow(k, lines){
+  let o=$('#thHover'); if(!o){ document.body.insertAdjacentHTML('beforeend','<div id="thHover" hidden><div class="thh-st"></div><div class="thh-n"></div></div>'); o=$('#thHover'); }
+  const box=o.querySelector('.thh-st');
+  if(!box._st){ box.innerHTML=skeleton('proj'); box._st=box.firstElementChild; box._st.style.width='1920px'; box._st.style.height='1080px'; }
+  const st=box._st, Q=n=>st.querySelector('.L.'+n);
+  o.hidden=false; st.style.transform=`scale(${box.clientWidth/1920})`;
+  setL(Q('bg'), bgHTML(k,false));
+  setL(Q('text'), `<div class="fx">${lyricHTML(lines, custTheme(k))}</div>`);
+  o.querySelector('.thh-n').innerHTML=`Prévia do tema <b>${esc(THEMES[k]?.n||'')}</b>${k===S.set.theme?' · padrão':''}`;
+}
+function thHoverHide(){ clearTimeout(thHov.t); thHov.el=null; const o=$('#thHover'); if(o) o.hidden=true; }
+// root: caixa com botões [data-st] (vazio = tema padrão); linesOf(): as linhas de exemplo
+function thHoverBind(root, linesOf){
+  root.addEventListener('mouseover',e=>{ const b=e.target.closest('[data-st]'); if(!b || thHov.el===b) return;
+    thHoverHide(); thHov.el=b; thHov.t=setTimeout(()=>{ const k=b.dataset.st||S.set.theme; if(THEMES[k]) thHoverShow(k, linesOf()); },500); });
+  root.addEventListener('mouseout',e=>{ const b=e.target.closest('[data-st]'); if(!b || (e.relatedTarget && b.contains(e.relatedTarget))) return; thHoverHide(); });
+}
+// primeira tela de uma letra (para a prévia)
+function firstLines(text){
+  const secs=parseLyrics(text||''), t=(secs.find(x=>x.text.trim())?.text||'').split(/\n\s*\n/)[0].split('\n').map(x=>x.trim()).filter(Boolean);
+  const n=Math.max(1, S.set.lines||2);
+  return t.length ? t.slice(0, Math.min(n,4)) : ['Santo, santo és tu, Senhor','Digno de todo louvor'];
+}
+
+/* ---------- botãozinho de tema nas músicas da Ordem do culto ---------- */
+function orderThemePop(btn, sec, item){
+  const sg=resolveItem(item).obj; if(!sg) return;
+  hideThPop();
+  const cur=sg.theme&&THEMES[sg.theme]?sg.theme:'';
+  const sw=(k,t,lab)=>`<button type="button" class="sw ${cur===k?'on':''}" data-st="${k}" style="background:${t.css}" title="${esc(t.n)}"><span>${esc(lab||t.n)}</span></button>`;
+  const i=sec.items.indexOf(item);
+  document.body.insertAdjacentHTML('beforeend',`<div id="thPop"><div class="thp-h"><div><b>${esc(sg.title)}</b><small>Tema desta música · pare o mouse para ver a prévia</small></div><button class="icon-btn xs" data-tp="x" title="Fechar">${icon('x',12)}</button></div>
+    <div class="mthemes thp-list">${sw('',THEMES[S.set.theme],'Padrão')}${Object.entries(THEMES).map(([k,t])=>sw(k,t)).join('')}</div>
+    <div class="thp-a"><button class="btn sm primary" data-tp="go">${icon('play',12)}Projetar</button><button class="btn sm" data-tp="edit">${icon('edit',12)}Editar letra</button>
+      <button class="btn sm" data-tp="up" ${i<=0?'disabled':''} title="Subir na ordem">↑</button><button class="btn sm" data-tp="down" ${i>=sec.items.length-1?'disabled':''} title="Descer na ordem">↓</button>
+      <span class="sp"></span><button class="btn sm danger" data-tp="rm">${icon('trash',12)}Tirar do culto</button></div></div>`);
+  const o=$('#thPop'), r=btn.getBoundingClientRect();
+  o.style.left=Math.max(8, Math.min(r.left, innerWidth-o.offsetWidth-8))+'px';
+  o.style.top=(r.bottom+6+o.offsetHeight>innerHeight-8 ? Math.max(8, r.top-6-o.offsetHeight) : r.bottom+6)+'px';
+  thHoverBind(o, ()=>firstLines(sg.sections.map(x=>`[${x.label}]\n${x.text}`).join('\n\n')));
+  o.onclick=e=>{
+    const t=e.target.closest('[data-st]');
+    if(t){ const k=t.dataset.st||null; sg.theme=k; if(R.tOv?.songId===sg.id) R.tOv=null; save(); hideThPop(); renderOrder(); renderLib(); renderThemes(); paint();
+      return toast(k?`“${sg.title}” vai usar “${THEMES[k].n}”`:`“${sg.title}” voltou ao tema padrão`); }
+    const a=e.target.closest('[data-tp]')?.dataset.tp; if(!a) return;
+    const j=sec.items.indexOf(item); hideThPop();
+    if(a==='go') return goOrderItem(item);
+    if(a==='edit') return songModal(sg);
+    if(a==='up'||a==='down'){ const to=a==='up'?j-1:j+1; if(to<0||to>=sec.items.length) return; sec.items.splice(j,1); sec.items.splice(to,0,item); save(); return renderOrder(); }
+    if(a==='rm'){ sec.items=sec.items.filter(x=>x!==item); save(); renderOrder(); return toast(`“${item.text}” saiu da ordem do culto`); }
+  };
+}
+function hideThPop(){ thHoverHide(); $('#thPop')?.remove(); }
+document.addEventListener('pointerdown',e=>{ if($('#thPop') && !e.target.closest('#thPop,[data-act="th"]')) hideThPop(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape' && $('#thPop')){ hideThPop(); } });
+
+function bibleDelVer(sig){
+  const v=verOf(sig); if(!v || sig==='DEMO') return;
+  modal({title:'Excluir versão da Bíblia', ok:'Excluir',
+    body:`<p style="margin:0">Tem certeza que quer excluir a versão <b>${esc(sig)}</b> (${esc(v.name)})${R.bibles[sig]?' e o texto importado dela':''}?</p><p class="teinfo" style="margin:0">Para usar de novo, será preciso importar o arquivo outra vez.</p>`,
+    onOk:async()=>{ delete R.bibles[sig]; S.bible.vers=S.bible.vers.filter(x=>x.sig!==sig); if(S.bible.ver===sig) S.bible.ver='DEMO'; save();
+      try{ await idb.del('bible:'+sig); }catch(x){} renderBible(); toast(`Versão ${sig} excluída`); }});
+  setTimeout(()=>{ const b=$('#modal [data-ok]'); if(b) b.classList.add('danger'); },0);
+}
 function emptyBooks(){ return Array(66).fill(null); }
 function setV(books,b,c,v,t){ if(!(b>=0&&b<66) || !(c>0) || !(v>0) || t==null) return; books[b]=books[b]||[]; const ch=(books[b][c-1]=books[b][c-1]||[]); ch[v-1]=String(t).replace(/\s+/g,' ').trim(); }
 function bookIdx(x){ if(typeof x==='number') return x-1; if(/^\d+$/.test(String(x).trim())) return +x-1; return lookupBook(String(x)); }
@@ -5744,12 +5908,12 @@ function hideCtx(){ const m=$('#ctx'); if(m) m.hidden=true; }
 /* =========================================================
    MODAIS
    ========================================================= */
-function modal({title, body, ok='Salvar', extra='', onOk, onDel, onClick}){
+function modal({title, body, ok='Salvar', extra='', onOk, onDel, onClick, onClose}){
   const m=$('#modal');
   m.innerHTML=`<div class="mbox"><div class="mh"><h2>${title}</h2><button class="icon-btn" data-x>${icon('x')}</button></div>
     <div class="mb">${body}</div><div class="mf">${extra}<span class="sp"></span><button class="btn" data-x>Cancelar</button><button class="btn primary" data-ok>${ok}</button></div></div>`;
   m.hidden=false;
-  const close=()=>{ m.hidden=true; m.innerHTML=''; m.onclick=null; m.onkeydown=null; m.oninput=null; };
+  const close=()=>{ m.hidden=true; m.innerHTML=''; m.onclick=null; m.onkeydown=null; m.oninput=null; onClose?.(); };
   m.onclick=e=>{
     if(onClick && onClick(e,m)===true) return;
     if(e.target.closest('[data-x]')) close();     // clicar fora não fecha (evita fechar ao arrastar o mouse para fora)
@@ -5772,6 +5936,7 @@ function songModal(song){
       <div class="mthemes"><button type="button" class="sw def-sw ${!song?.theme?'on':''}" data-st="" style="background:${THEMES[S.set.theme].css}"><span>Padrão</span></button>${Object.entries(THEMES).map(([k,t])=>`<button type="button" class="sw ${song?.theme===k?'on':''}" data-st="${k}" style="background:${t.css}"><span>${t.n}</span></button>`).join('')}</div></label>`,
     onClick:(e,m)=>{ const b=e.target.closest('[data-st]'); if(b){ stSel=b.dataset.st||null; m.querySelectorAll('[data-st]').forEach(x=>x.classList.toggle('on',x===b)); return true; } },
     extra: isNew ? '' : '<button class="btn danger" data-del>Excluir música</button>',
+    onClose: thHoverHide,
     onOk:m=>{
       const title=m.querySelector('#fTitle').value.trim();
       if(!title){ toast('Dê um título à música'); return false; }
@@ -5788,6 +5953,8 @@ function songModal(song){
       S.cur=S.songs[0]?.id||null; save(); renderLib(); renderSong(); renderOrder(); paint(); toast('Música excluída');
     }
   });
+  // parar o mouse 0,5 s num tema mostra a prévia grande com a letra desta música
+  const mt=$('#modal .mthemes'); if(mt) thHoverBind(mt, ()=>firstLines($('#fLyrics')?.value));
 }
 function secModal(sec){
   const isNew=!sec; let color=sec?.color||COLORS[(S.order.length)%COLORS.length];
@@ -5903,11 +6070,12 @@ function bind(){
   $('#bImport').onclick=()=>{ R.impSig=null; $('#fBible').click(); };
   $('#bVerList').onclick=async e=>{
     const imp=e.target.closest('[data-imp]'); if(imp){ R.impSig=imp.dataset.imp; return $('#fBible').click(); }
-    const d=e.target.closest('[data-delver]'); if(!d) return; const sig=d.dataset.delver;
-    if(!confirm(`Remover a versão ${sig}${R.bibles[sig]?' e o texto importado':''}?`)) return;
-    delete R.bibles[sig]; S.bible.vers=S.bible.vers.filter(v=>v.sig!==sig); if(S.bible.ver===sig) S.bible.ver='DEMO'; save();
-    try{ await idb.del('bible:'+sig); }catch(x){} renderBible(); toast(`Versão ${sig} removida`);
+    const d=e.target.closest('[data-delver]'); if(!d) return; bibleDelVer(d.dataset.delver);
   };
+  // botão direito numa versão (ARC, NVI…): excluir
+  $('#bVers').oncontextmenu=e=>{ const x=e.target.closest('[data-ver]'); if(!x) return; e.preventDefault(); const sig=x.dataset.ver;
+    if(sig==='DEMO') return toast('A versão de exemplo não pode ser excluída');
+    ctxMenu(e.clientX, e.clientY, [{head:verLbl(sig)}, {label:'Excluir versão…', icon:'trash', danger:true, run:()=>bibleDelVer(sig)}]); };
   $('#fBible').onchange=e=>{ const f=e.target.files[0]; e.target.value=''; if(f) importBible(f, R.impSig); };
   document.addEventListener('click',e=>{ const q=e.target.closest('[data-qa]'); if(!q) return; ({hide:toggleHide, black:toggleBlack, stop:stopLive})[q.dataset.qa](); });
 
@@ -5955,9 +6123,10 @@ function bind(){
   $('#btnNew2').onclick=()=>songModal(null);
   $('#btnEditSong').onclick=()=>{ const s=getSong(S.cur); if(s) songModal(s); };
   $('#btnEdit2').onclick=()=>{ const s=getSong(S.cur); if(s) songModal(s); };
-  $('#btnAddCulto').onclick=()=>{ const s=getSong(S.cur); if(!s) return;
-    const sec=S.order.find(x=>norm(x.name)==='louvor')||S.order[0]; if(!sec) return;
-    sec.items.push({id:uid(),text:s.title}); sec.collapsed=false; save(); renderOrder(); toast(`Adicionada em ${sec.name}`); };
+  // RGBW: com o mouse parado 0,5 s no botão, mostra os faders da luz para o tema que está na tela
+  $('#btnRgbw').onmouseenter=e=>{ const btn=e.currentTarget; clearTimeout(R.rgbwT); R.rgbwT=setTimeout(()=>rgbwShow(btn),500); };
+  $('#btnRgbw').onmouseleave=()=>rgbwHide();
+  $('#btnRgbw').onclick=e=>{ if($('#rgbwPop')?.hidden===false) rgbwHide(); else rgbwShow(e.currentTarget); };
 
   // slides
   $('#slides').onclick=e=>{ const b=e.target.closest('.slide'); if(b) goLive(+b.dataset.i); };
@@ -5974,6 +6143,7 @@ function bind(){
     if(itEl){
       const item=sec.items.find(i=>i.id===itEl.dataset.it);
       if(act==='go') return goOrderItem(item);
+      if(act==='th') return orderThemePop(e.target.closest('[data-act]'), sec, item);
       R.selIt=item.id; const r=resolveItem(item);
       if(r.kind==='song' && r.obj) openSong(r.obj.id); else renderOrder();
       return;
@@ -6742,15 +6912,16 @@ function bindCR(){
 
 
 /* ---------- prévias da coluna Telas: olho e controles do vídeo ---------- */
-function scrOvInit(sc){
-  const k=sc.dataset.kind; sc.classList.add('eyeable');
+// olho: esconde a prévia (o app para de desenhá-la, fica mais leve). key = qual prévia; vc = mostra play/repetir do vídeo
+function scrOvInit(sc, key, vc=true, onShow){
+  const k=key||sc.dataset.kind; sc.classList.add('eyeable');
   sc.insertAdjacentHTML('beforeend', `<button class="scr-eye" title="Esconder esta prévia (só aqui no app; a tela continua normal)">${icon('eyeoff',13)}</button>
     <button class="scr-on" title="Mostrar a prévia de novo">${icon('eye',26)}<span>Prévia escondida<br><small>as telas continuam normais · clique para ver</small></span></button>
-    <div class="scr-vc"><button data-sv="play" title="Play / pausa do vídeo">${icon('play',14)}</button><button data-sv="rep" title="Repetir: toca o vídeo de novo do começo">${icon('restart',14)}<span>Repetir</span></button></div>`);
+    ${vc?`<div class="scr-vc"><button data-sv="play" title="Play / pausa do vídeo">${icon('play',14)}</button><button data-sv="rep" title="Repetir: toca o vídeo de novo do começo">${icon('restart',14)}<span>Repetir</span></button></div>`:''}`);
   sc.classList.toggle('off', !!S.scrOff?.[k]);
   sc.addEventListener('click',e=>{
     if(e.target.closest('.scr-eye')){ e.stopPropagation(); S.scrOff={...(S.scrOff||{}), [k]:true}; sc.classList.add('off'); save(); paint(); return; }
-    if(e.target.closest('.scr-on')){ e.stopPropagation(); S.scrOff={...(S.scrOff||{}), [k]:false}; sc.classList.remove('off'); const m=sc.querySelector('.L.media'); if(m) m._h=null; save(); paint(); return; }
+    if(e.target.closest('.scr-on')){ e.stopPropagation(); S.scrOff={...(S.scrOff||{}), [k]:false}; sc.classList.remove('off'); const m=sc.querySelector('.L.media'); if(m) m._h=null; save(); paint(); onShow?.(); return; }
     const b=e.target.closest('[data-sv]'); if(!b) return; e.stopPropagation();
     if(b.dataset.sv==='play') $('#vPlay').click();
     if(b.dataset.sv==='rep'){ $('#vRestart').click(); toast('Vídeo de novo do começo'); }
@@ -7020,6 +7191,10 @@ const TIPS = () => [
   {t:'Músicas do Cifras chegam sozinhas', p:`Em <b>Config › Cifras Worship Pro</b>, ligue “Trazer músicas novas automaticamente”: cada música que você publicar no Editor de cifras aparece na janela Músicas. As que já existem no Lumen não são mexidas, para não perder o seu ajuste fino.`},
   {t:'O Lumen se atualiza sozinho', p:`No Mac, com a chave configurada, o ícone <b>Lumen</b> da Mesa procura versão nova no GitHub toda vez que abre. Quando acha, baixa, guarda a anterior em <b>Versões antigas</b> e mostra um aviso no canto da tela. Sem internet, abre a versão que já está no computador.`},
   {t:'Esticar o fim de um vídeo', p:`Na aba <b>Pré-culto</b>, clique com o botão direito num vídeo da linha do tempo e escolha <b>Esticar o último quadro…</b>: o vídeo para no fim e o último quadro fica na tela pelos segundos que você escolher. No bloco aparece uma faixa listrada ❄ com esse tempo.`},
+  {t:'Tema direto na Ordem do culto', p:`Cada música da <b>Ordem do culto</b> tem um quadradinho com a cor do tema. Clique nele para trocar o tema (pare o mouse num tema para ver a prévia grande), projetar, editar a letra, mudar a posição ou tirar do culto.`},
+  {t:'Prévia do tema antes de escolher', p:`No <b>Editar música</b>, pare o mouse meio segundo sobre um tema: aparece uma prévia grande com a letra da música naquele tema. Tire o mouse e ela some.`},
+  {t:'Luz RGBW sem sair da Principal', p:`Na coluna da letra, pare o mouse no botão <b>RGBW</b>: aparecem os faders R, G, B e W sugeridos para a mesa de luz, com o tema que está na tela agora.`},
+  {t:'Contador com modelos animados', p:`Na aba <b>Contador › Aparência</b>, escolha entre Números, Barra, Anel, Pizza, Ampulheta e Pontos. Em <b>Alertas</b> ficam as cores por tempo e o sininho animado depois do zero.`},
   {t:'Backup do Lumen', p:`Em <b>Config › Backup e restauração</b>, o botão <b>Fazer backup agora</b> guarda num arquivo tudo o que foi configurado (músicas, temas, pré-culto, relatórios). Para trazer de volta, neste ou em outro computador, use <b>Restaurar de um arquivo</b>.`}
 ];
 function splashStart(o={}){
@@ -7083,7 +7258,7 @@ function init(){
   repLoad();
   pcInit();
   crInit();
-  $('#logoIco').innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>`;
+  $('#logoIco').innerHTML = `<svg width="34" height="34" viewBox="100 100 824 824" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ícone Lumen"> <defs><linearGradient id="i45bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a0f2e"/><stop offset="1" stop-color="#2b3c8f"/></linearGradient> <radialGradient id="i45hl" cx=".22" cy=".12" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient> <clipPath id="i45cp"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath></defs> <g clip-path="url(#i45cp)"><rect x="100" y="100" width="824" height="824" fill="url(#i45bg)"/><rect x="100" y="100" width="824" height="824" fill="url(#i45hl)"/></g> <rect x="108" y="108" width="808" height="808" rx="177" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="6"/> <g transform="translate(512 512) scale(0.86) translate(-512 -512)"> <defs><radialGradient id="i45c"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ffe6a8"/><stop offset="1" stop-color="#f2c46d" stop-opacity="0"/></radialGradient></defs> <circle cx="512" cy="512" r="218" fill="none" stroke="#f2c46d" stroke-opacity=".55" stroke-width="12"/> <circle cx="512" cy="512" r="150" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="6"/> <path d="M512 300V724M402 512H622" stroke="#f6e2b0" stroke-width="12" stroke-linecap="round"/> <circle cx="512" cy="512" r="120" fill="url(#i45c)"/> <circle cx="512" cy="512" r="26" fill="#fff"/></g></svg>`;   // ícone oficial do Lumen (icones/lumen)
   hydrateIcons();
   $('#ver').textContent='v'+VERSION; document.title='Lumen v'+VERSION;
   requestAnimationFrame(drawEq);
@@ -7091,8 +7266,12 @@ function init(){
     sc.innerHTML=skeleton(sc.dataset.kind);
     const st=sc.firstElementChild;
     if(sc.closest('#mainView .scr-card')) scrOvInit(sc);
+    else { const v=sc.closest('[id]'); scrOvInit(sc, (v?v.id:'x')+':'+sc.dataset.kind, false); }
     new ResizeObserver(()=>{ st.style.transform=`scale(${sc.clientWidth/(st._w||1920)})`; }).observe(sc);
   });
+  // prévias desenhadas à parte também ganham o olho
+  if($('#tePrev')) scrOvInit($('#tePrev'), 'tePrev', false, ()=>drawTP());
+  if($('#pcPrev')) scrOvInit($('#pcPrev'), 'pcPrev', false, ()=>drawPCPrev());
   bind();
   $('#lumBtn').onclick=()=>lumenSet(!R.lumen);
   splashStart();
@@ -7130,5 +7309,3 @@ init();
 </script>
 </body>
 </html>
-
-</body></html>
