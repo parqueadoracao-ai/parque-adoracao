@@ -1192,6 +1192,19 @@ textarea{resize:vertical;line-height:1.55}
 .nstat .dot{width:12px;height:12px;border-radius:50%;background:#FF4D4F;flex:none}
 .nstat.on .dot{background:#4ADE80;box-shadow:0 0 10px #4ADE80}
 .nlink{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.lvtop{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.lvst{font-size:12px;color:var(--muted)}.lvst.on{color:var(--accent)}
+.lvpc{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}.lvpc i{width:9px;height:9px;border-radius:50%;background:#FF4D4F}.lvpc.on{color:#4ADE80}.lvpc.on i{background:#4ADE80;box-shadow:0 0 8px #4ADE80}
+.lvgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.lvcol{display:flex;flex-direction:column;gap:10px;min-width:0}
+.lvcol-b{width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.15);padding:0}.lvcol-b.on{border-color:#fff;box-shadow:0 0 0 2px var(--accent)}
+.lvprev{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--line2);background:#0d1016}
+.lvcam{position:absolute;inset:0;background:radial-gradient(60% 70% at 50% 35%,#3b4252 0,#1b1f27 55%,#0c0e12 100%)}
+.lvcam::after{content:"";position:absolute;left:50%;top:22%;width:16%;height:56%;margin-left:-8%;border-radius:40% 40% 10% 10%;background:linear-gradient(#545b6a,#2a2f39)}
+.lvstage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+.lvex{position:absolute;right:8px;top:6px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.lvaddr{margin:14px 0 4px}
+
 .nlink:last-child{border-bottom:0}
 .nlink b{min-width:110px}
 .nlink code{flex:1;font:600 15px ui-monospace,Menlo,Consolas,monospace;color:var(--accent);user-select:all}
@@ -1958,6 +1971,7 @@ body.glow-on .panel.inuse,body.glow-on .crcol.inuse{border-color:rgba(215,255,58
       <div class="kv-h"><div><h2>Conectividade</h2><p>Retorno do palco e outras TVs pela rede da igreja (Wi-Fi ou cabo). Não precisa de internet.</p></div>
         <label class="tg" style="gap:12px;white-space:nowrap">Enviar para a rede<input type="checkbox" id="netOn"><i></i></label></div>
       <div class="kgrp"><h3>Servidor no notebook</h3><div id="netStatus" style="padding:16px"></div></div>
+      <div class="kgrp"><h3>Saída para a live (OBS)</h3><div id="liveCard" style="padding:14px 16px"></div></div>
       <div class="kgrp"><h3>Vídeos e imagens nas TVs</h3><div style="padding:12px 16px;display:flex;flex-direction:column;gap:10px">
         <div class="fx-note">Para mostrar vídeos e imagens no Retorno ou na Outra tela, marque <b>Retorno</b> / <b>Outra</b> nos painéis Vídeos e Fotos da Tela Principal. O app copia os arquivos para o servidor sozinho, em segundo plano. No Retorno, todo vídeo mostra <b>“Termina em …”</b> para o ministro.</div>
         <label class="tg">Som do vídeo na Outra tela (salinha)<input type="checkbox" id="netOutSound"><i></i></label>
@@ -2106,7 +2120,7 @@ const P = {
 const icon = (n, s=16) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[n]||''}</svg>`;
 function hydrateIcons(root=document){ root.querySelectorAll('[data-i]').forEach(el=>{ el.insertAdjacentHTML('afterbegin', icon(el.dataset.i, +(el.dataset.s||16))); el.removeAttribute('data-i'); }); }
 
-const VERSION = '2.11.0';
+const VERSION = '2.12.0';
 let toastT;
 function toast(msg, ms=2600){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),ms); }
 
@@ -2591,7 +2605,7 @@ const defLabel = () => ({down:'Tempo restante', until:'O culto começa em', up:'
 const tmColor = st => S.tm.mode==='clock' ? (S.tm.look.cClock||'#FFFFFF') : ({ok:S.tm.look.cOk, warn:S.tm.look.cWarn, crit:S.tm.look.cCrit, over:S.tm.look.cOver})[st] || '#FFFFFF';
 /* ---------- modelos do contador (Barra, Anel, Pizza, Ampulheta, Pontos) ----------
    As animações têm ciclo de 1 s: a tela é redesenhada a cada segundo, então elas emendam sem "pular". */
-const TM_STYLES=[['num','Números'],['bar','Barra'],['ring','Anel'],['pie','Pizza'],['glass','Ampulheta'],['dots','Pontos'],['flip','Caixinhas'],['stand','Relógio + clima'],['led','Anel digital']];
+const TM_STYLES=[['num','Números'],['bar','Barra'],['ring','Anel'],['pie','Pizza'],['glass','Ampulheta'],['dots','Pontos'],['flip','Caixinhas'],['stand','Relógio + clima'],['led','Anel digital'],['analog','Ponteiros']];
 const TM_GFX=['ring','pie','glass'];
 function tmPie(p,col,size,cls='tmring'){
   // pizza: fatia clara + ponteiro branco com contorno escuro (nunca some sobre a fatia nem atrás dos números)
@@ -2750,6 +2764,35 @@ function tmLed(ms, col, size){
     <g stroke="${col}" stroke-width="7" stroke-linecap="round">${ticks}</g>
     <g transform="translate(${(500-dw/2).toFixed(1)} ${(500-dh/2).toFixed(1)}) scale(${sc.toFixed(3)})">${D.svg}</g></svg>`;
 }
+/* ---------- Ponteiros: relógio de parede ----------
+   Na contagem: a fatia na cor do contador é o tempo que falta e o ponteiro grande fica na ponta dela;
+   o ponteiro fino vermelho marca os segundos. No Relógio: horas, minutos e segundos de verdade. */
+function tmAnalog(ms, col, size, cls='tmanalog', num=true){
+  const md=S.tm.mode, d=new Date(), pr=tmPct(ms), f=n=>n.toFixed(2);
+  const pt=(a,r)=>[50+r*Math.sin(a), 50-r*Math.cos(a)];
+  let ticks='';
+  for(let i=0;i<60;i++){ const a=i/60*Math.PI*2, big=i%5===0, [x1,y1]=pt(a,big?39.5:42.5), [x2,y2]=pt(a,45.5);
+    ticks+=`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="#FFFFFF" stroke-opacity="${big?.85:.32}" stroke-width="${big?1.6:.7}" stroke-linecap="round"/>`; }
+  const hand=(a,len,w,c,tail=0)=>{ const [x,y]=pt(a,len), [tx,ty]=pt(a+Math.PI,tail);
+    return `<line x1="${f(tx)}" y1="${f(ty)}" x2="${f(x)}" y2="${f(y)}" stroke="rgba(0,0,0,.55)" stroke-width="${w+1.6}" stroke-linecap="round"/><line x1="${f(tx)}" y1="${f(ty)}" x2="${f(x)}" y2="${f(y)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`; };
+  let body='', txt='';
+  if(md==='clock'){
+    const h=d.getHours()%12, m=d.getMinutes(), sc=d.getSeconds();
+    body = hand((h+m/60)/12*Math.PI*2,24,3.6,'#FFFFFF',4) + hand((m+sc/60)/60*Math.PI*2,36,2.4,'#FFFFFF',5) + hand(sc/60*Math.PI*2,40,.9,'#FF4D4F',8);
+    txt = pad(d.getHours())+':'+pad(m);
+  } else {
+    const p = pr==null ? ((Math.floor(Math.abs(ms)/60000)%60)+1)/60 : Math.max(0,Math.min(1,pr));
+    const a=p*Math.PI*2, [ex,ey]=pt(a,45.5), big=p>.5?1:0;
+    const sector = p>=.999 ? `<circle cx="50" cy="50" r="45.5" fill="${col}" opacity=".22"/>` : p<=.001 ? '' : `<path d="M50 50 L50 4.5 A45.5 45.5 0 ${big} 1 ${f(ex)} ${f(ey)} Z" fill="${col}" opacity=".22"/><path d="M50 4.5 A45.5 45.5 0 ${big} 1 ${f(ex)} ${f(ey)}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linecap="round"/>`;
+    const secs = Math.floor(Math.abs(ms)/1000)%60;
+    body = sector + hand(a,38,2.8,'#FFFFFF',4) + hand(secs/60*Math.PI*2,40,.9,'#FF4D4F',8);
+    txt = fmtT(ms);
+  }
+  // número numa pílula escura por cima dos ponteiros: sempre legível
+  const lbl = num ? `<rect x="${f(50-txt.length*2.9-4)}" y="64.5" width="${f(txt.length*5.8+8)}" height="12" rx="6" fill="rgba(0,0,0,.72)" stroke="rgba(255,255,255,.18)" stroke-width=".5"/><text x="50" y="73.6" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF" style="font-variant-numeric:tabular-nums">${esc(txt)}</text>` : '';
+  return `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="rgba(12,14,19,.78)" stroke="rgba(255,255,255,.22)" stroke-width="1.2"/>${ticks}${body}<circle cx="50" cy="50" r="2.8" fill="#FFFFFF"/><circle cx="50" cy="50" r="1.2" fill="#FF4D4F"/>${lbl}</svg>`;
+}
+function tmAnalogIcon(c){ return `<svg class="tmicon" width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.3"/><path d="M18 18 L18 2 A16 16 0 1 1 3.2 12 Z" fill="${c}" opacity=".25"/><line x1="18" y1="18" x2="6" y2="11" stroke="#fff" stroke-width="2" stroke-linecap="round"/><line x1="18" y1="18" x2="23" y2="29" stroke="#FF4D4F" stroke-width="1" stroke-linecap="round"/><circle cx="18" cy="18" r="1.8" fill="#fff"/></svg>`; }
 function tmLedIcon(c){ let t=''; for(let i=0;i<36;i++){ const a=i/36*Math.PI*2-Math.PI/2; t+=`<line x1="${(18+Math.cos(a)*13).toFixed(1)}" y1="${(18+Math.sin(a)*13).toFixed(1)}" x2="${(18+Math.cos(a)*16.5).toFixed(1)}" y2="${(18+Math.sin(a)*16.5).toFixed(1)}" stroke="${i<26?c:'rgba(255,255,255,.15)'}" stroke-width="1.4"/>`; }
   const D=seg7('45',c); return `<svg class="tmicon" width="36" height="36" viewBox="0 0 36 36">${t}<g transform="translate(${(18-D.w*.13/2).toFixed(2)} 11.5) scale(.13)">${D.svg}</g></svg>`; }
 function ringSVG(p,col,size){
@@ -2883,9 +2926,11 @@ function timerHTML(k){
   const f = FONTS[L.font]||FONTS.limpa;
   const str = fmtT(ms), val = `<span class="tmv">${L.fmt==='min'&&md!=='clock' ? esc(str) : digits(str)}</span>`;
   const p = tmPct(ms);
-  const sty = L.style||'num', has = p!=null && sty!=='num' && sty!=='flip' && sty!=='stand';
+  const sty = L.style||'num', has = (p!=null || (sty==='analog' && md!=='clock')) && sty!=='num' && sty!=='flip' && sty!=='stand';
   if(sty==='stand' && big){ const bgS = full ? (THEMES[L.theme] ? THEMES[L.theme].css : '#000') : 'transparent';
     return `<div class="tm ${st} big ${full?'full':''} has-stand" style="--tc:${col};--ts:${L.scale};font-family:${f.css};background:${bgS}">${tmStand(ms,col,S.tm.lbl)}${t.active&&bellOn(ms)?BELL:''}</div>`; }
+  if(sty==='analog' && big){ const bgS = full ? (THEMES[L.theme] ? THEMES[L.theme].css : '#000') : 'transparent';
+    return `<div class="tm ${st} big ${full?'full':''} has-led" style="--tc:${col};--ts:${L.scale};font-family:${f.css};background:${bgS}">${lbl?`<small>${esc(lbl)}</small>`:''}${tmAnalog(ms,col,Math.round(860*L.scale),'tmled')}${t.active&&bellOn(ms)?BELL:''}</div>`; }
   if(sty==='led' && big){ const bgS = full ? (THEMES[L.theme] ? THEMES[L.theme].css : '#000') : 'transparent';
     return `<div class="tm ${st} big ${full?'full':''} has-led" style="--tc:${col};--ts:${L.scale};font-family:${f.css};background:${bgS}">${lbl?`<small>${esc(lbl)}</small>`:''}${tmLed(ms,col,Math.round(860*L.scale))}${t.active&&bellOn(ms)?BELL:''}</div>`; }
   const flip = sty==='flip' ? tmFlip(k, ms) : '';
@@ -2894,7 +2939,7 @@ function timerHTML(k){
   const bar = has && sty==='bar';
   const dots = has && sty==='dots' ? tmDots(p,col) : '';
   const glass = has && sty==='glass' ? (big ? tmGlass(p,col,Math.round(380*L.scale)) : tmGlass(p,col,'0.9em','tmglass mini')) : '';
-  const mini = !big && has && (sty==='ring' || sty==='pie' || sty==='led') ? (sty==='pie' ? tmPie(p,col,'0.8em','tmmini') : ringSVG(p,col,'0.8em').replace('class="tmring"','class="tmmini"')) : '';
+  const mini = !big && has && (sty==='ring' || sty==='pie' || sty==='led' || sty==='analog') ? (sty==='analog' ? tmAnalog(ms,col,'0.8em','tmmini',false) : sty==='pie' ? tmPie(p,col,'0.8em','tmmini') : ringSVG(p,col,'0.8em').replace('class="tmring"','class="tmmini"')) : '';
   const bg = full ? (THEMES[L.theme] ? THEMES[L.theme].css : '#000') : big ? 'transparent' : L.bg==='none' ? 'transparent' : L.bg==='solid' ? L.bgColor : 'rgba(0,0,0,.6)';
   const pos = (k==='ret' || big) ? '' : ' p-'+L.pos;
   return `<div class="tm ${st} ${big?'big':''} ${full?'full':''}${pos} ${ring||(big&&glass)?'has-ring':''} ${big&&glass?'has-glass':''} ${flip?'has-flip':''} ${sty==='pie'&&has?'has-pie':''}" style="--tc:${col};--ts:${L.scale};font-family:${f.css};background:${bg}">${ring?(sty==='pie'?tmPie(p,col,Math.round(900*L.scale)):ringSVG(p,col,Math.round(900*L.scale))):''}${big?glass:''}${lbl?`<small>${esc(lbl)}</small>`:''}${flip?flip:mini||(!big&&glass)?`<span class="tmrow">${mini||glass}${val}</span>`:val+wxs}${dots}${bar?`<div class="tmbar"><i style="width:${(p*100).toFixed(1)}%;background:${col}"></i></div>`:''}${t.active&&bellOn(ms)?BELL:''}</div>`;
@@ -2991,9 +3036,10 @@ async function netPing(){
   try{
     const ctl=new AbortController(); const to=setTimeout(()=>ctl.abort(),1500);
     const r=await fetch(netBase()+'/ping',{cache:'no-store',signal:ctl.signal}); clearTimeout(to);
-    const j=await r.json(); const was=NET.up; NET.up=true; NET.ips=j.ips||[]; NET.clients=j.clients||{ret:0,out:0};
+    const j=await r.json(); const was=NET.up, hn=NET.host, nl=NET.clients?.live; NET.up=true; NET.ips=j.ips||[]; NET.clients=j.clients||{ret:0,out:0}; NET.host=j.host||'';
+    if(R.tab==='conectividade' && (hn!==NET.host || nl!==NET.clients.live || !was)) renderLiveCard();
     if(!was){ NET.last={}; if(S.net.on) toast('Servidor da rede ligado: o Retorno já pode ser aberto na TV box', 4000); }
-  }catch(e){ NET.up=false; }
+  }catch(e){ const was=NET.up; NET.up=false; if(was && R.tab==='conectividade') renderLiveCard(); }
   renderNet(); if(NET.up){ netPush(); netUpload(); }
 }
 const hashStr = x => { let h=2166136261; for(const c of x){ h^=c.codePointAt(0); h=Math.imul(h,16777619); } return (h>>>0).toString(36); };
@@ -3039,6 +3085,7 @@ function netLayers(k){
   };
 }
 function netPush(){
+  netPushLive();
   if(!NET.up || !S.net.on) return;
   const css=$('#stageCss').textContent;
   for(const k of ['ret','out']){
@@ -3054,6 +3101,106 @@ function netPush(){
       .finally(()=>{ NET.busy[k]=false; });
   }
 }
+/* ---------- Saída para a live (OBS) ----------
+   O Lumen manda para o servidor só a faixa com a letra ou o versículo, já montada (HTML + CSS).
+   O OBS abre http://<Mac>:3000/live como fonte "Navegador", com fundo transparente, por cima da câmera.
+   Assim, para mudar o visual da faixa basta atualizar o Lumen (o servidor só repassa). */
+function liveCfg(){ S.live=Object.assign({on:false, model:'barra', pos:'bottom', size:'m', color:'#D7FF3A', song:true, bible:true}, S.live||{}); return S.live; }
+const LIVE_MODELS=[['barra','Barra escura'],['vidro','Vidro'],['cor','Faixa colorida'],['sombra','Só o texto']];
+const LIVE_CSS=`.lvx{position:absolute;left:50%;width:1560px;margin-left:-780px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;font-family:Inter,'Segoe UI',system-ui,sans-serif;color:#fff;padding:26px 60px 28px}
+.lvx.bottom{bottom:64px}.lvx.top{top:56px}
+.lvx .lt{font-weight:600;line-height:1.24;letter-spacing:.005em;width:100%}
+.lvx .lr{font-weight:700;font-size:26px;letter-spacing:.14em;text-transform:uppercase;color:var(--lc)}
+.lvx.barra{background:rgba(8,9,12,.86);border-radius:20px;box-shadow:inset 0 3px 0 var(--lc),0 10px 40px rgba(0,0,0,.35)}
+.lvx.vidro{background:rgba(18,20,28,.42);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border:1.5px solid rgba(255,255,255,.2);border-radius:26px}
+.lvx.cor{background:var(--lc);color:var(--ln);border-radius:20px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.lvx.cor .lr{color:var(--ln);opacity:.75}
+.lvx.sombra{padding:10px 40px}
+.lvx.sombra .lt{text-shadow:0 2px 3px rgba(0,0,0,.95),0 0 18px rgba(0,0,0,.8),0 0 40px rgba(0,0,0,.6)}
+.lvx.sombra .lr{text-shadow:0 2px 3px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.8)}`;
+const lumaOf = hex => { const h=(hex||'#000').replace('#',''), n=parseInt(h.length===3?h.split('').map(x=>x+x).join(''):h,16); const r=(n>>16)&255, g=(n>>8)&255, b=n&255; return (r*299+g*587+b*114)/1000; };
+// o que está no telão, só o texto: letra da música ou versículo (com a referência)
+function liveContent(){
+  const C=liveCfg(), L=R.live;
+  if(R.hide || R.black || R.lumen || R.pc?.on || !L) return null;
+  if(L.type==='text' && C.song){ const I=liveInfo(); if(!I || !I.slide.lines.length) return null; return {lines:I.slide.lines, ref:''}; }
+  if(L.type==='bible' && C.bible){ const vs=bibleVerses(L.ver,L.b,L.c,L.v,L.ve); if(!vs||!vs.length) return null; return {lines:[vs.map(x=>x.t).join(' ')], ref:bibleRef(L.b,L.c,L.v,L.ve)+' · '+verLbl(L.ver)}; }
+  return null;
+}
+function liveHTML(c){
+  const C=liveCfg(); if(!c) return '';
+  const base={p:46,m:56,g:68}[C.size]||56, chars=c.lines.join(' ').length;
+  const fs = c.ref ? Math.round(base*Math.max(.62, Math.min(1, Math.sqrt(140/Math.max(140,chars))))) : base;
+  return `<div class="lvx ${C.model} ${C.pos}" style="--lc:${C.color};--ln:${lumaOf(C.color)>150?'#0b0c0f':'#ffffff'}"><div class="lt" data-fs="${fs}" data-ml="${c.ref?4:3}" style="font-size:${fs}px">${c.lines.map(esc).join('<br>')}</div>${c.ref?`<div class="lr">${esc(c.ref)}</div>`:''}</div>`;
+}
+// diminui a letra até caber no número de linhas da faixa (o mesmo código roda na página da live)
+const LIVE_FIT=`function lvFit(root){ (root||document).querySelectorAll('.lvx .lt').forEach(function(el){ var fs=+el.dataset.fs||56, ml=+el.dataset.ml||3; el.style.fontSize=fs+'px'; var n=0; while(fs>24 && el.offsetHeight>fs*1.24*ml+4 && n++<40){ fs-=2; el.style.fontSize=fs+'px'; } }); }`;
+(0,eval)(LIVE_FIT);
+function netPushLive(){
+  if(!NET.up) return;
+  const C=liveCfg(), on=C.on && !R.liveOff, html = on ? liveHTML(liveContent()) : '';
+  const msg={k:'live', html, css:LIVE_CSS, fit:LIVE_FIT}, key=html+'|'+on;
+  if(NET.last.live===key || NET.busy.live) return;
+  NET.last.live=key; NET.busy.live=true;
+  fetch(netBase()+'/state',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(msg)})
+    .catch(()=>{ NET.last.live=null; }).finally(()=>{ NET.busy.live=false; });
+  renderLivePrev();
+}
+(function(){ const st=document.createElement('style'); st.textContent=LIVE_CSS; document.head.appendChild(st); })();
+function renderLivePrev(){
+  const box=$('#livePrev'); if(!box) return;
+  const c=liveContent()||{lines:['Santo, santo és tu, Senhor','Digno de todo louvor'], ref:''};
+  const html=liveHTML(c);
+  if(box._h!==html){ box._h=html; box.querySelector('.lvstage').innerHTML=html; lvFit(box); }
+  const sc=box.clientWidth/1920; box.querySelector('.lvstage').style.transform=`scale(${sc})`;
+  const ex=$('#livePrevEx'); if(ex) ex.hidden=!!liveContent();
+}
+function renderLiveCard(){
+  const el=$('#liveCard'); if(!el) return;
+  const C=liveCfg(), n=NET.clients.live||0, port=S.net.port||3000;
+  const seg=(k,opts)=>`<div class="seg">${opts.map(([v,t])=>`<button data-lv="${k}" data-v="${v}" class="${String(C[k])===String(v)?'on':''}">${t}</button>`).join('')}</div>`;
+  const host=NET.host, addrs = NET.up ? [ ...(host?[[`http://${host}:${port}/live`,'Pelo nome do Mac (recomendado: não muda)']]:[]), ...NET.ips.map(ip=>[`http://${ip}:${port}/live`,'Pelo número do Mac na rede'])] : [];
+  el.innerHTML=`
+    <div class="lvtop">
+      <label class="tg" style="gap:12px">Mandar para a live<input type="checkbox" data-lvc="on" ${C.on?'checked':''}><i></i></label>
+      <span class="lvst ${C.on&&!R.liveOff?'on':''}">${!C.on?'Desligada':R.liveOff?'Escondida agora (aperte L para mostrar)':'Ligada · aperte L para esconder na hora'}</span>
+      <span class="sp"></span>
+      <span class="lvpc ${n?'on':''}"><i></i>${!NET.up?'Servidor desligado':n?`PC da live conectado${n>1?` (${n})`:''}`:'PC da live ainda não conectado'}</span>
+    </div>
+    <div class="lvgrid">
+      <div class="lvcol">
+        <div class="frm">O que vai<div style="display:flex;gap:14px;flex-wrap:wrap"><label class="tg">Letra das músicas<input type="checkbox" data-lvc="song" ${C.song?'checked':''}><i></i></label><label class="tg">Versículos da Bíblia<input type="checkbox" data-lvc="bible" ${C.bible?'checked':''}><i></i></label></div></div>
+        <div class="frm">Modelo${seg('model',LIVE_MODELS)}</div>
+        <div class="frm">Posição${seg('pos',[['bottom','Embaixo'],['top','No alto']])}</div>
+        <div class="frm">Tamanho${seg('size',[['p','Pequeno'],['m','Médio'],['g','Grande']])}</div>
+        <div class="frm">Cor<div style="display:flex;gap:6px;align-items:center">${['#D7FF3A','#4CC9F0','#FFB547','#FF5FA2','#FFFFFF','#2F6FED','#8B5CF6'].map(c=>`<button class="lvcol-b ${C.color.toLowerCase()===c.toLowerCase()?'on':''}" data-lvcolor="${c}" style="background:${c}" title="${c}"></button>`).join('')}<input type="color" data-lvc="color" value="${C.color}" title="Outra cor"></div></div>
+        <div class="teinfo">Vai para a live só o que está no telão: a letra ou o versículo. “Limpar”, tela preta, Tela Lumen, vídeos, fotos e o pré-culto deixam a live só com a câmera.</div>
+      </div>
+      <div class="lvcol">
+        <div class="lvprev" id="livePrev"><div class="lvcam"></div><div class="lvstage"></div><span class="lvex" id="livePrevEx">exemplo</span></div>
+      </div>
+    </div>
+    <div class="lvaddr">${addrs.length?addrs.map(([u,t])=>`<div class="nlink"><b>${t}</b><code>${u}</code><button class="btn sm" data-copy="${u}">Copiar endereço para o OBS</button></div>`).join(''):`<div class="fx-note">Os endereços aparecem aqui quando o servidor estiver ligado.</div>`}</div>
+    <div class="howto"><ol>
+      <li>Clique em <b>Copiar endereço para o OBS</b> (use o do <b>nome do Mac</b>, que não muda) e mande para o PC da live.</li>
+      <li>No <b>OBS</b>, na cena da transmissão: <b>Fontes › + › Navegador</b>. Nome: <b>Lumen</b>.</li>
+      <li>Cole o endereço em <b>URL</b>, coloque <b>Largura 1920</b> e <b>Altura 1080</b> e clique em OK.</li>
+      <li>Arraste a fonte <b>Lumen</b> para <b>cima da câmera</b> na lista de fontes. Pronto: a faixa aparece por cima da imagem.</li>
+    </ol><p class="fx-note">Se o endereço pelo nome do Mac não abrir no PC da live, use o de número. Para o número nunca mudar, peça para fixar o endereço do Mac no roteador (“reserva de DHCP”). Acima aparece quando o PC da live está conectado.</p></div>`;
+  renderLivePrev();
+}
+function bindLiveCard(){
+  const el=$('#liveCard'); if(!el) return;
+  const upd=()=>{ save(); NET.last.live=null; netPushLive(); renderLiveCard(); };
+  el.addEventListener('click',e=>{
+    const b=e.target.closest('[data-lv]'); if(b){ liveCfg()[b.dataset.lv]=b.dataset.v; return upd(); }
+    const c=e.target.closest('[data-lvcolor]'); if(c){ liveCfg().color=c.dataset.lvcolor; return upd(); }
+  });
+  el.addEventListener('change',e=>{ const k=e.target.dataset.lvc; if(!k) return; liveCfg()[k] = e.target.type==='checkbox' ? e.target.checked : e.target.value;
+    if(k==='on') toast(liveCfg().on?'Saída para a live ligada':'Saída para a live desligada'); upd(); });
+  addEventListener('resize',()=>renderLivePrev());
+}
+function liveToggleHide(){ if(!liveCfg().on){ toast('A saída para a live está desligada (Conectividade)'); return; } R.liveOff=!R.liveOff; NET.last.live=null; netPushLive(); renderLiveCard(); toast(R.liveOff?'Letra escondida da live (aperte L para mostrar)':'Letra de volta na live'); }
 function renderNet(){
   const ns=$('#ns-ret'); if(ns){ const n=NET.clients.ret||0; ns.hidden=!(NET.up&&S.net.on); ns.classList.toggle('on',n>0); ns.textContent = n ? `rede: ${n} TV` : 'rede: aguardando TV'; }
   if(!$('#netStatus')) return;
@@ -5461,9 +5608,9 @@ function renderTmCfg(){
     $('#cCfg').innerHTML=`
       <div class="bsec">Estilo</div>
       <div class="tmods">${TM_STYLES.map(([v,n])=>{ const c='#D7FF3A', pr=.62;
-        const g = v==='num' ? '<b class="tmnum">40:00</b>' : v==='bar' ? '<span class="tmb"><i style="width:62%"></i></span>' : v==='ring' ? ringSVG(pr,c,'34').replace('class="tmring"','class="tmicon"') : v==='pie' ? tmPie(pr,c,'34','tmicon') : v==='glass' ? tmGlass(pr,c,'36','tmicon') : v==='flip' ? '<span class="tmfi"><b>08</b><b>39</b></span>' : v==='stand' ? '<span class="tmsi"><b>11:11</b><i>28°</i></span>' : v==='led' ? tmLedIcon(c) : tmDots(pr,c,6);
+        const g = v==='num' ? '<b class="tmnum">40:00</b>' : v==='bar' ? '<span class="tmb"><i style="width:62%"></i></span>' : v==='ring' ? ringSVG(pr,c,'34').replace('class="tmring"','class="tmicon"') : v==='pie' ? tmPie(pr,c,'34','tmicon') : v==='glass' ? tmGlass(pr,c,'36','tmicon') : v==='flip' ? '<span class="tmfi"><b>08</b><b>39</b></span>' : v==='stand' ? '<span class="tmsi"><b>11:11</b><i>28°</i></span>' : v==='led' ? tmLedIcon(c) : v==='analog' ? tmAnalogIcon(c) : tmDots(pr,c,6);
         return `<button data-ca="look" data-k="style" data-v="${v}" class="${(L.style||'num')===v?'on':''}"><span class="tmg ${v==='dots'?'tm':''}">${g}</span>${n}</button>`; }).join('')}</div>
-      <div class="teinfo">Os modelos animados aparecem na contagem regressiva e em “Até um horário”. No Relógio e no progressivo sem limite, ficam só os números. <b>Caixinhas</b>, <b>Relógio + clima</b> e <b>Anel digital</b> funcionam em todos os modos.</div>
+      <div class="teinfo">Os modelos animados aparecem na contagem regressiva e em “Até um horário”. No Relógio e no progressivo sem limite, ficam só os números. <b>Caixinhas</b>, <b>Relógio + clima</b>, <b>Anel digital</b> e <b>Ponteiros</b> funcionam em todos os modos.</div>
       ${L.style==='flip'?`<label class="tg">Caixinha dos segundos (no Relógio)<input type="checkbox" data-cl="flipSec" ${L.flipSec!==false?'checked':''}><i></i></label>`:''}
       ${L.style==='stand'?`<div class="bsec">Cidade da temperatura</div>
         <div class="frm">Cidade<div style="display:flex;gap:6px"><input type="text" id="wxQ" value="${esc(wxCity().n)}" placeholder="Ex.: Natal" style="flex:1;min-width:0"><button class="btn sm" data-ca="wxfind">Procurar</button></div></div>
@@ -6519,7 +6666,7 @@ function bind(){
     $$('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
     $('#mainView').hidden = t!=='principal'; $('#mainView').style.display = t==='principal'?'':'none';
     $('#keysView').hidden = true;
-    $('#connView').hidden = t!=='conectividade'; if(t==='conectividade'){ renderNet(); netPing(); }
+    $('#connView').hidden = t!=='conectividade'; if(t==='conectividade'){ renderNet(); renderLiveCard(); netPing(); }
     $('#counterView').hidden = t!=='contador'; if(t==='contador') renderCounter(true);
     $('#playerView').hidden = t!=='player'; if(t==='player') renderAP();
     $('#themeView').hidden = t!=='temas'; if(t==='temas') renderTE(true);
@@ -6821,6 +6968,7 @@ function bind(){
   $('#qaHide').onclick=toggleHide; $('#qaBlack').onclick=toggleBlack; $('#qaStop').onclick=stopLive;
   $('#qaLink').onclick=()=>$('.tab[data-tab="conectividade"]').click();
   $('#netOutSound').onchange=e=>{ S.net.outSound=e.target.checked; save(); NET.last={}; netPush(); toast(S.net.outSound?'A Outra tela vai tocar o som do vídeo (toque uma vez na tela da TV para liberar o som)':'Outra tela sem som'); };
+  bindLiveCard();
   $('#netOn').onchange=e=>{ S.net.on=e.target.checked; save(); NET.last={}; renderNet(); netPush(); toast(S.net.on?'Enviando para as TVs da rede':'Envio para a rede pausado'); };
   document.addEventListener('click',e=>{ const c=e.target.closest('[data-copy]'); if(!c) return;
     (navigator.clipboard?.writeText(c.dataset.copy)||Promise.reject()).then(()=>toast('Endereço copiado')).catch(()=>{ prompt('Copie o endereço:', c.dataset.copy); }); });
@@ -6908,6 +7056,7 @@ const ACTIONS=[
   {id:'hide',  g:'Telas',              n:'Limpar texto / mostrar de novo', def:['Escape']},
   {id:'black', g:'Telas',              n:'Tela preta',                  def:['B']},
   {id:'lumen', g:'Telas',              n:'Tela Lumen (liga / desliga)',  def:['Alt+L']},
+  {id:'liveHide',g:'Telas',            n:'Esconder / mostrar a letra na live (OBS)', def:['L']},
   {id:'orderGo',g:'Ordem do culto',    n:'Projetar o item selecionado', def:['Enter']},
   {id:'tmToggle',g:'Cronômetro',       n:'Iniciar / pausar (mostrar / ocultar)', def:['T']},
   {id:'tmPlus', g:'Cronômetro',        n:'+1 minuto',                   def:['Alt+ArrowUp']},
@@ -6918,7 +7067,7 @@ const ACTIONS=[
 ];
 const RUN={ next:()=>step(1), prev:()=>step(-1), first:()=>goLive(0),
   verse:()=>goSection('v'), chorus:()=>goSection('r'), bridge:()=>goSection('p'),
-  hide:()=>toggleHide(), black:()=>toggleBlack(), lumen:()=>lumenSet(!R.lumen),
+  hide:()=>toggleHide(), black:()=>toggleBlack(), lumen:()=>lumenSet(!R.lumen), liveHide:()=>liveToggleHide(),
   orderGo:()=>{ if(R.selIt) goOrderItem(findItem(R.selIt)?.item); },
   tmToggle:()=>tmToggle(), tmPlus:()=>tmAdj(1), tmMinus:()=>tmAdj(-1), tmReset:()=>tmReset(),
   pcGo:()=>{ if(R.pc?.on) pcStop(); else pcStart(false); }, pcWel:()=>{ if(S.pc.welcome) pcWelcome(); else toast('Escolha o vídeo de “Seja bem-vindo” na aba Pré-culto'); } };

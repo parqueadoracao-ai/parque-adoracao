@@ -1,5 +1,5 @@
 // =============================================================
-//  Servidor do Lumen — Retorno e Outra tela pela rede
+//  Servidor do Lumen — Retorno, Outra tela e Live (OBS) pela rede
 //  Não precisa de internet nem de instalar pacotes: só o Node.js.
 //  Uso:  node server.js        (porta padrão 3000)
 // =============================================================
@@ -9,9 +9,9 @@ const path = require('path');
 const os   = require('os');
 
 const PORT = Number(process.env.PORT) || 3000;
-const SCREENS = { ret: 'Retorno', out: 'Outra tela' };
+const SCREENS = { ret: 'Retorno', out: 'Outra tela', live: 'Live (OBS)' };
 const last = {};                                   // último estado de cada tela
-const clients = { ret: new Set(), out: new Set() };// TVs conectadas
+const clients = { ret: new Set(), out: new Set(), live: new Set() };// TVs e o OBS conectados
 let lastApp = 0;                                   // última vez que a Tela 1 falou
 let lock = { id: null, t: 0 };                     // qual Lumen está ligado (para não ter dois, em qualquer navegador)
 
@@ -22,6 +22,34 @@ function ips(){
       if (a.family === 'IPv4' && !a.internal) out.push(a.address);
   return out;
 }
+// nome do computador na rede (ex.: MacBook-Air.local): não muda quando o roteador troca o número
+function hostName(){ const h = (os.hostname() || '').split('.')[0]; return h ? h + '.local' : ''; }
+
+// Página da live (o OBS abre como fonte "Navegador"): fundo transparente e só a faixa com a letra.
+// O visual (HTML e CSS da faixa) vem pronto do Lumen; aqui só aparece com um fade suave.
+const LIVE = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Lumen · Live</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<style>html,body{margin:0;height:100%;background:transparent!important;overflow:hidden}
+#fit{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+.slot{position:absolute;inset:0;opacity:0;transition:opacity .35s ease}.slot.on{opacity:1}</style><style id="lcss"></style></head>
+<body><div id="fit"><div class="slot" id="a"></div><div class="slot" id="b"></div></div>
+<script>
+(function(){
+  var f=document.getElementById('fit'), A=document.getElementById('a'), B=document.getElementById('b'), cur=A, html='', fitSrc='';
+  function fit(){ var s=Math.min(innerWidth/1920, innerHeight/1080); f.style.transform='translate('+(innerWidth-1920*s)/2+'px,'+(innerHeight-1080*s)/2+'px) scale('+s+')'; }
+  addEventListener('resize',fit); fit();
+  function show(m){
+    if(m.css && document.getElementById('lcss').textContent!==m.css) document.getElementById('lcss').textContent=m.css;
+    if(m.fit && m.fit!==fitSrc){ fitSrc=m.fit; try{ (0,eval)(m.fit); }catch(e){} }
+    var h=m.html||''; if(h===html) return; html=h;
+    var nx = cur===A ? B : A; nx.innerHTML=h; try{ if(window.lvFit) lvFit(nx); }catch(e){}
+    cur.classList.remove('on'); if(h) nx.classList.add('on'); cur=nx;
+  }
+  function go(){ var es=new EventSource('/events?k=live'); es.onmessage=function(e){ try{ show(JSON.parse(e.data)); }catch(x){} }; }
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
+})();
+<\/script></body></html>`;
+
 const CORS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
@@ -79,8 +107,8 @@ const server = http.createServer((req, res) => {
 
   // A Tela 1 pergunta se o servidor está ligado
   if (u.pathname === '/ping') {
-    return send(res, 200, JSON.stringify({ ok: true, port: PORT, ips: ips(),
-      clients: { ret: clients.ret.size, out: clients.out.size } }), 'application/json');
+    return send(res, 200, JSON.stringify({ ok: true, port: PORT, ips: ips(), host: hostName(),
+      clients: { ret: clients.ret.size, out: clients.out.size, live: clients.live.size } }), 'application/json');
   }
 
   // A Tela 1 manda o que deve aparecer nas TVs
@@ -139,12 +167,14 @@ const server = http.createServer((req, res) => {
 
   // Páginas das TVs
   if (u.pathname === '/retorno') return send(res, 200, TELA.replace('__KIND__', 'ret'), 'text/html; charset=utf-8');
+  if (u.pathname === '/live' || u.pathname === '/obs') return send(res, 200, LIVE, 'text/html; charset=utf-8');
   if (u.pathname === '/outra' || u.pathname === '/salinha') return send(res, 200, TELA.replace('__KIND__', 'out'), 'text/html; charset=utf-8');
 
   // Página inicial com os links
   if (u.pathname === '/') {
     const links = ips().map(ip => `<li><a href="http://${ip}:${PORT}/retorno">http://${ip}:${PORT}/retorno</a> — Retorno<br>
-      <a href="http://${ip}:${PORT}/outra">http://${ip}:${PORT}/outra</a> — Outra tela (salinha)</li>`).join('');
+      <a href="http://${ip}:${PORT}/outra">http://${ip}:${PORT}/outra</a> — Outra tela (salinha)<br>
+      <a href="http://${ip}:${PORT}/live">http://${ip}:${PORT}/live</a> — Live (fonte Navegador do OBS)</li>`).join('');
     return send(res, 200, `<!doctype html><meta charset="utf-8"><title>Servidor do Lumen</title>
       <body style="font:16px system-ui;background:#0a0b0e;color:#e9ebee;padding:40px;line-height:1.7">
       <h2 style="color:#d7ff3a">Servidor do Lumen ligado</h2><p>Abra um destes endereços no Chrome da TV box:</p><ul>${links}</ul></body>`,
@@ -166,7 +196,9 @@ server.listen(PORT, '0.0.0.0', () => {
   for (const ip of list) {
     console.log(`\n  Retorno (TV box do palco):  http://${ip}:${PORT}/retorno`);
     console.log(`  Outra tela (salinha):       http://${ip}:${PORT}/outra`);
+    console.log(`  Live (OBS):                 http://${ip}:${PORT}/live`);
   }
+  if (hostName()) console.log(`\n  Live pelo nome do computador: http://${hostName()}:${PORT}/live`);
   console.log('\n  Deixe esta janela aberta durante o culto.');
   console.log('  Para desligar: feche esta janela.\n');
 });
