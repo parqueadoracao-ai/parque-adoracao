@@ -353,6 +353,20 @@ body.tab-folder .tab.on::before{opacity:1;left:2px;right:2px;top:9px;bottom:-1px
 body.tab-folder .tab.on{color:#fff}
 body.tab-glass .tab.on::before{opacity:1;left:3px;right:3px;top:11px;bottom:11px;border-radius:9px;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 -2px 0 var(--accent)}
 body.tab-glass .tab.on{color:#fff}
+/* contorno da área toda: a aba selecionada e a tela de baixo viram uma peça só (Config › Aparência) */
+#areaFrame{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:30;display:none;overflow:visible}
+body.area-frame #areaFrame{display:block}
+#areaFrame path{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linejoin:round}
+body.area-frame.tab-neon #areaFrame path{filter:drop-shadow(0 0 5px rgba(215,255,58,.55))}
+body.area-frame .tab.on::after{display:none}
+body.area-frame .tab.on::before{border-color:transparent!important;box-shadow:none!important}
+body.area-frame.tab-box .tab.on::before,body.area-frame.tab-line .tab.on::before{opacity:0}
+body.area-frame.tab-fill .tab.on::before{top:10px;bottom:0;left:3px;right:3px;border-radius:9px 9px 0 0}
+body.area-frame.tab-folder .tab.on::before{top:10px;left:3px;right:3px}
+body.area-frame.tab-glass .tab.on::before{top:10px;bottom:0;left:3px;right:3px;border-radius:9px 9px 0 0}
+body.area-frame.tab-neon .tab.on::before{top:10px;bottom:0;left:3px;right:3px;border-radius:9px 9px 0 0}
+body.area-frame.tab-line .tab.on{color:var(--accent)}
+.tabdemo .tdb.tdarea{border-color:rgba(215,255,58,.55)}
 .tdb .tdon{color:#fff}
 .tdb .tdon::before,.tdb .tdon::after{content:"";position:absolute;z-index:-1;pointer-events:none;opacity:0}
 .tab-demo-line .tdon::after{opacity:1;left:10px;right:10px;bottom:0;height:2px;background:var(--accent);border-radius:2px}
@@ -782,6 +796,8 @@ textarea{resize:vertical;line-height:1.55}
 .rcmpp{display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:12px;background:var(--panel2);border:1px solid var(--line2);flex:1 1 300px;flex-wrap:wrap}
 .rcmpp b{font-size:12px;letter-spacing:.06em}.rcmpp.a b{color:#3987e5}.rcmpp.b b{color:#d95926}
 .rcmpp span{font-size:12px;color:var(--muted)}.rcmpp input{padding:5px 8px;color-scheme:dark}
+.rcmpx{font-size:18px;color:var(--muted);font-weight:700}
+.rcmpn{font-size:11.5px;color:var(--dim);margin-top:6px}
 .rcmpq{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
 .rcmpt td,.rcmpt th{padding:7px 8px}.rcmpt .ra{color:#7fb3f2}.rcmpt .rb{color:#f09a6c}.rcmpt td small{color:var(--dim)}
 .rcmpbars{display:flex;flex-direction:column;gap:10px;margin-top:6px}
@@ -1442,6 +1458,7 @@ body.glow-on .panel.inuse,body.glow-on .crcol.inuse{border-color:rgba(215,255,58
 </head>
 <body>
 <div class="app">
+  <svg id="areaFrame" aria-hidden="true"><rect id="afGap" fill="#0C0D11"/><path id="afPath"/></svg>
 
   <!-- ===================== TOPO ===================== -->
   <header class="top">
@@ -2079,7 +2096,7 @@ const P = {
 const icon = (n, s=16) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[n]||''}</svg>`;
 function hydrateIcons(root=document){ root.querySelectorAll('[data-i]').forEach(el=>{ el.insertAdjacentHTML('afterbegin', icon(el.dataset.i, +(el.dataset.s||16))); el.removeAttribute('data-i'); }); }
 
-const VERSION = '2.10.0';
+const VERSION = '2.10.1';
 let toastT;
 function toast(msg, ms=2600){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),ms); }
 
@@ -4291,7 +4308,7 @@ function repRange(per, y, i){
   const all=repSorted(); return [all.length?repDate(all.at(-1).date):new Date(), all.length?repDate(all[0].date):new Date()];
 }
 function repLabel(per, y, i){
-  if(per==='cmp'){ const C=repCmp(); return `Comparação ${repD8(C.a0)}–${repD8(C.a1)} × ${repD8(C.b0)}–${repD8(C.b1)}`; }
+  if(per==='cmp'){ const C=repCmp(); return `Comparação ${cmpName(C.a0,C.a1)} × ${cmpName(C.b0,C.b1)}`; }
   if(per==='mes') return MESES[i]+' '+y;
   if(per==='tri') return `${i+1}º trimestre ${y} (${MES3[i*3]}–${MES3[i*3+2]})`;
   if(per==='sem') return `${i+1}º semestre ${y}`;
@@ -4597,7 +4614,7 @@ function repPDF(){
     #rpDash{--rs:#fff;--rt:#222;--rt2:#666;--rg:#e5e5e5;overflow:visible!important}
     .rcard,.rk,.rsum{background:#fff!important;border-color:#ddd!important;break-inside:avoid;color:#111}
     .rk b,.rct,.rtab td,.rlg span,.rlg b,.rhn,.rhr b{color:#111!important}.rk span,.rk em,.rtab th,.rlg em,.rempty{color:#555!important}
-    .rtab tr{border-color:#eee!important}.rhb .rht{background:#eee!important}
+    .rtab tr{border-color:#eee!important}.rcmpq,.rcmpbar~.rcmpn{display:none!important}.rcmpp{background:#fff!important;border-color:#ddd!important}.rcmpp input{border:0!important;background:none!important;color:#222!important;color-scheme:light}.rcn{color:#333!important}.rhb .rht{background:#eee!important}
     *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
     .rdon{flex-wrap:nowrap!important;gap:10px!important}.rdon svg{width:112px!important;height:112px!important;flex:none}.rlgs{min-width:0!important}.rlg{font-size:11px!important;gap:5px!important}.rlg span{min-width:0!important;white-space:normal!important;line-height:1.2}.rlg em{width:30px!important}
     .rlegs{color:#333!important;font-size:12px!important}.rlegs i,.rlg i{border:1px solid rgba(0,0,0,.15)}
@@ -4606,46 +4623,71 @@ function repPDF(){
   w.document.close();
 }
 // ---------- comparar dois períodos escolhidos no calendário ----------
-function repCmp(){ const P=repPer(); if(!P.cmp){ const d=new Date(), I=repIso; P.cmp={a1:I(d), a0:I(new Date(d.getFullYear(),d.getMonth()-3,d.getDate()+1)), b1:I(new Date(d.getFullYear(),d.getMonth()-3,d.getDate())), b0:I(new Date(d.getFullYear(),d.getMonth()-6,d.getDate()+1))}; } return P.cmp; }
+// O período mais antigo é sempre o A (azul) e o mais recente é o B (laranja): vale para tudo, inclusive o PDF.
+function cmpOrder(C){ const fix=(a,b)=>a<=b?[a,b]:[b,a]; [C.a0,C.a1]=fix(C.a0,C.a1); [C.b0,C.b1]=fix(C.b0,C.b1);
+  if(C.b0<C.a0 || (C.b0===C.a0 && C.b1<C.a1)) [C.a0,C.a1,C.b0,C.b1]=[C.b0,C.b1,C.a0,C.a1]; return C; }
+// nome curto do período: "2025", "Nov/2025", "1º trim. 2026", "2º sem. 2025"; se termina antes do fim, "… até 03/12"
+function cmpName(s0,s1){
+  const d0=repDate(s0), d1=repDate(s1), y=d0.getFullYear(), m=d0.getMonth(), dd=x=>pad(x.getDate())+'/'+pad(x.getMonth()+1);
+  if(d0.getDate()===1 && d1.getFullYear()===y){
+    const tries=[[1,()=>MES3[m][0].toUpperCase()+MES3[m].slice(1)+'/'+y],[3,()=>(m/3+1)+'º trim. '+y],[6,()=>(m/6+1)+'º sem. '+y],[12,()=>String(y)]];
+    for(const [len,nm] of tries){ if(m%len) continue; const end=new Date(y,m+len,0);
+      if(+d1===+end) return nm();
+      if(d1<end) return nm()+' até '+dd(d1); }
+  }
+  return repD8(s0)+' a '+repD8(s1);
+}
+function cmpSet(C,a){
+  const d=new Date(), I=repIso, y=d.getFullYear(), m=d.getMonth(), [kind,unit]=a.split('-'), len={mes:1,tri:3,sem:6,ano:12}[unit];
+  if(!len) return;
+  const st=Math.floor(m/len)*len;                       // começo do período atual (mês, trimestre, semestre ou ano)
+  const back=(dt,yrs)=>{ const x=new Date(dt.getFullYear()-yrs,dt.getMonth(),1); return new Date(x.getFullYear(),x.getMonth(),Math.min(dt.getDate(),new Date(x.getFullYear(),x.getMonth()+1,0).getDate())); };
+  C.b0=I(new Date(y,st,1)); C.b1=I(d);                  // B = o mais recente (até hoje)
+  if(kind==='ano'){ C.a0=I(new Date(y-1,st,1)); C.a1=I(back(d,1)); }   // A = o mesmo período do ano anterior, até o mesmo dia
+  else { C.a0=I(new Date(y,st-len,1)); C.a1=I(new Date(y,st,0)); }    // A = o período inteiro logo antes
+}
+function repCmp(){ const P=repPer(); if(!P.cmp){ P.cmp={}; cmpSet(P.cmp,'ano-ano'); } return cmpOrder(P.cmp); }
 function renderRepCmp(){
   const P=repPer(), C=repCmp();
   $$('#rpPer [data-v]').forEach(x=>x.classList.toggle('on',x.dataset.v==='cmp'));
   $$('#rpKind [data-v]').forEach(x=>x.classList.toggle('on',x.dataset.v===P.kind));
   $('#rpLbl').textContent=''; $('#rpNav').style.visibility='hidden';
-  const fix=(a,b)=>a<=b?[a,b]:[b,a]; [C.a0,C.a1]=fix(C.a0,C.a1); [C.b0,C.b1]=fix(C.b0,C.b1);
   const LA=repIn(repDate(C.a0),repDate(C.a1),P.kind), LB=repIn(repDate(C.b0),repDate(C.b1),P.kind), A=repStats(LA), B=repStats(LB);
-  const nA=`${repD8(C.a0)} a ${repD8(C.a1)}`, nB=`${repD8(C.b0)} a ${repD8(C.b1)}`;
+  const nA=cmpName(C.a0,C.a1), nB=cmpName(C.b0,C.b1);
   const arrow=v=>v==null?'<span class="rdl">—</span>':`<span class="rdl ${v>0?'up':v<0?'dn':''}">${v>0?'▲':v<0?'▼':'='} ${Math.abs(v)}%</span>`;
+  const q=(k,t)=>`<button class="btn sm" data-cmpa="${k}">${t}</button>`;
   const bar=`<div class="rcmpbar">
-      <div class="rcmpp a"><b>Período A</b><input type="date" data-cmp="a0" value="${C.a0}"><span>até</span><input type="date" data-cmp="a1" value="${C.a1}"></div>
-      <button class="icon-btn" data-cmpa="swap" title="Trocar A e B">⇄</button>
-      <div class="rcmpp b"><b>Período B</b><input type="date" data-cmp="b0" value="${C.b0}"><span>até</span><input type="date" data-cmp="b1" value="${C.b1}"></div>
+      <div class="rcmpp a"><b>${esc(nA)}</b><input type="date" data-cmp="a0" value="${C.a0}"><span>até</span><input type="date" data-cmp="a1" value="${C.a1}"></div>
+      <span class="rcmpx">×</span>
+      <div class="rcmpp b"><b>${esc(nB)}</b><input type="date" data-cmp="b0" value="${C.b0}"><span>até</span><input type="date" data-cmp="b1" value="${C.b1}"></div>
     </div>
-    <div class="rcmpq"><span>Atalhos:</span><button class="btn sm" data-cmpa="mes">Este mês × mês passado</button><button class="btn sm" data-cmpa="3m">Últimos 3 meses × 3 anteriores</button><button class="btn sm" data-cmpa="ano">Este ano × ano passado (até hoje)</button></div>`;
+    <div class="rcmpq"><span>Contra o ano anterior:</span>${q('ano-mes','Mês')}${q('ano-tri','Trimestre')}${q('ano-sem','Semestre')}${q('ano-ano','Ano')}</div>
+    <div class="rcmpq"><span>Contra o período anterior:</span>${q('ant-mes','Mês')}${q('ant-tri','Trimestre')}${q('ant-sem','Semestre')}</div>
+    <div class="rcmpn">O período mais antigo fica sempre em azul e o mais recente em laranja.</div>`;
   if(!A.n && !B.n){ $('#rpDash').innerHTML=bar+`<div class="rempty big">Nenhum culto registrado nos dois períodos.</div>`; R.rpText=''; return; }
-  const dAvg=A.n&&B.n?pct(A.avg,B.avg):null, dN=B.n?pct(A.n,B.n):null, dV=B.n&&A.n?pct(A.vis/A.n,B.vis/B.n):null;
-  let txt=`Período A (${nA}): ${A.n} culto${A.n===1?'':'s'}, média de ${fmt1(A.avg)} pessoas por culto, ${A.vis} visitante${A.vis===1?'':'s'}. `
-        + `Período B (${nB}): ${B.n} culto${B.n===1?'':'s'}, média de ${fmt1(B.avg)}, ${B.vis} visitante${B.vis===1?'':'s'}.`;
-  if(dAvg!=null) txt+=` A média do período A ficou ${dAvg>0?dAvg+'% maior':dAvg<0?Math.abs(dAvg)+'% menor':'igual'} que a do período B.`;
+  const dAvg=A.n&&B.n?pct(B.avg,A.avg):null, dN=A.n?pct(B.n,A.n):null, dV=B.n&&A.n?pct(B.vis/B.n,A.vis/A.n):null;
+  let txt=`${nA}: ${A.n} culto${A.n===1?'':'s'}, média de ${fmt1(A.avg)} pessoas por culto, ${A.vis} visitante${A.vis===1?'':'s'}. `
+        + `${nB}: ${B.n} culto${B.n===1?'':'s'}, média de ${fmt1(B.avg)}, ${B.vis} visitante${B.vis===1?'':'s'}.`;
+  if(dAvg!=null) txt+=` A média de ${nB} ficou ${dAvg>0?dAvg+'% maior':dAvg<0?Math.abs(dAvg)+'% menor':'igual'} que a de ${nA}.`;
   R.rpText=txt;
   const row=(n,a,b,d)=>`<tr><td>${n}</td><td class="ra">${a}</td><td class="rb">${b}</td><td>${d}</td></tr>`;
   const cat=REP_CAT.filter(c=>A.by[c.k]||B.by[c.k]);
   let h=bar+`<div class="rsum">${esc(txt)}</div>
-    <div class="rcard"><div class="rct">Lado a lado</div><table class="rtab rcmpt"><thead><tr><th></th><th class="ra">A · ${esc(nA)}</th><th class="rb">B · ${esc(nB)}</th><th>A em relação a B</th></tr></thead><tbody>
+    <div class="rcard"><div class="rct">Lado a lado</div><table class="rtab rcmpt"><thead><tr><th></th><th class="ra">${esc(nA)}</th><th class="rb">${esc(nB)}</th><th>Mudança</th></tr></thead><tbody>
       ${row('Cultos', A.n, B.n, arrow(dN))}
       ${row('Média por culto', fmt1(A.avg), fmt1(B.avg), arrow(dAvg))}
-      ${row('Total de presenças', A.sum, B.sum, arrow(B.sum?pct(A.sum,B.sum):null))}
+      ${row('Total de presenças', A.sum, B.sum, arrow(A.sum?pct(B.sum,A.sum):null))}
       ${row('Maior culto', A.max?`${repTotal(A.max)} <small>(${repD8(A.max.date)})</small>`:'—', B.max?`${repTotal(B.max)} <small>(${repD8(B.max.date)})</small>`:'—', '')}
-      ${row('Visitantes', A.vis, B.vis, arrow(B.vis?pct(A.vis,B.vis):null))}
+      ${row('Visitantes', A.vis, B.vis, arrow(A.vis?pct(B.vis,A.vis):null))}
       ${row('Visitantes por culto', A.n?fmt1(A.vis/A.n):'—', B.n?fmt1(B.vis/B.n):'—', arrow(dV))}
-      ${row('Crianças + bebês por culto', A.n?fmt1(A.kids/A.n):'—', B.n?fmt1(B.kids/B.n):'—', arrow(A.n&&B.n&&B.kids?pct(A.kids/A.n,B.kids/B.n):null))}
-    </tbody></table></div>`;
+      ${row('Crianças + bebês por culto', A.n?fmt1(A.kids/A.n):'—', B.n?fmt1(B.kids/B.n):'—', arrow(A.n&&B.n&&A.kids?pct(B.kids/B.n,A.kids/A.n):null))}
+    </tbody></table><div class="rcmpn">Mudança = quanto ${esc(nB)} subiu ou desceu em relação a ${esc(nA)}.</div></div>`;
   const mx=Math.max(1,...cat.map(c=>Math.max(A.n?A.by[c.k]/A.n:0, B.n?B.by[c.k]/B.n:0)));
-  h+=`<div class="rcard"><div class="rct">Média por culto, por grupo</div><div class="rlegs"><span><i style="background:#3987e5"></i>A · ${esc(nA)}</span><span><i style="background:#d95926"></i>B · ${esc(nB)}</span></div>
+  h+=`<div class="rcard"><div class="rct">Média por culto, por grupo</div><div class="rlegs"><span><i style="background:#3987e5"></i>${esc(nA)}</span><span><i style="background:#d95926"></i>${esc(nB)}</span></div>
     <div class="rcmpbars">${cat.map(c=>{ const a=A.n?A.by[c.k]/A.n:0, b=B.n?B.by[c.k]/B.n:0;
-      return `<div class="rcb"><span class="rcn">${c.n}</span><div class="rcbb"><i style="width:${(a/mx*100).toFixed(1)}%;background:#3987e5" data-tip="A · ${esc(c.n)}: ${fmt1(a)} por culto"></i><em>${fmt1(a)}</em></div><div class="rcbb"><i style="width:${(b/mx*100).toFixed(1)}%;background:#d95926" data-tip="B · ${esc(c.n)}: ${fmt1(b)} por culto"></i><em>${fmt1(b)}</em></div></div>`; }).join('')}</div></div>`;
+      return `<div class="rcb"><span class="rcn">${c.n}</span><div class="rcbb"><i style="width:${(a/mx*100).toFixed(1)}%;background:#3987e5" data-tip="${esc(nA)} · ${esc(c.n)}: ${fmt1(a)} por culto"></i><em>${fmt1(a)}</em></div><div class="rcbb"><i style="width:${(b/mx*100).toFixed(1)}%;background:#d95926" data-tip="${esc(nB)} · ${esc(c.n)}: ${fmt1(b)} por culto"></i><em>${fmt1(b)}</em></div></div>`; }).join('')}</div></div>`;
   const lst=(L,lb,cl)=>`<div class="rcard"><div class="rct"><span class="rdot" style="background:${cl}"></span>${lb}</div><table class="rtab"><tbody>${L.map(r=>`<tr data-rid="${r.id}"><td>${repD8(r.date)}</td><td>${esc(r.nome||r.tipo)}</td><td style="text-align:right"><b>${repTotal(r)}</b></td></tr>`).join('')||'<tr><td>Nenhum culto</td></tr>'}</tbody></table></div>`;
-  h+=`<div class="rrow">${lst(LA,'Cultos do período A','#3987e5')}${lst(LB,'Cultos do período B','#d95926')}</div>`;
+  h+=`<div class="rrow">${lst(LA,'Cultos de '+esc(nA),'#3987e5')}${lst(LB,'Cultos de '+esc(nB),'#d95926')}</div>`;
   $('#rpDash').innerHTML=h;
 }
 function bindRep(){
@@ -4661,12 +4703,7 @@ function bindRep(){
   $('#rpNav').onclick=e=>{ const b=e.target.closest('[data-d]'); if(!b) return; const P=repPer(); [P.y,P.i]=repShift(P.per,P.y,P.i,+b.dataset.d); renderRepDash(); };
   // comparar períodos: datas e atalhos
   $('#rpDash').addEventListener('change',e=>{ const k=e.target.dataset.cmp; if(!k || !e.target.value) return; repCmp()[k]=e.target.value; renderRepDash(); });
-  $('#rpDash').addEventListener('click',e=>{ const b=e.target.closest('[data-cmpa]'); if(!b) return; const C=repCmp(), a=b.dataset.cmpa, d=new Date(), I=repIso;
-    if(a==='swap'){ [C.a0,C.a1,C.b0,C.b1]=[C.b0,C.b1,C.a0,C.a1]; }
-    if(a==='mes'){ C.a0=I(new Date(d.getFullYear(),d.getMonth(),1)); C.a1=I(new Date(d.getFullYear(),d.getMonth()+1,0)); C.b0=I(new Date(d.getFullYear(),d.getMonth()-1,1)); C.b1=I(new Date(d.getFullYear(),d.getMonth(),0)); }
-    if(a==='3m'){ C.a1=I(d); C.a0=I(new Date(d.getFullYear(),d.getMonth()-3,d.getDate()+1)); C.b1=I(new Date(d.getFullYear(),d.getMonth()-3,d.getDate())); C.b0=I(new Date(d.getFullYear(),d.getMonth()-6,d.getDate()+1)); }
-    if(a==='ano'){ C.a0=I(new Date(d.getFullYear(),0,1)); C.a1=I(d); C.b0=I(new Date(d.getFullYear()-1,0,1)); C.b1=I(new Date(d.getFullYear()-1,d.getMonth(),d.getDate())); }
-    renderRepDash(); });
+  $('#rpDash').addEventListener('click',e=>{ const b=e.target.closest('[data-cmpa]'); if(!b) return; cmpSet(repCmp(),b.dataset.cmpa); renderRepDash(); });
   $('#rpCopySum').onclick=()=>{ if(!R.rpText) return toast('Nada no período'); repCopy(R.rpText,'Resumo copiado'); };
   $('#rpPdf').onclick=repPDF; $('#rpCsv').onclick=repCSV;
   // dica ao passar o mouse nos gráficos
@@ -6352,6 +6389,7 @@ function bind(){
     $('#bibleView').hidden = t!=='biblia'; if(t==='biblia'){ renderBible(); setTimeout(()=>$('#bQuery').focus(),30); }
     $('#soonView').hidden = ['principal','atalhos','biblia','conectividade','contador','player','temas','relatorios','preculto','config'].includes(t);
     if(SOON[t]){ $('#soonTitle').textContent=SOON[t][0]; $('#soonText').textContent=SOON[t][1]; }
+    requestAnimationFrame(()=>typeof areaFrame==='function'&&areaFrame());
   };
   $('#tabs').onclick=e=>{ const b=e.target.closest('.tab'); if(b) goTab(b.dataset.tab); };
   $('#soonView').onclick=e=>{ const b=e.target.closest('[data-tab-go]'); if(b) goTab(b.dataset.tabGo); };
@@ -7414,8 +7452,28 @@ async function bkAction(a){
 const TAB_STY=[['line','Traço embaixo','O jeito antigo: só uma linha verde embaixo do nome.'],['box','Aba toda contornada','Contorno verde em volta da aba inteira, com o nome dentro. (padrão)'],
   ['fill','Aba preenchida','A aba inteira fica verde, com o nome escuro.'],['neon','Neon','Contorno verde com brilho e nome aceso.'],['pill','Pílula','Fundo verde suave arredondado, sem contorno.'],
   ['folder','Aba de pasta','Parece a aba de uma pasta de arquivo, ligada à tela de baixo.'],['glass','Vidro','Caixa de vidro fosco com um traço verde na base.']];
-function tabStyleApply(){ const v=S.ui?.tabSty||'box'; document.body.className=document.body.className.replace(/\btab-\w+/g,'').trim(); document.body.classList.add('tab-'+v); }
-function tabDemo(v){ return `<div class="tdb tab-demo-${v}"><span>Principal</span><span class="tdon">Bíblia</span><span>Contador</span></div>`; }
+function tabStyleApply(){ const v=S.ui?.tabSty||'box'; document.body.className=document.body.className.replace(/\btab-\w+/g,'').trim(); document.body.classList.add('tab-'+v); document.body.classList.toggle('area-frame',S.ui?.tabArea!==false); areaFrame(); }
+// desenha uma linha só: sobe pela lateral da aba, passa por cima dela e contorna toda a área de trabalho embaixo
+function areaFrame(){
+  if(!document.body.classList.contains('area-frame')) return;
+  const t=$('.tab.on'), m=[...document.querySelectorAll('.app>main')].find(x=>!x.hidden && x.style.display!=='none' && x.offsetParent);
+  const P=$('#afPath'); if(!t||!m||!P) return;
+  const tr=t.getBoundingClientRect(), mr=m.getBoundingClientRect();
+  const L=mr.left+4, Rt=mr.right-4, B=mr.bottom-4, T=mr.top+3, x1=tr.left+3, x2=tr.right-3, ty=tr.top+10, r=9, R=12, j=5;
+  const f=n=>Math.round(n*2)/2;
+  P.setAttribute('d',[`M${f(x1)} ${f(T-j)}`,`Q${f(x1)} ${f(T)} ${f(x1-j)} ${f(T)}`,`L${f(L+R)} ${f(T)}`,`Q${f(L)} ${f(T)} ${f(L)} ${f(T+R)}`,`L${f(L)} ${f(B-R)}`,`Q${f(L)} ${f(B)} ${f(L+R)} ${f(B)}`,
+    `L${f(Rt-R)} ${f(B)}`,`Q${f(Rt)} ${f(B)} ${f(Rt)} ${f(B-R)}`,`L${f(Rt)} ${f(T+R)}`,`Q${f(Rt)} ${f(T)} ${f(Rt-R)} ${f(T)}`,`L${f(x2+j)} ${f(T)}`,`Q${f(x2)} ${f(T)} ${f(x2)} ${f(T-j)}`,
+    `L${f(x2)} ${f(ty+r)}`,`Q${f(x2)} ${f(ty)} ${f(x2-r)} ${f(ty)}`,`L${f(x1+r)} ${f(ty)}`,`Q${f(x1)} ${f(ty)} ${f(x1)} ${f(ty+r)}`,'Z'].join(' '));
+  const g=$('#afGap'); g.setAttribute('x',x1+1); g.setAttribute('width',Math.max(0,x2-x1-2)); g.setAttribute('y',tr.bottom-.5); g.setAttribute('height',2);
+}
+function areaFrameInit(){
+  const go=()=>requestAnimationFrame(areaFrame);
+  addEventListener('resize',go);
+  if(window.ResizeObserver){ const ro=new ResizeObserver(go); ro.observe($('#tabs')); document.querySelectorAll('.app>main,.tab').forEach(x=>ro.observe(x)); }
+  $('#tabs').addEventListener('click',()=>setTimeout(go,0));
+  document.fonts?.ready?.then(go); setTimeout(go,600);
+}
+function tabDemo(v){ return `<div class="tdb tab-demo-${v}${S.ui?.tabArea!==false?' tdarea':''}"><span>Principal</span><span class="tdon">Bíblia</span><span>Contador</span></div>`; }
 /* ---------- vigia do telão ----------
    O Lumen não consegue impedir outro programa de abrir no projetor (quem decide é o Mac/Windows),
    mas o Chrome avisa quando a janela do telão fica coberta ou sai da tela cheia. Aí o operador vê
@@ -7476,6 +7534,7 @@ function renderCfg(){
         <div class="cfgdemo"><div class="panel inuse">Caixa em uso</div><div>Outra caixa</div></div></div>
       <div class="cfgcard" style="max-width:none"><h3>Aba selecionada no topo</h3>
         <div class="teinfo">Como a aba em que você está aparece lá em cima (Principal, Bíblia, Contador…). Clique num modelo: muda na hora.</div>
+        <label class="tg" style="margin:4px 0 12px">Contornar a área toda (a aba e a tela embaixo dela viram uma peça só)<input type="checkbox" data-cfu="tabArea" ${U.tabArea!==false?'checked':''}><i></i></label>
         <div class="tabdemo">${TAB_STY.map(([v,n,d])=>`<button class="${(U.tabSty||'box')===v?'on':''}" data-tabsty="${v}">${tabDemo(v)}<b>${n}</b><span>${d}</span></button>`).join('')}</div></div>`;
   }
   if(sec==='telao'){
@@ -7539,7 +7598,7 @@ function bindCfg(){
     const k=e.target.dataset.cfu; if(!k) return; S.ui=S.ui||{};
     if(k==='splashTips') S.splashTips=e.target.checked;
     else if(e.target.type==='checkbox') S.ui[k]=e.target.checked; else { S.ui[k]=+e.target.value; const rv=e.target.parentElement.querySelector('.rv'); if(rv) rv.textContent=e.target.value+'%'; }
-    glowApply(); save();
+    glowApply(); save(); if(k==='tabArea'){ tabStyleApply(); renderCfg(); }
   });
   B.addEventListener('change',e=>{ if(e.target.type==='checkbox' && e.target.dataset.cfu) B.dispatchEvent(new Event('input')); });
 }
@@ -7687,7 +7746,7 @@ function init(){
   bindRep();
   bindPC();
   bindCR();
-  bindCfg(); glowInit(); tabStyleApply(); cwpStart();
+  bindCfg(); glowInit(); tabStyleApply(); areaFrameInit(); cwpStart();
   renderPCBar();
   renderChips(); renderTimerUI(); renderPlayer(); renderAviso(); renderWinStatus();
   paint();
