@@ -161,15 +161,25 @@ body.pop .stage .media video{filter:contrast(1.001)}
 .tm .tmflip{display:inline-flex;align-items:center;gap:.1em;vertical-align:middle}
 .tm .tmflip .fb{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:1.34em;padding:.1em .12em;border-radius:.13em;background:linear-gradient(180deg,#26262b 0,#1b1b1f 49.5%,#141417 50.5%,#1d1d21 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 .03em .1em rgba(0,0,0,.55);font-weight:400;letter-spacing:-.02em;line-height:1;overflow:hidden;perspective:4em}
 .tm .tmflip .fb::after{content:"";position:absolute;left:0;right:0;top:50%;height:.024em;min-height:2px;margin-top:-1px;background:rgba(0,0,0,.7);box-shadow:0 1px 0 rgba(255,255,255,.04)}
-.tm .tmflip .fb i{font-style:normal;display:block;font-variant-numeric:tabular-nums;transform-origin:50% 50%}
-.tm .tmflip .fb.fl i{animation:fbIn .55s cubic-bezier(.25,.9,.3,1)}
-@keyframes fbIn{0%{transform:rotateX(88deg);opacity:.25}100%{transform:rotateX(0);opacity:1}}
+.tm .tmflip .fb i{font-style:normal;display:block;font-variant-numeric:tabular-nums}
+/* virada: a placa de baixo (número antigo) sobe e revela o número novo; só na caixinha que mudou */
+.tm .tmflip .fb .fo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:inherit;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.tm .tmflip .fb .fo.ot{clip-path:inset(0 0 50% 0);animation:foHide .62s steps(1,end) forwards}
+.tm .tmflip .fb .fo.ob{clip-path:inset(50% 0 0 0);transform-origin:50% 50%;animation:foUp .31s cubic-bezier(.5,0,.9,.6) forwards;z-index:2;box-shadow:inset 0 -.2em .3em rgba(0,0,0,.35)}
+.tm .tmflip .fb .fo.nt{clip-path:inset(0 0 50% 0);transform-origin:50% 50%;transform:rotateX(-90deg);animation:foDown .31s .31s cubic-bezier(.1,.4,.3,1) forwards;z-index:3}
+.tm .tmflip .fb .fo.ob::before,.tm .tmflip .fb .fo.nt::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(0,0,0,.25));pointer-events:none}
+@keyframes foUp{0%{transform:rotateX(0)}100%{transform:rotateX(90deg)}}
+@keyframes foDown{0%{transform:rotateX(-90deg)}100%{transform:rotateX(0)}}
+@keyframes foHide{0%{visibility:visible}100%{visibility:hidden}}
 .tm .tmflip .fneg{font-weight:400;margin-right:.04em}
 .tm.has-flip{background:transparent}
 .tm.big.has-flip{font-size:calc(300px * var(--ts,1))}
 .tm.big.has-flip small{margin-bottom:34px}
 .tm .tmwx{font-size:.5em;opacity:.8;font-weight:600}
 .tm.has-stand{font-size:16px}
+.tm.has-led{flex-direction:column;gap:18px;font-size:calc(40px * var(--ts,1))}
+.tm.has-led small{margin:0!important}
+.tm.has-led .tmled{display:block}
 .tmstand{display:flex;flex-direction:column;align-items:center;gap:40px;transform:scale(var(--ts,1))}
 .tmstand .sbm{display:flex;align-items:center;gap:120px}
 .tmstand .sbq{position:relative;width:820px;height:820px;flex:none}
@@ -1876,7 +1886,7 @@ body.glow-on .panel.inuse,body.glow-on .crcol.inuse{border-color:rgba(215,255,58
         <div class="eqpre" id="apPresets"></div>
         <div style="display:flex;gap:6px"><button class="btn sm" id="apSavePre"><span data-i="plus" data-s="12"></span>Salvar meu ajuste</button><button class="btn sm" id="apZero"><span data-i="restart" data-s="12"></span>Zerar</button></div>
         <div class="bsec">Visualizador</div>
-        <div class="frm">Estilo<div class="seg" id="apViz1"><button data-v="bars">Barras</button><button data-v="mirror">Espelho</button><button data-v="wave">Onda</button><button data-v="ring">Círculo</button><button data-v="spk">Caixas</button><button data-v="phones">Fone</button></div></div>
+        <div class="frm">Estilo<div class="seg" id="apViz1"><button data-v="bars">Barras</button><button data-v="mirror">Espelho</button><button data-v="wave">Onda</button><button data-v="ring">Círculo</button><button data-v="spk">Caixas</button><button data-v="phones">Fone</button><button data-v="dap">Tocador</button></div></div>
         <div class="frm">Cor<div class="vcols" id="apVcol"></div></div>
         <div class="bsec">Transições</div>
         <div class="frm">Entrada suave (fade in)<div class="seg" id="apFin"><button data-v="0">Não</button><button data-v="1">1 s</button><button data-v="2">2 s</button><button data-v="3">3 s</button></div></div>
@@ -2096,7 +2106,7 @@ const P = {
 const icon = (n, s=16) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[n]||''}</svg>`;
 function hydrateIcons(root=document){ root.querySelectorAll('[data-i]').forEach(el=>{ el.insertAdjacentHTML('afterbegin', icon(el.dataset.i, +(el.dataset.s||16))); el.removeAttribute('data-i'); }); }
 
-const VERSION = '2.10.1';
+const VERSION = '2.11.0';
 let toastT;
 function toast(msg, ms=2600){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),ms); }
 
@@ -2581,7 +2591,7 @@ const defLabel = () => ({down:'Tempo restante', until:'O culto começa em', up:'
 const tmColor = st => S.tm.mode==='clock' ? (S.tm.look.cClock||'#FFFFFF') : ({ok:S.tm.look.cOk, warn:S.tm.look.cWarn, crit:S.tm.look.cCrit, over:S.tm.look.cOver})[st] || '#FFFFFF';
 /* ---------- modelos do contador (Barra, Anel, Pizza, Ampulheta, Pontos) ----------
    As animações têm ciclo de 1 s: a tela é redesenhada a cada segundo, então elas emendam sem "pular". */
-const TM_STYLES=[['num','Números'],['bar','Barra'],['ring','Anel'],['pie','Pizza'],['glass','Ampulheta'],['dots','Pontos'],['flip','Caixinhas'],['stand','Relógio + clima']];
+const TM_STYLES=[['num','Números'],['bar','Barra'],['ring','Anel'],['pie','Pizza'],['glass','Ampulheta'],['dots','Pontos'],['flip','Caixinhas'],['stand','Relógio + clima'],['led','Anel digital']];
 const TM_GFX=['ring','pie','glass'];
 function tmPie(p,col,size,cls='tmring'){
   // pizza: fatia clara + ponteiro branco com contorno escuro (nunca some sobre a fatia nem atrás dos números)
@@ -2632,7 +2642,7 @@ function wxGps(){
   }, ()=>{ if(st) st.textContent='O navegador não liberou a localização. Digite a cidade ou use “Natal/RN”.'; }, {timeout:12000, maximumAge:3600000});
 }
 /* ---------- Flip (caixinhas tipo widget: horas · minutos · segundos) ---------- */
-const FLIP={};
+const FLIP={};   // por tela: valores atuais, anteriores e quais caixinhas mudaram
 function flipParts(ms){
   const md=S.tm.mode, L=S.tm.look;
   if(md==='clock'){ const d=new Date(), a=[pad(d.getHours()), pad(d.getMinutes())]; if(L.flipSec!==false) a.push(pad(d.getSeconds())); return {a, neg:false}; }
@@ -2641,9 +2651,12 @@ function flipParts(ms){
   return {a: h ? [String(h), pad(m), pad(ss)] : [pad(m), pad(ss)], neg};
 }
 function tmFlip(k, ms){
-  const {a,neg}=flipParts(ms), F=FLIP[k]||(FLIP[k]={v:[],m:[]});
-  if(a.join()!==F.v.join()){ F.m=a.map((x,i)=>F.v.length===a.length && x!==F.v[i]); F.v=a.slice(); }
-  return `<span class="tmflip">${neg?'<span class="fneg">−</span>':''}${a.map((x,i)=>`<b class="fb${F.m[i]?' fl':''}"><i>${x}</i></b>`).join('')}</span>`;
+  const {a,neg}=flipParts(ms), F=FLIP[k]||(FLIP[k]={v:[],o:[],m:[]});
+  if(a.join()!==F.v.join()){ F.m=a.map((x,i)=>F.v.length===a.length && x!==F.v[i]); F.o=F.v.slice(); F.v=a.slice(); }
+  // só a caixinha cujo número mudou ganha as placas da virada; as outras ficam paradas
+  return `<span class="tmflip">${neg?'<span class="fneg">−</span>':''}${a.map((x,i)=>F.m[i]
+    ? `<b class="fb fl"><i>${x}</i><span class="fo ot"><i>${F.o[i]}</i></span><span class="fo ob"><i>${F.o[i]}</i></span><span class="fo nt"><i>${x}</i></span></b>`
+    : `<b class="fb"><i>${x}</i></b>`).join('')}</span>`;
 }
 /* ---------- StandBy (relógio de marcas + cidade e temperatura) ---------- */
 const WX_TXT={0:'Céu limpo',1:'Quase limpo',2:'Parcialmente nublado',3:'Nublado',45:'Neblina',48:'Neblina',51:'Garoa fraca',53:'Garoa',55:'Garoa forte',56:'Garoa gelada',57:'Garoa gelada',61:'Chuva fraca',63:'Chuva',65:'Chuva forte',66:'Chuva gelada',67:'Chuva gelada',71:'Neve',73:'Neve',75:'Neve',77:'Neve',80:'Pancadas de chuva',81:'Pancadas de chuva',82:'Pancadas fortes',85:'Neve',86:'Neve',95:'Trovoadas',96:'Trovoadas',99:'Trovoadas'};
@@ -2703,6 +2716,42 @@ function tmDots(p,col,n=12){
   const lit=Math.ceil(p*n-1e-6);
   return `<div class="tmdots">${Array.from({length:n},(_,i)=>`<i class="${i<lit?'on':''}${i===lit-1?' head':''}" style="${i<lit?`background:${col};box-shadow:0 0 .35em ${col}`:''}"></i>`).join('')}</div>`;
 }
+/* ---------- Anel digital: anel de tracinhos que vai apagando + números de display (7 segmentos) ---------- */
+const SEG7={0:'abcdef',1:'bc',2:'abged',3:'abgcd',4:'fgbc',5:'afgcd',6:'afgedc',7:'abc',8:'abcdefg',9:'abcdfg','-':'g'};
+function seg7(str, col){
+  // cada dígito numa caixa de 60×100; os segmentos acesos na cor, os apagados bem fracos (como um display de verdade)
+  const t=12, hs=(x,y,l)=>`${x},${y} ${x+t/2},${y-t/2} ${x+l-t/2},${y-t/2} ${x+l},${y} ${x+l-t/2},${y+t/2} ${x+t/2},${y+t/2}`;
+  const vs=(x,y,l)=>`${x},${y} ${x+t/2},${y+t/2} ${x+t/2},${y+l-t/2} ${x},${y+l} ${x-t/2},${y+l-t/2} ${x-t/2},${y+t/2}`;
+  const P={a:hs(4,t/2,52), g:hs(4,50,52), d:hs(4,100-t/2,52), f:vs(t/2,4,44), b:vs(60-t/2,4,44), e:vs(t/2,52,44), c:vs(60-t/2,52,44)};
+  let x=0, on='', off='';
+  for(const ch of String(str)){
+    if(ch===':'){ on+=`<rect x="${x+4}" y="27" width="13" height="13" rx="2"/><rect x="${x+4}" y="62" width="13" height="13" rx="2"/>`; x+=24; continue; }
+    if(ch===' '){ x+=24; continue; }
+    const lit=SEG7[ch]; if(lit==null) continue;
+    for(const k of 'abcdefg'){ const poly=`<polygon points="${P[k]}" transform="translate(${x} 0)"/>`; if(lit.includes(k)) on+=poly; else off+=poly; }
+    x+=76;
+  }
+  return {w:Math.max(1,x-16), svg:`<g fill="#FFFFFF" opacity=".06">${off}</g><g fill="${col}" stroke="${col}" stroke-width="7" stroke-opacity=".22" stroke-linejoin="round">${on}</g><g fill="${col}">${on}</g>`};
+}
+function tmLed(ms, col, size){
+  const md=S.tm.mode, d=new Date(), pr=tmPct(ms);
+  let txt = md==='clock' ? pad(d.getHours())+':'+pad(d.getMinutes()) : fmtT(ms).replace(/\s*(min|s)$/,'');
+  const p = md==='clock' ? (d.getSeconds()+1)/60 : pr==null ? ((Math.floor(Math.abs(ms)/1000)%60)+1)/60 : pr;
+  const N=120, lit=Math.round(p*N); let ticks='', glow='';
+  for(let i=0;i<N;i++){ const a=i/N*Math.PI*2-Math.PI/2, c=Math.cos(a), sn=Math.sin(a), on=i<lit, r0=on&&i===lit-1?392:404, r1=466;
+    const ln=`<line x1="${(500+c*r0).toFixed(1)}" y1="${(500+sn*r0).toFixed(1)}" x2="${(500+c*r1).toFixed(1)}" y2="${(500+sn*r1).toFixed(1)}"/>`;
+    if(on){ ticks+=ln; glow+=ln; } else ticks+=ln.replace('/>',' stroke="rgba(255,255,255,.09)"/>'); }
+  const D=seg7(txt, col), sc=Math.min(560/D.w, 2.3), dw=D.w*sc, dh=100*sc;
+  return `<svg class="tmled" width="${size}" height="${size}" viewBox="0 0 1000 1000">
+    <circle cx="500" cy="500" r="372" fill="none" stroke="${col}" stroke-opacity=".12" stroke-width="2"/>
+    <circle cx="500" cy="500" r="352" fill="none" stroke="${col}" stroke-opacity=".08" stroke-width="10" stroke-dasharray="2 10"/>
+    <circle cx="500" cy="500" r="486" fill="none" stroke="${col}" stroke-opacity=".1" stroke-width="2"/>
+    <g stroke="${col}" stroke-width="22" stroke-opacity=".16" stroke-linecap="round">${glow}</g>
+    <g stroke="${col}" stroke-width="7" stroke-linecap="round">${ticks}</g>
+    <g transform="translate(${(500-dw/2).toFixed(1)} ${(500-dh/2).toFixed(1)}) scale(${sc.toFixed(3)})">${D.svg}</g></svg>`;
+}
+function tmLedIcon(c){ let t=''; for(let i=0;i<36;i++){ const a=i/36*Math.PI*2-Math.PI/2; t+=`<line x1="${(18+Math.cos(a)*13).toFixed(1)}" y1="${(18+Math.sin(a)*13).toFixed(1)}" x2="${(18+Math.cos(a)*16.5).toFixed(1)}" y2="${(18+Math.sin(a)*16.5).toFixed(1)}" stroke="${i<26?c:'rgba(255,255,255,.15)'}" stroke-width="1.4"/>`; }
+  const D=seg7('45',c); return `<svg class="tmicon" width="36" height="36" viewBox="0 0 36 36">${t}<g transform="translate(${(18-D.w*.13/2).toFixed(2)} 11.5) scale(.13)">${D.svg}</g></svg>`; }
 function ringSVG(p,col,size){
   const C=289.03;
   return `<svg class="tmring" width="${size}" height="${size}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="3.5"/><circle cx="50" cy="50" r="46" fill="none" stroke="${col}" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${(C*p).toFixed(1)} ${C}" transform="rotate(-90 50 50)"/></svg>`;
@@ -2837,13 +2886,15 @@ function timerHTML(k){
   const sty = L.style||'num', has = p!=null && sty!=='num' && sty!=='flip' && sty!=='stand';
   if(sty==='stand' && big){ const bgS = full ? (THEMES[L.theme] ? THEMES[L.theme].css : '#000') : 'transparent';
     return `<div class="tm ${st} big ${full?'full':''} has-stand" style="--tc:${col};--ts:${L.scale};font-family:${f.css};background:${bgS}">${tmStand(ms,col,S.tm.lbl)}${t.active&&bellOn(ms)?BELL:''}</div>`; }
+  if(sty==='led' && big){ const bgS = full ? (THEMES[L.theme] ? THEMES[L.theme].css : '#000') : 'transparent';
+    return `<div class="tm ${st} big ${full?'full':''} has-led" style="--tc:${col};--ts:${L.scale};font-family:${f.css};background:${bgS}">${lbl?`<small>${esc(lbl)}</small>`:''}${tmLed(ms,col,Math.round(860*L.scale))}${t.active&&bellOn(ms)?BELL:''}</div>`; }
   const flip = sty==='flip' ? tmFlip(k, ms) : '';
   const wxs = sty==='stand' && !big && R.wx && !R.wx.fail ? `<span class="tmwx"> · ${R.wx.t}°</span>` : '';
   const ring = big && has && (sty==='ring' || sty==='pie');
   const bar = has && sty==='bar';
   const dots = has && sty==='dots' ? tmDots(p,col) : '';
   const glass = has && sty==='glass' ? (big ? tmGlass(p,col,Math.round(380*L.scale)) : tmGlass(p,col,'0.9em','tmglass mini')) : '';
-  const mini = !big && has && (sty==='ring' || sty==='pie') ? (sty==='pie' ? tmPie(p,col,'0.8em','tmmini') : ringSVG(p,col,'0.8em').replace('class="tmring"','class="tmmini"')) : '';
+  const mini = !big && has && (sty==='ring' || sty==='pie' || sty==='led') ? (sty==='pie' ? tmPie(p,col,'0.8em','tmmini') : ringSVG(p,col,'0.8em').replace('class="tmring"','class="tmmini"')) : '';
   const bg = full ? (THEMES[L.theme] ? THEMES[L.theme].css : '#000') : big ? 'transparent' : L.bg==='none' ? 'transparent' : L.bg==='solid' ? L.bgColor : 'rgba(0,0,0,.6)';
   const pos = (k==='ret' || big) ? '' : ' p-'+L.pos;
   return `<div class="tm ${st} ${big?'big':''} ${full?'full':''}${pos} ${ring||(big&&glass)?'has-ring':''} ${big&&glass?'has-glass':''} ${flip?'has-flip':''} ${sty==='pie'&&has?'has-pie':''}" style="--tc:${col};--ts:${L.scale};font-family:${f.css};background:${bg}">${ring?(sty==='pie'?tmPie(p,col,Math.round(900*L.scale)):ringSVG(p,col,Math.round(900*L.scale))):''}${big?glass:''}${lbl?`<small>${esc(lbl)}</small>`:''}${flip?flip:mini||(!big&&glass)?`<span class="tmrow">${mini||glass}${val}</span>`:val+wxs}${dots}${bar?`<div class="tmbar"><i style="width:${(p*100).toFixed(1)}%;background:${col}"></i></div>`:''}${t.active&&bellOn(ms)?BELL:''}</div>`;
@@ -5410,9 +5461,9 @@ function renderTmCfg(){
     $('#cCfg').innerHTML=`
       <div class="bsec">Estilo</div>
       <div class="tmods">${TM_STYLES.map(([v,n])=>{ const c='#D7FF3A', pr=.62;
-        const g = v==='num' ? '<b class="tmnum">40:00</b>' : v==='bar' ? '<span class="tmb"><i style="width:62%"></i></span>' : v==='ring' ? ringSVG(pr,c,'34').replace('class="tmring"','class="tmicon"') : v==='pie' ? tmPie(pr,c,'34','tmicon') : v==='glass' ? tmGlass(pr,c,'36','tmicon') : v==='flip' ? '<span class="tmfi"><b>08</b><b>39</b></span>' : v==='stand' ? '<span class="tmsi"><b>11:11</b><i>28°</i></span>' : tmDots(pr,c,6);
+        const g = v==='num' ? '<b class="tmnum">40:00</b>' : v==='bar' ? '<span class="tmb"><i style="width:62%"></i></span>' : v==='ring' ? ringSVG(pr,c,'34').replace('class="tmring"','class="tmicon"') : v==='pie' ? tmPie(pr,c,'34','tmicon') : v==='glass' ? tmGlass(pr,c,'36','tmicon') : v==='flip' ? '<span class="tmfi"><b>08</b><b>39</b></span>' : v==='stand' ? '<span class="tmsi"><b>11:11</b><i>28°</i></span>' : v==='led' ? tmLedIcon(c) : tmDots(pr,c,6);
         return `<button data-ca="look" data-k="style" data-v="${v}" class="${(L.style||'num')===v?'on':''}"><span class="tmg ${v==='dots'?'tm':''}">${g}</span>${n}</button>`; }).join('')}</div>
-      <div class="teinfo">Os modelos animados aparecem na contagem regressiva e em “Até um horário”. No Relógio e no progressivo sem limite, ficam só os números. <b>Caixinhas</b> e <b>Relógio + clima</b> funcionam em todos os modos.</div>
+      <div class="teinfo">Os modelos animados aparecem na contagem regressiva e em “Até um horário”. No Relógio e no progressivo sem limite, ficam só os números. <b>Caixinhas</b>, <b>Relógio + clima</b> e <b>Anel digital</b> funcionam em todos os modos.</div>
       ${L.style==='flip'?`<label class="tg">Caixinha dos segundos (no Relógio)<input type="checkbox" data-cl="flipSec" ${L.flipSec!==false?'checked':''}><i></i></label>`:''}
       ${L.style==='stand'?`<div class="bsec">Cidade da temperatura</div>
         <div class="frm">Cidade<div style="display:flex;gap:6px"><input type="text" id="wxQ" value="${esc(wxCity().n)}" placeholder="Ex.: Natal" style="flex:1;min-width:0"><button class="btn sm" data-ca="wxfind">Procurar</button></div></div>
@@ -5665,6 +5716,7 @@ function drawBars(c, N, style, playing, st){
   }
   if(style==='spk') return drawSpeakers(g,w,h,st,N,playing);
   if(style==='phones') return drawPhones(g,w,h,st,N,playing);
+  if(style==='dap') return drawDap(g,w,h,st,N,playing);
   const mirror=style==='mirror', gap=N>40?3:4, bw=Math.max(2,(w-gap*(N-1))/N);
   const base = mirror ? h/2 : h-2, room = mirror ? h/2-4 : h-8;
   const c0=VCOL[S.ap.vcol];
@@ -5712,69 +5764,157 @@ function drawCurve(playing){
 function lumImg(){ if(!lumImg.i){ const i=new Image(); i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(LUM_MARK.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ')); lumImg.i=i; } return lumImg.i; }
 const bandAvg=(st,a,b)=>{ let s=0; for(let i=a;i<b;i++) s+=st.h[i]; return s/Math.max(1,b-a); };
 function rr(g,x,y,w,h,r){ g.beginPath(); if(g.roundRect) g.roundRect(x,y,w,h,r); else g.rect(x,y,w,h); }
+// tela de furinhos da frente da caixa (feita uma vez só)
+function grillPat(g){ if(!grillPat.c){ const c=document.createElement('canvas'); c.width=c.height=7; const x=c.getContext('2d'); x.fillStyle='#15161b'; x.fillRect(0,0,7,7); x.fillStyle='#050506'; x.beginPath(); x.arc(3.5,3.5,1.7,0,Math.PI*2); x.fill(); grillPat.c=c; } return g.createPattern(grillPat.c,'repeat'); }
+// cores do LED das caixas: na cor "Arco-íris" passeia por roxo, azul e âmbar; nas outras cores usa a cor escolhida
+function ledCol(u,a){ if(VCOL[S.ap.vcol]) return vizCol(0,1,a); const P=[[168,85,247],[79,107,255],[255,196,77],[168,85,247]], x=((u%1)+1)%1*3, i=Math.floor(x), f=x-i, A=P[i], B=P[i+1];
+  return `rgba(${Math.round(A[0]+(B[0]-A[0])*f)},${Math.round(A[1]+(B[1]-A[1])*f)},${Math.round(A[2]+(B[2]-A[2])*f)},${a})`; }
 function drawSpeakers(g,w,h,st,N,playing){
-  const t=performance.now()/1000, bass=bandAvg(st,0,6), mid=bandAvg(st,6,18), hi=bandAvg(st,18,N), all=bandAvg(st,0,N);
-  const ch=Math.min(h*.88, w*.42/0.66), cw=ch*.66, gy=h*.5;
-  [w*.27, w*.73].forEach((cx,side)=>{
-    const x=cx-cw/2, y=gy-ch/2;
-    // brilho atrás da caixa
-    const gl=g.createRadialGradient(cx,gy,0,cx,gy,ch*.75); gl.addColorStop(0,vizCol(side*8,16,.10+all*.35)); gl.addColorStop(1,vizCol(side*8,16,0)); g.fillStyle=gl; g.fillRect(cx-ch,gy-ch,ch*2,ch*2);
-    // gabinete
-    const gb=g.createLinearGradient(x,y,x+cw,y+ch); gb.addColorStop(0,'#2a2d36'); gb.addColorStop(1,'#0e0f13');
-    rr(g,x,y,cw,ch,cw*.1); g.fillStyle=gb; g.fill(); g.lineWidth=1.5; g.strokeStyle='rgba(255,255,255,.09)'; g.stroke();
-    // fita de LED em volta do gabinete (corre com a música)
-    const nL=34, per=2*(cw+ch)-cw*.6;
-    for(let i=0;i<nL;i++){
-      let d=(i/nL)*per, px, py; const m=cw*.12;
-      if(d<cw-2*m){ px=x+m+d; py=y+5; } else if((d-=cw-2*m)<ch-2*m){ px=x+cw-5; py=y+m+d; } else if((d-=ch-2*m)<cw-2*m){ px=x+cw-m-d; py=y+ch-5; } else { d-=cw-2*m; px=x+5; py=y+ch-m-Math.min(d,ch-2*m); }
-      const on=playing ? (Math.sin(t*6+i*.55+side*2)*.5+.5)*(.35+all*.9) : .18+.12*Math.sin(t*1.5+i*.4);
-      g.beginPath(); g.arc(px,py,Math.max(1.6,cw*.013),0,Math.PI*2); g.fillStyle=vizCol(i,nL,Math.min(1,.15+on)); g.shadowColor=vizCol(i,nL,.9); g.shadowBlur=playing?8*on:0; g.fill(); }
-    g.shadowBlur=0;
-    // tweeter
-    const ty=y+ch*.24, tr=cw*.13*(1+hi*.18);
-    g.beginPath(); g.arc(cx,ty,cw*.17,0,Math.PI*2); g.fillStyle='#0a0b0e'; g.fill(); g.strokeStyle='rgba(255,255,255,.12)'; g.lineWidth=2; g.stroke();
-    const tg=g.createRadialGradient(cx-tr*.3,ty-tr*.3,1,cx,ty,tr); tg.addColorStop(0,'#cfd3da'); tg.addColorStop(1,'#3b3f48'); g.beginPath(); g.arc(cx,ty,tr,0,Math.PI*2); g.fillStyle=tg; g.fill();
-    // woofer com anel de LED
-    const wy=y+ch*.64, wr=cw*.34, pump=1+bass*.14;
-    const nR=28, litR=Math.round((playing?bass:.25+.1*Math.sin(t*2))*nR);
-    for(let i=0;i<nR;i++){ const a=i/nR*Math.PI*2-Math.PI/2+(side?Math.PI:0), on=i<litR;
-      g.beginPath(); g.arc(cx+Math.cos(a)*wr*1.17, wy+Math.sin(a)*wr*1.17, Math.max(1.8,cw*.014), 0, Math.PI*2);
-      g.fillStyle=on?vizCol(i,nR,1):'rgba(255,255,255,.08)'; g.shadowColor=vizCol(i,nR,.9); g.shadowBlur=on&&playing?10:0; g.fill(); }
-    g.shadowBlur=0;
-    g.beginPath(); g.arc(cx,wy,wr*1.06,0,Math.PI*2); g.fillStyle='#08090b'; g.fill();
-    const wg=g.createRadialGradient(cx,wy,wr*.1,cx,wy,wr*pump); wg.addColorStop(0,'#3a3e47'); wg.addColorStop(.55,'#16181d'); wg.addColorStop(1,'#26292f');
-    g.beginPath(); g.arc(cx,wy,wr*pump,0,Math.PI*2); g.fillStyle=wg; g.fill(); g.strokeStyle=vizCol(side*8,16,.35+bass*.6); g.lineWidth=2; g.stroke();
-    const dc=g.createRadialGradient(cx-wr*.08,wy-wr*.08,1,cx,wy,wr*.3*pump); dc.addColorStop(0,'#9aa0aa'); dc.addColorStop(1,'#2a2d33'); g.beginPath(); g.arc(cx,wy,wr*.3*pump,0,Math.PI*2); g.fillStyle=dc; g.fill();
+  // duas caixas de som em pé: tela de furinhos, dois alto-falantes e um "8" de LED em volta deles
+  const t=performance.now()/1000, bass=bandAvg(st,0,6), all=bandAvg(st,0,N);
+  const ch=Math.min(h*.9, w*.37/.5), cw=ch*.5, gy=h*.49, side=cw*.06;
+  [w*.28, w*.72].forEach((cx,sd)=>{
+    const x=cx-cw/2, y=gy-ch/2, rad=cw*.16;
+    // brilho no chão e atrás
+    const gl=g.createRadialGradient(cx,gy+ch*.1,0,cx,gy+ch*.1,ch*.7); gl.addColorStop(0,ledCol(t*.05+sd*.5,.06+bass*.22)); gl.addColorStop(1,ledCol(t*.05,0)); g.fillStyle=gl; g.fillRect(cx-ch,gy-ch,ch*2,ch*2);
+    g.beginPath(); g.ellipse(cx+side/2,y+ch+ch*.025,cw*.55,ch*.02,0,0,Math.PI*2); g.fillStyle='rgba(0,0,0,.55)'; g.fill();
+    // corpo: lateral (dá profundidade) + frente
+    rr(g,x+side,y+ch*.01,cw,ch*.99,rad); g.fillStyle='#07080a'; g.fill();
+    const body=g.createLinearGradient(x,0,x+cw,0); body.addColorStop(0,'#1d1f25'); body.addColorStop(.5,'#26282f'); body.addColorStop(1,'#141519'); rr(g,x,y,cw,ch,rad); g.fillStyle=body; g.fill();
+    g.strokeStyle='rgba(255,255,255,.07)'; g.lineWidth=1.2; g.stroke();
+    // pezinhos e alça
+    g.fillStyle='#0b0c0f'; rr(g,x+cw*.12,y+ch-2,cw*.16,ch*.025,3); g.fill(); rr(g,x+cw*.72,y+ch-2,cw*.16,ch*.025,3); g.fill();
+    rr(g,x+cw*.3,y+ch*.012,cw*.4,ch*.018,4); g.fillStyle='#0d0e11'; g.fill();
+    // tela de furinhos
+    const ix=x+cw*.07, iy=y+ch*.045, iw=cw*.86, ih=ch*.91;
+    rr(g,ix,iy,iw,ih,rad*.6); g.fillStyle=grillPat(g); g.fill(); g.strokeStyle='rgba(0,0,0,.6)'; g.lineWidth=2; g.stroke();
+    const sh=g.createLinearGradient(ix,0,ix+iw,0); sh.addColorStop(0,'rgba(255,255,255,.05)'); sh.addColorStop(.5,'rgba(255,255,255,0)'); sh.addColorStop(1,'rgba(0,0,0,.25)'); rr(g,ix,iy,iw,ih,rad*.6); g.fillStyle=sh; g.fill();
+    // dois alto-falantes (atrás da tela, aparecem escurinhos) que pulsam com o grave
+    const R0=iw*.36, c1=gy-R0*1.04, c2=gy+R0*1.04, pump=1+bass*.07;
+    [c1,c2].forEach((cy,k)=>{ const wg=g.createRadialGradient(cx,cy,R0*.05,cx,cy,R0*.92*pump); wg.addColorStop(0,'rgba(0,0,0,.15)'); wg.addColorStop(.35,'rgba(0,0,0,.55)'); wg.addColorStop(.8,'rgba(0,0,0,.35)'); wg.addColorStop(1,'rgba(0,0,0,0)');
+      g.beginPath(); g.arc(cx,cy,R0*.94*pump,0,Math.PI*2); g.fillStyle=wg; g.fill();
+      g.beginPath(); g.arc(cx,cy,R0*.28*pump,0,Math.PI*2); g.strokeStyle='rgba(255,255,255,.05)'; g.lineWidth=2; g.stroke(); });
+    // o "8" de LED: cada anel em gomos, com a cor correndo e o brilho subindo no grave
+    const tw=Math.max(3,iw*.045), seg=44, lv=playing?.45+bass*.75:.32+.08*Math.sin(t*1.6);
+    for(const pass of [0,1,2]){
+      [c1,c2].forEach((cy,k)=>{ for(let i=0;i<seg;i++){ const a0=i/seg*Math.PI*2+(k?Math.PI/2:-Math.PI/2), a1=a0+Math.PI*2/seg+.01, u=i/seg*(k?-1:1)+t*.12+sd*.33+k*.5;
+        g.beginPath(); g.arc(cx,cy,R0,a0,a1);
+        if(pass===0){ g.strokeStyle=ledCol(u,.16*lv); g.lineWidth=tw*3.2; }
+        else if(pass===1){ g.strokeStyle=ledCol(u,Math.min(1,.35+lv*.65)); g.lineWidth=tw; }
+        else { g.strokeStyle=`rgba(255,255,255,${(.12+lv*.25).toFixed(2)})`; g.lineWidth=tw*.28; }
+        g.lineCap='butt'; g.stroke(); } }); }
+    // marca do Lumen no meio, entre os dois anéis
+    const bw=iw*.36, bh=ch*.05; rr(g,cx-bw/2,gy-bh/2,bw,bh,bh*.3); g.fillStyle='#0c0d10'; g.fill(); g.strokeStyle='rgba(255,255,255,.18)'; g.lineWidth=1; g.stroke();
+    const im=lumImg(); if(im.complete && im.naturalWidth){ const z=bh*.8; g.drawImage(im,cx-bw/2+bh*.2,gy-z/2,z,z); }
+    g.fillStyle='rgba(255,255,255,.85)'; g.font=`700 ${Math.max(7,bh*.5)}px Inter,system-ui,sans-serif`; g.textAlign='center'; g.textBaseline='middle'; g.fillText('LUMEN',cx+bh*.35,gy+.5);
   });
-  // ondinhas entre as caixas
-  const n=14, bw=Math.max(3,w*.006), x0=w*.5-(n*bw*2)/2;
-  for(let i=0;i<n;i++){ const v=playing?st.h[Math.floor(i/n*N)]:.06+.04*Math.sin(t*2+i), bh=Math.max(4,v*h*.42);
-    rr(g,x0+i*bw*2,gy-bh/2,bw,bh,bw/2); g.fillStyle=vizCol(i,n,.9); g.fill(); }
+  g.textAlign='start'; g.textBaseline='alphabetic';
 }
 function drawPhones(g,w,h,st,N,playing){
+  // fone moderno visto de frente: arco fino, conchas lisas com filete de LED e as ondas de som passando entre as almofadas
   const t=performance.now()/1000, bass=bandAvg(st,0,6), all=bandAvg(st,0,N);
-  const Rb=Math.min(w*.26, h*.5), cx=w/2, cy=h*.6, bob=playing?Math.sin(t*8)*bass*4:Math.sin(t*1.4)*2;
-  // ondas saindo dos fones
-  [-1,1].forEach(sd=>{ for(let k=0;k<4;k++){ const ph=((t*(playing?1.2:.4))+k/4)%1, r=Rb*(.55+ph*1.1);
-    g.beginPath(); g.arc(cx+sd*Rb*.95, cy+bob, r, sd<0?Math.PI*.72:-Math.PI*.28, sd<0?Math.PI*1.28:Math.PI*.28);
-    g.strokeStyle=vizCol(k*4+(sd>0?8:0),16,(1-ph)*(.15+all*.85)); g.lineWidth=Math.max(2,Rb*.03); g.lineCap='round'; g.stroke(); } });
-  // arco da cabeça
-  const hb=g.createLinearGradient(cx-Rb,0,cx+Rb,0); hb.addColorStop(0,vizCol(0,4,1)); hb.addColorStop(.5,vizCol(2,4,1)); hb.addColorStop(1,vizCol(4,4,1));
-  g.beginPath(); g.arc(cx,cy+bob,Rb,Math.PI*1.08,Math.PI*1.92); g.strokeStyle='#1c1e25'; g.lineWidth=Rb*.17; g.lineCap='round'; g.stroke();
-  g.beginPath(); g.arc(cx,cy+bob,Rb,Math.PI*1.08,Math.PI*1.92); g.strokeStyle=hb; g.lineWidth=Rb*.05; g.shadowColor=vizCol(2,4,.8); g.shadowBlur=playing?14:4; g.stroke(); g.shadowBlur=0;
-  // conchas
+  const Rb=Math.min(w*.36, h*.5), cx=w/2, top=h*.5-Rb*.86, bob=playing?Math.sin(t*7)*bass*2.5:Math.sin(t*1.3)*1.5;
+  const gap=Rb*.74;                                        // metade da distância entre as conchas (fone estreito)
+  const cy=top+Rb*1.18+bob, ew=Rb*.26, eh=Rb*.6, pw=ew*.42;
+  // arco: faixa externa escura + filete de luz + almofada de dentro
+  const arc=(r,wd,col)=>{ g.beginPath(); g.moveTo(cx-gap,cy-eh*.42); g.bezierCurveTo(cx-gap,top-r+bob,cx+gap,top-r+bob,cx+gap,cy-eh*.42); g.strokeStyle=col; g.lineWidth=wd; g.lineCap='round'; g.stroke(); };
+  arc(Rb*.36, Rb*.07, '#1a1c22');
+  const hb=g.createLinearGradient(cx-gap,0,cx+gap,0); hb.addColorStop(0,vizCol(0,4,.9)); hb.addColorStop(.5,vizCol(2,4,1)); hb.addColorStop(1,vizCol(4,4,.9));
+  arc(Rb*.36, Rb*.016, hb);
+  arc(Rb*.25, Rb*.045, '#25272e');
+  // hastes que descem até as conchas
+  [-1,1].forEach(sd=>{ const x=cx+sd*gap; g.beginPath(); g.moveTo(x,cy-eh*.62); g.lineTo(x,cy-eh*.42); g.strokeStyle='#4a4d55'; g.lineWidth=Rb*.03; g.stroke(); });
+  // ondas entre as almofadas: a onda de verdade do som + dois ecos
+  const x0=cx-gap+ew*.5+pw*.9, x1=cx+gap-ew*.5-pw*.9, span=x1-x0, M=Math.min(waveData?.length||0,512);
+  for(let L=2;L>=0;L--){
+    g.beginPath();
+    for(let i=0;i<=60;i++){ const u=i/60, env=Math.sin(u*Math.PI), x=x0+u*span;
+      let v; if(playing && M){ v=(waveData[Math.floor(u*(M-1))]-128)/128*1.6; } else v=Math.sin(u*Math.PI*3+t*2.2)*.25;
+      v=v*(1-L*.28)+Math.sin(u*Math.PI*(4+L)+t*(3+L)+L)*.12*(playing?.3+all:.4);
+      const y=cy+v*eh*.42*env*(1+L*.15); i?g.lineTo(x,y):g.moveTo(x,y); }
+    g.strokeStyle=vizCol(L*4+4,16,L?.32-L*.08:.95); g.lineWidth=L?Rb*.012:Rb*.02; g.lineJoin='round'; g.shadowColor=vizCol(8,16,.8); g.shadowBlur=L?0:(playing?12:4); g.stroke(); g.shadowBlur=0;
+  }
+  // conchas e almofadas
   [-1,1].forEach(sd=>{
-    const ex=cx+sd*Rb*.95, ey=cy+bob+Rb*.05, ew=Rb*.42, eh=Rb*.72, pump=1+bass*.06;
-    g.save(); g.translate(ex,ey); g.scale(pump,pump);
-    const cg=g.createLinearGradient(-ew/2,-eh/2,ew/2,eh/2); cg.addColorStop(0,'#2e313b'); cg.addColorStop(1,'#101116');
-    rr(g,-ew/2,-eh/2,ew,eh,ew*.48); g.fillStyle=cg; g.fill();
-    rr(g,-ew/2,-eh/2,ew,eh,ew*.48); g.strokeStyle=vizCol(sd>0?12:2,16,.35+all*.65); g.lineWidth=Math.max(3,Rb*.035); g.shadowColor=vizCol(sd>0?12:2,16,1); g.shadowBlur=playing?18*all+4:3; g.stroke(); g.shadowBlur=0;
-    // barrinhas dentro da concha
-    const nb=5, bw=ew*.09;
-    for(let i=0;i<nb;i++){ const v=playing?st.h[Math.floor((i+(sd>0?nb:0))/(nb*2)*N)]:.1+.06*Math.sin(t*2+i), bh=Math.max(4,v*eh*.62), bx=-ew*.3+i*ew*.15;
-      rr(g,bx-bw/2,-bh/2,bw,bh,bw/2); g.fillStyle=vizCol(i+(sd>0?nb:0),nb*2,.95); g.fill(); }
+    const ex=cx+sd*gap, pump=1+bass*.04; g.save(); g.translate(ex,cy); g.scale(pump,pump);
+    const cg=g.createLinearGradient(-ew/2,0,ew/2,0); cg.addColorStop(0,sd<0?'#2c2f37':'#16171c'); cg.addColorStop(1,sd<0?'#16171c':'#2c2f37');
+    rr(g,-ew/2,-eh/2,ew,eh,ew*.5); g.fillStyle=cg; g.fill();
+    // brilho na borda da concha
+    rr(g,-ew/2,-eh/2,ew,eh,ew*.5); g.strokeStyle='rgba(255,255,255,.08)'; g.lineWidth=1.2; g.stroke();
+    // filete de LED na face de fora
+    const lx=-sd*ew*.22; g.beginPath(); g.moveTo(lx,-eh*.26); g.lineTo(lx,eh*.26); g.lineCap='round';
+    g.strokeStyle=vizCol(sd>0?12:2,16,.18+all*.3); g.lineWidth=ew*.2; g.stroke();
+    g.strokeStyle=vizCol(sd>0?12:2,16,.55+all*.45); g.lineWidth=ew*.07; g.stroke();
+    // almofada (do lado de dentro)
+    const px=sd*(ew/2-pw*.15);
+    const pg=g.createLinearGradient(px-pw/2,0,px+pw/2,0); pg.addColorStop(0,'#0d0e11'); pg.addColorStop(.5,'#1b1c21'); pg.addColorStop(1,'#0d0e11');
+    rr(g,px-pw/2,-eh*.46,pw,eh*.92,pw*.5); g.fillStyle=pg; g.fill();
     g.restore();
   });
+}
+function drawDap(g,w,h,st,N,playing){
+  // tocador de bolso: tela com o nome da música e um disco girando, botões de metal e roda com anel de LED do andamento
+  const t=performance.now()/1000, bass=bandAvg(st,0,6), all=bandAvg(st,0,N);
+  const H=Math.min(h*.94, w*.9/.66), W=H*.66, x=w/2-W/2, y=h/2-H/2, r=W*.07;
+  const dur=AU.duration||0, cur=AU.currentTime||0, prog=dur?cur/dur:0, a=R.audios?.[R.aIdx];
+  const gl=g.createRadialGradient(w/2,h/2,0,w/2,h/2,H*.7); gl.addColorStop(0,vizCol(0,1,.05+all*.12)); gl.addColorStop(1,vizCol(0,1,0)); g.fillStyle=gl; g.fillRect(0,0,w,h);
+  // corpo de metal escuro
+  rr(g,x+W*.02,y+H*.012,W,H,r); g.fillStyle='rgba(0,0,0,.6)'; g.fill();
+  const bd=g.createLinearGradient(x,y,x+W,y+H); bd.addColorStop(0,'#3a3d45'); bd.addColorStop(.18,'#25272d'); bd.addColorStop(1,'#141519'); rr(g,x,y,W,H,r); g.fillStyle=bd; g.fill();
+  g.strokeStyle='rgba(255,255,255,.12)'; g.lineWidth=1.3; g.stroke();
+  rr(g,x+W*.015,y+H*.01,W*.97,H*.98,r*.9); g.strokeStyle='rgba(0,0,0,.5)'; g.lineWidth=1; g.stroke();
+  // tela
+  const sx=x+W*.08, sy=y+H*.06, sw=W*.84, sh=H*.42;
+  rr(g,sx-3,sy-3,sw+6,sh+6,W*.03); g.fillStyle='#07080a'; g.fill();
+  const sg=g.createLinearGradient(0,sy,0,sy+sh); sg.addColorStop(0,'#14161c'); sg.addColorStop(1,'#08090c'); rr(g,sx,sy,sw,sh,W*.02); g.fillStyle=sg; g.fill();
+  g.save(); rr(g,sx,sy,sw,sh,W*.02); g.clip();
+  const fs=Math.max(8,sh*.075); g.textBaseline='middle';
+  g.font=`600 ${fs}px Inter,system-ui,sans-serif`; g.fillStyle=vizCol(0,1,1); g.textAlign='center'; g.fillText(playing?'Tocando':(a?'Pausado':'Pronto'), sx+sw/2, sy+sh*.09);
+  g.textAlign='start'; g.fillStyle='rgba(255,255,255,.75)'; g.fillText('♪ '+(R.audios?.length||0), sx+sw*.04, sy+sh*.09);
+  // nível do volume (pilha) no canto
+  rr(g,sx+sw*.86,sy+sh*.06,sw*.09,sh*.06,2); g.strokeStyle='rgba(255,255,255,.6)'; g.lineWidth=1; g.stroke(); g.fillStyle='rgba(255,255,255,.7)'; g.fillRect(sx+sw*.865,sy+sh*.07,sw*.07*(AU.volume??1),sh*.04);
+  // disco girando (sai pela direita da tela, como no modelo)
+  const dr=sh*.36, dcx=sx+sw*.8, dcy=sy+sh*.5, ang=playing?t*2.2:t*.15;
+  const vg=g.createRadialGradient(dcx,dcy,dr*.1,dcx,dcy,dr); vg.addColorStop(0,'#2a2b30'); vg.addColorStop(1,'#060607'); g.beginPath(); g.arc(dcx,dcy,dr,0,Math.PI*2); g.fillStyle=vg; g.fill();
+  for(let k=1;k<7;k++){ g.beginPath(); g.arc(dcx,dcy,dr*(.38+k*.09),0,Math.PI*2); g.strokeStyle='rgba(255,255,255,.05)'; g.lineWidth=1; g.stroke(); }
+  g.beginPath(); g.arc(dcx,dcy,dr*.97,ang,ang+.7); g.strokeStyle='rgba(255,255,255,.18)'; g.lineWidth=dr*.08; g.stroke();
+  g.beginPath(); g.arc(dcx,dcy,dr*.97,ang+Math.PI,ang+Math.PI+.7); g.stroke();
+  g.beginPath(); g.arc(dcx,dcy,dr*.32,0,Math.PI*2); g.fillStyle=vizCol(0,1,1); g.fill();
+  g.save(); g.translate(dcx,dcy); g.rotate(ang); g.fillStyle='#0b0c0f'; g.font=`800 ${dr*.2}px Inter,system-ui,sans-serif`; g.textAlign='center'; g.fillText(String((R.aIdx??-1)+1).padStart(2,'0'),0,1); g.restore();
+  g.beginPath(); g.arc(dcx,dcy,dr*.04,0,Math.PI*2); g.fillStyle='#0b0c0f'; g.fill();
+  // nome da música e barrinhas do som à esquerda do disco
+  g.textAlign='start'; g.fillStyle='#fff'; g.font=`700 ${fs*1.15}px Inter,system-ui,sans-serif`;
+  let nm=a?a.name.replace(/\.[a-z0-9]{2,4}$/i,''):'Nenhuma faixa'; const maxW=sw*.52;
+  while(g.measureText(nm).width>maxW && nm.length>3) nm=nm.slice(0,-2);
+  if(a && nm!==a.name.replace(/\.[a-z0-9]{2,4}$/i,'')) nm=nm.slice(0,-1)+'…';
+  g.fillText(nm, sx+sw*.05, sy+sh*.34);
+  const nb=12, bwid=sw*.5/nb;
+  for(let i=0;i<nb;i++){ const v=playing?st.h[Math.floor(i/nb*N)]:.08+.05*Math.sin(t*2+i), bh=Math.max(2,v*sh*.3);
+    rr(g,sx+sw*.05+i*bwid,sy+sh*.72-bh,bwid*.62,bh,1.5); g.fillStyle=vizCol(i,nb,.9); g.fill(); }
+  // barra do andamento e tempos
+  const by=sy+sh*.86, bx=sx+sw*.05, bwd=sw*.9; rr(g,bx,by,bwd,3,1.5); g.fillStyle='rgba(255,255,255,.14)'; g.fill(); rr(g,bx,by,Math.max(3,bwd*prog),3,1.5); g.fillStyle=vizCol(0,1,1); g.fill();
+  const tm=s=>{ s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+':'+pad(s%60); };
+  g.font=`500 ${fs*.85}px Inter,system-ui,sans-serif`; g.fillStyle='rgba(255,255,255,.6)'; g.fillText(tm(cur),bx,by+fs*1.1); g.textAlign='end'; g.fillText(dur?tm(dur):'0:00',bx+bwd,by+fs*1.1); g.textAlign='start';
+  g.restore();
+  // reflexo na tela
+  g.save(); rr(g,sx,sy,sw,sh,W*.02); g.clip(); const rf=g.createLinearGradient(sx,sy,sx+sw*.6,sy+sh); rf.addColorStop(0,'rgba(255,255,255,.07)'); rf.addColorStop(.5,'rgba(255,255,255,0)'); g.fillStyle=rf; g.fillRect(sx,sy,sw,sh); g.restore();
+  // roda com anel de LED (mostra quanto da música já tocou e brilha no grave)
+  const wr=W*.26, wx=x+W*.64, wy=y+H*.73;
+  g.beginPath(); g.arc(wx,wy,wr*1.06,0,Math.PI*2); g.fillStyle='#0a0b0d'; g.fill();
+  const wg=g.createRadialGradient(wx-wr*.3,wy-wr*.3,wr*.1,wx,wy,wr); wg.addColorStop(0,'#3a3d45'); wg.addColorStop(1,'#16171b'); g.beginPath(); g.arc(wx,wy,wr*.9,0,Math.PI*2); g.fillStyle=wg; g.fill();
+  for(let k=0;k<24;k++){ const aa=k/24*Math.PI*2; g.beginPath(); g.moveTo(wx+Math.cos(aa)*wr*.62,wy+Math.sin(aa)*wr*.62); g.lineTo(wx+Math.cos(aa)*wr*.86,wy+Math.sin(aa)*wr*.86); g.strokeStyle='rgba(255,255,255,.035)'; g.lineWidth=1; g.stroke(); }
+  g.beginPath(); g.arc(wx,wy,wr*.98,0,Math.PI*2); g.strokeStyle='rgba(255,255,255,.08)'; g.lineWidth=wr*.06; g.stroke();
+  const pa=-Math.PI/2, pe=pa+Math.PI*2*Math.max(.004,prog);
+  g.beginPath(); g.arc(wx,wy,wr*.98,pa,pe); g.strokeStyle=vizCol(0,1,.25+bass*.4); g.lineWidth=wr*.2; g.lineCap='round'; g.stroke();
+  g.beginPath(); g.arc(wx,wy,wr*.98,pa,pe); g.strokeStyle=vizCol(0,1,1); g.lineWidth=wr*.06; g.stroke();
+  const cb=g.createRadialGradient(wx-wr*.1,wy-wr*.1,1,wx,wy,wr*.34); cb.addColorStop(0,'#33363d'); cb.addColorStop(1,'#1b1c20'); g.beginPath(); g.arc(wx,wy,wr*.34,0,Math.PI*2); g.fillStyle=cb; g.fill(); g.strokeStyle='rgba(255,255,255,.12)'; g.lineWidth=1; g.stroke();
+  // botões de metal à esquerda
+  const btn=(bx,by,br)=>{ g.beginPath(); g.arc(bx,by+br*.12,br,0,Math.PI*2); g.fillStyle='rgba(0,0,0,.6)'; g.fill(); const mg=g.createRadialGradient(bx-br*.35,by-br*.35,1,bx,by,br); mg.addColorStop(0,'#e7e9ee'); mg.addColorStop(.55,'#8d929c'); mg.addColorStop(1,'#4a4e56'); g.beginPath(); g.arc(bx,by,br,0,Math.PI*2); g.fillStyle=mg; g.fill(); g.beginPath(); g.arc(bx,by,br*.55,0,Math.PI*2); g.strokeStyle='rgba(0,0,0,.18)'; g.lineWidth=1; g.stroke(); };
+  const br=W*.055, lx=x+W*.17;
+  btn(lx,wy-wr*.75,br); btn(lx+W*.15,wy-wr*.75,br); btn(lx+W*.075,wy,br); btn(lx,wy+wr*.75,br); btn(lx+W*.15,wy+wr*.75,br);
+  // luzinha de "tocando"
+  g.beginPath(); g.arc(x+W*.5,y+H*.95,W*.012,0,Math.PI*2); g.fillStyle=playing?vizCol(0,1,.6+bass*.4):'rgba(255,255,255,.15)'; g.fill();
+  g.textBaseline='alphabetic'; g.lineCap='butt';
 }
 const vzMini={}, vzBig={};
 function drawEq(){
@@ -5783,7 +5923,7 @@ function drawEq(){
   if(!playing){ const t=performance.now(); if(t-(drawEq._t||0)<160){ requestAnimationFrame(drawEq); return; } drawEq._t=t; }
   if(playing){ analyser.getByteFrequencyData(eqData); analyser.getByteTimeDomainData(waveData); }
   const mini=$('#eq'); if(mini && mini.offsetParent) drawBars(mini, 28, 'bars', playing, vzMini);
-  if(R.tab==='player'){ drawBars($('#apViz'), S.ap.viz==='ring'?48:(S.ap.viz==='spk'||S.ap.viz==='phones')?32:64, S.ap.viz, playing, vzBig); drawCurve(playing); }
+  if(R.tab==='player'){ drawBars($('#apViz'), S.ap.viz==='ring'?48:(S.ap.viz==='spk'||S.ap.viz==='phones'||S.ap.viz==='dap')?32:64, S.ap.viz, playing, vzBig); drawCurve(playing); }
   requestAnimationFrame(drawEq);
 }
 
