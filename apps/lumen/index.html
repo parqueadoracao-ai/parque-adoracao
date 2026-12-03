@@ -157,6 +157,32 @@ body.pop .stage .media video{filter:contrast(1.001)}
 .tm.p-c{left:50%;right:auto;top:50%;transform:translate(-50%,-50%)}
 .tm.p-br .tmbell,.tm.p-bl .tmbell,.tm.p-bc .tmbell{top:auto;bottom:100%;margin:0 0 14px}
 .tm.big{justify-content:center}
+.tm.has-pie .tmv{text-shadow:0 0 .05em #000,0 0 .1em rgba(0,0,0,.85),0 .02em .14em rgba(0,0,0,.7)}
+.tm .tmflip{display:inline-flex;align-items:center;gap:.1em;vertical-align:middle}
+.tm .tmflip .fb{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:1.34em;padding:.1em .12em;border-radius:.13em;background:linear-gradient(180deg,#26262b 0,#1b1b1f 49.5%,#141417 50.5%,#1d1d21 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 .03em .1em rgba(0,0,0,.55);font-weight:400;letter-spacing:-.02em;line-height:1;overflow:hidden;perspective:4em}
+.tm .tmflip .fb::after{content:"";position:absolute;left:0;right:0;top:50%;height:.024em;min-height:2px;margin-top:-1px;background:rgba(0,0,0,.7);box-shadow:0 1px 0 rgba(255,255,255,.04)}
+.tm .tmflip .fb i{font-style:normal;display:block;font-variant-numeric:tabular-nums;transform-origin:50% 50%}
+.tm .tmflip .fb.fl i{animation:fbIn .55s cubic-bezier(.25,.9,.3,1)}
+@keyframes fbIn{0%{transform:rotateX(88deg);opacity:.25}100%{transform:rotateX(0);opacity:1}}
+.tm .tmflip .fneg{font-weight:400;margin-right:.04em}
+.tm.has-flip{background:transparent}
+.tm.big.has-flip{font-size:calc(300px * var(--ts,1))}
+.tm.big.has-flip small{margin-bottom:34px}
+.tm .tmwx{font-size:.5em;opacity:.8;font-weight:600}
+.tm.has-stand{font-size:16px}
+.tmstand{display:flex;flex-direction:column;align-items:center;gap:40px;transform:scale(var(--ts,1))}
+.tmstand .sbm{display:flex;align-items:center;gap:120px}
+.tmstand .sbq{position:relative;width:820px;height:820px;flex:none}
+.tmstand .sbq svg{position:absolute;left:0;top:0}
+.tmstand .sbv{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:800 205px/1 Inter,system-ui,sans-serif;letter-spacing:-.04em;color:#fff;font-variant-numeric:tabular-nums}
+.tmstand .sbv .dg{display:inline-block;width:.6em;text-align:center}.tmstand .sbv .dg.c{width:.28em}.tmstand .sbv .dg.m{width:.4em}
+.tmstand .sbw{display:flex;flex-direction:column;align-items:flex-start;color:#fff;min-width:520px}
+.tmstand .sbc{font:600 64px/1.1 Inter,system-ui,sans-serif}
+.tmstand .sbt{font:400 300px/1 Inter,system-ui,sans-serif;letter-spacing:-.05em;margin:6px 0 10px}
+.tmstand .sbt.sbn{color:#555}
+.tmstand .sbi{display:flex;align-items:center;gap:18px;font:500 52px/1.1 Inter,system-ui,sans-serif}
+.tmstand .sbh{font:500 44px/1.2 Inter,system-ui,sans-serif;color:#c9ced6;margin-top:16px}
+.tmstand .sbl{font:700 46px Inter,system-ui,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#9aa1ab}
 .k-ret .text>.fx{flex-direction:column;align-items:stretch;justify-content:flex-start;padding:44px 60px;text-align:left}
 .r-top{min-height:150px;padding:6px 600px 0 190px;font:600 36px/1.3 Inter,system-ui;color:#9aa3ad}
 .r-top i{color:#444;font-style:normal;margin:0 10px}
@@ -311,6 +337,37 @@ svg{flex:none}
 .tab:hover{color:var(--text)}
 .tab.on{color:var(--text)}
 .tab.on::after{content:"";position:absolute;left:13px;right:13px;bottom:-1px;height:2px;background:var(--accent);border-radius:2px}
+/* estilos da aba selecionada (Config › Aparência) */
+.tab{isolation:isolate;transition:color .15s}
+.tab::before{content:"";position:absolute;z-index:-1;pointer-events:none;opacity:0;transition:opacity .18s}
+body:not(.tab-line) .tab.on::after{display:none}
+body.tab-box .tab.on::before{opacity:1;left:3px;right:3px;top:11px;bottom:11px;border:1.5px solid var(--accent);border-radius:9px}
+body.tab-box .tab.on{color:#fff}
+body.tab-fill .tab.on::before{opacity:1;left:3px;right:3px;top:11px;bottom:11px;background:var(--accent);border-radius:9px}
+body.tab-fill .tab.on{color:var(--ink);font-weight:700}
+body.tab-neon .tab.on::before{opacity:1;left:3px;right:3px;top:11px;bottom:11px;border:1.5px solid var(--accent);border-radius:9px;background:rgba(215,255,58,.08);box-shadow:0 0 12px rgba(215,255,58,.45),inset 0 0 10px rgba(215,255,58,.12)}
+body.tab-neon .tab.on{color:var(--accent);text-shadow:0 0 10px rgba(215,255,58,.45)}
+body.tab-pill .tab.on::before{opacity:1;left:2px;right:2px;top:12px;bottom:12px;background:rgba(215,255,58,.16);border-radius:999px}
+body.tab-pill .tab.on{color:var(--accent);font-weight:600}
+body.tab-folder .tab.on::before{opacity:1;left:2px;right:2px;top:9px;bottom:-1px;background:var(--bg);border:1.5px solid var(--accent);border-bottom:0;border-radius:11px 11px 0 0}
+body.tab-folder .tab.on{color:#fff}
+body.tab-glass .tab.on::before{opacity:1;left:3px;right:3px;top:11px;bottom:11px;border-radius:9px;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 -2px 0 var(--accent)}
+body.tab-glass .tab.on{color:#fff}
+.tdb .tdon{color:#fff}
+.tdb .tdon::before,.tdb .tdon::after{content:"";position:absolute;z-index:-1;pointer-events:none;opacity:0}
+.tab-demo-line .tdon::after{opacity:1;left:10px;right:10px;bottom:0;height:2px;background:var(--accent);border-radius:2px}
+.tab-demo-box .tdon::before{opacity:1;left:2px;right:2px;top:6px;bottom:6px;border:1.5px solid var(--accent);border-radius:7px}
+.tab-demo-fill .tdon::before{opacity:1;left:2px;right:2px;top:6px;bottom:6px;background:var(--accent);border-radius:7px}.tab-demo-fill .tdon{color:var(--ink);font-weight:700}
+.tab-demo-neon .tdon::before{opacity:1;left:2px;right:2px;top:6px;bottom:6px;border:1.5px solid var(--accent);border-radius:7px;background:rgba(215,255,58,.08);box-shadow:0 0 10px rgba(215,255,58,.45)}.tab-demo-neon .tdon{color:var(--accent)}
+.tab-demo-pill .tdon::before{opacity:1;left:1px;right:1px;top:7px;bottom:7px;background:rgba(215,255,58,.16);border-radius:999px}.tab-demo-pill .tdon{color:var(--accent)}
+.tab-demo-folder .tdon::before{opacity:1;left:1px;right:1px;top:5px;bottom:-1px;background:var(--panel2);border:1.5px solid var(--accent);border-bottom:0;border-radius:8px 8px 0 0}
+.tab-demo-glass .tdon::before{opacity:1;left:2px;right:2px;top:6px;bottom:6px;border-radius:7px;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 -2px 0 var(--accent)}
+.tabdemo{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.tabdemo button{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;border:1px solid var(--line2);background:var(--panel);text-align:left;color:var(--muted);font-size:12px}
+.tabdemo button.on{border-color:var(--accent);box-shadow:0 0 0 2px rgba(215,255,58,.2);color:#fff}
+.tabdemo .tdb{display:flex;height:40px;align-items:stretch;background:#0C0D11;border-radius:8px;border:1px solid var(--line);overflow:hidden;font-size:12px}
+.tabdemo .tdb span{position:relative;display:flex;align-items:center;padding:0 10px;color:var(--muted);isolation:isolate}
+.tabdemo b{font-size:13px;color:inherit}
 .aviso-bar{display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line2);border-radius:11px;padding:4px 4px 4px 10px;width:min(480px,32vw);transition:.2s}
 .aviso-bar .ai{width:20px;height:20px;border-radius:6px;background:#2a2f37;color:var(--muted);display:grid;place-items:center;font-weight:800;font-size:12px;flex:none}
 .aviso-bar input{border:0;background:transparent;padding:6px 4px;flex:1;min-width:0;box-shadow:none}
@@ -721,6 +778,17 @@ textarea{resize:vertical;line-height:1.55}
 .rcard{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
 .rct{font-size:12.5px;font-weight:700;color:#fff;margin-bottom:8px}
 .rrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rcmpbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rcmpp{display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:12px;background:var(--panel2);border:1px solid var(--line2);flex:1 1 300px;flex-wrap:wrap}
+.rcmpp b{font-size:12px;letter-spacing:.06em}.rcmpp.a b{color:#3987e5}.rcmpp.b b{color:#d95926}
+.rcmpp span{font-size:12px;color:var(--muted)}.rcmpp input{padding:5px 8px;color-scheme:dark}
+.rcmpq{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.rcmpt td,.rcmpt th{padding:7px 8px}.rcmpt .ra{color:#7fb3f2}.rcmpt .rb{color:#f09a6c}.rcmpt td small{color:var(--dim)}
+.rcmpbars{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.rcb{display:grid;grid-template-columns:150px 1fr;gap:3px 10px;align-items:center}
+.rcb .rcn{grid-row:span 2;font-size:12.5px;color:#D7DADF}
+.rcbb{display:flex;align-items:center;gap:8px;height:14px}.rcbb i{display:block;height:100%;border-radius:4px;min-width:2px}.rcbb em{font-style:normal;font-size:11.5px;color:var(--muted)}
+.rdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
 .rchart{width:100%;height:auto;display:block}
 .rchart .rg{stroke:var(--rg);stroke-width:1}
 .rchart .ra{fill:var(--rt2);font:500 10.5px Inter,system-ui,sans-serif}
@@ -1344,6 +1412,12 @@ body.glow-on .panel.inuse,body.glow-on .crcol.inuse{border-color:rgba(215,255,58
 .cfgcard h3{margin:0;font:600 15px Inter,system-ui,sans-serif;color:#fff}
 .cfgdemo{display:flex;gap:14px}
 /* aviso de "Lumen já aberto em outra aba" */
+#vigiaBar{position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:120;display:flex;align-items:center;gap:14px;padding:12px 14px 12px 16px;border-radius:14px;background:#3a0b0d;border:1.5px solid #ff4d4f;box-shadow:0 12px 40px rgba(0,0,0,.6),0 0 0 4px rgba(255,77,79,.15);color:#fff;max-width:min(860px,94vw);animation:vgIn .3s ease}
+#vigiaBar[hidden]{display:none}
+#vigiaBar .vgi{width:30px;height:30px;border-radius:50%;background:#ff4d4f;display:grid;place-items:center;font-weight:900;font-size:17px;flex:none;animation:vgPulse 1s ease-in-out infinite alternate}
+#vigiaBar b{display:block;font-size:14.5px}#vigiaBar small{display:block;color:#f3c2c3;font-size:12px;margin-top:2px}
+#vigiaBar .btn{background:#ff4d4f;border-color:#ff4d4f;color:#fff;font-weight:700;white-space:nowrap}
+@keyframes vgIn{from{opacity:0;transform:translate(-50%,-8px)}}@keyframes vgPulse{from{box-shadow:0 0 0 0 rgba(255,77,79,.6)}to{box-shadow:0 0 0 8px rgba(255,77,79,0)}}
 #oneLumen{position:fixed;inset:0;z-index:200;background:radial-gradient(ellipse at 50% 40%,#141a2e 0,#07080b 70%);display:grid;place-items:center;padding:20px}
 #oneLumen .ol-box{max-width:520px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--muted);font-size:14px;line-height:1.55}
 #oneLumen .ol-ico{width:56px;height:56px;border-radius:16px;background:var(--accent);color:var(--ink);display:grid;place-items:center}
@@ -1360,6 +1434,9 @@ body.glow-on .panel.inuse,body.glow-on .crcol.inuse{border-color:rgba(215,255,58
 .tmods .tmnum{font:800 17px Inter,system-ui;color:#fff;letter-spacing:-.02em}
 .tmods .tmb{width:52px;height:6px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden}.tmods .tmb i{display:block;height:100%;background:var(--accent)}
 .tmods .tmg.tm{position:static;padding:0;background:none;font-size:40px}
+.tmods .tmfi{display:flex;gap:3px}.tmods .tmfi b{font:400 15px Inter,system-ui;color:#fff;background:linear-gradient(#2a2a2f 50%,#1b1b1f 50%);border-radius:4px;padding:3px 4px;position:relative}
+.tmods .tmsi{display:flex;align-items:center;gap:5px}.tmods .tmsi b{font:800 11px Inter,system-ui;color:#fff;border:2px dotted rgba(215,255,58,.8);border-radius:8px;padding:6px 3px}.tmods .tmsi i{font:400 16px Inter,system-ui;font-style:normal;color:#fff}
+.tmods{grid-template-columns:repeat(4,1fr)}
 .cfgdemo div{flex:1;height:80px;border-radius:12px;background:var(--panel);border:1px solid rgba(215,255,58,.16);display:grid;place-items:center;font-size:12px;color:var(--dim)}
 </style>
 </head>
@@ -1679,7 +1756,7 @@ body.glow-on .panel.inuse,body.glow-on .crcol.inuse{border-color:rgba(215,255,58
     <div class="col">
       <section class="panel" style="flex:1">
         <div class="ph" style="gap:10px;flex-wrap:nowrap">
-          <div class="seg" id="rpPer"><button data-v="mes">Mês</button><button data-v="tri">Trimestre</button><button data-v="sem">Semestre</button><button data-v="ano">Ano</button><button data-v="tudo">Tudo</button></div>
+          <div class="seg" id="rpPer"><button data-v="mes">Mês</button><button data-v="tri">Trimestre</button><button data-v="sem">Semestre</button><button data-v="ano">Ano</button><button data-v="tudo">Tudo</button><button data-v="cmp" title="Compare dois períodos que você escolher no calendário">Comparar</button></div>
           <div class="rnav" id="rpNav"><button class="icon-btn" data-d="-1" title="Anterior">‹</button><b id="rpLbl"></b><button class="icon-btn" data-d="1" title="Próximo">›</button></div>
           <span class="sp"></span>
           <div class="seg" id="rpKind"><button data-v="all">Todos</button><button data-v="dom">Domingos</button><button data-v="esp">Especiais</button></div>
@@ -1782,7 +1859,7 @@ body.glow-on .panel.inuse,body.glow-on .crcol.inuse{border-color:rgba(215,255,58
         <div class="eqpre" id="apPresets"></div>
         <div style="display:flex;gap:6px"><button class="btn sm" id="apSavePre"><span data-i="plus" data-s="12"></span>Salvar meu ajuste</button><button class="btn sm" id="apZero"><span data-i="restart" data-s="12"></span>Zerar</button></div>
         <div class="bsec">Visualizador</div>
-        <div class="frm">Estilo<div class="seg" id="apViz1"><button data-v="bars">Barras</button><button data-v="mirror">Espelho</button><button data-v="wave">Onda</button><button data-v="ring">Círculo</button></div></div>
+        <div class="frm">Estilo<div class="seg" id="apViz1"><button data-v="bars">Barras</button><button data-v="mirror">Espelho</button><button data-v="wave">Onda</button><button data-v="ring">Círculo</button><button data-v="spk">Caixas</button><button data-v="phones">Fone</button></div></div>
         <div class="frm">Cor<div class="vcols" id="apVcol"></div></div>
         <div class="bsec">Transições</div>
         <div class="frm">Entrada suave (fade in)<div class="seg" id="apFin"><button data-v="0">Não</button><button data-v="1">1 s</button><button data-v="2">2 s</button><button data-v="3">3 s</button></div></div>
@@ -1963,6 +2040,7 @@ const P = {
   stop:'<rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" stroke="none"/>',
   prev:'<path d="M19 19 9 12l10-7zM5 5v14"/>',
   next:'<path d="m5 5 10 7-10 7zM19 5v14"/>',
+  pin:'<path d="M12 21s-6-5.4-6-11a6 6 0 0 1 12 0c0 5.6-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>',
   folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
   book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/>',
   wave:'<path d="M3 12h2M7 8v8M11 4v16M15 8v8M19 10v4"/>',
@@ -2001,7 +2079,7 @@ const P = {
 const icon = (n, s=16) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[n]||''}</svg>`;
 function hydrateIcons(root=document){ root.querySelectorAll('[data-i]').forEach(el=>{ el.insertAdjacentHTML('afterbegin', icon(el.dataset.i, +(el.dataset.s||16))); el.removeAttribute('data-i'); }); }
 
-const VERSION = '2.9.1';
+const VERSION = '2.10.0';
 let toastT;
 function toast(msg, ms=2600){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),ms); }
 
@@ -2486,23 +2564,123 @@ const defLabel = () => ({down:'Tempo restante', until:'O culto começa em', up:'
 const tmColor = st => S.tm.mode==='clock' ? (S.tm.look.cClock||'#FFFFFF') : ({ok:S.tm.look.cOk, warn:S.tm.look.cWarn, crit:S.tm.look.cCrit, over:S.tm.look.cOver})[st] || '#FFFFFF';
 /* ---------- modelos do contador (Barra, Anel, Pizza, Ampulheta, Pontos) ----------
    As animações têm ciclo de 1 s: a tela é redesenhada a cada segundo, então elas emendam sem "pular". */
-const TM_STYLES=[['num','Números'],['bar','Barra'],['ring','Anel'],['pie','Pizza'],['glass','Ampulheta'],['dots','Pontos']];
+const TM_STYLES=[['num','Números'],['bar','Barra'],['ring','Anel'],['pie','Pizza'],['glass','Ampulheta'],['dots','Pontos'],['flip','Caixinhas'],['stand','Relógio + clima']];
 const TM_GFX=['ring','pie','glass'];
 function tmPie(p,col,size,cls='tmring'){
-  const a=p*2*Math.PI, x=50+46*Math.sin(a), y=50-46*Math.cos(a), big=p>.5?1:0;
-  const sector = p>=.999 ? `<circle cx="50" cy="50" r="46" fill="${col}" opacity=".32"/>` : p<=.001 ? '' : `<path d="M50 50 L50 4 A46 46 0 ${big} 1 ${x.toFixed(2)} ${y.toFixed(2)} Z" fill="${col}" opacity=".32"/>`;
-  return `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.18)" stroke-width="1.6"/>${sector}<line x1="50" y1="50" x2="${x.toFixed(2)}" y2="${y.toFixed(2)}" stroke="${col}" stroke-width="2.4" stroke-linecap="round" class="tmhand"/><circle cx="50" cy="50" r="2.8" fill="${col}"/></svg>`;
+  // pizza: fatia clara + ponteiro branco com contorno escuro (nunca some sobre a fatia nem atrás dos números)
+  const a=p*2*Math.PI, x=(50+46*Math.sin(a)).toFixed(2), y=(50-46*Math.cos(a)).toFixed(2), big=p>.5?1:0;
+  const sector = p>=.999 ? `<circle cx="50" cy="50" r="46" fill="${col}" opacity=".2"/>` : p<=.001 ? '' : `<path d="M50 50 L50 4 A46 46 0 ${big} 1 ${x} ${y} Z" fill="${col}" opacity=".2"/>`;
+  const edge = p>.001 && p<.999 ? `<path d="M50 4 A46 46 0 ${big} 1 ${x} ${y}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linecap="round"/>` : p>=.999 ? `<circle cx="50" cy="50" r="46" fill="none" stroke="${col}" stroke-width="2.2"/>` : '';
+  const hand = p>.001 && p<.999 ? `<line x1="50" y1="50" x2="${x}" y2="${y}" stroke="rgba(0,0,0,.6)" stroke-width="4.6" stroke-linecap="round"/><line x1="50" y1="50" x2="${x}" y2="${y}" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round"/>` : '';
+  return `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.16)" stroke-width="1.4"/>${sector}${edge}${hand}<circle cx="50" cy="50" r="2.6" fill="#FFFFFF" stroke="rgba(0,0,0,.6)" stroke-width="1"/></svg>`;
 }
 function tmGlass(p,col,h,cls='tmglass'){
+  // ampulheta moderna: vidro de curvas suaves, areia recortada no formato do vidro, base e topo retos
   const top=Math.max(0,Math.min(1,p)), bot=1-top, f=n=>n.toFixed(1);
-  const hwT=y=>23-21*(y-6)/42, hwB=y=>2+21*(y-52)/42;          // meia-largura das câmaras (centro x=31)
-  const ty=48-42*Math.sqrt(top), by=94-42*(1-Math.sqrt(1-bot));
-  const sandT = top>.002 ? `<polygon points="${f(31-hwT(ty))},${f(ty)} ${f(31+hwT(ty))},${f(ty)} 33,48 29,48" fill="${col}" opacity=".85"/>` : '';
-  const sandB = bot>.002 ? `<polygon points="${f(31-hwB(by))},${f(by)} ${f(31+hwB(by))},${f(by)} 54,94 8,94" fill="${col}" opacity=".85"/>` : '';
-  const fall = top>.002 && bot<.998 ? `<line x1="31" y1="48" x2="31" y2="${f(by)}" stroke="${col}" stroke-width="2.2" stroke-dasharray="3 4" class="tmsand"/>` : '';
-  return `<svg class="${cls}" ${typeof h==='number'?`height="${h}" width="${Math.round(h*.62)}"`:`style="height:${h};width:calc(${h} * .62)"`} viewBox="0 0 62 100">${sandT}${sandB}${fall}
-    <path d="M8 6 H54 L33 48.5 V51.5 L54 94 H8 L29 51.5 V48.5 Z" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2.2" stroke-linejoin="round"/>
-    <rect x="3" y="2" width="56" height="5" rx="2" fill="rgba(255,255,255,.7)"/><rect x="3" y="93" width="56" height="5" rx="2" fill="rgba(255,255,255,.7)"/></svg>`;
+  const ty=13+35*(1-Math.sqrt(top));                       // nível da areia de cima (13 cheio, 48 vazio)
+  const by=91-34*Math.sqrt(bot);                           // topo do monte de baixo (91 vazio, 57 cheio)
+  const G='M11 9 H51 C51 30 34.5 40 33.2 50 C34.5 60 51 70 51 91 H11 C11 70 27.5 60 28.8 50 C27.5 40 11 30 11 9 Z';
+  const id='tg'+Math.round(Math.random()*1e6);
+  const sandT = top>.004 ? `<path d="M8 ${f(ty)} Q31 ${f(ty+2.6)} 54 ${f(ty)} V50 H8 Z" fill="${col}" clip-path="url(#${id})"/>` : '';
+  const sandB = bot>.004 ? `<path d="M8 93 V${f(by+5)} Q31 ${f(by-4)} 54 ${f(by+5)} V93 Z" fill="${col}" clip-path="url(#${id})"/>` : '';
+  const fall = top>.004 && bot<.996 ? `<line x1="31" y1="50" x2="31" y2="${f(by)}" stroke="${col}" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2.2 3" class="tmsand"/>` : '';
+  return `<svg class="${cls}" ${typeof h==='number'?`height="${h}" width="${Math.round(h*.62)}"`:`style="height:${h};width:calc(${h} * .62)"`} viewBox="0 0 62 100"><defs><clipPath id="${id}"><path d="${G}"/></clipPath></defs>
+    <path d="${G}" fill="rgba(255,255,255,.05)"/>${sandT}${sandB}${fall}
+    <path d="${G}" fill="none" stroke="rgba(255,255,255,.62)" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M15 13 C16 27 24 36 28 44" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.3" stroke-linecap="round"/>
+    <rect x="5" y="3.5" width="52" height="5.5" rx="2.75" fill="rgba(255,255,255,.85)"/><rect x="5" y="91" width="52" height="5.5" rx="2.75" fill="rgba(255,255,255,.85)"/>
+    <line x1="7.5" y1="9" x2="7.5" y2="91" stroke="rgba(255,255,255,.3)" stroke-width="1.4"/><line x1="54.5" y1="9" x2="54.5" y2="91" stroke="rgba(255,255,255,.3)" stroke-width="1.4"/></svg>`;
+}
+async function wxFind(q){
+  q=(q||'').split('/')[0].trim(); if(!q) return;
+  const st=$('#wxSt'); if(st) st.textContent='Procurando…';
+  try{
+    const j=await (await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=5&language=pt&format=json`)).json();
+    const r=(j.results||[]).sort((a,b)=>(b.country_code==='BR')-(a.country_code==='BR'))[0];
+    if(!r){ if(st) st.textContent='Não achei essa cidade. Confira o nome.'; return; }
+    const uf=UF[r.admin1]||r.admin1||r.country||'';
+    S.tm.look.city={n:r.name+(uf?'/'+uf:''), lat:+r.latitude.toFixed(4), lon:+r.longitude.toFixed(4)}; save(); R.wx=null;
+    await wxFetch(true); renderTmCfg(); toast('Cidade: '+S.tm.look.city.n);
+  }catch(e){ if(st) st.textContent='Sem internet agora para procurar a cidade.'; }
+}
+function wxGps(){
+  const st=$('#wxSt');
+  if(!navigator.geolocation){ if(st) st.textContent='Este navegador não dá a localização. Digite a cidade.'; return; }
+  if(st) st.textContent='Pedindo a localização… (o navegador pode perguntar se permite)';
+  navigator.geolocation.getCurrentPosition(async pos=>{
+    const lat=+pos.coords.latitude.toFixed(4), lon=+pos.coords.longitude.toFixed(4); let n='Minha cidade';
+    try{ const j=await (await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=pt`)).json();
+      const uf=(j.principalSubdivisionCode||'').split('-')[1]||UF[j.principalSubdivision]||''; n=(j.city||j.locality||n)+(uf?'/'+uf:''); }catch(e){}
+    S.tm.look.city={n, lat, lon}; save(); R.wx=null; await wxFetch(true); renderTmCfg(); toast('Cidade: '+n);
+  }, ()=>{ if(st) st.textContent='O navegador não liberou a localização. Digite a cidade ou use “Natal/RN”.'; }, {timeout:12000, maximumAge:3600000});
+}
+/* ---------- Flip (caixinhas tipo widget: horas · minutos · segundos) ---------- */
+const FLIP={};
+function flipParts(ms){
+  const md=S.tm.mode, L=S.tm.look;
+  if(md==='clock'){ const d=new Date(), a=[pad(d.getHours()), pad(d.getMinutes())]; if(L.flipSec!==false) a.push(pad(d.getSeconds())); return {a, neg:false}; }
+  let sec = md==='up' ? Math.floor(ms/1000) : (ms<0 ? Math.max(1,Math.ceil(-ms/1000)) : Math.ceil(ms/1000));
+  const neg = md!=='up' && ms<0, h=Math.floor(sec/3600), m=Math.floor(sec%3600/60), ss=sec%60;
+  return {a: h ? [String(h), pad(m), pad(ss)] : [pad(m), pad(ss)], neg};
+}
+function tmFlip(k, ms){
+  const {a,neg}=flipParts(ms), F=FLIP[k]||(FLIP[k]={v:[],m:[]});
+  if(a.join()!==F.v.join()){ F.m=a.map((x,i)=>F.v.length===a.length && x!==F.v[i]); F.v=a.slice(); }
+  return `<span class="tmflip">${neg?'<span class="fneg">−</span>':''}${a.map((x,i)=>`<b class="fb${F.m[i]?' fl':''}"><i>${x}</i></b>`).join('')}</span>`;
+}
+/* ---------- StandBy (relógio de marcas + cidade e temperatura) ---------- */
+const WX_TXT={0:'Céu limpo',1:'Quase limpo',2:'Parcialmente nublado',3:'Nublado',45:'Neblina',48:'Neblina',51:'Garoa fraca',53:'Garoa',55:'Garoa forte',56:'Garoa gelada',57:'Garoa gelada',61:'Chuva fraca',63:'Chuva',65:'Chuva forte',66:'Chuva gelada',67:'Chuva gelada',71:'Neve',73:'Neve',75:'Neve',77:'Neve',80:'Pancadas de chuva',81:'Pancadas de chuva',82:'Pancadas fortes',85:'Neve',86:'Neve',95:'Trovoadas',96:'Trovoadas',99:'Trovoadas'};
+const wxKind = c => c<=1?'sun':c===2?'part':c===3?'cloud':c<=48?'fog':c>=95?'storm':'rain';
+function wxIcon(code, day, size){
+  const k=wxKind(code), Y='#FFD34D', W='#F2F4F7', B='#7CC4FF';
+  const sun = day ? `<circle cx="24" cy="24" r="9" fill="${Y}"/>${Array.from({length:8},(_,i)=>{ const a=i*Math.PI/4, c=Math.cos(a), sn=Math.sin(a); return `<line x1="${(24+c*14).toFixed(1)}" y1="${(24+sn*14).toFixed(1)}" x2="${(24+c*19).toFixed(1)}" y2="${(24+sn*19).toFixed(1)}" stroke="${Y}" stroke-width="3.2" stroke-linecap="round"/>`; }).join('')}`
+                  : `<path d="M30 9 A15 15 0 1 0 39 33 A12 12 0 1 1 30 9 Z" fill="#E8ECF5"/>`;
+  const cloud = (x,y,sc,c) => `<path transform="translate(${x} ${y}) scale(${sc})" d="M10 30 H38 A9 9 0 0 0 38 12 A12 12 0 0 0 15 14 A8 8 0 0 0 10 30 Z" fill="${c}"/>`;
+  let g='';
+  if(k==='sun') g=sun;
+  else if(k==='part') g=sun+cloud(14,18,.95,W);
+  else if(k==='cloud') g=cloud(6,10,1.15,W);
+  else if(k==='fog') g=cloud(6,4,1.1,W)+`<line x1="10" y1="48" x2="54" y2="48" stroke="${W}" stroke-width="3" stroke-linecap="round" opacity=".7"/><line x1="16" y1="55" x2="48" y2="55" stroke="${W}" stroke-width="3" stroke-linecap="round" opacity=".5"/>`;
+  else if(k==='storm') g=cloud(6,2,1.15,'#D5DAE3')+`<path d="M32 40 L25 52 H32 L28 62 L40 47 H33 L37 40 Z" fill="${Y}"/>`;
+  else g=cloud(6,2,1.15,W)+[18,30,42].map(x=>`<line x1="${x}" y1="46" x2="${x-4}" y2="56" stroke="${B}" stroke-width="3.2" stroke-linecap="round"/>`).join('');
+  return `<svg width="${size}" height="${size}" viewBox="0 0 64 64">${g}</svg>`;
+}
+const UF={'Acre':'AC','Alagoas':'AL','Amapá':'AP','Amazonas':'AM','Bahia':'BA','Ceará':'CE','Distrito Federal':'DF','Espírito Santo':'ES','Goiás':'GO','Maranhão':'MA','Mato Grosso':'MT','Mato Grosso do Sul':'MS','Minas Gerais':'MG','Pará':'PA','Paraíba':'PB','Paraná':'PR','Pernambuco':'PE','Piauí':'PI','Rio de Janeiro':'RJ','Rio Grande do Norte':'RN','Rio Grande do Sul':'RS','Rondônia':'RO','Roraima':'RR','Santa Catarina':'SC','São Paulo':'SP','Sergipe':'SE','Tocantins':'TO'};
+const wxCity = () => S.tm.look.city || {n:'Natal/RN', lat:-5.7945, lon:-35.2110};
+async function wxFetch(force){
+  const C=wxCity();
+  if(R.wxBusy || (!force && R.wx && R.wx.key===C.n && Date.now()-R.wx.at<15*60000)) return;
+  R.wxBusy=true;
+  try{
+    const ctl=new AbortController(), to=setTimeout(()=>ctl.abort(),8000);
+    const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${C.lat}&longitude=${C.lon}&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1`,{signal:ctl.signal}); clearTimeout(to);
+    const j=await r.json();
+    R.wx={key:C.n, at:Date.now(), t:Math.round(j.current.temperature_2m), code:j.current.weather_code, day:!!j.current.is_day, max:Math.round(j.daily.temperature_2m_max[0]), min:Math.round(j.daily.temperature_2m_min[0])};
+    paint();
+  }catch(e){ if(!R.wx || R.wx.key!==C.n) R.wx={key:C.n, at:Date.now()-14*60000, fail:true}; }
+  finally{ R.wxBusy=false; }
+}
+function tmStand(ms, col, lbl){
+  const md=S.tm.mode, d=new Date();
+  const time = md==='clock' ? pad(d.getHours())+':'+pad(d.getMinutes()) : fmtT(ms);
+  const pr = tmPct(ms);
+  const p = md==='clock' || pr==null ? (d.getSeconds()+1)/60 : pr;
+  // 60 marquinhas distribuídas por igual em volta de um quadrado de cantos redondos (como o StandBy do iPhone)
+  const lit=Math.round(p*60), S0=760, rad=200, o=30, L=S0-2*rad, per=4*L+2*Math.PI*rad, half=S0/2;
+  const at=d=>{ // ponto e direção "para fora" a uma distância d do topo-centro, andando no sentido do relógio
+    const segs=[[L/2,'t1'],[Math.PI*rad/2,'c1'],[L,'r'],[Math.PI*rad/2,'c2'],[L,'b'],[Math.PI*rad/2,'c3'],[L,'l'],[Math.PI*rad/2,'c4'],[L/2,'t2']];
+    for(const [len,k] of segs){ if(d<=len){ const q=L/2;
+      if(k==='t1') return [d,-half,0,-1]; if(k==='t2') return [-q+d,-half,0,-1];
+      if(k==='r') return [half,-q+d,1,0]; if(k==='b') return [q-d,half,0,1]; if(k==='l') return [-half,q-d,-1,0];
+      const a=d/rad, C={c1:[q,-q,-Math.PI/2],c2:[q,q,0],c3:[-q,q,Math.PI/2],c4:[-q,-q,Math.PI]}[k], t=C[2]+a, nx=Math.cos(t), ny=Math.sin(t);
+      return [C[0]+nx*rad, C[1]+ny*rad, nx, ny]; } d-=len; } return [0,-half,0,-1]; };
+  let ticks='';
+  for(let i=0;i<60;i++){ const [x,y,nx,ny]=at(i/60*per), on=i<lit, head=i===lit-1, len=head?40:32;
+    ticks+=`<line x1="${(410+x-nx*len).toFixed(1)}" y1="${(410+y-ny*len).toFixed(1)}" x2="${(410+x).toFixed(1)}" y2="${(410+y).toFixed(1)}" stroke="${on?col:'#FFFFFF'}" stroke-opacity="${on?(head?1:.92):.2}" stroke-width="${head?11:8}" stroke-linecap="round"/>`; }
+  const C=wxCity(), W=R.wx && R.wx.key===C.n && !R.wx.fail ? R.wx : null;
+  const wx = W ? `<div class="sbc">${esc(C.n)}</div><div class="sbt">${W.t}°</div><div class="sbi">${wxIcon(W.code,W.day,92)}<span>${esc(WX_TXT[W.code]||'')}</span></div><div class="sbh">Máx. ${W.max}° · Mín. ${W.min}°</div>`
+               : `<div class="sbc">${esc(C.n)}</div><div class="sbt sbn">--°</div><div class="sbh">${R.wx?.fail?'Sem internet para a temperatura':'Buscando a temperatura…'}</div>`;
+  return `<div class="tmstand"><div class="sbm"><div class="sbq"><svg width="820" height="820" viewBox="0 0 820 820">${ticks}</svg><b class="sbv">${digits(time)}</b></div><div class="sbw">${wx}</div></div><div class="sbl">${esc(lbl || (md==='clock'?'Hora certa':defLabel()))}</div></div>`;
 }
 function tmDots(p,col,n=12){
   const lit=Math.ceil(p*n-1e-6);
@@ -2510,7 +2688,7 @@ function tmDots(p,col,n=12){
 }
 function ringSVG(p,col,size){
   const C=289.03;
-  return `<svg class="tmring" width="${size}" height="${size}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="3.5"/><circle cx="50" cy="50" r="46" fill="none" stroke="${col}" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${(C*p).toFixed(1)} ${C}" transform="rotate(-90 50 50)"/>${p>.003?`<circle cx="${(50+46*Math.sin(p*2*Math.PI)).toFixed(2)}" cy="${(50-46*Math.cos(p*2*Math.PI)).toFixed(2)}" r="3.4" fill="${col}" class="tmhead"/>`:''}</svg>`;
+  return `<svg class="tmring" width="${size}" height="${size}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="3.5"/><circle cx="50" cy="50" r="46" fill="none" stroke="${col}" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${(C*p).toFixed(1)} ${C}" transform="rotate(-90 50 50)"/></svg>`;
 }
 function tmToggle(){
   const t=R.tmr, md=S.tm.mode, now=Date.now();
@@ -2639,7 +2817,11 @@ function timerHTML(k){
   const f = FONTS[L.font]||FONTS.limpa;
   const str = fmtT(ms), val = `<span class="tmv">${L.fmt==='min'&&md!=='clock' ? esc(str) : digits(str)}</span>`;
   const p = tmPct(ms);
-  const sty = L.style||'num', has = p!=null && sty!=='num';
+  const sty = L.style||'num', has = p!=null && sty!=='num' && sty!=='flip' && sty!=='stand';
+  if(sty==='stand' && big){ const bgS = full ? (THEMES[L.theme] ? THEMES[L.theme].css : '#000') : 'transparent';
+    return `<div class="tm ${st} big ${full?'full':''} has-stand" style="--tc:${col};--ts:${L.scale};font-family:${f.css};background:${bgS}">${tmStand(ms,col,S.tm.lbl)}${t.active&&bellOn(ms)?BELL:''}</div>`; }
+  const flip = sty==='flip' ? tmFlip(k, ms) : '';
+  const wxs = sty==='stand' && !big && R.wx && !R.wx.fail ? `<span class="tmwx"> · ${R.wx.t}°</span>` : '';
   const ring = big && has && (sty==='ring' || sty==='pie');
   const bar = has && sty==='bar';
   const dots = has && sty==='dots' ? tmDots(p,col) : '';
@@ -2647,7 +2829,7 @@ function timerHTML(k){
   const mini = !big && has && (sty==='ring' || sty==='pie') ? (sty==='pie' ? tmPie(p,col,'0.8em','tmmini') : ringSVG(p,col,'0.8em').replace('class="tmring"','class="tmmini"')) : '';
   const bg = full ? (THEMES[L.theme] ? THEMES[L.theme].css : '#000') : big ? 'transparent' : L.bg==='none' ? 'transparent' : L.bg==='solid' ? L.bgColor : 'rgba(0,0,0,.6)';
   const pos = (k==='ret' || big) ? '' : ' p-'+L.pos;
-  return `<div class="tm ${st} ${big?'big':''} ${full?'full':''}${pos} ${ring||(big&&glass)?'has-ring':''} ${big&&glass?'has-glass':''}" style="--tc:${col};--ts:${L.scale};font-family:${f.css};background:${bg}">${ring?(sty==='pie'?tmPie(p,col,Math.round(900*L.scale)):ringSVG(p,col,Math.round(900*L.scale))):''}${big?glass:''}${lbl?`<small>${esc(lbl)}</small>`:''}${mini||(!big&&glass)?`<span class="tmrow">${mini||glass}${val}</span>`:val}${dots}${bar?`<div class="tmbar"><i style="width:${(p*100).toFixed(1)}%;background:${col}"></i></div>`:''}${t.active&&bellOn(ms)?BELL:''}</div>`;
+  return `<div class="tm ${st} ${big?'big':''} ${full?'full':''}${pos} ${ring||(big&&glass)?'has-ring':''} ${big&&glass?'has-glass':''} ${flip?'has-flip':''} ${sty==='pie'&&has?'has-pie':''}" style="--tc:${col};--ts:${L.scale};font-family:${f.css};background:${bg}">${ring?(sty==='pie'?tmPie(p,col,Math.round(900*L.scale)):ringSVG(p,col,Math.round(900*L.scale))):''}${big?glass:''}${lbl?`<small>${esc(lbl)}</small>`:''}${flip?flip:mini||(!big&&glass)?`<span class="tmrow">${mini||glass}${val}</span>`:val+wxs}${dots}${bar?`<div class="tmbar"><i style="width:${(p*100).toFixed(1)}%;background:${col}"></i></div>`:''}${t.active&&bellOn(ms)?BELL:''}</div>`;
 }
 
 function stageDims(k){
@@ -3341,6 +3523,9 @@ function themesInit(){
   S.themes.forEach(t=>t.fx?.forEach(f=>{ if(f.type==='aurora' && !f.mode) f.mode = f.color==='#1e3a8a' ? 'blobs' : 'curtain'; }));
   S.themes.forEach(fixTheme);
   if((S.seedV||1)<2){ S.themes.push(...seedV2()); S.seedV=2; save(); }
+  if((S.seedV||1)<3){   // 4 temas prontos para a Bíblia, numa pasta própria
+    let d=S.thDirs.find(x=>x.name==='Bíblia'); if(!d){ d={id:'td-'+uid(), name:'Bíblia'}; S.thDirs.push(d); }
+    seedV3().forEach(t=>{ S.themes.push(t); S.thIn[t.id]=d.id; }); S.seedV=3; save(); }
   syncThemes();
 }
 function seedV2(){
@@ -3348,6 +3533,15 @@ function seedV2(){
     mkTheme('Aurora no lago', {c:['#01040a','#041322','#02060d'], angle:180, speed:20, dim:0}, [{type:'stars', n:180, op:85, size:2}, {type:'aurora', n:3, land:'trees', refl:true, gy:80, hz:55}]),
     mkTheme('Aurora rosa', {c:['#07020c','#1a0626','#05020a'], angle:180, speed:20, dim:0}, [{type:'stars', n:220, op:90, size:2}, {type:'aurora', n:3, color:'#ff3fa4', color2:'#7c3aed', land:'mountains', gy:86, hz:40, refl:true, amp:40}]),
     mkTheme('Viagem espacial', {c:['#000005','#05061a','#000003'], angle:180, speed:20, dim:0}, [{type:'particles', dir:'zin', n:140, size:3, trail:6, op:85, speed:55, hole:50, glow:true}, {type:'stars', n:120, op:60, size:2}])
+  ];
+}
+function seedV3(){
+  const T={font:'limpa', weight:600, size:96, color:'#ffffff', shOn:true, shColor:'#000000', shBlur:24, shOp:85, shY:3, lh:128};
+  return [
+    mkTheme('Bíblia · Noite serena', {c:['#04060b','#0a1322','#04060b'], angle:180, speed:12, dim:10}, [{type:'stars', n:70, op:35, size:2, speed:15}], T),
+    mkTheme('Bíblia · Pergaminho', {c:['#120b05','#22160a','#0d0804'], angle:180, speed:12, dim:12}, [{type:'fog', n:2, color:'#d9b47a', op:9, speed:15}], {...T, font:'classica', weight:700, color:'#FFF7E6'}),
+    mkTheme('Bíblia · Luz do alto', {c:['#05080f','#0d1727','#04070c'], angle:180, speed:12, dim:12}, [{type:'rays', n:8, color:'#fff4d6', op:11, speed:12, size:5}], {...T, weight:700}),
+    mkTheme('Bíblia · Caixa de leitura', {c:['#1a2b4c','#36285a','#103a44'], angle:135, speed:20, dim:18}, [{type:'bokeh', n:8, color:'#ffffff', color2:'#c4b5fd', op:12}], {...T, shOn:false, bgOn:true, bgMode:'box', bgColor:'#000000', bgOp:58, bgRad:18})
   ];
 }
 function fixTheme(t){ t.bg={...BG_DEF, ...(t.bg||{})}; t.tx={...TX_DEF, ...(t.tx||{})}; t.fx=(t.fx||[]).filter(f=>FXT[f.type]).map(f=>({id:f.id||uid(), on:f.on!==false, ...FXT[f.type].d, ...f})); return t; }
@@ -4097,6 +4291,7 @@ function repRange(per, y, i){
   const all=repSorted(); return [all.length?repDate(all.at(-1).date):new Date(), all.length?repDate(all[0].date):new Date()];
 }
 function repLabel(per, y, i){
+  if(per==='cmp'){ const C=repCmp(); return `Comparação ${repD8(C.a0)}–${repD8(C.a1)} × ${repD8(C.b0)}–${repD8(C.b1)}`; }
   if(per==='mes') return MESES[i]+' '+y;
   if(per==='tri') return `${i+1}º trimestre ${y} (${MES3[i*3]}–${MES3[i*3+2]})`;
   if(per==='sem') return `${i+1}º semestre ${y}`;
@@ -4217,6 +4412,7 @@ function renderRepList(){
   $('#rpCount').textContent=REP.recs.length;
 }
 function renderRepDash(){
+  if(repPer().per==='cmp') return renderRepCmp();
   const P=repPer(), [a,b]=repRange(P.per,P.y,P.i), list=repIn(a,b,P.kind), st=repStats(list);
   $$('#rpPer [data-v]').forEach(x=>x.classList.toggle('on',x.dataset.v===P.per));
   $$('#rpKind [data-v]').forEach(x=>x.classList.toggle('on',x.dataset.v===P.kind));
@@ -4409,14 +4605,68 @@ function repPDF(){
     <script>setTimeout(function(){window.print()},500)<\/script></body></html>`);
   w.document.close();
 }
+// ---------- comparar dois períodos escolhidos no calendário ----------
+function repCmp(){ const P=repPer(); if(!P.cmp){ const d=new Date(), I=repIso; P.cmp={a1:I(d), a0:I(new Date(d.getFullYear(),d.getMonth()-3,d.getDate()+1)), b1:I(new Date(d.getFullYear(),d.getMonth()-3,d.getDate())), b0:I(new Date(d.getFullYear(),d.getMonth()-6,d.getDate()+1))}; } return P.cmp; }
+function renderRepCmp(){
+  const P=repPer(), C=repCmp();
+  $$('#rpPer [data-v]').forEach(x=>x.classList.toggle('on',x.dataset.v==='cmp'));
+  $$('#rpKind [data-v]').forEach(x=>x.classList.toggle('on',x.dataset.v===P.kind));
+  $('#rpLbl').textContent=''; $('#rpNav').style.visibility='hidden';
+  const fix=(a,b)=>a<=b?[a,b]:[b,a]; [C.a0,C.a1]=fix(C.a0,C.a1); [C.b0,C.b1]=fix(C.b0,C.b1);
+  const LA=repIn(repDate(C.a0),repDate(C.a1),P.kind), LB=repIn(repDate(C.b0),repDate(C.b1),P.kind), A=repStats(LA), B=repStats(LB);
+  const nA=`${repD8(C.a0)} a ${repD8(C.a1)}`, nB=`${repD8(C.b0)} a ${repD8(C.b1)}`;
+  const arrow=v=>v==null?'<span class="rdl">—</span>':`<span class="rdl ${v>0?'up':v<0?'dn':''}">${v>0?'▲':v<0?'▼':'='} ${Math.abs(v)}%</span>`;
+  const bar=`<div class="rcmpbar">
+      <div class="rcmpp a"><b>Período A</b><input type="date" data-cmp="a0" value="${C.a0}"><span>até</span><input type="date" data-cmp="a1" value="${C.a1}"></div>
+      <button class="icon-btn" data-cmpa="swap" title="Trocar A e B">⇄</button>
+      <div class="rcmpp b"><b>Período B</b><input type="date" data-cmp="b0" value="${C.b0}"><span>até</span><input type="date" data-cmp="b1" value="${C.b1}"></div>
+    </div>
+    <div class="rcmpq"><span>Atalhos:</span><button class="btn sm" data-cmpa="mes">Este mês × mês passado</button><button class="btn sm" data-cmpa="3m">Últimos 3 meses × 3 anteriores</button><button class="btn sm" data-cmpa="ano">Este ano × ano passado (até hoje)</button></div>`;
+  if(!A.n && !B.n){ $('#rpDash').innerHTML=bar+`<div class="rempty big">Nenhum culto registrado nos dois períodos.</div>`; R.rpText=''; return; }
+  const dAvg=A.n&&B.n?pct(A.avg,B.avg):null, dN=B.n?pct(A.n,B.n):null, dV=B.n&&A.n?pct(A.vis/A.n,B.vis/B.n):null;
+  let txt=`Período A (${nA}): ${A.n} culto${A.n===1?'':'s'}, média de ${fmt1(A.avg)} pessoas por culto, ${A.vis} visitante${A.vis===1?'':'s'}. `
+        + `Período B (${nB}): ${B.n} culto${B.n===1?'':'s'}, média de ${fmt1(B.avg)}, ${B.vis} visitante${B.vis===1?'':'s'}.`;
+  if(dAvg!=null) txt+=` A média do período A ficou ${dAvg>0?dAvg+'% maior':dAvg<0?Math.abs(dAvg)+'% menor':'igual'} que a do período B.`;
+  R.rpText=txt;
+  const row=(n,a,b,d)=>`<tr><td>${n}</td><td class="ra">${a}</td><td class="rb">${b}</td><td>${d}</td></tr>`;
+  const cat=REP_CAT.filter(c=>A.by[c.k]||B.by[c.k]);
+  let h=bar+`<div class="rsum">${esc(txt)}</div>
+    <div class="rcard"><div class="rct">Lado a lado</div><table class="rtab rcmpt"><thead><tr><th></th><th class="ra">A · ${esc(nA)}</th><th class="rb">B · ${esc(nB)}</th><th>A em relação a B</th></tr></thead><tbody>
+      ${row('Cultos', A.n, B.n, arrow(dN))}
+      ${row('Média por culto', fmt1(A.avg), fmt1(B.avg), arrow(dAvg))}
+      ${row('Total de presenças', A.sum, B.sum, arrow(B.sum?pct(A.sum,B.sum):null))}
+      ${row('Maior culto', A.max?`${repTotal(A.max)} <small>(${repD8(A.max.date)})</small>`:'—', B.max?`${repTotal(B.max)} <small>(${repD8(B.max.date)})</small>`:'—', '')}
+      ${row('Visitantes', A.vis, B.vis, arrow(B.vis?pct(A.vis,B.vis):null))}
+      ${row('Visitantes por culto', A.n?fmt1(A.vis/A.n):'—', B.n?fmt1(B.vis/B.n):'—', arrow(dV))}
+      ${row('Crianças + bebês por culto', A.n?fmt1(A.kids/A.n):'—', B.n?fmt1(B.kids/B.n):'—', arrow(A.n&&B.n&&B.kids?pct(A.kids/A.n,B.kids/B.n):null))}
+    </tbody></table></div>`;
+  const mx=Math.max(1,...cat.map(c=>Math.max(A.n?A.by[c.k]/A.n:0, B.n?B.by[c.k]/B.n:0)));
+  h+=`<div class="rcard"><div class="rct">Média por culto, por grupo</div><div class="rlegs"><span><i style="background:#3987e5"></i>A · ${esc(nA)}</span><span><i style="background:#d95926"></i>B · ${esc(nB)}</span></div>
+    <div class="rcmpbars">${cat.map(c=>{ const a=A.n?A.by[c.k]/A.n:0, b=B.n?B.by[c.k]/B.n:0;
+      return `<div class="rcb"><span class="rcn">${c.n}</span><div class="rcbb"><i style="width:${(a/mx*100).toFixed(1)}%;background:#3987e5" data-tip="A · ${esc(c.n)}: ${fmt1(a)} por culto"></i><em>${fmt1(a)}</em></div><div class="rcbb"><i style="width:${(b/mx*100).toFixed(1)}%;background:#d95926" data-tip="B · ${esc(c.n)}: ${fmt1(b)} por culto"></i><em>${fmt1(b)}</em></div></div>`; }).join('')}</div></div>`;
+  const lst=(L,lb,cl)=>`<div class="rcard"><div class="rct"><span class="rdot" style="background:${cl}"></span>${lb}</div><table class="rtab"><tbody>${L.map(r=>`<tr data-rid="${r.id}"><td>${repD8(r.date)}</td><td>${esc(r.nome||r.tipo)}</td><td style="text-align:right"><b>${repTotal(r)}</b></td></tr>`).join('')||'<tr><td>Nenhum culto</td></tr>'}</tbody></table></div>`;
+  h+=`<div class="rrow">${lst(LA,'Cultos do período A','#3987e5')}${lst(LB,'Cultos do período B','#d95926')}</div>`;
+  $('#rpDash').innerHTML=h;
+}
 function bindRep(){
   const V=$('#repView');
   $('#rpQ').oninput=renderRepList;
   $('#rpList').onclick=e=>{ const b=e.target.closest('[data-rid]'); if(!b) return; R.rpSel=b.dataset.rid; $('#rpForm')._rid=null; renderRepList(); renderRepForm(); };
   $('#rpDash').addEventListener('click',e=>{ const t=e.target.closest('tr[data-rid]'); if(t){ R.rpSel=t.dataset.rid; $('#rpForm')._rid=null; renderRepList(); renderRepForm(); } });
-  $('#rpPer').onclick=e=>{ const b=e.target.closest('[data-v]'); if(!b) return; const P=repPer(), [a,bb]=repRange(P.per,P.y,P.i); P.per=b.dataset.v; P.i=repIdxFor(P.per,bb); P.y=bb.getFullYear(); renderRepDash(); };
+  $('#rpPer').onclick=e=>{ const b=e.target.closest('[data-v]'); if(!b) return; const P=repPer();
+    if(b.dataset.v==='cmp'){ P.per='cmp'; return renderRepDash(); }
+    if(P.per==='cmp'){ const d=new Date(); P.per=b.dataset.v; P.y=d.getFullYear(); P.i=repIdxFor(P.per,d); return renderRepDash(); }
+    const [a,bb]=repRange(P.per,P.y,P.i); P.per=b.dataset.v; P.i=repIdxFor(P.per,bb); P.y=bb.getFullYear(); renderRepDash(); };
   $('#rpKind').onclick=e=>{ const b=e.target.closest('[data-v]'); if(!b) return; repPer().kind=b.dataset.v; renderRepDash(); };
   $('#rpNav').onclick=e=>{ const b=e.target.closest('[data-d]'); if(!b) return; const P=repPer(); [P.y,P.i]=repShift(P.per,P.y,P.i,+b.dataset.d); renderRepDash(); };
+  // comparar períodos: datas e atalhos
+  $('#rpDash').addEventListener('change',e=>{ const k=e.target.dataset.cmp; if(!k || !e.target.value) return; repCmp()[k]=e.target.value; renderRepDash(); });
+  $('#rpDash').addEventListener('click',e=>{ const b=e.target.closest('[data-cmpa]'); if(!b) return; const C=repCmp(), a=b.dataset.cmpa, d=new Date(), I=repIso;
+    if(a==='swap'){ [C.a0,C.a1,C.b0,C.b1]=[C.b0,C.b1,C.a0,C.a1]; }
+    if(a==='mes'){ C.a0=I(new Date(d.getFullYear(),d.getMonth(),1)); C.a1=I(new Date(d.getFullYear(),d.getMonth()+1,0)); C.b0=I(new Date(d.getFullYear(),d.getMonth()-1,1)); C.b1=I(new Date(d.getFullYear(),d.getMonth(),0)); }
+    if(a==='3m'){ C.a1=I(d); C.a0=I(new Date(d.getFullYear(),d.getMonth()-3,d.getDate()+1)); C.b1=I(new Date(d.getFullYear(),d.getMonth()-3,d.getDate())); C.b0=I(new Date(d.getFullYear(),d.getMonth()-6,d.getDate()+1)); }
+    if(a==='ano'){ C.a0=I(new Date(d.getFullYear(),0,1)); C.a1=I(d); C.b0=I(new Date(d.getFullYear()-1,0,1)); C.b1=I(new Date(d.getFullYear()-1,d.getMonth(),d.getDate())); }
+    renderRepDash(); });
   $('#rpCopySum').onclick=()=>{ if(!R.rpText) return toast('Nada no período'); repCopy(R.rpText,'Resumo copiado'); };
   $('#rpPdf').onclick=repPDF; $('#rpCsv').onclick=repCSV;
   // dica ao passar o mouse nos gráficos
@@ -5123,9 +5373,14 @@ function renderTmCfg(){
     $('#cCfg').innerHTML=`
       <div class="bsec">Estilo</div>
       <div class="tmods">${TM_STYLES.map(([v,n])=>{ const c='#D7FF3A', pr=.62;
-        const g = v==='num' ? '<b class="tmnum">40:00</b>' : v==='bar' ? '<span class="tmb"><i style="width:62%"></i></span>' : v==='ring' ? ringSVG(pr,c,'34').replace('class="tmring"','class="tmicon"') : v==='pie' ? tmPie(pr,c,'34','tmicon') : v==='glass' ? tmGlass(pr,c,'36','tmicon') : tmDots(pr,c,6);
+        const g = v==='num' ? '<b class="tmnum">40:00</b>' : v==='bar' ? '<span class="tmb"><i style="width:62%"></i></span>' : v==='ring' ? ringSVG(pr,c,'34').replace('class="tmring"','class="tmicon"') : v==='pie' ? tmPie(pr,c,'34','tmicon') : v==='glass' ? tmGlass(pr,c,'36','tmicon') : v==='flip' ? '<span class="tmfi"><b>08</b><b>39</b></span>' : v==='stand' ? '<span class="tmsi"><b>11:11</b><i>28°</i></span>' : tmDots(pr,c,6);
         return `<button data-ca="look" data-k="style" data-v="${v}" class="${(L.style||'num')===v?'on':''}"><span class="tmg ${v==='dots'?'tm':''}">${g}</span>${n}</button>`; }).join('')}</div>
-      <div class="teinfo">Os modelos animados aparecem na contagem regressiva e em “Até um horário”. No Relógio e no progressivo sem limite, ficam só os números.</div>
+      <div class="teinfo">Os modelos animados aparecem na contagem regressiva e em “Até um horário”. No Relógio e no progressivo sem limite, ficam só os números. <b>Caixinhas</b> e <b>Relógio + clima</b> funcionam em todos os modos.</div>
+      ${L.style==='flip'?`<label class="tg">Caixinha dos segundos (no Relógio)<input type="checkbox" data-cl="flipSec" ${L.flipSec!==false?'checked':''}><i></i></label>`:''}
+      ${L.style==='stand'?`<div class="bsec">Cidade da temperatura</div>
+        <div class="frm">Cidade<div style="display:flex;gap:6px"><input type="text" id="wxQ" value="${esc(wxCity().n)}" placeholder="Ex.: Natal" style="flex:1;min-width:0"><button class="btn sm" data-ca="wxfind">Procurar</button></div></div>
+        <div style="display:flex;gap:6px;align-items:center"><button class="btn sm" data-ca="wxgps">${icon('pin',12)}Usar a localização</button><button class="btn sm" data-ca="wxnatal">Natal/RN</button></div>
+        <div class="teinfo" id="wxSt">${R.wx&&!R.wx.fail&&R.wx.key===wxCity().n?`Agora em ${esc(wxCity().n)}: ${R.wx.t}°, ${esc(WX_TXT[R.wx.code]||'')}. Atualiza sozinho a cada 15 minutos (precisa de internet).`:'A temperatura vem da internet (Open-Meteo) e atualiza a cada 15 minutos. Sem internet, o relógio continua e a temperatura some.'}</div>`:''}
       <div class="frm">Formato${seg('fmt',[['auto','40:00'],['hms','0:40:00'],['min','40 min']])}</div>
       <label class="tg">Texto acima do número<input type="checkbox" data-cl="showLabel" ${L.showLabel?'checked':''}><i></i></label>
       <div class="frm">Texto<input type="text" data-cs="lbl" value="${esc(S.tm.lbl)}" placeholder="${esc(defLabel())}"></div>
@@ -5255,7 +5510,10 @@ function bindCounter(){
     if(a==='logstart') return logStart(false);
     if(a==='logstop'){ if(confirm('Encerrar o registro deste culto?')) logStop(); return; }
     if(a==='cfgtab'){ R.cfgTab=v; return renderTmCfg(); }
-    if(a==='look'){ S.tm.look[b.dataset.k]=v; save(); renderTmCfg(); return tmRefresh(); }
+    if(a==='look'){ S.tm.look[b.dataset.k]=v; save(); renderTmCfg(); if(v==='stand') wxFetch(); return tmRefresh(); }
+    if(a==='wxnatal'){ S.tm.look.city={n:'Natal/RN', lat:-5.7945, lon:-35.2110}; save(); R.wx=null; wxFetch(true); return renderTmCfg(); }
+    if(a==='wxfind') return wxFind($('#wxQ').value);
+    if(a==='wxgps') return wxGps();
     if(a==='colreset'){ Object.assign(S.tm.look,{cOk:DEF.tm.look.cOk,cWarn:DEF.tm.look.cWarn,cCrit:DEF.tm.look.cCrit,cOver:DEF.tm.look.cOver,cClock:DEF.tm.look.cClock}); save(); renderTmCfg(); return tmRefresh(); }
     if(a==='autoat'){ const m=+v, at=S.tm.auto.at; S.tm.auto.at = at.includes(m) ? at.filter(x=>x!==m) : [...at,m].sort((x,y)=>y-x); save(); return renderTmCfg(); }
     if(a==='testmsg') return autoMsg(autoText(5));
@@ -5363,8 +5621,13 @@ function drawBars(c, N, style, playing, st){
       g.strokeStyle=vizCol(k,N,1); g.shadowColor=vizCol(k,N,.5); g.shadowBlur=playing?10:0;
       g.beginPath(); g.moveTo(cx+Math.cos(a)*r0, cy+Math.sin(a)*r0); g.lineTo(cx+Math.cos(a)*(r0+len), cy+Math.sin(a)*(r0+len)); g.stroke();
     }
-    g.shadowBlur=0; return;
+    g.shadowBlur=0;
+    // marca do Lumen no centro
+    const im=lumImg(); if(im.complete && im.naturalWidth){ const z=r0*1.45*(1+avg*.08); g.globalAlpha=.92; g.drawImage(im, cx-z/2, cy-z/2, z, z); g.globalAlpha=1; }
+    return;
   }
+  if(style==='spk') return drawSpeakers(g,w,h,st,N,playing);
+  if(style==='phones') return drawPhones(g,w,h,st,N,playing);
   const mirror=style==='mirror', gap=N>40?3:4, bw=Math.max(2,(w-gap*(N-1))/N);
   const base = mirror ? h/2 : h-2, room = mirror ? h/2-4 : h-8;
   const c0=VCOL[S.ap.vcol];
@@ -5408,6 +5671,74 @@ function drawCurve(playing){
   g.strokeStyle=S.ap.eqOn?vizCol(0,1,1):'#5A616C'; g.lineWidth=2.2; g.shadowColor=vizCol(0,1,.5); g.shadowBlur=S.ap.eqOn?8:0; g.stroke(); g.shadowBlur=0;
   EQF.forEach((f,i)=>{ const x=Math.log(f/20)/Math.log(1000)*w, y=mid-eqResp(f)*sc; g.beginPath(); g.arc(x,y,3,0,Math.PI*2); g.fillStyle=S.ap.eqOn?'#fff':'#5A616C'; g.fill(); });
 }
+// ---------- visualizações extras: marca do Lumen, Caixas de som e Fone ----------
+function lumImg(){ if(!lumImg.i){ const i=new Image(); i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(LUM_MARK.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ')); lumImg.i=i; } return lumImg.i; }
+const bandAvg=(st,a,b)=>{ let s=0; for(let i=a;i<b;i++) s+=st.h[i]; return s/Math.max(1,b-a); };
+function rr(g,x,y,w,h,r){ g.beginPath(); if(g.roundRect) g.roundRect(x,y,w,h,r); else g.rect(x,y,w,h); }
+function drawSpeakers(g,w,h,st,N,playing){
+  const t=performance.now()/1000, bass=bandAvg(st,0,6), mid=bandAvg(st,6,18), hi=bandAvg(st,18,N), all=bandAvg(st,0,N);
+  const ch=Math.min(h*.88, w*.42/0.66), cw=ch*.66, gy=h*.5;
+  [w*.27, w*.73].forEach((cx,side)=>{
+    const x=cx-cw/2, y=gy-ch/2;
+    // brilho atrás da caixa
+    const gl=g.createRadialGradient(cx,gy,0,cx,gy,ch*.75); gl.addColorStop(0,vizCol(side*8,16,.10+all*.35)); gl.addColorStop(1,vizCol(side*8,16,0)); g.fillStyle=gl; g.fillRect(cx-ch,gy-ch,ch*2,ch*2);
+    // gabinete
+    const gb=g.createLinearGradient(x,y,x+cw,y+ch); gb.addColorStop(0,'#2a2d36'); gb.addColorStop(1,'#0e0f13');
+    rr(g,x,y,cw,ch,cw*.1); g.fillStyle=gb; g.fill(); g.lineWidth=1.5; g.strokeStyle='rgba(255,255,255,.09)'; g.stroke();
+    // fita de LED em volta do gabinete (corre com a música)
+    const nL=34, per=2*(cw+ch)-cw*.6;
+    for(let i=0;i<nL;i++){
+      let d=(i/nL)*per, px, py; const m=cw*.12;
+      if(d<cw-2*m){ px=x+m+d; py=y+5; } else if((d-=cw-2*m)<ch-2*m){ px=x+cw-5; py=y+m+d; } else if((d-=ch-2*m)<cw-2*m){ px=x+cw-m-d; py=y+ch-5; } else { d-=cw-2*m; px=x+5; py=y+ch-m-Math.min(d,ch-2*m); }
+      const on=playing ? (Math.sin(t*6+i*.55+side*2)*.5+.5)*(.35+all*.9) : .18+.12*Math.sin(t*1.5+i*.4);
+      g.beginPath(); g.arc(px,py,Math.max(1.6,cw*.013),0,Math.PI*2); g.fillStyle=vizCol(i,nL,Math.min(1,.15+on)); g.shadowColor=vizCol(i,nL,.9); g.shadowBlur=playing?8*on:0; g.fill(); }
+    g.shadowBlur=0;
+    // tweeter
+    const ty=y+ch*.24, tr=cw*.13*(1+hi*.18);
+    g.beginPath(); g.arc(cx,ty,cw*.17,0,Math.PI*2); g.fillStyle='#0a0b0e'; g.fill(); g.strokeStyle='rgba(255,255,255,.12)'; g.lineWidth=2; g.stroke();
+    const tg=g.createRadialGradient(cx-tr*.3,ty-tr*.3,1,cx,ty,tr); tg.addColorStop(0,'#cfd3da'); tg.addColorStop(1,'#3b3f48'); g.beginPath(); g.arc(cx,ty,tr,0,Math.PI*2); g.fillStyle=tg; g.fill();
+    // woofer com anel de LED
+    const wy=y+ch*.64, wr=cw*.34, pump=1+bass*.14;
+    const nR=28, litR=Math.round((playing?bass:.25+.1*Math.sin(t*2))*nR);
+    for(let i=0;i<nR;i++){ const a=i/nR*Math.PI*2-Math.PI/2+(side?Math.PI:0), on=i<litR;
+      g.beginPath(); g.arc(cx+Math.cos(a)*wr*1.17, wy+Math.sin(a)*wr*1.17, Math.max(1.8,cw*.014), 0, Math.PI*2);
+      g.fillStyle=on?vizCol(i,nR,1):'rgba(255,255,255,.08)'; g.shadowColor=vizCol(i,nR,.9); g.shadowBlur=on&&playing?10:0; g.fill(); }
+    g.shadowBlur=0;
+    g.beginPath(); g.arc(cx,wy,wr*1.06,0,Math.PI*2); g.fillStyle='#08090b'; g.fill();
+    const wg=g.createRadialGradient(cx,wy,wr*.1,cx,wy,wr*pump); wg.addColorStop(0,'#3a3e47'); wg.addColorStop(.55,'#16181d'); wg.addColorStop(1,'#26292f');
+    g.beginPath(); g.arc(cx,wy,wr*pump,0,Math.PI*2); g.fillStyle=wg; g.fill(); g.strokeStyle=vizCol(side*8,16,.35+bass*.6); g.lineWidth=2; g.stroke();
+    const dc=g.createRadialGradient(cx-wr*.08,wy-wr*.08,1,cx,wy,wr*.3*pump); dc.addColorStop(0,'#9aa0aa'); dc.addColorStop(1,'#2a2d33'); g.beginPath(); g.arc(cx,wy,wr*.3*pump,0,Math.PI*2); g.fillStyle=dc; g.fill();
+  });
+  // ondinhas entre as caixas
+  const n=14, bw=Math.max(3,w*.006), x0=w*.5-(n*bw*2)/2;
+  for(let i=0;i<n;i++){ const v=playing?st.h[Math.floor(i/n*N)]:.06+.04*Math.sin(t*2+i), bh=Math.max(4,v*h*.42);
+    rr(g,x0+i*bw*2,gy-bh/2,bw,bh,bw/2); g.fillStyle=vizCol(i,n,.9); g.fill(); }
+}
+function drawPhones(g,w,h,st,N,playing){
+  const t=performance.now()/1000, bass=bandAvg(st,0,6), all=bandAvg(st,0,N);
+  const Rb=Math.min(w*.26, h*.5), cx=w/2, cy=h*.6, bob=playing?Math.sin(t*8)*bass*4:Math.sin(t*1.4)*2;
+  // ondas saindo dos fones
+  [-1,1].forEach(sd=>{ for(let k=0;k<4;k++){ const ph=((t*(playing?1.2:.4))+k/4)%1, r=Rb*(.55+ph*1.1);
+    g.beginPath(); g.arc(cx+sd*Rb*.95, cy+bob, r, sd<0?Math.PI*.72:-Math.PI*.28, sd<0?Math.PI*1.28:Math.PI*.28);
+    g.strokeStyle=vizCol(k*4+(sd>0?8:0),16,(1-ph)*(.15+all*.85)); g.lineWidth=Math.max(2,Rb*.03); g.lineCap='round'; g.stroke(); } });
+  // arco da cabeça
+  const hb=g.createLinearGradient(cx-Rb,0,cx+Rb,0); hb.addColorStop(0,vizCol(0,4,1)); hb.addColorStop(.5,vizCol(2,4,1)); hb.addColorStop(1,vizCol(4,4,1));
+  g.beginPath(); g.arc(cx,cy+bob,Rb,Math.PI*1.08,Math.PI*1.92); g.strokeStyle='#1c1e25'; g.lineWidth=Rb*.17; g.lineCap='round'; g.stroke();
+  g.beginPath(); g.arc(cx,cy+bob,Rb,Math.PI*1.08,Math.PI*1.92); g.strokeStyle=hb; g.lineWidth=Rb*.05; g.shadowColor=vizCol(2,4,.8); g.shadowBlur=playing?14:4; g.stroke(); g.shadowBlur=0;
+  // conchas
+  [-1,1].forEach(sd=>{
+    const ex=cx+sd*Rb*.95, ey=cy+bob+Rb*.05, ew=Rb*.42, eh=Rb*.72, pump=1+bass*.06;
+    g.save(); g.translate(ex,ey); g.scale(pump,pump);
+    const cg=g.createLinearGradient(-ew/2,-eh/2,ew/2,eh/2); cg.addColorStop(0,'#2e313b'); cg.addColorStop(1,'#101116');
+    rr(g,-ew/2,-eh/2,ew,eh,ew*.48); g.fillStyle=cg; g.fill();
+    rr(g,-ew/2,-eh/2,ew,eh,ew*.48); g.strokeStyle=vizCol(sd>0?12:2,16,.35+all*.65); g.lineWidth=Math.max(3,Rb*.035); g.shadowColor=vizCol(sd>0?12:2,16,1); g.shadowBlur=playing?18*all+4:3; g.stroke(); g.shadowBlur=0;
+    // barrinhas dentro da concha
+    const nb=5, bw=ew*.09;
+    for(let i=0;i<nb;i++){ const v=playing?st.h[Math.floor((i+(sd>0?nb:0))/(nb*2)*N)]:.1+.06*Math.sin(t*2+i), bh=Math.max(4,v*eh*.62), bx=-ew*.3+i*ew*.15;
+      rr(g,bx-bw/2,-bh/2,bw,bh,bw/2); g.fillStyle=vizCol(i+(sd>0?nb:0),nb*2,.95); g.fill(); }
+    g.restore();
+  });
+}
 const vzMini={}, vzBig={};
 function drawEq(){
   const playing = !!analyser && !AU.paused;
@@ -5415,7 +5746,7 @@ function drawEq(){
   if(!playing){ const t=performance.now(); if(t-(drawEq._t||0)<160){ requestAnimationFrame(drawEq); return; } drawEq._t=t; }
   if(playing){ analyser.getByteFrequencyData(eqData); analyser.getByteTimeDomainData(waveData); }
   const mini=$('#eq'); if(mini && mini.offsetParent) drawBars(mini, 28, 'bars', playing, vzMini);
-  if(R.tab==='player'){ drawBars($('#apViz'), S.ap.viz==='ring'?48:64, S.ap.viz, playing, vzBig); drawCurve(playing); }
+  if(R.tab==='player'){ drawBars($('#apViz'), S.ap.viz==='ring'?48:(S.ap.viz==='spk'||S.ap.viz==='phones')?32:64, S.ap.viz, playing, vzBig); drawCurve(playing); }
   requestAnimationFrame(drawEq);
 }
 
@@ -7080,8 +7411,48 @@ async function bkAction(a){
   finally{ BK.busy=false; }
 }
 
+const TAB_STY=[['line','Traço embaixo','O jeito antigo: só uma linha verde embaixo do nome.'],['box','Aba toda contornada','Contorno verde em volta da aba inteira, com o nome dentro. (padrão)'],
+  ['fill','Aba preenchida','A aba inteira fica verde, com o nome escuro.'],['neon','Neon','Contorno verde com brilho e nome aceso.'],['pill','Pílula','Fundo verde suave arredondado, sem contorno.'],
+  ['folder','Aba de pasta','Parece a aba de uma pasta de arquivo, ligada à tela de baixo.'],['glass','Vidro','Caixa de vidro fosco com um traço verde na base.']];
+function tabStyleApply(){ const v=S.ui?.tabSty||'box'; document.body.className=document.body.className.replace(/\btab-\w+/g,'').trim(); document.body.classList.add('tab-'+v); }
+function tabDemo(v){ return `<div class="tdb tab-demo-${v}"><span>Principal</span><span class="tdon">Bíblia</span><span>Contador</span></div>`; }
+/* ---------- vigia do telão ----------
+   O Lumen não consegue impedir outro programa de abrir no projetor (quem decide é o Mac/Windows),
+   mas o Chrome avisa quando a janela do telão fica coberta ou sai da tela cheia. Aí o operador vê
+   um aviso vermelho com o botão "Trazer o telão de volta". */
+const VG={proj:{ok:0,fs:false,alert:null}, out:{ok:0,fs:false,alert:null}};
+function vigia(){
+  if(S.ui?.vigia===false){ if(!(R.vgTest>Date.now())) vigiaHide(); return; }
+  let msg=null, who=null;
+  for(const k of ['proj','out']){
+    const V=VG[k];
+    if(!winAlive(k)){ V.fs=false; V.alert=null; continue; }
+    let d; try{ d=WIN[k].document; }catch(e){ continue; }
+    const fs=!!d.fullscreenElement, hid=d.visibilityState==='hidden';
+    if(fs && !hid){ V.fs=true; V.ok=Date.now(); V.alert=null; continue; }
+    if(!V.fs) continue;                                   // nunca esteve em tela cheia: não vigia (ex.: janela de teste no próprio Mac)
+    const why = hid ? 'cover' : 'fs';
+    if(!V.alert){ V.alert={why, at:Date.now()}; vigiaBeep(); }
+    msg = hid ? 'Algo cobriu o '+(k==='proj'?'telão':'a Outra tela') : (k==='proj'?'O telão':'A Outra tela')+' saiu da tela cheia'; who=k;
+  }
+  if(msg) vigiaShow(msg, who); else if(!(R.vgTest>Date.now())) vigiaHide();
+}
+function vigiaShow(msg, k){
+  let el=$('#vigiaBar');
+  if(!el){ document.body.insertAdjacentHTML('beforeend',`<div id="vigiaBar" role="alert"><span class="vgi">!</span><div><b></b><small>Pode ser uma foto, janela ou aviso de outro programa. Clique no botão para o telão voltar a mostrar só o Lumen.</small></div><button class="btn" data-vg="back">Trazer o telão de volta</button><button class="icon-btn" data-vg="x" title="Esconder este aviso">✕</button></div>`);
+    el=$('#vigiaBar'); el.onclick=e=>{ const a=e.target.closest('[data-vg]')?.dataset.vg; if(a==='back') vigiaBack(el.dataset.k); if(a==='x'){ for(const kk in VG) if(VG[kk].alert) VG[kk].fs=false; vigiaHide(); } }; }
+  el.dataset.k=k; el.querySelector('b').textContent=msg; el.hidden=false;
+}
+function vigiaHide(){ const el=$('#vigiaBar'); if(el) el.hidden=true; }
+function vigiaBack(k){
+  const w=WIN[k]; if(!w || w.closed) return;
+  try{ w.focus(); }catch(e){}
+  try{ const p=w.document.documentElement.requestFullscreen(); if(p&&p.catch) p.catch(()=>toast('Clique no telão e aperte F para a tela cheia voltar', 6000)); }catch(e){ toast('Clique no telão e aperte F para a tela cheia voltar', 6000); }
+}
+function vigiaBeep(){ if(S.ui?.vigiaSom===false) return; try{ const A=new (window.AudioContext||window.webkitAudioContext)(), o=A.createOscillator(), g=A.createGain(); o.type='sine'; o.frequency.value=880; g.gain.setValueAtTime(.0001,A.currentTime); g.gain.exponentialRampToValueAtTime(.18,A.currentTime+.02); g.gain.exponentialRampToValueAtTime(.0001,A.currentTime+.45); o.connect(g); g.connect(A.destination); o.start(); o.stop(A.currentTime+.5); setTimeout(()=>A.close(),800); }catch(e){} }
+function vigiaTeste(){ R.vgTest=Date.now()+6000; vigiaShow('Teste: é assim que o aviso aparece quando algo cobre o telão', 'proj'); vigiaBeep(); }
 /* ---------- Configurações: Ajuda e Aparência ---------- */
-const CFG_SECS=[['ajuda','Ajuda','book'],['aparencia','Aparência','spark'],['atalhos','Atalhos do teclado','keyboard'],['cifras','Cifras Worship Pro','music'],['backup','Backup e restauração','download']];
+const CFG_SECS=[['ajuda','Ajuda','book'],['aparencia','Aparência','spark'],['telao','Proteção do telão','expand'],['atalhos','Atalhos do teclado','keyboard'],['cifras','Cifras Worship Pro','music'],['backup','Backup e restauração','download']];
 const CFG_SOON=[['Igreja e logo'],['Telas e saídas'],['Rede e Retorno'],['Atualizações']];
 function renderCfg(){
   const sec=R.cfgSec||'ajuda';
@@ -7102,7 +7473,24 @@ function renderCfg(){
         <div class="teinfo">A caixa em que você está trabalhando ganha uma luz por fora da borda, para o operador achar rápido onde está. Vale para as caixas grandes de todas as abas (nunca para as caixas de dentro).</div>
         <label class="tg">Ligado<input type="checkbox" data-cfu="glow" ${U.glow!==false?'checked':''}><i></i></label>
         <div class="frm">Intensidade<div class="rg"><input type="range" data-cfu="glowI" min="10" max="100" step="5" value="${U.glowI??60}"><span class="rv">${U.glowI??60}%</span></div></div>
-        <div class="cfgdemo"><div class="panel inuse">Caixa em uso</div><div>Outra caixa</div></div></div>`;
+        <div class="cfgdemo"><div class="panel inuse">Caixa em uso</div><div>Outra caixa</div></div></div>
+      <div class="cfgcard" style="max-width:none"><h3>Aba selecionada no topo</h3>
+        <div class="teinfo">Como a aba em que você está aparece lá em cima (Principal, Bíblia, Contador…). Clique num modelo: muda na hora.</div>
+        <div class="tabdemo">${TAB_STY.map(([v,n,d])=>`<button class="${(U.tabSty||'box')===v?'on':''}" data-tabsty="${v}">${tabDemo(v)}<b>${n}</b><span>${d}</span></button>`).join('')}</div></div>`;
+  }
+  if(sec==='telao'){
+    const U=S.ui||{};
+    h=`<div class="cfghero"><div style="font-size:34px;color:#e8c77a">⛨</div><div><h2>Proteção do telão</h2><p>Nada além do Lumen deve aparecer no projetor. O Lumen vigia o telão e avisa na hora se algo sair do lugar.</p></div></div>
+      <div class="cfgcard"><h3>Vigia do telão</h3>
+        <div class="teinfo">Quando o telão (ou a Outra tela) está em <b>tela cheia</b> e alguma coisa cobre a projeção (uma foto aberta no Finder, outra janela, um aviso) ou a tela cheia sai, aparece um <b>aviso vermelho</b> aqui na tela do operador, com o botão <b>Trazer o telão de volta</b>.</div>
+        <label class="tg">Ligado<input type="checkbox" data-cfu="vigia" ${U.vigia!==false?'checked':''}><i></i></label>
+        <label class="tg">Tocar um bipe curto junto com o aviso<input type="checkbox" data-cfu="vigiaSom" ${U.vigiaSom!==false?'checked':''}><i></i></label>
+        <button class="btn" data-vigia style="align-self:flex-start">Ver como fica o aviso</button></div>
+      <div class="cfgcard"><h3>Para nada cair no projetor (ajuste uma vez no computador)</h3>
+        <div class="teinfo"><b>Mac</b> · Abra o telão pelo botão <b>Telão</b> (tela cheia). Em Preferências do Sistema › Mission Control, deixe ligado “Monitores têm Spaces separados”. Em Monitores › Organização, a barrinha branca fica na tela do Mac. No culto, ligue o Não perturbe.<br><br>
+        <b>Windows</b> · Win + P › Estender, notebook como tela principal, telão em tela cheia e o Assistente de foco ligado.</div></div>
+      <div class="cfgcard"><h3>Um Lumen só</h3>
+        <div class="teinfo">Se o Lumen for aberto de novo em outra aba, outra janela ou <b>outro navegador</b> (Safari, outro perfil do Chrome) neste computador, a cópia nova não liga e mostra um aviso. Para outro navegador, o servidor do Lumen precisa estar ligado (ele liga sozinho pelo ícone da Mesa).</div></div>`;
   }
   if(sec==='cifras'){
     h=`<div class="cfghero"><div style="font-size:34px;color:#e8c77a">♪</div><div><h2>Cifras Worship Pro</h2><p>Músicas publicadas no Editor de cifras podem entrar sozinhas na janela Músicas. Precisa de internet.</p></div></div>
@@ -7135,6 +7523,8 @@ function renderCfg(){
 function bindCfg(){
   $('#cfgNav').onclick=e=>{ const b=e.target.closest('[data-cfg]'); if(!b) return; R.cfgSec=b.dataset.cfg; renderCfg(); };
   const B=$('#cfgBody');
+  B.addEventListener('click',e=>{ const b=e.target.closest('[data-tabsty]'); if(b){ S.ui=S.ui||{}; S.ui.tabSty=b.dataset.tabsty; save(); tabStyleApply(); renderCfg(); }
+    const w=e.target.closest('[data-vigia]'); if(w){ vigiaTeste(); } });
   B.addEventListener('change',e=>{
     if(e.target.id==='cwpAuto'){ const c=$('#cwpCode').value.trim(); if(e.target.checked && !c){ e.target.checked=false; cwpSt('Digite o código do grupo primeiro.'); return; }
       S.cwpCode=c; S.cwpAuto=e.target.checked; save(); cwpStart(); }
@@ -7205,7 +7595,10 @@ const TIPS = () => [
   {t:'Prévia do tema antes de escolher', p:`No <b>Editar música</b>, pare o mouse meio segundo sobre um tema: aparece uma prévia grande com a letra da música naquele tema. Tire o mouse e ela some.`},
   {t:'Luz RGBW sem sair da Principal', p:`Na coluna da letra, pare o mouse no botão <b>RGBW</b>: aparecem os faders R, G, B e W sugeridos para a mesa de luz, com o tema que está na tela agora.`},
   {t:'Contador com modelos animados', p:`Na aba <b>Contador › Aparência</b>, escolha entre Números, Barra, Anel, Pizza, Ampulheta e Pontos. Em <b>Alertas</b> ficam as cores por tempo e o sininho animado depois do zero.`},
-  {t:'Um Lumen só por vez', p:`Se o Lumen for aberto de novo em outra aba ou janela do Chrome, a nova cópia não liga: aparece um aviso para fechar ou para <b>Usar o Lumen nesta aba</b>, que desliga a outra e fecha o telão dela. No Mac, o ícone da Mesa só traz para a frente o Lumen que já estiver aberto.`},
+  {t:'Proteção do telão', p:`Com o telão em tela cheia, o Lumen vigia a projeção: se uma foto, janela ou aviso de outro programa cobrir o telão (ou a tela cheia sair), aparece um <b>aviso vermelho</b> com o botão <b>Trazer o telão de volta</b>. Ajuste em <b>Config › Proteção do telão</b>.`},
+  {t:'Relógio com clima e caixinhas', p:`No <b>Contador</b>, os modelos <b>Caixinhas</b> (horas, minutos e segundos em caixas) e <b>Relógio + clima</b> (marcas em volta, cidade, temperatura e Hora certa) funcionam também no modo Relógio.`},
+  {t:'Comparar períodos', p:`Em <b>Relatórios</b>, o botão <b>Comparar</b> põe dois períodos lado a lado: escolha as datas no calendário ou use os atalhos (este mês × mês passado, este ano × ano passado).`},
+  {t:'Um Lumen só por vez', p:`Se o Lumen for aberto de novo em outra aba, janela ou outro navegador, a nova cópia não liga: aparece um aviso para fechar ou para <b>Usar o Lumen nesta aba</b>, que desliga a outra e fecha o telão dela. No Mac, o ícone da Mesa só traz para a frente o Lumen que já estiver aberto.`},
   {t:'Backup do Lumen', p:`Em <b>Config › Backup e restauração</b>, o botão <b>Fazer backup agora</b> guarda num arquivo tudo o que foi configurado (músicas, temas, pré-culto, relatórios). Para trazer de volta, neste ou em outro computador, use <b>Restaurar de um arquivo</b>.`}
 ];
 function splashStart(o={}){
@@ -7294,7 +7687,7 @@ function init(){
   bindRep();
   bindPC();
   bindCR();
-  bindCfg(); glowInit(); cwpStart();
+  bindCfg(); glowInit(); tabStyleApply(); cwpStart();
   renderPCBar();
   renderChips(); renderTimerUI(); renderPlayer(); renderAviso(); renderWinStatus();
   paint();
@@ -7312,6 +7705,8 @@ function init(){
       if(R.tab==='contador') renderCounter();
     }
     pcTick();
+    if(S.tm.look.style==='stand' && R.tmr.active) wxFetch();
+    if(typeof vigia==='function') vigia();
     renderTimerUI(); renderWinStatus(); paint();
     if(R.live?.type==='video'){ const v=mainVideo(); if(v){ const f=s=>Math.floor(s/60)+':'+pad(Math.floor(s%60)); $('#vTime').textContent=f(v.currentTime)+' / '+(isFinite(v.duration)?f(v.duration):'--:--'); $('#vPlay').innerHTML=icon(v.paused?'play':'pause',13); const pi=v.paused?'play':'pause'; $$('.scr-vc [data-sv="play"]').forEach(b=>{ if(b._i!==pi){ b._i=pi; b.innerHTML=icon(pi,14); } }); } }
   }, 250);
@@ -7333,31 +7728,41 @@ function lumenSingle(start){
     if(k==='pong' && e.newValue===nonce) pong=true;
     if(k==='owner' && active && e.newValue!==ME) turnOff();                 // outra aba assumiu
   });
-  const becomeActive=()=>{ active=true; set('owner',ME); hideBlock(); if(location.hash==='#desligado') history.replaceState(null,'',location.pathname+location.search);
-    clearInterval(chk); chk=setInterval(()=>{ if(active && get('owner') && get('owner')!==ME) turnOff(); }, 2000); start(); };
+  // além do armazenamento do navegador, o servidor do Lumen (localhost) guarda qual Lumen está ligado:
+  // assim uma cópia aberta em OUTRO navegador (Safari, outro perfil do Chrome) também é percebida.
+  let srvOwner=false;
+  const srv=(q,force)=>{ const ctl=new AbortController(), to=setTimeout(()=>ctl.abort(),1200);
+    return fetch(netBase()+'/lock?'+q+'&id='+ME+(force?'&force=1':''),{method:'POST',cache:'no-store',signal:ctl.signal}).then(r=>{ clearTimeout(to); return r.ok?r.json():null; }).catch(()=>null); };
+  const beat=async()=>{ if(!active) return; const j=await srv('beat'); if(!j) return;
+    if(j.ok) srvOwner=true; else if(srvOwner){ turnOff(); } else { active=false; clearInterval(chk); clearInterval(beat.t); location.hash='desligado'; location.reload(); } };
+  addEventListener('pagehide',()=>{ try{ navigator.sendBeacon(netBase()+'/lock?release=1&id='+ME); }catch(e){} });
+  const becomeActive=(force)=>{ active=true; set('owner',ME); hideBlock(); if(location.hash==='#desligado') history.replaceState(null,'',location.pathname+location.search);
+    clearInterval(chk); chk=setInterval(()=>{ if(active && get('owner') && get('owner')!==ME) turnOff(); }, 2000);
+    srv('beat', force).then(j=>{ if(j && j.ok) srvOwner=true; }); clearInterval(beat.t); beat.t=setInterval(beat, 3000); start(); };
   function turnOff(){
     active=false; clearInterval(chk);
     try{ for(const k in WIN){ try{ WIN[k]?.close(); }catch(x){} } }catch(x){}      // o telão desta aba fecha; a outra abre o dela
     location.hash='desligado'; location.reload();
   }
   function hideBlock(){ document.getElementById('oneLumen')?.remove(); }
-  function showBlock(off){
+  function showBlock(off, other){
     hideBlock();
     document.body.insertAdjacentHTML('beforeend',`<div id="oneLumen"><div class="ol-box">
       <div class="ol-ico">${icon('logo',26)}</div>
-      <h2>${off?'Esta aba do Lumen foi desligada':'O Lumen já está aberto em outra aba'}</h2>
-      <p>${off?'O Lumen passou a ser usado em outra aba ou janela do Chrome. Para não ter dois Lumens mandando ao mesmo tempo, esta aqui parou.':'Para não ter dois Lumens mandando ao mesmo tempo (cada um com o seu telão), use só um.'}</p>
+      <h2>${off?'Esta aba do Lumen foi desligada':other?'O Lumen já está aberto em outro navegador':'O Lumen já está aberto em outra aba'}</h2>
+      <p>${off?'O Lumen passou a ser usado em outra aba, janela ou navegador. Para não ter dois Lumens mandando ao mesmo tempo, esta aqui parou.':other?'Ele está ligado em outro navegador deste computador (por exemplo, Safari ou outro perfil do Chrome). Para não ter dois Lumens mandando ao mesmo tempo, use só um.':'Para não ter dois Lumens mandando ao mesmo tempo (cada um com o seu telão), use só um.'}</p>
       <div class="ol-b"><button class="btn primary" data-ol="close">${off?'Fechar esta aba':'Fechar esta aba e usar a outra'}</button>
       <button class="btn" data-ol="take">Usar o Lumen nesta aba</button></div>
       <small>“Usar nesta aba” desliga a outra cópia e fecha o telão dela. Depois, abra o telão de novo por aqui.</small></div></div>`);
     const o=document.getElementById('oneLumen');
     o.onclick=e=>{ const a=e.target.closest('[data-ol]')?.dataset.ol; if(!a) return;
       if(a==='close'){ window.close(); setTimeout(()=>{ o.querySelector('small').textContent='O Chrome não deixou fechar sozinho: feche esta aba no X dela, lá em cima.'; },300); }
-      if(a==='take'){ o.querySelector('.ol-b').innerHTML='<span class="ol-w">Desligando a outra cópia…</span>'; set('owner',ME); setTimeout(becomeActive, 900); } };
+      if(a==='take'){ o.querySelector('.ol-b').innerHTML='<span class="ol-w">Desligando a outra cópia…</span>'; set('owner',ME); srv('beat',true); setTimeout(()=>becomeActive(true), 900); } };
   }
   if(location.hash==='#desligado'){ showBlock(true); return; }
   nonce=ME+':'+Date.now(); set('ping', nonce);
-  setTimeout(()=>{ if(pong) showBlock(false); else becomeActive(); }, 700);
+  const srvAsk=srv('ask');
+  setTimeout(async()=>{ if(pong) return showBlock(false); const j=await srvAsk; if(j && j.busy) showBlock(false, true); else becomeActive(); }, 700);
 }
 lumenSingle(init);
 </script>
