@@ -13,6 +13,7 @@ const SCREENS = { ret: 'Retorno', out: 'Outra tela' };
 const last = {};                                   // último estado de cada tela
 const clients = { ret: new Set(), out: new Set() };// TVs conectadas
 let lastApp = 0;                                   // última vez que a Tela 1 falou
+let lock = { id: null, t: 0 };                     // qual Lumen está ligado (para não ter dois, em qualquer navegador)
 
 function ips(){
   const out = [];
@@ -63,6 +64,18 @@ function serveMedia(req, res, m){
 const server = http.createServer((req, res) => {
   const u = new URL(req.url, 'http://x');
   if (req.method === 'OPTIONS') { res.writeHead(204, CORS); return res.end(); }
+
+  // Um Lumen só: cada Lumen avisa a cada 3 s que está ligado ("beat").
+  // Uma cópia nova pergunta ("ask") e, se outra estiver ligada há menos de 9 s, não liga.
+  if (u.pathname === '/lock') {
+    const id = (u.searchParams.get('id') || '').slice(0, 40), now = Date.now();
+    const fresh = lock.id && now - lock.t < 9000;
+    const J = o => send(res, 200, JSON.stringify(o), 'application/json');
+    if (u.searchParams.has('release')) { if (lock.id === id) lock = { id: null, t: 0 }; return J({ ok: true }); }
+    if (u.searchParams.has('ask')) return J({ busy: !!(fresh && lock.id !== id) });
+    if (!fresh || lock.id === id || u.searchParams.get('force') === '1') { lock = { id, t: now }; return J({ ok: true }); }
+    return J({ ok: false });
+  }
 
   // A Tela 1 pergunta se o servidor está ligado
   if (u.pathname === '/ping') {
