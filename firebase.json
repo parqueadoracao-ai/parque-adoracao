@@ -1,0 +1,9 @@
+{
+  "hosting": {
+    "public": "apps/cifras-editor",
+    "ignore": ["versoes-antigas/**", "**/.*"],
+    "headers": [
+      { "source": "**/*.@(html|webmanifest)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+    ]
+  }
+}
