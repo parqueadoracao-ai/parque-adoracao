@@ -3,7 +3,7 @@
   "short_name": "Lumen",
   "description": "Lumen: a luz da Palavra em cada tela. Projeção da Igreja do Nazareno em Parque dos Coqueiros.",
   "lang": "pt-BR",
-  "id": "./",
+  "id": "/parque-adoracao/apps/lumen/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
