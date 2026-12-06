@@ -41,6 +41,7 @@ done
 # app + servidor + instaladores + guia
 cp "$ORIG/index.html" "$DEST/$APP" && echo "   app copiado: Documentos › 02 - Lumen › $APP"
 for f in "$ORIG"/*; do
+  [ -f "$f" ] || continue
   [ "$(basename "$f")" = "index.html" ] && continue
   cp "$f" "$DEST/"
 done
