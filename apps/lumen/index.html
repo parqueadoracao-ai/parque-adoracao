@@ -2125,7 +2125,7 @@ const P = {
 const icon = (n, s=16) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[n]||''}</svg>`;
 function hydrateIcons(root=document){ root.querySelectorAll('[data-i]').forEach(el=>{ el.insertAdjacentHTML('afterbegin', icon(el.dataset.i, +(el.dataset.s||16))); el.removeAttribute('data-i'); }); }
 
-const VERSION = '2.13.0';
+const VERSION = '2.13.1';
 let toastT;
 function toast(msg, ms=2600){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),ms); }
 
@@ -8119,7 +8119,7 @@ function lumenSingle(start){
 }
 lumenSingle(init);
 </script>
-<script>/* app instalável (2.13.0): modo offline + botão "Instalar app" (só aparece no site, quando o Chrome deixa instalar) */
+<script>/* app instalável (desde a 2.13.0): modo offline + botão "Instalar app" (só aparece no site, quando o Chrome deixa instalar) */
 (function(){
   if(!('serviceWorker' in navigator) || !isSecureContext || location.protocol==='file:') return;
   addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
