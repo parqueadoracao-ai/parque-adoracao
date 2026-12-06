@@ -3,7 +3,7 @@
    (espera no máximo 4 segundos); sem internet, abre a versão guardada.
    O servidor das TVs (localhost) e as fontes do Google não passam por aqui. */
 const CACHE='lumen-v2.13.2';
-const FILES=['./','manifest.webmanifest','icons/any-192.png','icons/any-512.png','icons/maskable-192.png','icons/maskable-512.png','icons/apple-180.png','icons/favicon-32.png'];
+const FILES=['./','lumen.webmanifest','icons/any-192.png','icons/any-512.png','icons/maskable-192.png','icons/maskable-512.png','icons/apple-180.png','icons/favicon-32.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('lumen-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{
@@ -23,7 +23,7 @@ self.addEventListener('fetch',e=>{
     return;
   }
   /* manifesto: sempre o da internet (o Chrome decide o "Instalar" por ele); sem internet, o guardado */
-  if(u.pathname.endsWith('/manifest.webmanifest')){
+  if(u.pathname.endsWith('.webmanifest')){
     e.respondWith(fetch(r,{cache:'no-store'}).then(res=>{if(res.ok){const c=res.clone();caches.open(CACHE).then(k=>k.put(r,c));}return res;}).catch(()=>caches.match(r,{ignoreSearch:true})));
     return;
   }
