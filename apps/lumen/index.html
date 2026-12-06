@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lumen · Tela Principal</title>
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="lumen.webmanifest">
 <meta name="theme-color" content="#0a0f2e">
 <link rel="icon" type="image/png" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
@@ -2125,7 +2125,7 @@ const P = {
 const icon = (n, s=16) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[n]||''}</svg>`;
 function hydrateIcons(root=document){ root.querySelectorAll('[data-i]').forEach(el=>{ el.insertAdjacentHTML('afterbegin', icon(el.dataset.i, +(el.dataset.s||16))); el.removeAttribute('data-i'); }); }
 
-const VERSION = '2.13.1';
+const VERSION = '2.13.2';
 let toastT;
 function toast(msg, ms=2600){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),ms); }
 
