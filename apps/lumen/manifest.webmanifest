@@ -1,0 +1,18 @@
+{
+  "name": "Lumen · Projeção",
+  "short_name": "Lumen",
+  "description": "Lumen: a luz da Palavra em cada tela. Projeção da Igreja do Nazareno em Parque dos Coqueiros.",
+  "lang": "pt-BR",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a0f2e",
+  "theme_color": "#0a0f2e",
+  "icons": [
+    {"src": "icons/any-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/any-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
