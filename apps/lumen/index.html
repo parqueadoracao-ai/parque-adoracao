@@ -2226,7 +2226,7 @@ const P = {
 const icon = (n, s=16) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[n]||''}</svg>`;
 function hydrateIcons(root=document){ root.querySelectorAll('[data-i]').forEach(el=>{ el.insertAdjacentHTML('afterbegin', icon(el.dataset.i, +(el.dataset.s||16))); el.removeAttribute('data-i'); }); }
 
-const VERSION = '2.15.0';
+const VERSION = '2.15.1';
 let toastT;
 function toast(msg, ms=2600){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),ms); }
 
@@ -3098,10 +3098,13 @@ function drawStage(st, k, isPreview){
     v.volume = S.vol;
     v.onerror=()=>videoErr(name);
     v.onloadeddata=()=>{ if(!v.videoWidth) videoErr(name); };
-    const pin=R.live.pc?.in||0;
-    if(ref) v.onloadedmetadata=()=>{ try{ v.currentTime=ref.currentTime; if(ref.paused) v.pause(); }catch(e){} };  // entra sincronizado
+    const pin=R.live.pc?.in||0, mem = !ref && R.vidMem && R.vidMem.live===R.live ? R.vidMem : null;
+    const stay = ref ? ref.paused : mem ? mem.paused : false;
+    const rt=ref?ref.currentTime:0, ra=Date.now();   // guarda já: a prévia de origem pode ser descarregada antes do vídeo novo carregar
+    if(ref) v.onloadedmetadata=()=>{ try{ v.currentTime = stay ? rt : rt+(Date.now()-ra)/1000; if(stay) v.pause(); }catch(e){} };  // entra sincronizado
+    else if(mem) v.onloadedmetadata=()=>{ try{ v.currentTime = mem.paused ? mem.t : mem.t+(Date.now()-mem.at)/1000; if(mem.paused) v.pause(); }catch(e){} };   // volta onde estava
     else if(pin) v.onloadedmetadata=()=>{ try{ v.currentTime=pin; }catch(e){} };   // pré-culto: começa no ponto de corte
-    v.play().catch(err=>{
+    if(!stay) v.play().catch(err=>{
       if(err && err.name==='NotSupportedError') return videoErr(name);
       v.muted=true; v.play().catch(()=>{});   // o syncAudio tenta liberar o som em seguida
     });
@@ -3338,7 +3341,7 @@ function renderNet(){
 function paint(){
   // prévias em abas escondidas não tocam vídeo (antes, 4 a 6 cópias do mesmo vídeo em Full HD rodavam ao mesmo tempo e o computador engasgava)
   $$('.screen .stage').forEach(st=>{
-    if(!st.parentElement.offsetParent || st.parentElement.classList.contains('off')){ const m=st.querySelector('.L.media'); if(m && m.childElementCount){ m.querySelectorAll('video').forEach(v=>{ try{ v.pause(); v.removeAttribute('src'); v.load(); }catch(e){} }); m.innerHTML=''; m._h=''; } return; }
+    if(!st.parentElement.offsetParent || st.parentElement.classList.contains('off')){ const m=st.querySelector('.L.media'); if(m && m.childElementCount){ m.querySelectorAll('video').forEach(v=>{ vidRemember(v); try{ v.pause(); v.removeAttribute('src'); v.load(); }catch(e){} }); m.innerHTML=''; m._h=''; } return; }
     drawStage(st, st.dataset.kind, true); });
   for(const k in WIN) if(winAlive(k)){
     try{ const st=WIN[k].document.querySelector('.stage'); if(st) drawStage(st, k, false); }catch(e){}
@@ -3467,6 +3470,9 @@ function stopLive(){ R.live=null; R.tOv=null; paint(); markLive(); markMediaLive
 function toggleHide(){ R.hide=!R.hide; paint(); }
 function toggleBlack(){ R.black=!R.black; paint(); }
 
+// 2.15: lembra onde o vídeo no ar estava (e se estava pausado). Quando uma prévia nova cria o vídeo de novo
+// (ex.: abrir a aba Bíblia sem o telão aberto), ele volta no mesmo ponto e continua pausado, em vez de tocar do início.
+function vidRemember(v){ try{ if(R.live?.type==='video' && v && v.readyState>0 && (v.getAttribute('src')||'').split('#')[0]===R.live.src) R.vidMem={live:R.live, src:R.live.src, t:v.currentTime, paused:v.paused, at:Date.now()}; }catch(e){} }
 function allVideos(){ const a=[]; eachVideo(v=>a.push(v)); return a; }
 // vídeo de referência (o que tem som; senão, qualquer outro já tocando)
 function mainVideo(except){
@@ -8615,7 +8621,7 @@ function init(){
     if(S.tm.look.style==='stand' && R.tmr.active) wxFetch();
     if(typeof vigia==='function') vigia();
     renderTimerUI(); renderWinStatus(); paint();
-    if(R.live?.type==='video'){ const v=mainVideo(); if(v){ const f=s=>Math.floor(s/60)+':'+pad(Math.floor(s%60)); $('#vTime').textContent=f(v.currentTime)+' / '+(isFinite(v.duration)?f(v.duration):'--:--'); $('#vPlay').innerHTML=icon(v.paused?'play':'pause',13); const pi=v.paused?'play':'pause'; $$('.scr-vc [data-sv="play"]').forEach(b=>{ if(b._i!==pi){ b._i=pi; b.innerHTML=icon(pi,14); } }); } }
+    if(R.live?.type==='video'){ const v=mainVideo(); vidRemember(v); if(v){ const f=s=>Math.floor(s/60)+':'+pad(Math.floor(s%60)); $('#vTime').textContent=f(v.currentTime)+' / '+(isFinite(v.duration)?f(v.duration):'--:--'); $('#vPlay').innerHTML=icon(v.paused?'play':'pause',13); const pi=v.paused?'play':'pause'; $$('.scr-vc [data-sv="play"]').forEach(b=>{ if(b._i!==pi){ b._i=pi; b.innerHTML=icon(pi,14); } }); } }
   };
   setInterval(mainTick, 250);
   lumenWake(mainTick);
