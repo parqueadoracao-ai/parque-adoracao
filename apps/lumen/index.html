@@ -91,6 +91,8 @@ body.pop .stage .media video{filter:contrast(1.001)}
 .pccd small{font-size:30px;font-weight:600;letter-spacing:.03em;opacity:.92}
 .pccd b{font-size:104px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .pccd.ret small{font-size:26px;opacity:.75}
+.pccd.ret.mini{transform:none;background:rgba(0,0,0,.82);border:2px solid rgba(255,216,77,.7);border-radius:22px;padding:14px 30px;z-index:5}
+.pccd.ret.mini b{font-size:96px;color:#FFD84D}
 .pccd.drag{pointer-events:auto;cursor:move;outline:3px dashed rgba(215,255,58,.75);outline-offset:10px}
 .pcpvh{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;font:500 34px/1.5 Inter,system-ui,sans-serif;color:#6B727D}
 .tpos{position:absolute;top:70px;bottom:70px;left:0;right:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
@@ -717,6 +719,8 @@ textarea{resize:vertical;line-height:1.55}
 .bsec{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-top:4px}
 .bthemes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .bthemes .sw span{font-size:9.5px}
+.bthemes .sw.add{background:transparent!important;border:1px dashed rgba(215,255,58,.55);color:#d7ff3a}
+.bthemes .sw.add span{background:none;color:#d7ff3a;font-weight:700}
 #bApp .seg button{font-size:11px;padding:3px 7px}
 /* aba Contador */
 .pcbar{display:flex;flex-direction:column;gap:6px;margin:8px 8px 0;padding:8px 10px;border-radius:10px;background:var(--panel2);border:1px solid var(--line2);font-size:11.5px;color:var(--muted)}
@@ -771,6 +775,11 @@ textarea{resize:vertical;line-height:1.55}
 .pclive{color:var(--live);font-weight:800;letter-spacing:.04em}
 .pcsel{display:flex;flex-direction:column;gap:2px;font-size:13px;color:#fff}
 .pcmus{display:flex;flex-direction:column;gap:3px}
+.pcag{display:flex;flex-direction:column;gap:8px}
+.pcage{border:1px solid var(--line,#2a2d33);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:6px;background:rgba(255,255,255,.02)}
+.pcage.next{border-color:rgba(215,255,58,.55);background:rgba(215,255,58,.05)}
+.pcage.old{opacity:.55}
+.pcagf{display:flex;align-items:center;gap:8px}.pcagf .sp{flex:1}.pcagf small{color:var(--dim,#8a9099);font-size:11px}
 .pcmi{display:grid;grid-template-columns:18px 1fr auto 24px 24px;gap:6px;align-items:center;font-size:12px;color:#D7DADF;padding:4px 6px;border-radius:7px;background:var(--panel2)}
 .pcmi.on{color:var(--accent)}.pcmi.miss{opacity:.45}
 .pcmi .n{color:var(--dim);font-size:11px;text-align:right}.pcmi .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pcmi .d{color:var(--dim);font-size:11px;font-variant-numeric:tabular-nums}
@@ -2170,6 +2179,7 @@ const hhmm = () => { const d=new Date(); return pad(d.getHours())+':'+pad(d.getM
 
 const P = {
   plus:'<path d="M12 5v14M5 12h14"/>',
+  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
   search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
   edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
   play:'<path d="M7 4.5v15l12.5-7.5z" fill="currentColor" stroke="none"/>',
@@ -2216,7 +2226,7 @@ const P = {
 const icon = (n, s=16) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[n]||''}</svg>`;
 function hydrateIcons(root=document){ root.querySelectorAll('[data-i]').forEach(el=>{ el.insertAdjacentHTML('afterbegin', icon(el.dataset.i, +(el.dataset.s||16))); el.removeAttribute('data-i'); }); }
 
-const VERSION = '2.14.0';
+const VERSION = '2.15.1';
 let toastT;
 function toast(msg, ms=2600){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),ms); }
 
@@ -2281,7 +2291,7 @@ const DEF = {
   fx:{text:500, video:0, image:0, black:400, audio:1500},
   ui:{col:{themes:true, display:true, live:true, notes:true, bvers:true, bapp:false}},
   net:{on:true, port:3000, outSound:false},
-  bset:{theme:null, refPos:'top', refAlign:'center', refSize:'m', refColor:'white', showVer:true, scale:1, talign:'center', font:null},
+  bset:{theme:null, refPos:'top', refAlign:'center', refSize:'m', refColor:'tema', showVer:true, scale:1, talign:'center', font:null},
   scr:{}, vloop:{},
   ap:{vol:.85, mute:false, end:'stop', shuffle:false, fin:0, fout:4, xf:true,
       eqOn:true, pre:0, g:[0,0,0,0,0,0,0,0,0,0], preset:'plano', my:{},
@@ -2895,7 +2905,20 @@ function ringSVG(p,col,size){
   const C=289.03;
   return `<svg class="tmring" width="${size}" height="${size}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="3.5"/><circle cx="50" cy="50" r="46" fill="none" stroke="${col}" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${(C*p).toFixed(1)} ${C}" transform="rotate(-90 50 50)"/></svg>`;
 }
+// 2.15: contagem regressiva travada. Depois que começa, nada interrompe (nem vídeo, nem Pausar, nem Zerar,
+// nem trocar de modo): só o botão Parar, com confirmação.
+function tmLocked(){ const t=R.tmr, md=S.tm.mode; if(!t.active) return false;
+  if(md==='down') return t.running && tmMs()>0;
+  if(md==='until') return tmMs()>0;
+  return false; }
+function tmGuard(){ if(!tmLocked()) return false; toast('A contagem regressiva está travada. Para encerrar, use o botão Parar.',4500); return true; }
+function tmStopAsk(){
+  if(!tmLocked()){ if(R.tmr.active) toast('Cronômetro parado'); return tmReset(true); }
+  modal({title:'Parar a contagem regressiva?', ok:'Parar contagem', body:`<p style="margin:0;line-height:1.6">Faltam <b>${fmtT(tmMs())}</b>. A contagem sai do Retorno e das outras telas.<br>Quer mesmo parar?</p>`,
+    onOk:()=>{ tmReset(true); toast('Contagem parada'); }});
+}
 function tmToggle(){
+  if(tmGuard()) return;
   const t=R.tmr, md=S.tm.mode, now=Date.now();
   if(md==='until' || md==='clock'){ t.active=!t.active; t.running=t.active; if(md==='until' && t.active) t.total=Math.max(60000, tmTarget()-now); }
   else if(md==='up'){ if(t.running){ t.acc+=now-t.startAt; t.running=false; } else { t.startAt=now; t.running=true; t.active=true; } }
@@ -2909,19 +2932,20 @@ function tmAdj(min){
   else if(md==='until'){ const x=new Date(tmTarget()+d); S.tm.until=pad(x.getHours())+':'+pad(x.getMinutes()); save(); }
   tmRefresh();
 }
-function tmReset(){ Object.assign(R.tmr,{running:false, active:false, rem:S.tm.base*60000, acc:0, startAt:0, total:0, _prev:null}); tmRefresh(); }
+function tmReset(force){ if(force!==true && tmGuard()) return; Object.assign(R.tmr,{running:false, active:false, rem:S.tm.base*60000, acc:0, startAt:0, total:0, _prev:null}); tmRefresh(); }
 function tmRefresh(){ renderChips(); renderTimerUI(); if(typeof renderCounter==='function') renderCounter(true); paint(); }
-function tmRestart(){ const t=R.tmr, md=S.tm.mode, now=Date.now();
+function tmRestart(){ if(tmGuard()) return; const t=R.tmr, md=S.tm.mode, now=Date.now();
   if(md==='down'){ t.rem=S.tm.base*60000; if(t.running) t.endAt=now+t.rem; }
   else if(md==='up'){ t.acc=0; if(t.running) t.startAt=now; }
   else return tmRefresh();
   t._prev=null; tmRefresh(); toast('Recomeçou do início'); }
-function setMode(md){ if(S.tm.mode===md) return; S.tm.mode=md; S.tm.cur=null; S.tm.lbl=''; save(); tmReset(); }
+function setMode(md){ if(S.tm.mode===md) return; if(tmGuard()) return; S.tm.mode=md; S.tm.cur=null; S.tm.lbl=''; save(); tmReset(true); }
 function loadSaved(sv, start){
+  if(tmGuard()) return;
   S.tm.cur=sv.id; S.tm.mode=sv.mode||'down'; S.tm.lbl=sv.label||'';
   if(S.tm.mode==='until') S.tm.until=sv.until||'19:00';
   else if(S.tm.mode!=='clock') S.tm.base = sv.min>0 ? sv.min : (S.tm.mode==='up'?0:S.tm.base);
-  save(); tmReset(); if(start) tmToggle();
+  save(); tmReset(true); if(start) tmToggle();
 }
 // "Faltam {m} minutos" → com 1: "Falta 1 minuto"
 function autoText(m){ let x=S.tm.auto.text.replace(/\{m\}/g,m); if(m===1) x=x.replace(/\bFaltam\b/,'Falta').replace(/\bfaltam\b/,'falta').replace(/\bminutos\b/,'minuto'); return x; }
@@ -2989,7 +3013,7 @@ function retText(){
     const next = L.next ? L.next.lines.map(esc).join('<br>') : '<em>— fim da música —</em>';
     return `<div class="r-top">${esc(L.song.title)}<i>·</i>${esc(L.slide.label)}</div><div class="r-now" style="font-size:${Math.round(nowPx)}px">${L.slide.lines.map(esc).join('<br>')}</div><div class="r-next" style="font-size:${Math.round(nextPx)}px"><span>A seguir</span>${next}</div>`;
   }
-  if(R.live?.type==='video') return retVideoHTML(S.mto.video.ret);
+  if(R.live?.type==='video') return retVideoHTML(S.mto.video.ret || (!R.pc?.on && R.pcCd && R.pcCd>Date.now()));
   if(R.live && R.live.type!=='text' && mtoT(R.live.type)?.ret) return '';
   if(R.live && R.live.type!=='text') return `<div class="r-top">${R.live.type==='video'?'Vídeo em exibição':R.live.type==='cria'?'Criativo em exibição':'Imagem em exibição'}</div><div class="r-now"><span class="r-media">${esc(R.live.name)}</span></div>`;
   return '';
@@ -3074,17 +3098,20 @@ function drawStage(st, k, isPreview){
     v.volume = S.vol;
     v.onerror=()=>videoErr(name);
     v.onloadeddata=()=>{ if(!v.videoWidth) videoErr(name); };
-    const pin=R.live.pc?.in||0;
-    if(ref) v.onloadedmetadata=()=>{ try{ v.currentTime=ref.currentTime; if(ref.paused) v.pause(); }catch(e){} };  // entra sincronizado
+    const pin=R.live.pc?.in||0, mem = !ref && R.vidMem && R.vidMem.live===R.live ? R.vidMem : null;
+    const stay = ref ? ref.paused : mem ? mem.paused : false;
+    const rt=ref?ref.currentTime:0, ra=Date.now();   // guarda já: a prévia de origem pode ser descarregada antes do vídeo novo carregar
+    if(ref) v.onloadedmetadata=()=>{ try{ v.currentTime = stay ? rt : rt+(Date.now()-ra)/1000; if(stay) v.pause(); }catch(e){} };  // entra sincronizado
+    else if(mem) v.onloadedmetadata=()=>{ try{ v.currentTime = mem.paused ? mem.t : mem.t+(Date.now()-mem.at)/1000; if(mem.paused) v.pause(); }catch(e){} };   // volta onde estava
     else if(pin) v.onloadedmetadata=()=>{ try{ v.currentTime=pin; }catch(e){} };   // pré-culto: começa no ponto de corte
-    v.play().catch(err=>{
+    if(!stay) v.play().catch(err=>{
       if(err && err.name==='NotSupportedError') return videoErr(name);
       v.muted=true; v.play().catch(()=>{});   // o syncAudio tenta liberar o som em seguida
     });
   }
   setLF(Q('text'), ret ? retText() : projText(), ret ? 0 : (R.lastType==='text' || R.lastType==='bible' || !R.lastType ? S.fx.text : ms), !ret);
-  setL(Q('timer'), R.pc?.on ? pcTimerHTML(k) : timerHTML(k));
-  if(ret) setL(Q('clock'), R.pc?.on ? '' : `<div class="rclock">${hhmm()}</div>`);
+  setL(Q('timer'), pcCdShow(k) ? pcTimerHTML(k) : timerHTML(k));
+  if(ret) setL(Q('clock'), pcCdShow(k) ? '' : `<div class="rclock">${hhmm()}</div>`);
   else setRef(Q('clock'), projRef(), R.lastType==='text' || R.lastType==='bible' || !R.lastType ? S.fx.text : ms);
   setL(Q('msg'), ret && curMsg() ? `<div class="rmsg">${esc(curMsg())}</div>` : '');
   setL(Q('aviso'), R.aviso ? `<div class="av"><span class="av-dot"></span>${esc(R.aviso)}</div>` : '');
@@ -3173,8 +3200,8 @@ function netLayers(k){
     bg: ret ? '' : bgHTML(effTheme(), false, true),
     media: netMediaHTML(k),
     text: text ? `<div class="fx">${text}</div>` : '',
-    timer: R.pc?.on ? pcTimerHTML(k) : timerHTML(k),
-    clock: ret ? (R.pc?.on ? '' : `<div class="rclock">${hhmm()}</div>`) : (projRef() ? `<div class="fx">${projRef()}</div>` : ''),
+    timer: pcCdShow(k) ? pcTimerHTML(k) : timerHTML(k),
+    clock: ret ? (pcCdShow(k) ? '' : `<div class="rclock">${hhmm()}</div>`) : (projRef() ? `<div class="fx">${projRef()}</div>` : ''),
     msg: ret && curMsg() ? `<div class="rmsg">${esc(curMsg())}</div>` : '',
     aviso: R.aviso ? `<div class="av"><span class="av-dot"></span>${esc(R.aviso)}</div>` : '',
     black: lumOn(k) ? lumenHTML(true) : ''
@@ -3314,7 +3341,7 @@ function renderNet(){
 function paint(){
   // prévias em abas escondidas não tocam vídeo (antes, 4 a 6 cópias do mesmo vídeo em Full HD rodavam ao mesmo tempo e o computador engasgava)
   $$('.screen .stage').forEach(st=>{
-    if(!st.parentElement.offsetParent || st.parentElement.classList.contains('off')){ const m=st.querySelector('.L.media'); if(m && m.childElementCount){ m.querySelectorAll('video').forEach(v=>{ try{ v.pause(); v.removeAttribute('src'); v.load(); }catch(e){} }); m.innerHTML=''; m._h=''; } return; }
+    if(!st.parentElement.offsetParent || st.parentElement.classList.contains('off')){ const m=st.querySelector('.L.media'); if(m && m.childElementCount){ m.querySelectorAll('video').forEach(v=>{ vidRemember(v); try{ v.pause(); v.removeAttribute('src'); v.load(); }catch(e){} }); m.innerHTML=''; m._h=''; } return; }
     drawStage(st, st.dataset.kind, true); });
   for(const k in WIN) if(winAlive(k)){
     try{ const st=WIN[k].document.querySelector('.stage'); if(st) drawStage(st, k, false); }catch(e){}
@@ -3443,6 +3470,9 @@ function stopLive(){ R.live=null; R.tOv=null; paint(); markLive(); markMediaLive
 function toggleHide(){ R.hide=!R.hide; paint(); }
 function toggleBlack(){ R.black=!R.black; paint(); }
 
+// 2.15: lembra onde o vídeo no ar estava (e se estava pausado). Quando uma prévia nova cria o vídeo de novo
+// (ex.: abrir a aba Bíblia sem o telão aberto), ele volta no mesmo ponto e continua pausado, em vez de tocar do início.
+function vidRemember(v){ try{ if(R.live?.type==='video' && v && v.readyState>0 && (v.getAttribute('src')||'').split('#')[0]===R.live.src) R.vidMem={live:R.live, src:R.live.src, t:v.currentTime, paused:v.paused, at:Date.now()}; }catch(e){} }
 function allVideos(){ const a=[]; eachVideo(v=>a.push(v)); return a; }
 // vídeo de referência (o que tem som; senão, qualquer outro já tocando)
 function mainVideo(except){
@@ -3945,6 +3975,7 @@ function renderTimerUI(){
 }
 function tmStartLabel(){
   const t=R.tmr, md=S.tm.mode;
+  if(tmLocked()) return icon('lock',13)+'Travado';
   if(md==='until' || md==='clock') return t.active ? icon('eyeoff',13)+'Ocultar' : icon('play',13)+'Mostrar';
   return t.running ? icon('pause',13)+'Pausar' : icon('play',13)+(t.active?'Continuar':'Iniciar');
 }
@@ -3954,6 +3985,7 @@ function renderChips(){
     + `<input class="chip-in" id="tmCustom" placeholder="min" inputmode="numeric" title="Minutos personalizados (Enter)">`;
 }
 function setBase(m){
+  if(tmGuard()) return;
   S.tm.base=m; S.tm.cur=null; save();
   const t=R.tmr; if(t.running) t.endAt=Date.now()+m*60000; else t.rem=m*60000;
   renderChips(); renderTimerUI(); if(typeof renderCounter==='function') renderCounter(true); paint();
@@ -4092,7 +4124,25 @@ function themesInit(){
   if((S.seedV||1)<3){   // 4 temas prontos para a Bíblia, numa pasta própria
     let d=S.thDirs.find(x=>x.name==='Bíblia'); if(!d){ d={id:'td-'+uid(), name:'Bíblia'}; S.thDirs.push(d); }
     seedV3().forEach(t=>{ S.themes.push(t); S.thIn[t.id]=d.id; }); S.seedV=3; save(); }
+  if((S.seedV||1)<4){   // 2.15: 4 temas novos de alto contraste para a Bíblia; os antigos saem da pasta (continuam na aba Temas)
+    let d=S.thDirs.find(x=>x.name==='Bíblia'); if(!d){ d={id:'td-'+uid(), name:'Bíblia'}; S.thDirs.push(d); }
+    for(const k in S.thIn) if(S.thIn[k]===d.id) delete S.thIn[k];
+    const nv=seedV4(); nv.forEach(t=>{ S.themes.push(t); S.thIn[t.id]=d.id; });
+    S.bset.theme=nv[0].id; if(S.bset.refColor==='white') S.bset.refColor='tema';
+    S.seedV=4; save(); }
   syncThemes();
+}
+// temas que aparecem na janela "Aparência da Bíblia": os da pasta "Bíblia" da aba Temas
+function bibDir(){ let d=S.thDirs.find(x=>x.name==='Bíblia'); if(!d){ d={id:'td-'+uid(), name:'Bíblia'}; S.thDirs.push(d); } return d; }
+function bibThemes(){ const d=bibDir(); return S.themes.filter(t=>S.thIn[t.id]===d.id && THEMES[t.id]).map(t=>[t.id, THEMES[t.id]]); }
+function bibNewTheme(){
+  const base=custTheme(S.bset.theme) || bibThemes()[0]?.[1]?.custom;
+  const n=bibThemes().length+1, t=base ? {...structuredClone(base), id:'ct-'+uid(), name:'Bíblia · Meu tema '+n} : mkTheme('Bíblia · Meu tema '+n, {c:['#05070d','#0c1526','#05070d'], angle:180, speed:12, dim:10}, [], {font:'limpa', weight:700, color:'#ffffff'});
+  (t.fx||[]).forEach(f=>f.id=uid());
+  S.themes.unshift(t); S.thIn[t.id]=bibDir().id; syncThemes(); S.bset.theme=t.id; R.teSel=t.id; R.teTab='bg'; R.teSample='bible'; save();
+  $('.tab[data-tab="temas"]')?.click(); renderThemes(); renderTE(true);
+  setTimeout(()=>{ $('#teName')?.focus(); $('#teName')?.select(); },60);
+  toast('Tema novo da Bíblia criado. Dê um nome e ajuste: ele já aparece na aba Bíblia.',6000);
 }
 function seedV2(){
   return [
@@ -4108,6 +4158,16 @@ function seedV3(){
     mkTheme('Bíblia · Pergaminho', {c:['#120b05','#22160a','#0d0804'], angle:180, speed:12, dim:12}, [{type:'fog', n:2, color:'#d9b47a', op:9, speed:15}], {...T, font:'classica', weight:700, color:'#FFF7E6'}),
     mkTheme('Bíblia · Luz do alto', {c:['#05080f','#0d1727','#04070c'], angle:180, speed:12, dim:12}, [{type:'rays', n:8, color:'#fff4d6', op:11, speed:12, size:5}], {...T, weight:700}),
     mkTheme('Bíblia · Caixa de leitura', {c:['#1a2b4c','#36285a','#103a44'], angle:135, speed:20, dim:18}, [{type:'bokeh', n:8, color:'#ffffff', color2:'#c4b5fd', op:12}], {...T, shOn:false, bgOn:true, bgMode:'box', bgColor:'#000000', bgOp:58, bgRad:18})
+  ];
+}
+// 2.15: quatro temas da Bíblia feitos para leitura (texto grande, letra firme e muito contraste)
+function seedV4(){
+  const T={font:'limpa', weight:700, size:100, color:'#ffffff', shOn:true, shColor:'#000000', shBlur:18, shOp:90, shY:3, lh:130};
+  return [
+    mkTheme('Bíblia · Noite clara', {c:['#03050a','#08101f','#03050a'], angle:180, speed:14, dim:0}, [{type:'stars', n:40, op:22, size:2, speed:10}], T),
+    mkTheme('Bíblia · Pergaminho claro', {c:['#f6ead0','#efdfbd','#e7d3a8'], angle:180, speed:14, dim:0}, [], {...T, font:'classica', color:'#24160a', shOn:false}),
+    mkTheme('Bíblia · Azul profundo', {c:['#071a33','#0b2a52','#06162c'], angle:160, speed:16, dim:0}, [{type:'rays', n:6, color:'#fff4d6', op:6, speed:10, size:5}], {...T, color:'#FFF6DC'}),
+    mkTheme('Bíblia · Faixa escura', {c:['#1a2b4c','#3b2a63','#0f3d47'], angle:135, speed:22, dim:10}, [{type:'bokeh', n:8, color:'#ffffff', color2:'#c4b5fd', op:12}], {...T, shOn:false, bgOn:true, bgMode:'box', bgColor:'#000000', bgOp:78, bgRad:18}),
   ];
 }
 function fixTheme(t){ t.bg={...BG_DEF, ...(t.bg||{})}; t.tx={...TX_DEF, ...(t.tx||{})}; t.fx=(t.fx||[]).filter(f=>FXT[f.type]).map(f=>({id:f.id||uid(), on:f.on!==false, ...FXT[f.type].d, ...f})); return t; }
@@ -4414,8 +4474,8 @@ function drawTP(){
   let txt='';
   if(mode==='song') txt=lyricHTML(['Santo, santo és tu, Senhor','Digno de todo louvor'], T);
   else if(mode==='bible'){
-    const B=S.bset, f=FONTS[B.font||S.set.font]||FONTS.moderna, RS={p:30,m:40,g:54}, RC={white:'rgba(255,255,255,.82)', gold:'#FFD84D', accent:'#D7FF3A'};
-    const ref=`<div class="br" style="font-size:${RS[B.refSize]||40}px;color:${RC[B.refColor]||RC.white};text-align:${B.refAlign}">Salmos 119:105<i>·</i>ARC</div>`;
+    const B=S.bset, f=FONTS[B.font||S.set.font]||FONTS.moderna, RS={p:30,m:40,g:54}, RC={white:'rgba(255,255,255,.82)', gold:'#FFD84D', accent:'#D7FF3A', tema:T?T.tx.color:'rgba(255,255,255,.82)'};
+    const ref=`<div class="br" style="font-size:${RS[B.refSize]||40}px;color:${RC[B.refColor]||RC.white};text-align:${B.refAlign};${B.refColor==='tema'&&T&&!T.tx.shOn?'text-shadow:none;':''}">Salmos 119:105<i>·</i>ARC</div>`;
     const t='Lâmpada para os meus pés é a tua palavra, e luz para o meu caminho.', size=Math.round(80*B.scale);
     const body = T ? `<div class="bt" style="${txCss(T.tx, B.font?f.css:null)}font-size:${Math.round(size*T.tx.size/100)}px;text-align:${B.talign};${T.tx.bgOn&&T.tx.bgMode!=='line'?boxCss(T.tx):''}">${t}</div>`
       : `<div class="bt" style="font-family:${f.css};font-weight:700;font-size:${size}px;text-align:${B.talign}">${t}</div>`;
@@ -4874,7 +4934,14 @@ function repStats(list){
   const n=list.length, tot=list.map(repTotal), sum=tot.reduce((a,b)=>a+b,0);
   const by={}; REP_CAT.forEach(c=>by[c.k]=list.reduce((a,r)=>a+repN(r.c[c.k]),0));
   let max=null; list.forEach(r=>{ if(!max || repTotal(r)>repTotal(max)) max=r; });
-  return {n, sum, avg:n?sum/n:0, by, max, vis:by.visitantes, kids:by.criancas+by.bebes};
+  const ytL=list.filter(r=>r.c.online!=null && r.c.online!==''), yt=ytL.reduce((a,r)=>a+repN(r.c.online),0);
+  return {n, sum, avg:n?sum/n:0, by, max, vis:by.visitantes, kids:by.criancas+by.bebes, yt, ytN:ytL.length, ytAvg:ytL.length?yt/ytL.length:0};
+}
+// só adultos: conta apenas os cultos que têm o número de adultos anotado (os antigos "sem divisão" ficam de fora)
+function repStatsAd(list){
+  const L=list.filter(r=>r.pessoas==null && r.c.adultos!=null && r.c.adultos!==''), sum=L.reduce((a,r)=>a+repN(r.c.adultos),0);
+  let max=null; L.forEach(r=>{ if(!max || repN(r.c.adultos)>repN(max.c.adultos)) max=r; });
+  return {L, n:L.length, sum, avg:L.length?sum/L.length:0, max, out:list.length-L.length};
 }
 const pct = (a,b) => b ? Math.round((a-b)/b*100) : null;
 const fmt1 = x => (Math.round(x*10)/10).toLocaleString('pt-BR');
@@ -5002,6 +5069,7 @@ function renderRepDash(){
   if(dp!=null) txt+=` (${dp>=0?'+':''}${dp}% em relação a ${prev.lbl.toLowerCase()})`;
   txt+=`. ${st.vis} visitante${st.vis===1?'':'s'} no total. Maior culto: ${repTotal(st.max)} pessoas em ${repD8(st.max.date)} (${st.max.nome||st.max.tipo}).`;
   if(dl!=null) txt+=` Comparado a ${ly.lbl.toLowerCase()}: ${dl>=0?'+':''}${dl}% na média.`;
+  if(st.ytN) txt+=` YouTube: média de ${fmt1(st.ytAvg)} visualizações por culto (até a meia-noite do dia).`;
   if(bebAp.length) txt+=` ${bebAp.length} apresentação(ões) de bebê.`;
   if(topSong) txt+=` Música mais cantada: ${topSong[0]} (${topSong[1]}x).`;
   R.rpText=txt;
@@ -5013,6 +5081,7 @@ function renderRepDash(){
     <div class="rk"><span>Maior culto</span><b>${repTotal(st.max)}</b><em>${repD8(st.max.date)} · ${esc(st.max.nome||st.max.tipo)}</em></div>
     <div class="rk"><span>Visitantes</span><b>${st.vis}</b><em>média ${fmt1(st.vis/st.n)} por culto</em></div>
     <div class="rk"><span>Crianças + bebês</span><b>${fmt1(st.kids/st.n)}</b><em>média por culto</em></div>
+    <div class="rk"><span>YouTube (até 0h)</span><b>${st.ytN?fmt1(st.ytAvg):'—'}</b><em>${st.ytN?`média por culto · ${st.yt.toLocaleString('pt-BR')} no total (${st.ytN} culto${st.ytN>1?'s':''})`:'ainda sem números anotados'}</em></div>
     <div class="rk"><span>Um ano antes</span><b>${ly&&ly.n?fmt1(ly.avg):'—'}</b><em>${ly&&ly.n?arrow(dl)+' na média':'sem registros'}</em></div>
   </div>`;
   // presença: por culto (mês/trimestre) ou média mensal (semestre/ano/tudo)
@@ -5106,7 +5175,7 @@ function renderRepForm(){
     <div class="frow2"><label>Data<input type="date" data-rf="date" value="${r.date}"></label><label>Tipo<select data-rf="tipo">${types.map(t=>`<option ${t===r.tipo?'selected':''}>${esc(t)}</option>`).join('')}<option value="__new">+ Novo tipo…</option></select></label></div>
     <label>Nome do evento <small>(opcional: “Louva Reggae”, “20 anos da igreja”…)</small><input data-rf="nome" value="${esc(r.nome||'')}" placeholder="${esc(r.tipo)}"></label>
     <div class="bsec">Contagem · ${DIAS[d.getDay()]} ${repD8(r.date)}</div>
-    <div class="rsts">${REP_CAT.map(c=>stepper(c.k,c.n,r.c[c.k],c.c)).join('')}${stepper('online','Online (YouTube)',r.c.online,ONLINE_C)}</div>
+    <div class="rsts">${REP_CAT.map(c=>stepper(c.k,c.n,r.c[c.k],c.c)).join('')}${stepper('online','YouTube (até 0h do dia)',r.c.online,ONLINE_C)}</div>
     <div class="rtot">Total presencial: <b id="rpTot">${repTotal(r)}</b>${r.pessoas!=null?' <small>(registro sem divisão)</small>':''}</div>
     <div class="bsec">Mensagem</div>
     <label>Tema<input data-rf="tema" value="${esc(r.tema||'')}" placeholder="Ex.: O cuidado de Deus em tempos de crise"></label>
@@ -5135,7 +5204,7 @@ function repWA(r){
   else { L.push(`Adultos: ${repN(r.c.adultos)}`); if(repN(r.c.adol)) L.push(`Adolescentes/Jovens: ${r.c.adol}`); }
   L.push(`Visitantes: ${pad(repN(r.c.visitantes))}`);
   if(r.pessoas==null){ L.push(`Crianças: ${repN(r.c.criancas)}`); L.push(`Bebês: ${repN(r.c.bebes)}`); }
-  if(r.c.online!=null && r.c.online!=='') L.push(`Online: ${r.c.online}`);
+  if(r.c.online!=null && r.c.online!=='') L.push(`YouTube (até 0h): ${r.c.online}`);
   if(r.tema || r.refs.length){ L.push('', 'Tema da Mensagem:'); if(r.tema) L.push(`"${r.tema}"`); if(r.refs.length) L.push(r.refs.join('; ')); if(r.preg) L.push(r.preg); }
   if(r.bebesApr.length){ L.push('', r.bebesApr.length>1?'Apresentação de bebês:':'Apresentação de bebê:'); r.bebesApr.forEach(b=>L.push(`${b.nome}${b.pais?` (pais: ${b.pais})`:''}`)); }
   if(r.part.length){ L.push('', 'Participação:'); r.part.forEach(p=>L.push(`${p.nome}${p.tipo?` (${p.tipo.toLowerCase()})`:''}`)); }
@@ -5212,8 +5281,10 @@ function renderRepCmp(){
     </div>
     <div class="rcmpq"><span>Contra o ano anterior:</span>${q('ano-mes','Mês')}${q('ano-tri','Trimestre')}${q('ano-sem','Semestre')}${q('ano-ano','Ano')}</div>
     <div class="rcmpq"><span>Contra o período anterior:</span>${q('ant-mes','Mês')}${q('ant-tri','Trimestre')}${q('ant-sem','Semestre')}</div>
+    <div class="rcmpq"><span>Quem comparar:</span><button class="btn sm ${P.adOnly?'':'primary'}" data-cmpad="0">Todos</button><button class="btn sm ${P.adOnly?'primary':''}" data-cmpad="1">Só adultos</button></div>
     <div class="rcmpn">O período mais antigo fica sempre em azul e o mais recente em laranja.</div>`;
   if(!A.n && !B.n){ $('#rpDash').innerHTML=bar+`<div class="rempty big">Nenhum culto registrado nos dois períodos.</div>`; R.rpText=''; return; }
+  if(P.adOnly){ $('#rpDash').innerHTML=bar+repCmpAdHTML(LA,LB,nA,nB,arrow); return; }
   const dAvg=A.n&&B.n?pct(B.avg,A.avg):null, dN=A.n?pct(B.n,A.n):null, dV=B.n&&A.n?pct(B.vis/B.n,A.vis/A.n):null;
   let txt=`${nA}: ${A.n} culto${A.n===1?'':'s'}, média de ${fmt1(A.avg)} pessoas por culto, ${A.vis} visitante${A.vis===1?'':'s'}. `
         + `${nB}: ${B.n} culto${B.n===1?'':'s'}, média de ${fmt1(B.avg)}, ${B.vis} visitante${B.vis===1?'':'s'}.`;
@@ -5229,6 +5300,7 @@ function renderRepCmp(){
       ${row('Maior culto', A.max?`${repTotal(A.max)} <small>(${repD8(A.max.date)})</small>`:'—', B.max?`${repTotal(B.max)} <small>(${repD8(B.max.date)})</small>`:'—', '')}
       ${row('Visitantes', A.vis, B.vis, arrow(A.vis?pct(B.vis,A.vis):null))}
       ${row('Visitantes por culto', A.n?fmt1(A.vis/A.n):'—', B.n?fmt1(B.vis/B.n):'—', arrow(dV))}
+      ${row('YouTube por culto (até 0h)', A.ytN?fmt1(A.ytAvg):'—', B.ytN?fmt1(B.ytAvg):'—', arrow(A.ytN&&B.ytN?pct(B.ytAvg,A.ytAvg):null))}
       ${row('Crianças + bebês por culto', A.n?fmt1(A.kids/A.n):'—', B.n?fmt1(B.kids/B.n):'—', arrow(A.n&&B.n&&A.kids?pct(B.kids/B.n,A.kids/A.n):null))}
     </tbody></table><div class="rcmpn">Mudança = quanto ${esc(nB)} subiu ou desceu em relação a ${esc(nA)}.</div></div>`;
   const mx=Math.max(1,...cat.map(c=>Math.max(A.n?A.by[c.k]/A.n:0, B.n?B.by[c.k]/B.n:0)));
@@ -5238,6 +5310,27 @@ function renderRepCmp(){
   const lst=(L,lb,cl)=>`<div class="rcard"><div class="rct"><span class="rdot" style="background:${cl}"></span>${lb}</div><table class="rtab"><tbody>${L.map(r=>`<tr data-rid="${r.id}"><td>${repD8(r.date)}</td><td>${esc(r.nome||r.tipo)}</td><td style="text-align:right"><b>${repTotal(r)}</b></td></tr>`).join('')||'<tr><td>Nenhum culto</td></tr>'}</tbody></table></div>`;
   h+=`<div class="rrow">${lst(LA,'Cultos de '+esc(nA),'#3987e5')}${lst(LB,'Cultos de '+esc(nB),'#d95926')}</div>`;
   $('#rpDash').innerHTML=h;
+}
+// comparar só a frequência de adultos
+function repCmpAdHTML(LA,LB,nA,nB,arrow){
+  const A=repStatsAd(LA), B=repStatsAd(LB), dAvg=A.n&&B.n?pct(B.avg,A.avg):null;
+  let txt=`Só adultos. ${nA}: ${A.n} culto${A.n===1?'':'s'}, média de ${fmt1(A.avg)} adultos por culto. ${nB}: ${B.n} culto${B.n===1?'':'s'}, média de ${fmt1(B.avg)}.`;
+  if(dAvg!=null) txt+=` A média de adultos de ${nB} ficou ${dAvg>0?dAvg+'% maior':dAvg<0?Math.abs(dAvg)+'% menor':'igual'} que a de ${nA}.`;
+  R.rpText=txt;
+  if(!A.n && !B.n) return `<div class="rempty big">Nenhum culto com o número de adultos anotado nos dois períodos.</div>`;
+  const row=(n,a,b,d)=>`<tr><td>${n}</td><td class="ra">${a}</td><td class="rb">${b}</td><td>${d}</td></tr>`;
+  const mx=Math.max(1,A.avg,B.avg), out=A.out+B.out;
+  const lst=(L,lb,cl)=>`<div class="rcard"><div class="rct"><span class="rdot" style="background:${cl}"></span>${lb}</div><table class="rtab"><tbody>${L.map(r=>`<tr data-rid="${r.id}"><td>${repD8(r.date)}</td><td>${esc(r.nome||r.tipo)}</td><td style="text-align:right"><b>${repN(r.c.adultos)}</b> adultos</td></tr>`).join('')||'<tr><td>Nenhum</td></tr>'}</tbody></table></div>`;
+  return `<div class="rsum">${esc(txt)}</div>
+    <div class="rcard"><div class="rct">Só adultos · lado a lado</div><table class="rtab rcmpt"><thead><tr><th></th><th class="ra">${esc(nA)}</th><th class="rb">${esc(nB)}</th><th>Mudança</th></tr></thead><tbody>
+      ${row('Cultos com adultos anotados', A.n, B.n, arrow(A.n?pct(B.n,A.n):null))}
+      ${row('Média de adultos por culto', fmt1(A.avg), fmt1(B.avg), arrow(dAvg))}
+      ${row('Total de adultos', A.sum, B.sum, arrow(A.sum?pct(B.sum,A.sum):null))}
+      ${row('Culto com mais adultos', A.max?`${repN(A.max.c.adultos)} <small>(${repD8(A.max.date)})</small>`:'—', B.max?`${repN(B.max.c.adultos)} <small>(${repD8(B.max.date)})</small>`:'—', '')}
+    </tbody></table><div class="rcmpn">${out?`${out} culto${out>1?'s':''} anotado${out>1?'s':''} só com o total (sem divisão) ficou de fora. `:''}Mudança = quanto ${esc(nB)} subiu ou desceu em relação a ${esc(nA)}.</div></div>
+    <div class="rcard"><div class="rct">Média de adultos por culto</div><div class="rlegs"><span><i style="background:#3987e5"></i>${esc(nA)}</span><span><i style="background:#d95926"></i>${esc(nB)}</span></div>
+      <div class="rcmpbars"><div class="rcb"><span class="rcn">Adultos</span><div class="rcbb"><i style="width:${(A.avg/mx*100).toFixed(1)}%;background:#3987e5"></i><em>${fmt1(A.avg)}</em></div><div class="rcbb"><i style="width:${(B.avg/mx*100).toFixed(1)}%;background:#d95926"></i><em>${fmt1(B.avg)}</em></div></div></div></div>
+    <div class="rrow">${lst(A.L,'Cultos de '+esc(nA),'#3987e5')}${lst(B.L,'Cultos de '+esc(nB),'#d95926')}</div>`;
 }
 function bindRep(){
   const V=$('#repView');
@@ -5252,7 +5345,7 @@ function bindRep(){
   $('#rpNav').onclick=e=>{ const b=e.target.closest('[data-d]'); if(!b) return; const P=repPer(); [P.y,P.i]=repShift(P.per,P.y,P.i,+b.dataset.d); renderRepDash(); };
   // comparar períodos: datas e atalhos
   $('#rpDash').addEventListener('change',e=>{ const k=e.target.dataset.cmp; if(!k || !e.target.value) return; repCmp()[k]=e.target.value; renderRepDash(); });
-  $('#rpDash').addEventListener('click',e=>{ const b=e.target.closest('[data-cmpa]'); if(!b) return; cmpSet(repCmp(),b.dataset.cmpa); renderRepDash(); });
+  $('#rpDash').addEventListener('click',e=>{ const ad=e.target.closest('[data-cmpad]'); if(ad){ repPer().adOnly=ad.dataset.cmpad==='1'; return renderRepDash(); } const b=e.target.closest('[data-cmpa]'); if(!b) return; cmpSet(repCmp(),b.dataset.cmpa); renderRepDash(); });
   $('#rpCopySum').onclick=()=>{ if(!R.rpText) return toast('Nada no período'); repCopy(R.rpText,'Resumo copiado'); };
   $('#rpPdf').onclick=repPDF; $('#rpCsv').onclick=repCSV;
   // dica ao passar o mouse nos gráficos
@@ -5300,9 +5393,13 @@ function bindRep(){
 const PC_DEF={start:'18:00', ante:10, auto:false, duck:2, fadeEnd:3, welcome:'',
   cd:{on:true, label:'O culto começa em', x:50, y:86, size:100, font:'limpa', color:'#ffffff', box:true, boxColor:'#000000', boxOp:55, rad:22, pad:100, shadow:true},
   msgs:[{min:3, text:'Faltam 3 minutos · banda ao palco'},{min:1, text:'Falta 1 minuto'}],
-  sets:null, cur:null, lastRun:''};
+  sets:null, cur:null, lastRun:'', agenda:null};
 function pcInit(){
   S.pc={...PC_DEF, ...(S.pc||{})}; S.pc.cd={...PC_DEF.cd, ...(S.pc.cd||{})};
+  // 2.15: o "entrar sozinho todo dia" virou uma agenda com data e hora (cada linha roda uma vez; ou toda semana)
+  if(!Array.isArray(S.pc.agenda)){ S.pc.agenda=[];
+    if(S.pc.auto){ const d=new Date(); d.setDate(d.getDate()+((7-d.getDay())%7)); S.pc.agenda.push({id:'pca-'+uid(), date:repIso(d), time:S.pc.start||'18:00', set:S.pc.cur, ante:S.pc.ante||10, weekly:true, ran:''}); }
+    S.pc.auto=false; }
   if(!Array.isArray(S.pc.sets) || !S.pc.sets.length) S.pc.sets=[{id:'pcs-'+uid(), name:'Domingo', clips:[], music:[]}];
   if(!S.pc.sets.find(x=>x.id===S.pc.cur)) S.pc.cur=S.pc.sets[0].id;
 }
@@ -5315,8 +5412,40 @@ const pcLen = c => c.kind!=='video' ? (c.dur||8) : Math.max(.5, (c.out ?? c.srcD
 // "esticar o último quadro": o vídeo para no fim e fica parado nesse quadro por c.hold segundos
 const pcHold = c => c.kind==='video' ? Math.max(0, +c.hold||0) : 0;
 function pcFreeze(){ if(!R.pc) return; allVideos().forEach(v=>{ if(!R.live?.pc || v.dataset.n===String(R.live.pc.n)) v.pause(); }); }
-function pcTarget(){ const [h,m]=(S.pc.start||'18:00').split(':').map(Number); const d=new Date(); d.setHours(h||0,m||0,0,0); return d.getTime(); }
+// hora do culto: a do pré-culto no ar › a da contagem travada › a da agenda de hoje › a hora marcada à mão
+function pcTarget(){
+  if(R.pc?.tgt) return R.pc.tgt; if(R.pcCd) return R.pcCd;
+  const n=pcNext(); if(n && repIso(new Date(n.tgt))===todayIso()) return n.tgt;
+  const [h,m]=(S.pc.start||'18:00').split(':').map(Number); const d=new Date(); d.setHours(h||0,m||0,0,0); return d.getTime(); }
 const pcBegin = () => pcTarget() - (S.pc.ante||0)*60000;
+/* ---------- agenda do pré-culto: data + hora do culto + montagem + minutos antes ----------
+   Cada linha entra sozinha uma vez (ou toda semana, no mesmo dia da semana), mesmo com o operador em outra tela. */
+function pcOcc(e, now=Date.now()){
+  if(!e || !/^\d{4}-\d{2}-\d{2}$/.test(e.date||'') || !/^\d{1,2}:\d{2}$/.test(e.time||'')) return null;
+  const [y,mo,d]=e.date.split('-').map(Number), [h,m]=e.time.split(':').map(Number), x=new Date(y,mo-1,d,h,m,0,0);
+  if(e.weekly){ let k=0; while((x.getTime()<=now || repIso(x)===e.ran) && k++<2000) x.setDate(x.getDate()+7); }
+  else if(x.getTime()<=now || repIso(x)===e.ran) return null;
+  const tgt=x.getTime(); return {e, tgt, beg:tgt-Math.max(1,+e.ante||10)*60000, iso:repIso(x)};
+}
+function pcNext(){ let b=null; for(const e of S.pc.agenda||[]){ const o=pcOcc(e); if(o && (!b || o.tgt<b.tgt)) b=o; } return b; }
+const DIA3=['dom','seg','ter','qua','qui','sex','sáb'];
+const pcWhen = t => { const d=new Date(t), hoje=todayIso(), am=new Date(); am.setDate(am.getDate()+1);
+  const dia = repIso(d)===hoje ? 'hoje' : repIso(d)===repIso(am) ? 'amanhã' : DIA3[d.getDay()]+' '+pad(d.getDate())+'/'+pad(d.getMonth()+1);
+  return dia+' às '+hhmmOf(t); };
+// contagem travada: depois que começa, só o operador encerra (botão Parar + confirmação)
+const pcCdLive = () => !!(R.pc?.on || (R.pcCd && R.pcCd>Date.now()));
+const pcCdShow = k => !!(R.pc?.on || (k==='ret' && R.pcCd && R.pcCd>Date.now()));
+function pcStopAsk(){
+  if(!pcCdLive()) return pcStop();
+  modal({title:'Parar a contagem?', ok:'Parar contagem', body:`<p style="margin:0;line-height:1.6">A contagem para o culto está correndo${R.pcCd&&!R.pc?.on?' no Retorno':''} (faltam <b>${fmtMS(pcTarget()-Date.now())}</b>).<br>Quer mesmo parar?</p>`,
+    onOk:()=>{ R.pcCd=null; pcStop(); paint(); }});
+}
+function pcWelAsk(){
+  if(!S.pc.welcome) return toast('Escolha o vídeo de “Seja bem-vindo” na aba Pré-culto');
+  if(!pcCdLive()) return pcWelcome();
+  modal({title:'Ir para o “Seja bem-vindo”?', ok:'Ir agora', body:`<p style="margin:0;line-height:1.6">A contagem ainda está correndo (faltam <b>${fmtMS(pcTarget()-Date.now())}</b>). Indo para o “Seja bem-vindo”, ela termina agora.</p>`,
+    onOk:()=>{ R.pcCd=null; pcWelcome(); }});
+}
 const fmtMS = ms => { const s=Math.max(0,Math.ceil(ms/1000)), h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60; return h ? h+':'+pad(m)+':'+pad(x) : m+':'+pad(x); };
 // duração das mídias (lida uma vez)
 const PC_META={};
@@ -5339,11 +5468,14 @@ function pcThumb(c){
 
 /* ---------- motor (toca ao vivo nas telas, usando o mesmo sistema de vídeo/imagem) ---------- */
 // R.pc = {on, phase:'loop'|'welcome', k (índice do clipe), t0 (início do clipe), n (contador de trocas), paused, ducked, mi (índice da música), fired:{} }
-function pcStart(auto, setId){
+function pcStart(auto, setId, tgt){
   if(setId && S.pc.sets.some(x=>x.id===setId)){ S.pc.cur=setId; save(); }
   const clips=pcClips();
   if(!clips.length) return toast('A montagem do pré-culto está vazia');
-  R.pc={on:true, phase:'loop', k:-1, n:0, paused:false, ducked:false, mi:-1, fired:{}, auto:!!auto, setId:pcSet().id}; R.pcLastSet=pcSet().id;
+  if(!tgt){ const n=pcNext(); if(n && repIso(new Date(n.tgt))===todayIso() && Date.now()<n.tgt){ tgt=n.tgt; n.e.ran=n.iso; } }   // começou à mão: vale o culto de hoje da agenda
+  if(!tgt && R.pcCd && R.pcCd>Date.now()) tgt=R.pcCd;
+  R.pcCd=null;
+  R.pc={on:true, phase:'loop', k:-1, n:0, paused:false, ducked:false, mi:-1, fired:{}, auto:!!auto, setId:pcSet().id, tgt:tgt||null}; R.pcLastSet=pcSet().id;
   S.pc.lastRun=todayIso(); save();
   R.black=false; R.hide=false; R.lumen=false;
   pcNextClip(); pcMusicNext(true);
@@ -5380,7 +5512,7 @@ function pcDuck(on){
 }
 function pcWelcome(){
   if(!R.pc) R.pc={on:true, n:0, fired:{}};
-  R.pc.phase='welcome'; clearTimeout(R.pc.duckT);
+  R.pc.phase='welcome'; clearTimeout(R.pc.duckT); R.pcCd=null;
   const sec=Math.max(.5,S.pc.fadeEnd||3); if(!AU.paused){ pcFade(0,sec); setTimeout(()=>{ if(R.pc?.phase==='welcome'||!R.pc){ AU.pause(); pcFade(1,0); renderPlayer(); } }, sec*1000+80); }
   const cw=String(S.pc.welcome||'').startsWith('cria:') ? crFind(S.pc.welcome.slice(5)) : null;
   const it=R.videos.find(x=>x.name===S.pc.welcome);
@@ -5389,11 +5521,13 @@ function pcWelcome(){
   else { R.live=null; paint(); markLive(); markMediaLive(); toast('Escolha o vídeo de “Seja bem-vindo” na aba Pré-culto'); }
   R.pc.on=false; if(R.tab==='preculto') renderPC(); renderPCBar(); renderOrder();
 }
-function pcStop(silent){
-  if(!R.pc) return; const was=R.pc.on; R.pc.on=false; clearTimeout(R.pc.duckT);
+function pcStop(silent, keep){
+  if(!R.pc) return; const was=R.pc.on;
+  if(keep && was){ const t=pcTarget(); if(t>Date.now()+1000){ R.pcCd=t; R.pcCdFired={...(R.pc.fired||{})}; } }
+  R.pc.on=false; clearTimeout(R.pc.duckT);
   if(was && !AU.paused){ pcFade(0,1.2); setTimeout(()=>{ AU.pause(); pcFade(1,0); renderPlayer(); },1300); }
   if(R.live?.pc && !R.live.pc.welcome){ R.live=null; paint(); markLive(); markMediaLive(); renderOrder(); }
-  R.pc=null; if(!silent) toast('Pré-culto parado'); if(R.tab==='preculto') renderPC(); renderPCBar(); renderOrder();
+  R.pc=null; if(!silent) toast('Pré-culto parado'); else if(R.pcCd) toast('O pré-culto saiu do telão. A contagem continua no Retorno.',5000); if(R.tab==='preculto') renderPC(); renderPCBar(); renderOrder();
 }
 function pcPause(){
   if(!R.pc?.on) return; R.pc.paused=!R.pc.paused;
@@ -5406,12 +5540,24 @@ function pcPause(){
 function pcTick(){
   const now=Date.now(), tgt=pcTarget();
   if(R.tab==='principal' && !R.pc) renderPCBar();
-  // automático: entra sozinho X min antes do culto (uma vez por dia)
-  if(S.pc.auto && !R.pc && S.pc.lastRun!==todayIso() && now>=pcBegin() && now<tgt-20000 && pcClips().length) pcStart(true);
+  // agenda: entra sozinho X min antes do culto marcado (data e hora), mesmo com o operador fazendo outra coisa
+  const ag=pcNext();
+  if(ag && !R.pc?.on && now>=ag.beg && now<ag.tgt-20000){
+    ag.e.ran=ag.iso; save();
+    const st=S.pc.sets.find(x=>x.id===ag.e.set) ? ag.e.set : null;
+    if(st && !S.pc.sets.find(x=>x.id===st).clips.some(c=>pcValid(c) && pcItem(c))) toast('A agenda chamou o pré-culto, mas a montagem está vazia', 6000);
+    else { if(R.pc) pcStop(true); pcStart(true, st, ag.tgt); }
+  }
+  // contagem travada no Retorno (o pré-culto saiu do telão): os recados seguem e no zero ela some sozinha
+  if(R.pcCd && !R.pc?.on){
+    const left=R.pcCd-now, fired=R.pcCdFired||(R.pcCdFired={});
+    for(const m of S.pc.msgs||[]){ const th=m.min*60000, key='m'+m.min; if(!fired[key] && left<=th && left>th-5000){ fired[key]=1; autoMsg(m.text); } }
+    if(left<=0){ R.pcCd=null; paint(); renderPCBar(); }
+  }
   if(!R.pc) return;
   if(R.pc.on){
-    // o operador colocou outra coisa no ar: o pré-culto sai de cena
-    if(!R.live || !R.live.pc){ return pcStop(true); }
+    // o operador colocou outra coisa no ar: o pré-culto sai do telão, mas a contagem continua no Retorno
+    if(!R.live || !R.live.pc){ return pcStop(true, true); }
     if(R.pc.paused) return;
     const left=tgt-now;
     for(const m of S.pc.msgs||[]){ const th=m.min*60000, key='m'+m.min; if(!R.pc.fired[key] && left<=th && left>th-5000){ R.pc.fired[key]=1; autoMsg(m.text); } }
@@ -5429,33 +5575,39 @@ function renderPCBar(){
   const bar=$('#pcBar'); if(!bar) return;
   const P=R.pc, set=pcSet(), clips=pcClips(), now=Date.now(), left=pcTarget()-now;
   const welcome=!!R.live?.pc?.welcome;
-  if(!P?.on && !welcome && !clips.length){ bar.hidden=true; return; }
+  const cdOnly = !P?.on && R.pcCd && R.pcCd>now;
+  if(!P?.on && !welcome && !cdOnly && !clips.length){ bar.hidden=true; return; }
   bar.hidden=false;
   let info, btns;
   if(P?.on){
     const c=P.clip, mus=!AU.paused&&R.audios[R.aIdx] ? R.audios[R.aIdx].name : P.ducked ? 'música em espera (vídeo com som)' : '';
     info=`<span class="pclive">● PRÉ-CULTO NO AR</span><b>${esc(set.name)}</b><span>${c?`${esc(c.name)} · ${P.k+1}/${clips.length}`:''}</span>${mus?`<span>♪ ${esc(mus)}</span>`:''}<span class="pcbt">culto em <b>${fmtMS(left)}</b></span>`;
     btns=`<button class="btn sm" data-pcb="pause">${icon(P.paused?'play':'pause',12)}${P.paused?'Continuar':'Pausar'}</button><button class="btn sm" data-pcb="wel">Bem-vindo agora</button><button class="btn sm danger" data-pcb="stop">${icon('stop',11)}Parar</button>`;
+  } else if(cdOnly){
+    info=`<span class="pclive">● CONTAGEM NO RETORNO</span><span>${icon('lock',12)} travada até o culto</span><span class="pcbt">culto em <b>${fmtMS(R.pcCd-now)}</b></span>`;
+    btns=`<button class="btn sm" data-pcb="go">${icon('play',11)}Voltar o pré-culto</button><button class="btn sm danger" data-pcb="stop">${icon('stop',11)}Parar contagem</button>`;
   } else if(welcome){
     info=`<span class="pclive">● SEJA BEM-VINDO NO AR</span><span>Projete a primeira música ou a leitura quando for a hora</span>`;
     btns='';
   } else {
-    const st = S.pc.auto ? (S.pc.lastRun===todayIso() ? 'já rodou hoje' : now<pcBegin() ? `entra sozinho às ${hhmmOf(pcBegin())}` : now<pcTarget() ? 'dentro do horário' : 'horário de hoje já passou') : 'automático desligado';
-    info=`<span class="pcico">${icon('spark',13)}</span><span>Pré-culto</span><b>${esc(set.name)}</b><span>${clips.length} item(ns) · culto às ${S.pc.start} · ${st}</span>`;
+    const ag=pcNext(), st = ag ? `entra sozinho ${pcWhen(ag.beg)}` : 'nenhuma entrada na agenda';
+    info=`<span class="pcico">${icon('spark',13)}</span><span>Pré-culto</span><b>${esc(set.name)}</b><span>${clips.length} item(ns) · ${st}</span>`;
     btns=`<button class="btn sm" data-pcb="tab" title="Abrir a montagem">Montagem</button><button class="btn sm primary" data-pcb="go">${icon('play',11)}Começar</button>`;
   }
   const h=`<div class="pcbi">${info}</div><div class="pcbb">${btns}</div>`;
   if(bar._h!==h){ bar.innerHTML=h; bar._h=h; }
-  bar.classList.toggle('on', !!P?.on || welcome);
+  bar.classList.toggle('on', !!P?.on || welcome || !!cdOnly);
 }
 // contador do pré-culto, com lugar, tamanho e caixa próprios
 function pcTimerHTML(k){
   const L=S.pc.cd; if(!L.on) return '';
   let ms=pcTarget()-Date.now(); const f=FONTS[L.font]||FONTS.limpa, sc=L.size/100;
-  if(!R.pc?.on && (ms<=0 || ms>(S.pc.ante||10)*60000)) ms=(S.pc.ante||10)*60000;   // prévia parada: mostra o tempo do pré-culto
+  if(!R.pc?.on && !(R.pcCd && R.pcCd>Date.now()) && (ms<=0 || ms>(S.pc.ante||10)*60000)) ms=(S.pc.ante||10)*60000;   // prévia parada: mostra o tempo do pré-culto
   const box = L.box ? `background:${hexA(L.boxColor,L.boxOp/100)};border-radius:${L.rad}px;padding:${Math.round(18*L.pad/100)}px ${Math.round(40*L.pad/100)}px;` : '';
   const sh = L.shadow ? 'text-shadow:0 4px 24px rgba(0,0,0,.6),0 2px 6px rgba(0,0,0,.5);' : '';
-  if(k==='ret') return `<div class="pccd ret" style="left:50%;top:50%;--s:2.6;color:#fff;font-family:${f.css}"><small>${esc(L.label||'O culto começa em')}</small><b>${digits(fmtMS(ms))}</b></div>`;
+  if(k==='ret'){ const cheio = R.pc?.on || !retText();
+    return cheio ? `<div class="pccd ret" style="left:50%;top:50%;--s:2.6;color:#fff;font-family:${f.css}"><small>${esc(L.label||'O culto começa em')}</small><b>${digits(fmtMS(ms))}</b></div>`
+      : `<div class="pccd ret mini" style="left:auto;right:40px;top:34px;--s:1;color:#fff;font-family:${f.css}"><small>${esc(L.label||'O culto começa em')}</small><b>${digits(fmtMS(ms))}</b></div>`; }
   return `<div class="pccd" style="left:${L.x}%;top:${L.y}%;--s:${sc};${box}${sh}color:${L.color};font-family:${f.css}">${L.label?`<small>${esc(L.label)}</small>`:''}<b>${digits(fmtMS(ms))}</b></div>`;
 }
 
@@ -5504,12 +5656,19 @@ function renderPCSide(){
       <div style="display:flex;gap:6px"><button class="btn sm" data-pca="dup">${icon('copy',12)}Duplicar</button><button class="btn sm danger" data-pca="rm">${icon('trash',12)}Tirar da linha do tempo</button></div>`;
   }
   // horários
-  const tgt=new Date(pcTarget()), beg=new Date(pcBegin()), now=Date.now();
-  const st = R.pc?.on ? 'No ar agora' : !P.auto ? 'Automático desligado' : P.lastRun===todayIso() ? 'Já rodou hoje' : now<pcBegin() ? `Começa sozinho às ${hhmmOf(beg)} (em ${fmtMS(pcBegin()-now)})` : now<pcTarget() ? 'Dentro do horário: use “Começar agora”' : 'Horário de hoje já passou';
-  h+=`<div class="bsec">Horários</div>
-    <div class="frow2"><label>Início do culto<input type="time" data-pco="start" value="${P.start}"></label><label>Começar antes (min)<input type="number" min="1" max="120" data-pco="ante" value="${P.ante}"></label></div>
-    <label class="tg pcauto">Entrar sozinho no horário<input type="checkbox" data-pco="auto" ${P.auto?'checked':''}><i></i></label>
-    <div class="teinfo">${esc(st)}. O app precisa estar aberto neste computador.</div>`;
+  const now=Date.now(), ag=pcNext();
+  const st = R.pc?.on ? 'No ar agora' : ag ? `Próxima entrada: ${pcWhen(ag.beg)} · culto ${pcWhen(ag.tgt)} (faltam ${fmtMS(ag.beg-now)})` : 'Nenhuma entrada marcada';
+  const setOpt = id => S.pc.sets.map(s=>`<option value="${s.id}" ${s.id===id?'selected':''}>${esc(s.name)}</option>`).join('');
+  h+=`<div class="bsec">Agenda · entra sozinho</div>
+    <div class="pcag">${(P.agenda||[]).map(e=>{ const o=pcOcc(e), old=!o;
+      return `<div class="pcage ${old?'old':''} ${ag&&ag.e===e?'next':''}">
+        <div class="frow2"><label>Data do culto<input type="date" data-pag="${e.id}.date" value="${esc(e.date||'')}"></label><label>Hora do culto<input type="time" data-pag="${e.id}.time" value="${esc(e.time||'')}"></label></div>
+        <div class="frow2"><label>Montagem<select data-pag="${e.id}.set">${setOpt(e.set)}</select></label><label>Entrar antes (min)<input type="number" min="1" max="120" data-pag="${e.id}.ante" value="${e.ante||10}"></label></div>
+        <div class="pcagf"><label class="tg">Repetir toda semana<input type="checkbox" data-pag="${e.id}.weekly" ${e.weekly?'checked':''}><i></i></label><span class="sp"></span>${old?`<small>${e.ran&&!e.weekly?'já entrou':'já passou'}</small>`:o?`<small>entra ${esc(pcWhen(o.beg))}</small>`:''}<button class="icon-btn xs" data-pagrm="${e.id}" title="Tirar da agenda">${icon('trash',12)}</button></div>
+      </div>`; }).join('') || '<div class="teinfo">Nenhum culto marcado. Marque a data e a hora: o pré-culto entra sozinho antes.</div>'}</div>
+    <button class="btn sm" data-pca="agadd" style="align-self:flex-start">${icon('plus',12)}Marcar culto</button>
+    <div class="teinfo"><b>${esc(st)}.</b> Entra sozinho mesmo com o operador em outra aba ou em outro programa. O Mac precisa estar ligado, <b>sem dormir</b>, com o Lumen aberto.</div>
+    <label>Hora do culto quando começar à mão <small>(se não houver culto na agenda hoje)</small><input type="time" data-pco="start" value="${P.start}" style="max-width:160px"></label>`;
   // músicas
   const L=set.music, durs=L.map(n=>R.audios.find(a=>a.name===n)?.dur||0), mt=durs.reduce((a,b)=>a+b,0), need=(P.ante||0)*60;
   h+=`<div class="bsec">Músicas do pré-culto</div>
@@ -5543,10 +5702,12 @@ function renderPCStatus(){
   let s;
   if(P?.on){ const c=P.clip, clips=pcClips(), mi=pcMusicList(); s=`<span class="pclive">● NO AR</span> ${P.paused?'<b>Pausado</b> · ':''}${c?`${esc(c.name)} (${R.pc.k+1}/${clips.length})`:''} · culto em <b>${fmtMS(left)}</b>${!AU.paused&&R.audios[R.aIdx]?` · ♪ ${esc(R.audios[R.aIdx].name)}`:P.ducked?' · ♪ música em espera (vídeo com som)':''}`; }
   else if(R.live?.pc?.welcome) s=`<span class="pclive">● NO AR</span> Seja bem-vindo · aguardando o operador`;
-  else s = left>0 ? `Culto às <b>${S.pc.start}</b> · faltam ${fmtMS(left)}` : `Culto às <b>${S.pc.start}</b>`;
+  else if(R.pcCd && left>0) s=`<span class="pclive">● CONTAGEM NO RETORNO</span> culto em <b>${fmtMS(left)}</b> · só para no botão Parar`;
+  else { const ag=pcNext(); s = ag ? `Próxima entrada sozinho: <b>${pcWhen(ag.beg)}</b> (culto ${pcWhen(ag.tgt)})` : `Nenhuma entrada marcada na agenda · culto às <b>${hhmmOf(pcTarget())}</b>`; }
   if(el._h!==s){ el.innerHTML=s; el._h=s; }
-  $('#pcGo').innerHTML = P?.on ? `${icon('stop',12)}Parar` : `${icon('play',12)}Começar agora`;
-  $('#pcGo').classList.toggle('danger', !!P?.on); $('#pcGo').classList.toggle('primary', !P?.on);
+  const stopNow = !!P?.on || (R.pcCd && left>0);
+  $('#pcGo').innerHTML = stopNow ? `${icon('stop',12)}Parar` : `${icon('play',12)}Começar agora`;
+  $('#pcGo').classList.toggle('danger', stopNow); $('#pcGo').classList.toggle('primary', !stopNow);
   $('#pcPause').disabled=!P?.on; $('#pcPause').innerHTML = P?.paused ? `${icon('play',12)}Continuar` : `${icon('pause',12)}Pausar`;
   if(R.tab==='preculto') drawPCPrev(true);
 }
@@ -5601,8 +5762,8 @@ function pcAddClip(name, kind, at){
 function bindPC(){
   const V=$('#pcView');
   $('#pcBar').addEventListener('click',e=>{ const b=e.target.closest('[data-pcb]'); if(!b) return; const a=b.dataset.pcb;
-    if(a==='go') return pcStart(false); if(a==='pause') return pcPause(); if(a==='stop') return pcStop();
-    if(a==='wel'){ if(!S.pc.welcome) return toast('Escolha o vídeo de “Seja bem-vindo” na aba Pré-culto'); return pcWelcome(); }
+    if(a==='go') return pcStart(false); if(a==='pause') return pcPause(); if(a==='stop') return pcStopAsk();
+    if(a==='wel') return pcWelAsk();
     if(a==='tab') return $('#tabs [data-tab="preculto"]').click(); });
   // pôr a montagem na Ordem do culto
   $('#pcToOrder').onclick=e=>{ const s=pcSet(), r=e.currentTarget.getBoundingClientRect(); ctxMenu(r.left, r.bottom+4, addToItems('Pré-culto · '+s.name, 'preculto', {set:s.id})); };
@@ -5667,9 +5828,9 @@ function bindPC(){
     box.onpointermove=ev=>{ S.pc.cd.x=Math.round(Math.max(3,Math.min(97,(ev.clientX-r.left)/r.width*100))); S.pc.cd.y=Math.round(Math.max(4,Math.min(96,(ev.clientY-r.top)/r.height*100))); drawPCPrev(true); paint(); };
     box.onpointerup=()=>{ box.onpointermove=null; save(); renderPCSide(); }; });
   // botões principais
-  $('#pcGo').onclick=()=>{ if(R.pc?.on) pcStop(); else pcStart(false); };
+  $('#pcGo').onclick=()=>{ if(pcCdLive()) pcStopAsk(); else pcStart(false); };
   $('#pcPause').onclick=pcPause;
-  $('#pcWel').onclick=()=>{ if(!S.pc.welcome) return toast('Escolha o vídeo de “Seja bem-vindo” à direita'); pcWelcome(); };
+  $('#pcWel').onclick=()=>pcWelAsk();
   $('#pcRh').onclick=pcRehearse;
   // lado direito
   const C=()=>pcSet().clips.find(x=>x.id===R.pcSel);
@@ -5679,6 +5840,9 @@ function bindPC(){
     if(a==='rm'){ const c=C(); pcSet().clips=pcSet().clips.filter(x=>x!==c); R.pcSel=null; save(); return renderPC(); }
     if(a==='dup'){ const c=C(), set=pcSet(), d={...structuredClone(c), id:uid()}; set.clips.splice(set.clips.indexOf(c)+1,0,d); R.pcSel=d.id; save(); return renderPC(); }
     if(a==='msgadd'){ S.pc.msgs.push({min:5, text:'Faltam 5 minutos'}); save(); return renderPCSide(); }
+    if(a==='agadd'){ const d=new Date(); d.setDate(d.getDate()+((7-d.getDay())%7||(d.getHours()>=20?7:0))); const last=(S.pc.agenda||[]).slice(-1)[0];
+      S.pc.agenda.push({id:'pca-'+uid(), date:repIso(d), time:last?.time||S.pc.start||'18:00', set:S.pc.cur, ante:last?.ante||10, weekly:false, ran:''}); save(); return renderPCSide(); }
+    const ar=e.target.closest('[data-pagrm]'); if(ar){ S.pc.agenda=S.pc.agenda.filter(x=>x.id!==ar.dataset.pagrm); save(); return renderPCSide(); }
     const md=e.target.closest('[data-pcmd]'); if(md){ S.pc.msgs.splice(+md.dataset.pcmd,1); save(); return renderPCSide(); }
     const mu=e.target.closest('[data-pcmu]'); if(mu){ const i=+mu.dataset.pcmu, L=pcSet().music; if(i>0){ L.splice(i-1,0,L.splice(i,1)[0]); save(); renderPCSide(); } return; }
     const mr=e.target.closest('[data-pcmrm]'); if(mr){ pcSet().music.splice(+mr.dataset.pcmrm,1); save(); return renderPCSide(); }
@@ -5688,6 +5852,10 @@ function bindPC(){
     if(x.dataset.pcf){ const c=C(); if(!c) return; const k=x.dataset.pcf;
       if(k==='audio') c.audio=x.checked; else if(k==='until') c.until=x.value; else { const v=parseFloat(x.value); if(isNaN(v)) return; if(k==='in') c.in=Math.max(0,Math.min(v,(c.out??c.srcDur??v+1)-.5)); if(k==='out') c.out=Math.max((c.in||0)+.5, c.srcDur?Math.min(v,c.srcDur):v); if(k==='dur') c.dur=Math.max(1,v); if(k==='hold') c.hold=Math.max(0,Math.min(600,Math.round(v*2)/2)); }
       save(); renderPCTimeline(); x.blur(); renderPCSide(); return; }
+    if(x.dataset.pag){ const [id,k]=x.dataset.pag.split('.'), e=S.pc.agenda.find(y=>y.id===id); if(!e) return;
+      e[k] = x.type==='checkbox' ? x.checked : k==='ante' ? Math.max(1,Math.min(120,parseInt(x.value,10)||10)) : x.value;
+      if(k==='date'||k==='time') e.ran='';
+      save(); renderPCSide(); renderPCStatus(); return; }
     if(x.dataset.pco){ const k=x.dataset.pco; let v = x.type==='checkbox' ? x.checked : x.type==='number' ? parseFloat(x.value)||0 : x.value;
       setPath(S.pc, k, v); if(k==='auto' && v && S.pc.lastRun===todayIso() && Date.now()<pcBegin()) S.pc.lastRun='';
       save(); renderPCSide(); drawPCPrev(true); paint(); return; }
@@ -5877,6 +6045,7 @@ function bindAP(dropZone, delMedia){
     if(e.target.closest('[data-plplay]')) return playPl(pl);
     const m=e.target.closest('[data-plmenu]'); if(m){ const r=m.getBoundingClientRect(); plMenu(pl, r.left, r.top-200); } };
   // controles
+  $('#apViz').addEventListener('click',dapClick); $('#apViz').addEventListener('mousemove',dapHover);
   $('#apPlay').onclick=apToggle; $('#apStop').onclick=apStop; $('#apPrev').onclick=apPrev; $('#apNext').onclick=()=>apStep(1);
   $('#apShuf').onclick=()=>{ S.ap.shuffle=!S.ap.shuffle; save(); renderAP(); toast(S.ap.shuffle?'Ordem aleatória ligada':'Ordem aleatória desligada'); };
   $('#apEnd').onclick=e=>{ const b=e.target.closest('[data-v]'); if(!b) return; S.ap.end=b.dataset.v; save(); renderAP(); };
@@ -6086,9 +6255,10 @@ function bindCounter(){
     if(a==='min') return setBase(+v);
     if(a==='adj') return tmAdj(+v);
     if(a==='toggle') return tmToggle();
-    if(a==='reset' || a==='stop'){ if(a==='stop' && R.tmr.active) toast('Cronômetro parado'); return tmReset(); }
+    if(a==='stop') return tmStopAsk();
+    if(a==='reset') return tmReset();
     if(a==='restart') return tmRestart();
-    if(a==='to'){ S.tm.to[v]=!S.tm.to[v]; save(); return tmRefresh(); }
+    if(a==='to'){ if(v==='ret' && S.tm.to.ret && tmGuard()) return; S.tm.to[v]=!S.tm.to[v]; save(); return tmRefresh(); }
     if(a==='load'){ if(e.target.closest('[data-ca="loadplay"],[data-ca="edit"]')) return; return loadSaved(sv(), false); }
     if(a==='loadplay') return loadSaved(sv(), true);
     if(a==='edit') return savedModal(sv());
@@ -6264,9 +6434,12 @@ const bandAvg=(st,a,b)=>{ let s=0; for(let i=a;i<b;i++) s+=st.h[i]; return s/Mat
 function rr(g,x,y,w,h,r){ g.beginPath(); if(g.roundRect) g.roundRect(x,y,w,h,r); else g.rect(x,y,w,h); }
 // tela de furinhos da frente da caixa (feita uma vez só)
 function grillPat(g){ if(!grillPat.c){ const c=document.createElement('canvas'); c.width=c.height=7; const x=c.getContext('2d'); x.fillStyle='#15161b'; x.fillRect(0,0,7,7); x.fillStyle='#050506'; x.beginPath(); x.arc(3.5,3.5,1.7,0,Math.PI*2); x.fill(); grillPat.c=c; } return g.createPattern(grillPat.c,'repeat'); }
-// cores do LED das caixas: na cor "Arco-íris" passeia por roxo, azul e âmbar; nas outras cores usa a cor escolhida
-function ledCol(u,a){ if(VCOL[S.ap.vcol]) return vizCol(0,1,a); const P=[[168,85,247],[79,107,255],[255,196,77],[168,85,247]], x=((u%1)+1)%1*3, i=Math.floor(x), f=x-i, A=P[i], B=P[i+1];
-  return `rgba(${Math.round(A[0]+(B[0]-A[0])*f)},${Math.round(A[1]+(B[1]-A[1])*f)},${Math.round(A[2]+(B[2]-A[2])*f)},${a})`; }
+// cores do LED das caixas (2.15: em movimento de verdade): no "Arco-íris" passa por todas as cores;
+// nas outras, a cor escolhida vai e volta até o tom claro dela
+function ledCol(u,a){ const c=VCOL[S.ap.vcol], x=((u%1)+1)%1;
+  if(!c) return `hsla(${Math.round(x*360)},95%,60%,${a})`;
+  const f=(1-Math.cos(x*Math.PI*2))/2*.75, A=parseInt(c[0].slice(1),16), B=parseInt(c[1].slice(1),16), m=(p,q)=>Math.round(p+(q-p)*f);
+  return `rgba(${m(A>>16,B>>16)},${m(A>>8&255,B>>8&255)},${m(A&255,B&255)},${a})`; }
 function drawSpeakers(g,w,h,st,N,playing){
   // duas caixas de som em pé: tela de furinhos, dois alto-falantes e um "8" de LED em volta deles
   const t=performance.now()/1000, bass=bandAvg(st,0,6), all=bandAvg(st,0,N);
@@ -6292,19 +6465,25 @@ function drawSpeakers(g,w,h,st,N,playing){
     [c1,c2].forEach((cy,k)=>{ const wg=g.createRadialGradient(cx,cy,R0*.05,cx,cy,R0*.92*pump); wg.addColorStop(0,'rgba(0,0,0,.15)'); wg.addColorStop(.35,'rgba(0,0,0,.55)'); wg.addColorStop(.8,'rgba(0,0,0,.35)'); wg.addColorStop(1,'rgba(0,0,0,0)');
       g.beginPath(); g.arc(cx,cy,R0*.94*pump,0,Math.PI*2); g.fillStyle=wg; g.fill();
       g.beginPath(); g.arc(cx,cy,R0*.28*pump,0,Math.PI*2); g.strokeStyle='rgba(255,255,255,.05)'; g.lineWidth=2; g.stroke(); });
-    // o "8" de LED: cada anel em gomos, com a cor correndo e o brilho subindo no grave
-    const tw=Math.max(3,iw*.045), seg=44, lv=playing?.45+bass*.75:.32+.08*Math.sin(t*1.6);
+    // luz colorida girando DENTRO de cada alto-falante (a cor muda o tempo todo, mais forte no grave)
+    [c1,c2].forEach((cy,k)=>{ const sp=playing?.55:.22, ang=t*sp*(k?-1:1)*Math.PI*2+sd, ox=Math.cos(ang)*R0*.35, oy=Math.sin(ang)*R0*.35;
+      const ig=g.createRadialGradient(cx+ox,cy+oy,0,cx,cy,R0*.95); ig.addColorStop(0,ledCol(t*.18+k*.5+sd*.25,(playing?.30:.18)+bass*.35)); ig.addColorStop(.55,ledCol(t*.18+k*.5+sd*.25+.25,(playing?.12:.07)+bass*.12)); ig.addColorStop(1,ledCol(0,0));
+      g.beginPath(); g.arc(cx,cy,R0*.95,0,Math.PI*2); g.fillStyle=ig; g.fill(); });
+    // o "8" de LED: cada anel em gomos, com as cores correndo em volta e um "cometa" mais claro dando a volta
+    const tw=Math.max(3,iw*.045), seg=44, lv=playing?.45+bass*.75:.32+.08*Math.sin(t*1.6), spd=playing?.32:.14;
     for(const pass of [0,1,2]){
-      [c1,c2].forEach((cy,k)=>{ for(let i=0;i<seg;i++){ const a0=i/seg*Math.PI*2+(k?Math.PI/2:-Math.PI/2), a1=a0+Math.PI*2/seg+.01, u=i/seg*(k?-1:1)+t*.12+sd*.33+k*.5;
+      [c1,c2].forEach((cy,k)=>{ const hd=(((t*spd*1.6+k*.5+sd*.25)%1)+1)%1;
+        for(let i=0;i<seg;i++){ const p=i/seg, a0=p*Math.PI*2+(k?Math.PI/2:-Math.PI/2), a1=a0+Math.PI*2/seg+.01, u=p*(k?-1:1)+t*spd+sd*.33+k*.5;
+        const dd=k?((p-hd+1)%1):((hd-p+1)%1), cm=Math.max(0,1-dd*3.5);
         g.beginPath(); g.arc(cx,cy,R0,a0,a1);
-        if(pass===0){ g.strokeStyle=ledCol(u,.16*lv); g.lineWidth=tw*3.2; }
-        else if(pass===1){ g.strokeStyle=ledCol(u,Math.min(1,.35+lv*.65)); g.lineWidth=tw; }
-        else { g.strokeStyle=`rgba(255,255,255,${(.12+lv*.25).toFixed(2)})`; g.lineWidth=tw*.28; }
+        if(pass===0){ g.strokeStyle=ledCol(u,(.14+cm*.22)*lv+.04); g.lineWidth=tw*3.2; }
+        else if(pass===1){ g.strokeStyle=ledCol(u,Math.min(1,(.3+lv*.55)*(.55+cm*.45)+.1)); g.lineWidth=tw; }
+        else { g.strokeStyle=`rgba(255,255,255,${(.08+lv*.18+cm*.45).toFixed(2)})`; g.lineWidth=tw*.28; }
         g.lineCap='butt'; g.stroke(); } }); }
-    // marca do Lumen no meio, entre os dois anéis
-    const bw=iw*.36, bh=ch*.05; rr(g,cx-bw/2,gy-bh/2,bw,bh,bh*.3); g.fillStyle='#0c0d10'; g.fill(); g.strokeStyle='rgba(255,255,255,.18)'; g.lineWidth=1; g.stroke();
-    const im=lumImg(); if(im.complete && im.naturalWidth){ const z=bh*.8; g.drawImage(im,cx-bw/2+bh*.2,gy-z/2,z,z); }
-    g.fillStyle='rgba(255,255,255,.85)'; g.font=`700 ${Math.max(7,bh*.5)}px Inter,system-ui,sans-serif`; g.textAlign='center'; g.textBaseline='middle'; g.fillText('LUMEN',cx+bh*.35,gy+.5);
+    // marca do Lumen na base da caixa
+    const bw=iw*.5, bh=ch*.055, by=y+ch*.895; rr(g,cx-bw/2,by-bh/2,bw,bh,bh*.3); g.fillStyle='#0c0d10'; g.fill(); g.strokeStyle='rgba(255,255,255,.18)'; g.lineWidth=1; g.stroke();
+    const im=lumImg(); if(im.complete && im.naturalWidth){ const z=bh*.8; g.drawImage(im,cx-bw/2+bh*.25,by-z/2,z,z); }
+    g.fillStyle='rgba(255,255,255,.9)'; g.font=`700 ${Math.max(7,bh*.52)}px Inter,system-ui,sans-serif`; g.textAlign='center'; g.textBaseline='middle'; g.fillText('LUMEN',cx+bh*.4,by+.5);
   });
   g.textAlign='start'; g.textBaseline='alphabetic';
 }
@@ -6382,10 +6561,15 @@ function drawDap(g,w,h,st,N,playing){
   g.beginPath(); g.arc(dcx,dcy,dr*.04,0,Math.PI*2); g.fillStyle='#0b0c0f'; g.fill();
   // nome da música e barrinhas do som à esquerda do disco
   g.textAlign='start'; g.fillStyle='#fff'; g.font=`700 ${fs*1.15}px Inter,system-ui,sans-serif`;
-  let nm=a?a.name.replace(/\.[a-z0-9]{2,4}$/i,''):'Nenhuma faixa'; const maxW=sw*.52;
-  while(g.measureText(nm).width>maxW && nm.length>3) nm=nm.slice(0,-2);
-  if(a && nm!==a.name.replace(/\.[a-z0-9]{2,4}$/i,'')) nm=nm.slice(0,-1)+'…';
-  g.fillText(nm, sx+sw*.05, sy+sh*.34);
+  // nome da música: se não cabe, passa como letreiro (da direita para a esquerda)
+  const nm=a?a.name.replace(/\.[a-z0-9]{2,4}$/i,''):'Nenhuma faixa', maxW=sw*.52, nx=sx+sw*.05, tw0=g.measureText(nm).width;
+  if(tw0<=maxW) g.fillText(nm, nx, sy+sh*.34);
+  else { const gap=fs*3, loop=tw0+gap, off=(t*fs*2.4)%loop;
+    g.save(); g.beginPath(); g.rect(nx, sy+sh*.2, maxW, sh*.28); g.clip();
+    g.fillText(nm, nx-off, sy+sh*.34); g.fillText(nm, nx-off+loop, sy+sh*.34);
+    const fd=fs*1.2, fl=g.createLinearGradient(nx,0,nx+fd,0); fl.addColorStop(0,'#11131a'); fl.addColorStop(1,'rgba(17,19,26,0)'); g.fillStyle=fl; g.fillRect(nx,sy+sh*.2,fd,sh*.28);
+    const fr=g.createLinearGradient(nx+maxW-fd,0,nx+maxW,0); fr.addColorStop(0,'rgba(17,19,26,0)'); fr.addColorStop(1,'#11131a'); g.fillStyle=fr; g.fillRect(nx+maxW-fd,sy+sh*.2,fd,sh*.28);
+    g.restore(); g.fillStyle='#fff'; }
   const nb=12, bwid=sw*.5/nb;
   for(let i=0;i<nb;i++){ const v=playing?st.h[Math.floor(i/nb*N)]:.08+.05*Math.sin(t*2+i), bh=Math.max(2,v*sh*.3);
     rr(g,sx+sw*.05+i*bwid,sy+sh*.72-bh,bwid*.62,bh,1.5); g.fillStyle=vizCol(i,nb,.9); g.fill(); }
@@ -6408,12 +6592,37 @@ function drawDap(g,w,h,st,N,playing){
   const cb=g.createRadialGradient(wx-wr*.1,wy-wr*.1,1,wx,wy,wr*.34); cb.addColorStop(0,'#33363d'); cb.addColorStop(1,'#1b1c20'); g.beginPath(); g.arc(wx,wy,wr*.34,0,Math.PI*2); g.fillStyle=cb; g.fill(); g.strokeStyle='rgba(255,255,255,.12)'; g.lineWidth=1; g.stroke();
   // botões de metal à esquerda
   const btn=(bx,by,br)=>{ g.beginPath(); g.arc(bx,by+br*.12,br,0,Math.PI*2); g.fillStyle='rgba(0,0,0,.6)'; g.fill(); const mg=g.createRadialGradient(bx-br*.35,by-br*.35,1,bx,by,br); mg.addColorStop(0,'#e7e9ee'); mg.addColorStop(.55,'#8d929c'); mg.addColorStop(1,'#4a4e56'); g.beginPath(); g.arc(bx,by,br,0,Math.PI*2); g.fillStyle=mg; g.fill(); g.beginPath(); g.arc(bx,by,br*.55,0,Math.PI*2); g.strokeStyle='rgba(0,0,0,.18)'; g.lineWidth=1; g.stroke(); };
-  const br=W*.055, lx=x+W*.17;
-  btn(lx,wy-wr*.75,br); btn(lx+W*.15,wy-wr*.75,br); btn(lx+W*.075,wy,br); btn(lx,wy+wr*.75,br); btn(lx+W*.15,wy+wr*.75,br);
+  const br=W*.055, lx=x+W*.17, rep=S.ap.end==='one';
+  const B5=[[lx,wy-wr*.75,'prev'],[lx+W*.15,wy-wr*.75,'next'],[lx+W*.075,wy,'play'],[lx,wy+wr*.75,'stop'],[lx+W*.15,wy+wr*.75,'rep']];
+  B5.forEach(([bx,by,k])=>{ btn(bx,by,br); dapGlyph(g,bx,by,br*.42,k,playing,rep); });
+  dapGlyph(g,wx,wy,wr*.13,'play',playing,rep,true);
+  drawDap.hit=[...B5.map(([bx,by,k])=>({x:bx,y:by,r:br*1.15,k})), {x:wx,y:wy,r:wr*.36,k:'play'}];
   // luzinha de "tocando"
   g.beginPath(); g.arc(x+W*.5,y+H*.95,W*.012,0,Math.PI*2); g.fillStyle=playing?vizCol(0,1,.6+bass*.4):'rgba(255,255,255,.15)'; g.fill();
   g.textBaseline='alphabetic'; g.lineCap='butt';
 }
+// desenhos dos botões do tocador: anterior, próxima, tocar/pausar, parar e repetir
+function dapGlyph(g,x,y,s,k,playing,rep,light){
+  g.save(); g.fillStyle=k==='rep'&&rep?vizCol(0,1,1):light?'rgba(255,255,255,.6)':'#24272d'; g.strokeStyle=g.fillStyle; g.lineWidth=Math.max(1.2,s*.28); g.lineCap='round'; g.lineJoin='round';
+  const tri=(x0,dir)=>{ g.beginPath(); g.moveTo(x0,y-s*.8); g.lineTo(x0+dir*s*.95,y); g.lineTo(x0,y+s*.8); g.closePath(); g.fill(); };
+  if(k==='prev'){ g.fillRect(x-s*1.05,y-s*.8,s*.26,s*1.6); tri(x+s*.05,-1); tri(x+s*.95,-1); }
+  else if(k==='next'){ g.fillRect(x+s*.79,y-s*.8,s*.26,s*1.6); tri(x-s*.05,1); tri(x-s*.95,1); }
+  else if(k==='play'){ if(playing){ g.fillRect(x-s*.62,y-s*.8,s*.42,s*1.6); g.fillRect(x+s*.2,y-s*.8,s*.42,s*1.6); } else { g.beginPath(); g.moveTo(x-s*.55,y-s*.9); g.lineTo(x+s*.85,y); g.lineTo(x-s*.55,y+s*.9); g.closePath(); g.fill(); } }
+  else if(k==='stop'){ g.fillRect(x-s*.72,y-s*.72,s*1.44,s*1.44); }
+  else if(k==='rep'){ g.beginPath(); g.arc(x,y,s*.78,-Math.PI*.15,Math.PI*1.45); g.stroke(); const ax=x+Math.cos(-Math.PI*.15)*s*.78, ay=y+Math.sin(-Math.PI*.15)*s*.78;
+    g.beginPath(); g.moveTo(ax-s*.5,ay-s*.05); g.lineTo(ax+s*.35,ay-s*.35); g.lineTo(ax+s*.2,ay+s*.5); g.closePath(); g.fill();
+    g.font=`800 ${s*.8}px Inter,system-ui,sans-serif`; g.textAlign='center'; g.textBaseline='middle'; g.fillText('1',x,y+s*.05); }
+  g.restore();
+}
+// clicar nos botões desenhados do tocador faz a mesma coisa que os botões de baixo
+function dapClick(e){
+  if(S.ap.viz!=='dap' || !drawDap.hit) return;
+  const c=e.currentTarget, r=c.getBoundingClientRect(), px=e.clientX-r.left, py=e.clientY-r.top;
+  const h=drawDap.hit.find(b=>Math.hypot(px-b.x,py-b.y)<=b.r); if(!h) return;
+  if(h.k==='rep'){ const v=S.ap.end==='one'?'next':'one'; $(`#apEnd [data-v="${v}"]`)?.click(); toast(v==='one'?'Repetir esta faixa: ligado':'Repetir esta faixa: desligado'); return; }
+  const sel={prev:'#apPrev', next:'#apNext', play:'#apPlay', stop:'#apStop'}[h.k]; if(sel) $(sel)?.click();
+}
+function dapHover(e){ const c=e.currentTarget; if(S.ap.viz!=='dap' || !drawDap.hit){ c.style.cursor=''; return; } const r=c.getBoundingClientRect(), px=e.clientX-r.left, py=e.clientY-r.top; c.style.cursor=drawDap.hit.some(b=>Math.hypot(px-b.x,py-b.y)<=b.r)?'pointer':''; }
 const vzMini={}, vzBig={};
 function drawEq(){
   const playing = !!analyser && !AU.paused;
@@ -6488,7 +6697,7 @@ function bibleProjHTML(part){
   const f=FONTS[B.font||S.set.font]||FONTS.moderna;
   const size=Math.round(Math.max(36, 80*Math.sqrt(150/Math.max(150,chars)))*B.scale);
   const txt = vs.length>1 ? vs.map(x=>`<sup>${x.n}</sup>${esc(x.t)}`).join(' ') : esc(vs[0].t);
-  const RS={p:30,m:40,g:54}, RC={white:'rgba(255,255,255,.82)', gold:'#FFD84D', accent:'#D7FF3A'};
+  const T0=custTheme(effTheme()), RS={p:30,m:40,g:54}, RC={white:'rgba(255,255,255,.82)', gold:'#FFD84D', accent:'#D7FF3A', tema:T0?T0.tx.color:'rgba(255,255,255,.82)'};
   // números em caixinhas de largura fixa e espaço reservado para o versículo: a referência não "pula"
   const dg = n => [...String(n)].map(c=>`<span class="rd">${c}</span>`).join('');
   // capítulo e versículo em "roletas" de largura fixa: a referência não sai do lugar e só os números rolam
@@ -6497,8 +6706,8 @@ function bibleProjHTML(part){
   const rng = L.ve && L.ve>L.v;
   const vw = rng ? (String(L.v).length+String(L.ve).length)*0.64+0.62 : vmax*0.64;
   const vtxt = rng ? dg(L.v)+'–'+dg(L.ve) : dg(L.v);
-  const shell = [L.b, L.ver, B.refSize, B.refColor, B.refAlign, B.showVer, rng?vw:0].join('|');
-  const ref=`<div class="br" data-shell="${shell}" data-pos="${L.c*1000+L.v}" style="font-size:${RS[B.refSize]||40}px;color:${RC[B.refColor]||RC.white};text-align:${B.refAlign}">${esc(BOOKS[L.b].n)} <span class="roll rc" data-roll="c" style="width:${(String(L.c).length*0.64).toFixed(2)}em"><span class="ri">${dg(L.c)}</span></span>:<span class="roll rv" data-roll="v" style="width:${vw.toFixed(2)}em"><span class="ri">${vtxt}</span></span><span class="rsp" style="width:${((cmax-String(L.c).length)*0.64).toFixed(2)}em"></span>${B.showVer?`<i>·</i>${verLbl(L.ver)}`:''}</div>`;
+  const shell = [L.b, L.ver, B.refSize, B.refColor, B.refAlign, B.showVer, rng?vw:0, B.refColor==='tema'?effTheme():''].join('|');
+  const ref=`<div class="br" data-shell="${shell}" data-pos="${L.c*1000+L.v}" style="font-size:${RS[B.refSize]||40}px;color:${RC[B.refColor]||RC.white};text-align:${B.refAlign};${B.refColor==='tema'&&T0&&!T0.tx.shOn?'text-shadow:none;':''}">${esc(BOOKS[L.b].n)} <span class="roll rc" data-roll="c" style="width:${(String(L.c).length*0.64).toFixed(2)}em"><span class="ri">${dg(L.c)}</span></span>:<span class="roll rv" data-roll="v" style="width:${vw.toFixed(2)}em"><span class="ri">${vtxt}</span></span><span class="rsp" style="width:${((cmax-String(L.c).length)*0.64).toFixed(2)}em"></span>${B.showVer?`<i>·</i>${verLbl(L.ver)}`:''}</div>`;
   const T=custTheme(effTheme());
   const body = T ? `<div class="bt" style="${txCss(T.tx, B.font?f.css:null)}font-size:${Math.round(size*T.tx.size/100)}px;text-align:${B.talign};${T.tx.bgOn&&T.tx.bgMode!=='line'?boxCss(T.tx):''}">${txt}</div>`
     : `<div class="bt" style="font-family:${f.css};font-weight:${Math.min(f.w,700)};font-size:${size}px;text-align:${B.talign}">${txt}</div>`;
@@ -6599,14 +6808,15 @@ function renderBApp(){
   $('#bApp').innerHTML=`
     <div class="bsec">Tema</div>
     <div class="bthemes">
-      <button class="sw ${!B.theme?'on':''}" data-bs="theme" data-val="" style="background:${(THEMES[S.set.theme]||THEMES.oceano).css}" title="Usa o tema padrão das músicas"><span>Padrão</span></button>
-      ${Object.entries(THEMES).map(([k,t])=>`<button class="sw ${B.theme===k?'on':''}" data-bs="theme" data-val="${k}" style="background:${t.css}"><span>${t.n}</span></button>`).join('')}
+      ${bibThemes().map(([k,t])=>`<button class="sw ${B.theme===k?'on':''}" data-bs="theme" data-val="${k}" style="background:${t.css}" title="${esc(t.n)} · botão direito: editar na aba Temas"><span>${esc(t.n.replace(/^Bíblia · /,''))}</span></button>`).join('')}
+      <button class="sw add" data-bnew title="Criar um tema novo para a Bíblia (abre o editor da aba Temas)"><span>＋ Novo tema</span></button>
     </div>
+    <div class="teinfo" style="padding:2px 0 4px">Os temas da Bíblia ficam na pasta “Bíblia” da aba Temas. Mova um tema para essa pasta e ele aparece aqui.</div>
     <div class="bsec">Referência</div>
     <div class="frm">Posição${seg('refPos',[['top','Topo'],['bottom','Base'],['near','Junto ao texto']])}</div>
     <div class="frm">Alinhamento${seg('refAlign',[['left','Esq.'],['center','Centro'],['right','Dir.']])}</div>
     <div class="frm">Tamanho${seg('refSize',[['p','P'],['m','M'],['g','G']])}</div>
-    <div class="frm">Cor${seg('refColor',[['white','Branco'],['gold','Dourado'],['accent','Verde']])}</div>
+    <div class="frm">Cor${seg('refColor',[['tema','Do tema'],['white','Branco'],['gold','Dourado'],['accent','Verde']])}</div>
     <label class="tg">Mostrar a sigla da versão<input type="checkbox" data-bs="showVer" ${B.showVer?'checked':''}><i></i></label>
     <div class="bsec">Texto</div>
     <div class="frm">Tamanho <span style="margin-left:auto;color:var(--dim);font-size:11px">${Math.round(B.scale*100)}%</span><input type="range" data-bs="scale" min="0.6" max="1.4" step="0.05" value="${B.scale}"></div>
@@ -7083,7 +7293,8 @@ function bind(){
     e.target.select();
   };
   const bsSet=(k,v)=>{ S.bset[k]=v; save(); paint(); renderBApp(); renderThemes(); };
-  $('#bApp').addEventListener('click',e=>{ const x=e.target.closest('button[data-bs]'); if(!x) return; const k=x.dataset.bs; bsSet(k, k==='theme' ? (x.dataset.val||null) : x.dataset.val); });
+  $('#bApp').addEventListener('contextmenu',e=>{ const x=e.target.closest('button[data-bs="theme"]'); if(!x || !x.dataset.val) return; e.preventDefault(); R.teSel=x.dataset.val; R.teSample='bible'; $('.tab[data-tab="temas"]')?.click(); renderTE(true); });
+  $('#bApp').addEventListener('click',e=>{ if(e.target.closest('[data-bnew]')) return bibNewTheme(); const x=e.target.closest('button[data-bs]'); if(!x) return; const k=x.dataset.bs; bsSet(k, k==='theme' ? (x.dataset.val||null) : x.dataset.val); });
   $('#bApp').addEventListener('input',e=>{ const x=e.target.closest('input[type=range][data-bs]'); if(!x) return; S.bset[x.dataset.bs]=+x.value; save(); paint(); x.previousElementSibling.textContent=Math.round(x.value*100)+'%'; });
   $('#bApp').addEventListener('change',e=>{ const x=e.target.closest('[data-bs]'); if(!x || x.type==='range') return;
     if(x.type==='checkbox') bsSet(x.dataset.bs, x.checked); else if(x.tagName==='SELECT') bsSet(x.dataset.bs, x.value||null); });
@@ -7357,8 +7568,8 @@ function bind(){
   $('#tmChips').onkeydown=e=>{ if(e.key==='Enter' && e.target.id==='tmCustom'){ const m=parseInt(e.target.value,10); if(m>0&&m<600) setBase(m); } };
   $('#tmStart').onclick=tmToggle;
   $('#tmMinus').onclick=()=>tmAdj(-1); $('#tmPlus').onclick=()=>tmAdj(1);
-  $('#tmReset').onclick=tmReset;
-  $('#tmTo').onclick=e=>{ const b=e.target.closest('[data-to]'); if(!b) return; S.tm.to[b.dataset.to]=!S.tm.to[b.dataset.to]; save(); tmRefresh(); };
+  $('#tmReset').onclick=()=>tmLocked() ? tmStopAsk() : tmReset();
+  $('#tmTo').onclick=e=>{ const b=e.target.closest('[data-to]'); if(!b) return; if(b.dataset.to==='ret' && S.tm.to.ret && tmGuard()) return; S.tm.to[b.dataset.to]=!S.tm.to[b.dataset.to]; save(); tmRefresh(); };
   $('#tmFull').onchange=e=>{ S.tm.full=e.target.checked; save(); tmRefresh();
     if(S.tm.full && !Object.values(S.tm.to).some(Boolean)) toast('Escolha em qual tela o cronômetro vai aparecer'); };
 
@@ -7423,8 +7634,8 @@ const RUN={ next:()=>step(1), prev:()=>step(-1), first:()=>goLive(0),
   verse:()=>goSection('v'), chorus:()=>goSection('r'), bridge:()=>goSection('p'),
   hide:()=>toggleHide(), black:()=>toggleBlack(), lumen:()=>lumenSet(!R.lumen), liveHide:()=>liveToggleHide(),
   orderGo:()=>{ if(R.selIt) goOrderItem(findItem(R.selIt)?.item); },
-  tmToggle:()=>tmToggle(), tmPlus:()=>tmAdj(1), tmMinus:()=>tmAdj(-1), tmReset:()=>tmReset(),
-  pcGo:()=>{ if(R.pc?.on) pcStop(); else pcStart(false); }, pcWel:()=>{ if(S.pc.welcome) pcWelcome(); else toast('Escolha o vídeo de “Seja bem-vindo” na aba Pré-culto'); } };
+  tmToggle:()=>tmToggle(), tmPlus:()=>tmAdj(1), tmMinus:()=>tmAdj(-1), tmReset:()=>tmLocked() ? tmStopAsk() : tmReset(),
+  pcGo:()=>{ if(pcCdLive()) pcStopAsk(); else pcStart(false); }, pcWel:()=>pcWelAsk() };
 const keysOf = id => S.keys[id] || ACTIONS.find(a=>a.id===id).def;
 function comboOf(e){
   if(['Control','Shift','Alt','Meta','AltGraph','CapsLock'].includes(e.key)) return null;
@@ -8071,7 +8282,7 @@ async function bkLoadFile(file){
 }
 async function bkRun(obj){
   BK.busy=true; toast('Restaurando o backup…', 6000);
-  try{ await bkRestore(obj); toast('Backup restaurado. O Lumen vai reabrir…', 3000); setTimeout(()=>location.reload(), 1500); }
+  try{ await bkRestore(obj); toast('Backup restaurado. O Lumen vai reabrir…', 3000); setTimeout(()=>(window.__semAviso=true, location.reload()), 1500); }
   catch(e){ BK.busy=false; const st=$('#bkSt2'); if(st) st.textContent='Não foi possível restaurar: '+(e?.message||e); toast('Erro ao restaurar o backup'); }
 }
 async function bkAction(a){
@@ -8394,7 +8605,7 @@ function init(){
   renderChips(); renderTimerUI(); renderPlayer(); renderAviso(); renderWinStatus();
   paint();
   setActive($('#pSong'));
-  setInterval(()=>{
+  const mainTick=()=>{ R.tickAt=Date.now();
     const c=hhmm(); $('#topClock').textContent=c; $('#bigClock').textContent=c;
     { const t=R.tmr, tms=tmMs(), md=S.tm.mode;
       if(md==='down' && S.tm.stopZero && t.running && tms<=0){ t.running=false; t.rem=0; toast('Tempo esgotado'); }
@@ -8410,9 +8621,22 @@ function init(){
     if(S.tm.look.style==='stand' && R.tmr.active) wxFetch();
     if(typeof vigia==='function') vigia();
     renderTimerUI(); renderWinStatus(); paint();
-    if(R.live?.type==='video'){ const v=mainVideo(); if(v){ const f=s=>Math.floor(s/60)+':'+pad(Math.floor(s%60)); $('#vTime').textContent=f(v.currentTime)+' / '+(isFinite(v.duration)?f(v.duration):'--:--'); $('#vPlay').innerHTML=icon(v.paused?'play':'pause',13); const pi=v.paused?'play':'pause'; $$('.scr-vc [data-sv="play"]').forEach(b=>{ if(b._i!==pi){ b._i=pi; b.innerHTML=icon(pi,14); } }); } }
-  }, 250);
+    if(R.live?.type==='video'){ const v=mainVideo(); vidRemember(v); if(v){ const f=s=>Math.floor(s/60)+':'+pad(Math.floor(s%60)); $('#vTime').textContent=f(v.currentTime)+' / '+(isFinite(v.duration)?f(v.duration):'--:--'); $('#vPlay').innerHTML=icon(v.paused?'play':'pause',13); const pi=v.paused?'play':'pause'; $$('.scr-vc [data-sv="play"]').forEach(b=>{ if(b._i!==pi){ b._i=pi; b.innerHTML=icon(pi,14); } }); } }
+  };
+  setInterval(mainTick, 250);
+  lumenWake(mainTick);
 }
+/* Com a janela do Lumen escondida ou minimizada, o Chrome deixa o relógio da página lento (até 1 minuto).
+   Um "ajudante" separado bate a cada segundo e acorda o app: a agenda do pré-culto e a contagem não atrasam. */
+function lumenWake(fn){
+  try{
+    const src='setInterval(function(){postMessage(1)},1000);';
+    const w=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));
+    w.onmessage=()=>{ if(Date.now()-(R.tickAt||0)>900){ try{ fn(); }catch(e){} } };
+  }catch(e){}
+}
+// 2.15: fechar o Lumen sem querer (fechar o Chrome, ⌘Q, fechar a janela) pede confirmação
+addEventListener('beforeunload', e=>{ if(window.__semAviso || location.hash==='#desligado') return; e.preventDefault(); e.returnValue=''; });
 /* ---------- uma cópia só do Lumen ----------
    Duas abas do Lumen ao mesmo tempo dão confusão (cada uma manda no seu telão) e uma pode
    apagar o que a outra salvou. Ao abrir, esta aba pergunta (pelo armazenamento do navegador)
@@ -8436,7 +8660,7 @@ function lumenSingle(start){
   const srv=(q,force)=>{ const ctl=new AbortController(), to=setTimeout(()=>ctl.abort(),1200);
     return fetch(netBase()+'/lock?'+q+'&id='+ME+(force?'&force=1':''),{method:'POST',cache:'no-store',signal:ctl.signal}).then(r=>{ clearTimeout(to); return r.ok?r.json():null; }).catch(()=>null); };
   const beat=async()=>{ if(!active) return; const j=await srv('beat'); if(!j) return;
-    if(j.ok) srvOwner=true; else if(srvOwner){ turnOff(); } else { active=false; clearInterval(chk); clearInterval(beat.t); location.hash='desligado'; location.reload(); } };
+    if(j.ok) srvOwner=true; else if(srvOwner){ turnOff(); } else { active=false; clearInterval(chk); clearInterval(beat.t); location.hash='desligado'; (window.__semAviso=true, location.reload()); } };
   addEventListener('pagehide',()=>{ try{ navigator.sendBeacon(netBase()+'/lock?release=1&id='+ME); }catch(e){} });
   const becomeActive=(force)=>{ active=true; set('owner',ME); hideBlock(); if(location.hash==='#desligado') history.replaceState(null,'',location.pathname+location.search);
     clearInterval(chk); chk=setInterval(()=>{ if(active && get('owner') && get('owner')!==ME) turnOff(); }, 2000);
@@ -8444,7 +8668,7 @@ function lumenSingle(start){
   function turnOff(){
     active=false; clearInterval(chk);
     try{ for(const k in WIN){ try{ WIN[k]?.close(); }catch(x){} } }catch(x){}      // o telão desta aba fecha; a outra abre o dela
-    location.hash='desligado'; location.reload();
+    location.hash='desligado'; (window.__semAviso=true, location.reload());
   }
   function hideBlock(){ document.getElementById('oneLumen')?.remove(); }
   function showBlock(off, other){

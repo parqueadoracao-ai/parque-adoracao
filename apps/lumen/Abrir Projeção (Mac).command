@@ -3,6 +3,20 @@ cd "$(dirname "$0")"
 PASTA="$(pwd)"
 for p in /usr/local/bin /opt/homebrew/bin; do [ -x "$p/node" ] && export PATH="$p:$PATH"; done
 
+# Chrome só do Lumen (2.15): depois de ativado pelo "Usar Chrome só do Lumen (Mac)", o Lumen abre num
+# Chrome separado, com ícone próprio no Dock. Fechar o Chrome normal (para baixar uma música, por
+# exemplo) não fecha mais o Lumen.
+PERFIL="$HOME/Library/Application Support/Lumen Chrome"
+PROPRIO=0; [ -f "$PERFIL/.ativado" ] && [ -d "/Applications/Google Chrome.app" ] && PROPRIO=1
+
+if [ $PROPRIO = 1 ]; then
+  JA="nao"
+  PID="$(pgrep -f -- "MacOS/Google Chrome .*--user-data-dir=$PERFIL" | head -1)"
+  if [ -n "$PID" ]; then
+    JA="sim"
+    osascript -e "tell application \"System Events\" to set frontmost of (first process whose unix id is $PID) to true" >/dev/null 2>&1
+  fi
+else
 # Se o Lumen já está aberto no Chrome, só traz a aba dele para a frente (não abre uma segunda cópia).
 # Na primeira vez o Mac pergunta se o Terminal pode controlar o Google Chrome: responda OK.
 JA="$(osascript 2>/dev/null <<'OSA'
@@ -26,6 +40,7 @@ end if
 return "nao"
 OSA
 )"
+fi
 
 # 0) atualização automática pelo GitHub (só se a chave foi configurada)
 #    Compara os arquivos desta pasta com os da "main" e baixa o que mudou:
@@ -65,6 +80,15 @@ if [ "$JA" != "sim" ] && [ -s "$CHAVE" ]; then
       fi
     fi
 
+    # ajudante "Usar Chrome só do Lumen" (chega sozinho com a atualização)
+    for f in "Usar Chrome só do Lumen (Mac).command"; do
+      LIN2="$(printf '%s\n' "$LISTA" | awk -F'\t' -v n="$f" '$1==n' | head -1)"
+      S2="$(printf '%s' "$LIN2" | cut -f2)"; U2="$(printf '%s' "$LIN2" | cut -f3)"
+      if [ -n "$S2" ] && [ -n "$U2" ] && { [ ! -f "$f" ] || [ "$(gitsha "$f")" != "$S2" ]; }; then
+        curl -sfL -m 30 -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github.raw" "$U2" -o "$TMP/ajud" && [ "$(gitsha "$TMP/ajud")" = "$S2" ] && chmod +x "$TMP/ajud" && mv -f "$TMP/ajud" "$f"
+      fi
+    done
+
     # servidor das TVs
     MUDOU=0
     for f in server.js tela.html; do
@@ -97,7 +121,10 @@ fi
 # 1) abre a versão mais nova do app (no Chrome, se tiver)
 APP="$(ls -t *umen*.html *rojecao*.html 2>/dev/null | head -1)"
 if [ "$JA" != "sim" ] && [ -n "$APP" ]; then
-  if [ -d "/Applications/Google Chrome.app" ]; then open -a "Google Chrome" "$APP"; else open "$APP"; fi
+  if [ $PROPRIO = 1 ]; then
+    END="$(osascript -l JavaScript -e 'function run(a){return "file://"+encodeURI(a[0])}' "$PASTA/$APP" 2>/dev/null)"
+    open -na "Google Chrome" --args --user-data-dir="$PERFIL" --no-first-run --no-default-browser-check --app="$END"
+  elif [ -d "/Applications/Google Chrome.app" ]; then open -a "Google Chrome" "$APP"; else open "$APP"; fi
 fi
 
 # 2) garante o servidor ligado (escondido)

@@ -16,5 +16,8 @@ if not defined APP exit /b
 set "CH=%ProgramFiles%\Google\Chrome\Application\chrome.exe"
 if not exist "%CH%" set "CH=%ProgramFiles(x86)%\Google\Chrome\Application\chrome.exe"
 if not exist "%CH%" set "CH=%LocalAppData%\Google\Chrome\Application\chrome.exe"
+rem Chrome so do Lumen (2.15): ativado pelo "Usar Chrome so do Lumen (Windows)"
+set "PERFIL=%LocalAppData%\Lumen Chrome"
+if exist "%CH%" if exist "%PERFIL%\.ativado" ( start "" "%CH%" --user-data-dir="%PERFIL%" --no-first-run --no-default-browser-check --app="file:///%~dp0%APP%" & exit /b )
 if exist "%CH%" ( start "" "%CH%" "%~dp0%APP%" ) else ( start "" msedge "%~dp0%APP%" )
 exit /b
