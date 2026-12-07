@@ -32,6 +32,13 @@ ATUALIZAR O APP
   (Se um dia eu mandar um server.js novo: troque o arquivo e rode o
    "Instalar" de novo.)
 
+CHROME SÓ DO LUMEN (desde a 2.15)
+  Para fechar o Chrome normal sem fechar o Lumen junto, rode uma vez
+  "Usar Chrome só do Lumen (Mac)" (ou "(Windows)"), num dia de teste:
+  ele pede um Backup antes, depois o Lumen abre num Chrome só dele e você
+  faz Config › Backup › Restaurar e reconecta a pasta de mídias.
+  Rode de novo para desfazer.
+
 TV BOX / SMART TV
   Abra no navegador da TV o endereço que aparece na aba CONECTIVIDADE do app,
   por exemplo:  http://192.168.0.18:3000/retorno   — salve nos favoritos.
