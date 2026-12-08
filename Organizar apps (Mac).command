@@ -96,7 +96,7 @@ PLIST
 }
 
 app "Lumina Cut"    "apps/lumina-cut/index.html"    "07 - LUMINA CUT"          "Lumina Cut.html"    "lumina-cut"
-web "Cifras Editor" "https://super-sopapillas-a98e8c.netlify.app/" "cifras-editor"
+web "Cifras Editor" "https://cifras-worship-pro.web.app/" "cifras-editor"
 app_auto "Lumina Wave"   "apps/lumina-wave"            "05 - LUMINA WAVE"         "Lumina Wave.html"   "lumina-wave"   "Abrir Lumina Wave (Mac).command"
 app_auto "Lumina Tracks" "apps/lumina-tracks"        "08 - LUMINA TRACKS"       "Lumina Tracks.html" "lumina-tracks" "Abrir Lumina Tracks (Mac).command"
 
