@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cifras Editor 2.2</title>
+<title>Cifras Editor 2.3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Open+Sans:wght@400;600;700;800&display=swap">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -28,8 +28,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui
 
 /* Cabeçalho */
 .top{display:flex;align-items:center;gap:14px;margin:0 0 20px;padding:4px 4px}
-.logo{width:46px;height:46px;border-radius:14px;flex:none;background:var(--sect);display:grid;place-items:center;box-shadow:var(--sh)}
-.logo svg{width:24px;height:24px}
+.logo{width:48px;height:48px;border-radius:13px;flex:none;overflow:hidden;box-shadow:var(--sh);border:1px solid rgba(255,255,255,.18)}
+.logo svg{width:100%;height:100%;display:block}
 .top h1{margin:0;font-size:21px;font-weight:800;letter-spacing:.01em;line-height:1.1}
 .top h1 span{color:var(--sect)}
 .top p{margin:3px 0 0;font-size:13px;color:var(--mut)}
@@ -119,7 +119,52 @@ textarea{flex:1;width:100%;border:0;padding:14px;resize:none;background:transpar
 .sp{height:8px}
 .ft{flex:none;margin-top:8px;padding-top:6px;border-top:1px solid #ddd;text-align:center;font-size:11px;color:#888;letter-spacing:.04em}
 
-@media print{.cu{text-decoration:none}.info,#msg{display:none}}
+
+/* Abas Cifrar / Repertório (2.3) */
+.tabs{margin-left:auto;display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px;box-shadow:var(--sh)}
+.tab{min-height:40px;border:0;box-shadow:none;background:transparent;color:var(--mut);font-size:14px;padding:0 16px}
+.tab:hover{transform:none;background:var(--field);border-color:transparent}
+.tab.on{background:var(--sect);color:var(--panel)}
+@media(max-width:700px){.top{flex-wrap:wrap}.tabs{margin-left:0;width:100%}.tab{flex:1}}
+.tmrow{flex:1 1 100%;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px;font-weight:700;color:var(--mut)}
+.tmc{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tmc small{font-weight:600}
+.chip{min-height:32px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:700;gap:6px;background:var(--field);color:var(--ink);border:1px solid var(--line2);box-shadow:none}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.chip.on{background:var(--c);border-color:var(--c);color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.25)}
+.chip.on i{background:#fff}
+.box.rep{height:auto;min-height:60vh;border-top:4px solid var(--tc,var(--sect))}
+.rpu{font-size:12.5px;font-weight:700}
+.rtabs{display:flex;gap:6px;flex-wrap:wrap;padding:14px 18px 4px}
+.rtab{min-height:38px;padding:0 13px;border-radius:12px;font-size:13.5px;gap:7px;box-shadow:none;background:var(--field)}
+.rtab i{width:11px;height:11px;border-radius:50%;background:var(--c);flex:none}
+.rtab em{font-style:normal;font-size:11.5px;font-weight:800;color:var(--mut);background:var(--panel);border-radius:999px;padding:2px 7px}
+.rtab.on{background:var(--c);border-color:var(--c);color:#fff}
+.rtab.on i{background:#fff}.rtab.on em{background:rgba(0,0,0,.22);color:#fff}
+.rtool{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:6px 18px 0;font-size:12.5px;color:var(--mut)}
+.rtool:empty{display:none}
+.rtool button{min-height:32px;font-size:12.5px;padding:0 10px}
+.radd{display:flex;gap:8px;padding:14px 18px;flex-wrap:wrap}
+.radd input{flex:1 1 260px;font:inherit;font-size:15px;font-weight:600;padding:10px 12px;border:1px solid var(--line2);border-radius:11px;background:var(--field);color:var(--ink)}
+.radd input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px var(--accs)}
+.rpst{padding:0 18px;font-size:13px;font-weight:600;color:var(--mut);min-height:4px}
+.rpst.bad{color:#c0392b}.rpst.ok{color:var(--saget)}
+.rpl{padding:6px 18px 20px;display:flex;flex-direction:column;gap:8px}
+.rr{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:10px 12px}
+.rr .l1{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.rr b{font-size:15px;flex:1 1 200px}
+.rr .dots{display:flex;gap:4px}.rr .dots i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.st{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.st.ok{background:color-mix(in srgb,#22a06b 18%,transparent);color:#1b7f55}
+.st.nd{background:var(--accs);color:var(--acct)}
+.st.dr{background:var(--sec);color:var(--sect)}
+.rr .ra{display:flex;gap:6px}
+.rr .ra button{min-height:34px;font-size:13px;padding:0 11px}
+.rr .tmc{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line2)}
+.rpl .empty{color:var(--mut);padding:24px 4px;text-align:center}
+/* colar acorde com dois cliques */
+.clipb{display:inline-flex;align-items:center;gap:6px;margin-left:6px;padding:2px 9px;border-radius:999px;background:var(--accs);color:var(--acct);font-weight:700}
+@media print{.cu{text-decoration:none}.info,#msg,.tabs,#vR{display:none}}
 @page{size:A4;margin:18mm}
 @media print{
  html,body{margin:0;padding:0;background:#fff}
@@ -167,9 +212,11 @@ textarea{flex:1;width:100%;border:0;padding:14px;resize:none;background:transpar
 <body>
 <div class="app">
 <header class="top">
- <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="#fff"/><circle cx="17" cy="16" r="3" fill="#fff"/></svg></div>
- <div><h1>Cifras <span>Worship Pro</span><small class="ver">Editor 2.2</small></h1><p>Monte, revise e envie as cifras do ministério</p></div>
+ <div class="logo" aria-hidden="true"><svg viewBox="0 0 1024 1024"><defs><linearGradient id="lgbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3a48"/><stop offset="1" stop-color="#2c9480"/></linearGradient><linearGradient id="lgpe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><rect width="1024" height="1024" fill="url(#lgbg)"/><path d="M392 282H302V742H392M632 282H722V742H632" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".92"/><g transform="rotate(40 512 512)"><rect x="472" y="318" width="80" height="300" rx="14" fill="url(#lgpe)"/><path d="M472 618H552L512 700Z" fill="#ffe8c2"/><rect x="472" y="318" width="80" height="44" rx="14" fill="#fff" fill-opacity=".85"/></g></svg></div>
+ <div><h1>Cifras <span>Worship Pro</span><small class="ver">Editor 2.3</small></h1><p>Monte, revise e envie as cifras do ministério</p></div>
+ <nav class="tabs libp" role="tablist" aria-label="Telas do Editor"><button id="tbC" class="tab on" role="tab" aria-selected="true" onclick="tabGo('c')">✎ Cifrar</button><button id="tbR" class="tab" role="tab" aria-selected="false" onclick="tabGo('r')">📚 Repertório</button></nav>
 </header>
+<div id="vC">
 <div class="box info"><div class="bh"><b><i>🎵</i>Dados da música</b><button class="s" onclick="newSong()">＋ Nova música</button></div>
 <div class="fl">
  <label>Título<input id="fTitulo" placeholder="Nome da música"></label>
@@ -180,6 +227,7 @@ textarea{flex:1;width:100%;border:0;padding:14px;resize:none;background:transpar
  <label class="s">Compasso<input id="fCompasso" placeholder="4/4"></label>
  <label class="w">Link do YouTube (vira o botão ▶ no app do músico)<input id="fYt" placeholder="https://youtu.be/..."></label>
  <label>Rodapé (ministério)<input id="fRodape" value="Ministério de Louvor Parque Adoração" placeholder="Nome do ministério de louvor"></label>
+ <div class="tmrow libp"><span>Temas</span><div id="tmc" class="tmc"><small>Carregando temas…</small></div></div>
  <input id="fVer" type="hidden" value="0">
  <div class="tp"><span>Transpor tom</span><span class="seg"><button onclick="tp(-1)" aria-label="Meio tom abaixo">−</button><b id="trv">0</b><button onclick="tp(1)" aria-label="Meio tom acima">+</button></span><button class="q" onclick="tp(0)">↺ Original</button><button onclick="applyTr()">Aplicar no editor</button></div>
 </div></div>
@@ -226,6 +274,17 @@ Cole ou digite a cifra aqui. Título, autor, tom, BPM e compasso vão na caixa D
  </div>
 </div>
 <div id="msg"></div>
+</div>
+<div id="vR" class="libp" hidden>
+ <div class="box rep" id="rpbox">
+  <div class="bh"><b><i>📚</i>Repertório do ministério</b><span id="rpu" class="rpu"></span><button id="rplog" class="s" onclick="repLogin()">Entrar com Google</button></div>
+  <div class="rtabs" id="rtabs" role="tablist" aria-label="Temas"></div>
+  <div id="rtool" class="rtool"></div>
+  <div class="radd"><input id="rpq" placeholder="Buscar, ou digite o título de uma música nova e aperte Enter" autocomplete="off"><button class="p" onclick="repAdd()">＋ Adicionar música</button></div>
+  <div id="rpst" class="rpst"></div>
+  <div id="rpl" class="rpl"></div>
+ </div>
+</div>
 </div>
 <div id="chm" class="libp"><div class="lbb">
  <h3>🎸 Inserir acorde</h3>
@@ -435,16 +494,28 @@ function setEx(){
 }
 ed.addEventListener('input',draw);
 ed.addEventListener('scroll',()=>{const h=document.getElementById('hl');h.scrollTop=ed.scrollTop;h.scrollLeft=ed.scrollLeft});
+// Copiar e colar acorde com dois cliques (igual ao Louvor Play) — 2.3
+let CLIP='',clickPos=0;
+function clipShow(){const h=document.querySelector('.ed .hint'),o=h.dataset.o||h.innerHTML;h.dataset.o=o;
+ if(CLIP){h.innerHTML='<span class="clipb">🎸 '+esc(CLIP)+' copiado</span> Dois cliques onde quiser colar · <b>Esc</b> limpa'}else h.innerHTML=o}
+ed.addEventListener('click',e=>{if(e.detail===1)clickPos=ed.selectionStart});
 ed.addEventListener('dblclick',()=>{
- const t=ed.value,p=ed.selectionStart,a=t.lastIndexOf('[',p),b=t.indexOf(']',Math.max(p,a));
- if(a<0||b<0||p>b||/[\n\[\]]/.test(t.slice(a+1,b)))return;
- ed.setSelectionRange(a,b+1);
- const ch=t.slice(a,b+1);let ok=false;
- try{ok=document.execCommand('copy')}catch(e){}
- if(!ok&&navigator.clipboard)navigator.clipboard.writeText(ch).catch(()=>{});
- const h=document.querySelector('.ed .hint'),o=h.dataset.o||h.innerHTML;h.dataset.o=o;
- h.textContent='✔ Acorde '+ch+' copiado — cole com Ctrl+V (ou Cmd+V) onde quiser';clearTimeout(h.t);h.t=setTimeout(()=>{h.innerHTML=o},2500);
+ const t=ed.value,p=clickPos,a=t.lastIndexOf('[',p),b=t.indexOf(']',Math.max(p,a));
+ const inChord=a>=0&&b>=0&&p<=b&&!/[\n\[\]]/.test(t.slice(a+1,b))&&(p>a||t[p]==='[');
+ if(inChord){
+  ed.setSelectionRange(a,b+1);
+  const ch=t.slice(a,b+1);let ok=false;
+  try{ok=document.execCommand('copy')}catch(e){}
+  if(!ok&&navigator.clipboard)navigator.clipboard.writeText(ch).catch(()=>{});
+  CLIP=ch;clipShow();return;
+ }
+ if(!CLIP)return;
+ ed.focus();ed.setSelectionRange(p,p);
+ let ok=false;try{ok=document.execCommand('insertText',false,CLIP)}catch(e){}
+ if(!ok){ed.setRangeText(CLIP,p,p,'end')}
+ ed.setSelectionRange(p+CLIP.length,p+CLIP.length);draw();
 });
+ed.addEventListener('keydown',e=>{if(e.key==='Escape'&&CLIP){CLIP='';clipShow()}});
 document.querySelectorAll('.info input').forEach(i=>i.addEventListener('input',draw));
 let lastOk=false,dir=null,clean='';
 const snap=()=>ed.value+'|'+['fTitulo','fAutor','fInterprete','fTom','fBpm','fCompasso','fYt','fRodape'].map(v).join('|');
@@ -664,6 +735,135 @@ async function pick(id,m){
  say('Abrindo…');
  try{const t=(await get(R('lt/'+id))).val();if(t==null)throw 0;loadFromLib(m,t);libClose();msg('Aberta da Biblioteca: '+(m.t||id))}catch(e){say('Não foi possível abrir a música.','bad')}
 }
+
+// ===== Repertório por tema (2.3) =====
+// Dados no Firebase: g/<código>/tm (temas) e g/<código>/rep/<id> = {t: título, tm: {tema: true}, u}
+const DEFTM=[['abertura','Abertura','#e0a800'],['celebracao','Celebração','#f2711c'],['altar','Altar','#8b5cf6'],['generosidade','Generosidade','#22a06b'],['pos-mensagem','Pós-mensagem','#0aa2c0'],['ceia','Ceia','#b4232a'],['evangelismo','Evangelismo','#2f6fe4'],['ensino','Ensino','#d6408f']];
+const XCOR=['#64748b','#84cc16','#0ea5e9','#d946ef','#f43f5e','#10b981','#a855f7','#f59e0b'];
+let TM=null,TMDB=false,REP={},rtab='todas',ropen='',RLOAD=false,tmSlug=null;
+const tmList=()=>Object.entries(TM||{}).map(([id,x])=>({id,...x})).sort((a,b)=>(a.o||0)-(b.o||0));
+const tmsOf=id=>Object.keys((REP[id]&&REP[id].tm)||{}).filter(k=>TM&&TM[k]);
+const rsay=(t,k)=>{const e=$('rpst');if(e){e.textContent=t||'';e.className='rpst '+(k||'')}};
+const escH=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function repLoad(force){
+ if(RLOAD&&!force)return true;
+ if(!gcode){libCode();if(!gcode)return false}
+ try{
+  const [a,b,c]=await Promise.all([get(R('tm')),get(R('rep')),get(R('li'))]);
+  const t=a.val();TMDB=!!t;TM=t||Object.fromEntries(DEFTM.map(([id,n,c],i)=>[id,{n,c,o:i}]));
+  REP=b.val()||{};IDX=c.val()||{};RLOAD=true;return true;
+ }catch(e){rsay('Sem conexão com o Firebase. Confira o código do grupo e a internet.','bad');return false}
+}
+async function needDM(){
+ if(isDM())return true;
+ try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){}
+ if(!isDM()){rsay('Para alterar o repertório, entre com o Google da conta DM.','bad');msg('Para marcar temas, entre com o Google da conta DM.');repPaint();return false}
+ repPaint();return true;
+}
+async function saveTM(){await set(R('tm'),TM);TMDB=true}
+async function setTemas(id,title,tm){
+ const has=Object.keys(tm).length,rec=REP[id]||{};
+ const v=(has||!IDX[id])?{t:title||rec.t||id,tm:has?tm:null,u:Date.now()}:null;
+ if(!TMDB)await saveTM();
+ if(v&&!v.tm)delete v.tm;
+ await set(R('rep/'+id),v);
+ if(v)REP[id]=v;else delete REP[id];
+}
+window.repLogin=async()=>{await needDM();if(isDM())rsay('DM conectado. Pode editar o repertório.','ok')};
+window.tabGo=async w=>{
+ const r=w==='r';$('vC').hidden=r;$('vR').hidden=!r;
+ $('tbC').classList.toggle('on',!r);$('tbR').classList.toggle('on',r);
+ $('tbC').setAttribute('aria-selected',String(!r));$('tbR').setAttribute('aria-selected',String(r));
+ if(r){rsay('Carregando o repertório…');repPaint();if(await repLoad(true)){rsay('');repPaint()}}
+ else tmPaint(true);
+};
+function rows(){
+ const ids=new Set([...Object.keys(REP),...Object.keys(IDX)]);
+ return [...ids].map(id=>({id,t:(REP[id]&&REP[id].t)||(IDX[id]&&IDX[id].t)||id,tms:tmsOf(id),li:IDX[id]})).sort((a,b)=>a.t.localeCompare(b.t,'pt'));
+}
+function repPaint(){
+ const dm=isDM();
+ $('rpu').textContent=dm?'DM conectado':'Só leitura: entre como DM para editar';$('rpu').style.color=dm?'var(--saget)':'var(--mut)';
+ $('rplog').style.display=dm?'none':'';
+ if(!TM){$('rtabs').innerHTML='';$('rpl').innerHTML='';$('rtool').innerHTML='';return}
+ const all=rows(),L=tmList(),cnt=id=>id==='todas'?all.length:id==='sem'?all.filter(r=>!r.tms.length).length:all.filter(r=>r.tms.includes(id)).length;
+ if(rtab!=='todas'&&rtab!=='sem'&&!TM[rtab])rtab='todas';
+ const tb=(id,n,c)=>`<button class="rtab${rtab===id?' on':''}" role="tab" aria-selected="${rtab===id}" style="--c:${escH(c)}" onclick="repTab('${escH(id)}')"><i></i>${escH(n)}<em>${cnt(id)}</em></button>`;
+ $('rtabs').innerHTML=tb('todas','Todas','#5d6b82')+L.map(x=>tb(x.id,x.n,x.c)).join('')+tb('sem','Sem tema','#9aa7bd')+'<button class="rtab" onclick="repTmNew()" title="Criar um tema novo" aria-label="Criar um tema novo">＋</button>';
+ const cur=TM[rtab];$('rpbox').style.setProperty('--tc',cur?cur.c:'var(--sect)');
+ $('rtool').innerHTML=cur?`Tema <b style="color:${escH(cur.c)}">${escH(cur.n)}</b>: <button onclick="repTmRen()">✎ Renomear</button><label class="btnc"><button onclick="this.nextElementSibling.click()">🎨 Cor</button><input type="color" value="${escH(cur.c)}" hidden onchange="repTmCor(this.value)"></label><button onclick="repTmDel()">🗑 Excluir tema</button>`:'';
+ const q=nrm($('rpq').value).trim();
+ const list=all.filter(r=>(rtab==='todas'||(rtab==='sem'?!r.tms.length:r.tms.includes(rtab)))&&(!q||nrm(r.t).includes(q)));
+ if(!list.length){$('rpl').innerHTML=`<p class="empty">${q?'Nenhuma música com esse nome. Aperte Enter ou “＋ Adicionar música” para cadastrar.':'Nenhuma música neste tema ainda.'}</p>`;return}
+ $('rpl').innerHTML=list.map(r=>{
+  const st=r.li?(r.li.s==='d'?'<span class="st dr">Rascunho</span>':'<span class="st ok">✓ Cifrada</span>'):'<span class="st nd">A cifrar</span>';
+  const dots=r.tms.map(k=>`<i style="--c:${escH(TM[k].c)}" title="${escH(TM[k].n)}"></i>`).join('');
+  const chips=ropen===r.id?`<div class="tmc">${L.map(x=>`<button class="chip${r.tms.includes(x.id)?' on':''}" style="--c:${escH(x.c)}" onclick="repTog('${escH(r.id)}','${escH(x.id)}')"><i></i>${escH(x.n)}</button>`).join('')}</div>`:'';
+  return `<div class="rr"><div class="l1"><span class="dots">${dots}</span><b>${escH(r.t)}</b>${st}<span class="ra"><button onclick="repOpenTm('${escH(r.id)}')">🏷 Temas</button><button class="${r.li?'':'p'}" onclick="repGo('${escH(r.id)}')">${r.li?'📂 Abrir':'✎ Cifrar'}</button>${r.li?'':`<button class="q" onclick="repDel('${escH(r.id)}')" aria-label="Tirar do repertório">🗑</button>`}</span></div>${chips}</div>`;
+ }).join('');
+}
+window.repTab=id=>{rtab=id;ropen='';repPaint()};
+window.repOpenTm=id=>{ropen=ropen===id?'':id;repPaint()};
+window.repTog=async(id,k)=>{
+ if(!await needDM())return;
+ const tm={};tmsOf(id).forEach(x=>tm[x]=true);if(tm[k])delete tm[k];else tm[k]=true;
+ try{await setTemas(id,(REP[id]&&REP[id].t)||(IDX[id]&&IDX[id].t),tm);rsay('');repPaint();tmPaint(true)}catch(e){rsay('Não foi possível salvar. Confira o login de DM e a internet.','bad')}
+};
+window.repAdd=async()=>{
+ const t=$('rpq').value.trim();if(!t){rsay('Digite o título da música no campo acima.','bad');$('rpq').focus();return}
+ if(!await needDM())return;
+ const id=slug(t);
+ const tm={};tmsOf(id).forEach(x=>tm[x]=true);if(TM[rtab])tm[rtab]=true;
+ if(REP[id]&&!TM[rtab]){rsay('“'+REP[id].t+'” já está no repertório.');return}
+ try{await setTemas(id,(IDX[id]&&IDX[id].t)||t,tm);$('rpq').value='';rsay('✅ “'+t+'” adicionada'+(TM[rtab]?' em '+TM[rtab].n:'')+'.','ok');repPaint()}catch(e){rsay('Não foi possível salvar. Confira o login de DM e a internet.','bad')}
+};
+window.repDel=async id=>{
+ const r=REP[id];if(!r)return;if(!confirm('Tirar “'+r.t+'” do repertório?'))return;
+ if(!await needDM())return;
+ try{await set(R('rep/'+id),null);delete REP[id];repPaint()}catch(e){rsay('Não foi possível apagar.','bad')}
+};
+window.repGo=async id=>{
+ const m=IDX[id];
+ if(m){if(dirty()&&!confirm('Há alterações não salvas no editor. Abrir mesmo assim?'))return;
+  try{const t=(await get(R('lt/'+id))).val();if(t==null)throw 0;loadFromLib(m,t);await tabGo('c');msg('Aberta da Biblioteca: '+(m.t||id))}catch(e){rsay('Não foi possível abrir a música.','bad')}
+  return}
+ await newSong();if(dirty())return;
+ $('fTitulo').value=(REP[id]&&REP[id].t)||id;draw();await tabGo('c');$('ed').focus();msg('Nova cifra: '+$('fTitulo').value+'. Ao terminar, envie para a Biblioteca.');
+};
+window.repTmNew=async()=>{
+ const n=(prompt('Nome do novo tema:','')||'').trim();if(!n)return;
+ if(!await needDM())return;
+ let id=slug(n),i=2;while(TM[id])id=slug(n)+'-'+(i++);
+ const used=new Set(tmList().map(x=>x.c)),c=XCOR.find(x=>!used.has(x))||XCOR[0];
+ TM[id]={n,c,o:Math.max(-1,...tmList().map(x=>x.o||0))+1};
+ try{await saveTM();rtab=id;repPaint();tmPaint(true)}catch(e){delete TM[id];rsay('Não foi possível criar o tema.','bad')}
+};
+window.repTmRen=async()=>{const x=TM[rtab];if(!x)return;const n=(prompt('Novo nome do tema:',x.n)||'').trim();if(!n||n===x.n)return;if(!await needDM())return;const o=x.n;x.n=n;try{await saveTM();repPaint();tmPaint(true)}catch(e){x.n=o;rsay('Não foi possível renomear.','bad')}};
+window.repTmCor=async c=>{const x=TM[rtab];if(!x)return;if(!await needDM()){repPaint();return}const o=x.c;x.c=c;try{await saveTM();repPaint();tmPaint(true)}catch(e){x.c=o;rsay('Não foi possível mudar a cor.','bad')}};
+window.repTmDel=async()=>{const x=TM[rtab];if(!x)return;if(!confirm('Excluir o tema “'+x.n+'”? As músicas continuam no repertório; só perdem esse tema.'))return;if(!await needDM())return;const k=rtab;delete TM[k];try{await saveTM();rtab='todas';repPaint();tmPaint(true)}catch(e){TM[k]=x;rsay('Não foi possível excluir.','bad')}};
+$('rpq').addEventListener('input',()=>repPaint());
+$('rpq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();repAdd()}});
+// Linha "Temas" na tela Cifrar
+async function tmPaint(force){
+ const t=v('fTitulo').trim(),id=t?slug(t):'';
+ if(!force&&id===tmSlug)return;tmSlug=id;
+ const box=$('tmc');
+ if(!gcode){box.innerHTML='<small>Defina o código do grupo para usar os temas.</small>';return}
+ if(!RLOAD){box.innerHTML='<small>Carregando temas…</small>';if(!await repLoad())return}
+ const on=id?tmsOf(id):[];
+ box.innerHTML=tmList().map(x=>`<button class="chip${on.includes(x.id)?' on':''}" style="--c:${escH(x.c)}" onclick="tmTog('${escH(x.id)}')"><i></i>${escH(x.n)}</button>`).join('')+(id?'':'<small>Preencha o título para marcar os temas.</small>');
+}
+window.tmTog=async k=>{
+ const t=v('fTitulo').trim();if(!t){msg('Preencha o título da música antes de marcar os temas.');return}
+ if(!await needDM())return;
+ const id=slug(t),tm={};tmsOf(id).forEach(x=>tm[x]=true);if(tm[k])delete tm[k];else tm[k]=true;
+ try{await setTemas(id,(IDX[id]&&IDX[id].t)||t,tm);tmPaint(true);msg(tm[k]?'Tema “'+TM[k].n+'” marcado.':'Tema “'+TM[k].n+'” desmarcado.')}catch(e){msg('Não foi possível salvar o tema. Confira o login de DM e a internet.')}
+};
+{let tt=0;$('fTitulo').addEventListener('input',()=>{clearTimeout(tt);tt=setTimeout(()=>tmPaint(),350)})}
+{const _l=window.loadFromLib;window.loadFromLib=(...a)=>{_l(...a);tmPaint()};
+ const _d=window.draw;window.draw=(...a)=>{const r=_d(...a);tmPaint();return r}}
+onAuthStateChanged(auth,()=>{if(!$('vR').hidden)repPaint()});
+tmPaint();
 
 // ===== Acordes personalizados (v2.1) =====
 let CU={},CUM={};
