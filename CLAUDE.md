@@ -8,7 +8,8 @@
 - O app do músico usa Firebase (modo DM) e o e-mail do administrador do DM está no código: não mude sem pedir.
 - Antes de mudanças grandes, mostre um plano curto e espere o OK.
 - Depois de testar, faça commit com mensagem em português explicando o que mudou.
-- O app do músico (`apps/cifras-worship-pro`) e o Editor (`apps/cifras-editor`) publicam sozinhos no Netlify quando entram na `main`: não gere ZIP. No app do músico, a cada versão nova atualize também o nome do cache no `sw.js` (ex.: `cwp-v2.2.4`) e a lista de "Novidades da versão".
+- O app do músico (`apps/cifras-worship-pro`) publica sozinho no Netlify quando entra na `main`: não gere ZIP.
+- O Editor (`apps/cifras-editor`) é publicado no **Firebase Hosting** (https://cifras-worship-pro.web.app) pelo GitHub Actions (`.github/workflows/editor-firebase.yml`, segredo `FIREBASE_SERVICE_ACCOUNT`) sempre que a pasta muda na `main`; é instalado como app pelo Chrome. Não depende mais do Netlify (desde a 2.2, 07/12/2026). Nos commits que mexem só no Editor, ponha `[skip netlify]` na mensagem. No app do músico, a cada versão nova atualize também o nome do cache no `sw.js` (ex.: `cwp-v2.2.4`) e a lista de "Novidades da versão".
 - Faça os commits com o autor `parqueadoracao-ai <parqueadoracao@gmail.com>` (autorizado pelo dono): o plano gratuito do Netlify bloqueia a publicação quando aparece outro autor num repositório privado.
 - Lumen no Mac: tudo fica em `Documentos › 02 - Lumen`, montado pelo `Organizar Lumen (Mac).command` (o `Organizar apps (Mac).command` chama ele). Arquivo novo do Lumen deve entrar nesse organizador, não em outra pasta.
 - A cada versão nova do Lumen, publique `apps/lumen/index.html` no Artefato de sempre (https://claude.ai/artifact/VXexXJRRKiB2avrdYXb1wv), atualizando o mesmo link, e avise o dono. É só uma cópia de segurança: o culto usa o arquivo do Mac.
