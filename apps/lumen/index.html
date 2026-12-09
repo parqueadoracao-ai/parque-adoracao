@@ -730,6 +730,7 @@ textarea{resize:vertical;line-height:1.55}
 .pcbi .pcico{color:var(--accent);display:grid}
 .pcbb{display:flex;gap:6px;flex-wrap:wrap}
 .pcbb:empty{display:none}
+.litbar.on{border-color:var(--accent);background:rgba(91,140,255,.08)}
 .pcbb .btn{padding:4px 9px;font-size:11.5px}
 .pview{display:grid;grid-template-columns:minmax(220px,18fr) minmax(540px,54fr) minmax(330px,28fr);gap:10px;padding:10px;min-height:0}
 .pview[hidden]{display:none!important}
@@ -1647,6 +1648,7 @@ body.glow-on .panel.inuse,body.glow-on .crcol.inuse{border-color:rgba(215,255,58
         <div class="ph"><h3>Ordem do culto</h3><span class="sp"></span>
           <button class="icon-btn" id="btnAddSec" title="Nova seção" data-i="plus"></button></div>
         <div class="pcbar" id="pcBar" hidden></div>
+        <div class="pcbar litbar" id="litBar" hidden></div>
         <div class="pb" id="order"></div>
       </section>
       <section class="panel notes collapsible" data-col="notes" style="flex:1">
@@ -2226,7 +2228,7 @@ const P = {
 const icon = (n, s=16) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[n]||''}</svg>`;
 function hydrateIcons(root=document){ root.querySelectorAll('[data-i]').forEach(el=>{ el.insertAdjacentHTML('afterbegin', icon(el.dataset.i, +(el.dataset.s||16))); el.removeAttribute('data-i'); }); }
 
-const VERSION = '2.15.1';
+const VERSION = '2.16.0';
 let toastT;
 function toast(msg, ms=2600){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),ms); }
 
@@ -2581,6 +2583,77 @@ async function cwpRun(){
   save();
   if(vieram.length){ renderLib(); toast((vieram.length>1?'Novas músicas do Cifras: ':'Nova música do Cifras: ')+vieram.join(', ')+'. Faça o ajuste fino quando puder.', 7000); }
   cwpSt(`Ligado. ${pub.length} música${pub.length===1?'':'s'} na Biblioteca.`+(vieram.length?` Última que entrou: ${vieram[vieram.length-1]}.`:' Esperando novas publicações…'));
+}
+
+/* ---------- Ordem do culto vinda da Liturgia Parque (2.16.0) ----------
+   O app Liturgia Parque grava a última Ordem publicada em liturgia/lumen (mesmo Firebase do Cifras,
+   leitura sem login). O Lumen escuta. Quando chega uma publicação nova, aparece um aviso no alto da
+   Ordem do culto (não interrompe nada que esteja no ar). Ao aceitar, a coluna 2 é trocada inteira e a
+   anterior fica em S.litUndo (botão Desfazer). Regras:
+   · S.litSeen guarda a última publicação aceita ou dispensada: ela não pergunta de novo;
+   · seções com o mesmo nome de antes mantêm o id (o cronômetro ligado a "Mensagem" continua ligado);
+   · itens do Pré-culto (montagens do Lumen) continuam no começo da primeira seção;
+   · música entra pelo título e liga sozinha à letra que já está no Lumen. */
+const LIT={es:null, pub:null, retry:0, st:'Desligado.'};
+function litSt(t){ LIT.st=t; const e=$('#litSt'); if(e) e.textContent=t; }
+function litStop(){ if(LIT.es){ LIT.es.close(); LIT.es=null; } clearTimeout(LIT.retry); }
+const litList=v=>Array.isArray(v)?v.filter(Boolean):(v&&typeof v==='object'?Object.values(v):[]);
+const litOk=p=>!!(p && p.id && litList(p.secoes).length);
+function litWhen(ms){ if(!ms) return ''; const d=new Date(ms), p=n=>String(n).padStart(2,'0'); return `${p(d.getDate())}/${p(d.getMonth()+1)} às ${p(d.getHours())}h${p(d.getMinutes())}`; }
+function litStart(){
+  litStop();
+  if(S.litAuto===false){ LIT.pub=null; litSt('Desligado.'); litBar(); return; }
+  if(typeof EventSource==='undefined'){ litSt('Este navegador não consegue escutar a Liturgia.'); return; }
+  litSt('Conectando à Liturgia…');
+  const es=new EventSource(`${CWP_DB}/liturgia/lumen.json`); LIT.es=es;
+  const onData=async ev=>{ let d; try{ d=JSON.parse(ev.data); }catch(e){ return; } if(!d) return;
+    if(String(d.path||'/')==='/') LIT.pub=d.data||null;
+    else { try{ const r=await fetch(`${CWP_DB}/liturgia/lumen.json`,{cache:'no-store'}); if(r.ok) LIT.pub=await r.json(); }catch(e){} }
+    litCheck(); };
+  es.addEventListener('put',onData);
+  es.addEventListener('patch',onData);
+  es.addEventListener('cancel',()=>{ litSt('A Liturgia recusou a leitura. Falta publicar a regra nova no Firebase (liturgia/lumen).'); litStop(); });
+  es.onerror=()=>{ litSt('Sem conexão com a Liturgia. Tentando de novo…');
+    if(es.readyState===2){ LIT.es=null; LIT.retry=setTimeout(litStart, 30000); } };
+}
+function litCheck(){
+  const p=LIT.pub;
+  if(!litOk(p)) litSt('Ligado. Nenhuma Ordem publicada na Liturgia ainda.');
+  else litSt(`Ligado. Última publicada: ${p.titulo||''}${p.publicadoEm?' ('+litWhen(p.publicadoEm)+')':''}${S.litSeen===p.id?'':' · esperando você aceitar na aba Principal'}.`);
+  litBar();
+}
+function litBar(){
+  const bar=$('#litBar'); if(!bar) return;
+  const p=LIT.pub, nova=S.litAuto!==false && litOk(p) && S.litSeen!==p.id, U=S.litUndo;
+  if(nova){
+    bar.className='pcbar litbar on';
+    bar.innerHTML=`<div class="pcbi"><span class="pcico">${icon('list',14)}</span><span>Chegou a Ordem do culto da Liturgia:</span><b>${esc(p.titulo||'')}</b>${p.tema?`<span>${esc(p.tema)}</span>`:''}<span>${p.publicadoEm?'publicada em '+litWhen(p.publicadoEm):''}${p.publicadoPor?' por '+esc(p.publicadoPor):''}</span></div>
+      <div class="pcbi"><span>Usar agora troca toda a Ordem do culto. A atual fica guardada no Desfazer.</span></div>
+      <div class="pcbb"><button class="btn sm primary" data-lit="use">${icon('download',12)}Usar agora</button><button class="btn sm" data-lit="later">Agora não</button></div>`;
+  } else if(U && !U.hide){
+    bar.className='pcbar litbar';
+    bar.innerHTML=`<div class="pcbi"><span class="pcico">${icon('list',14)}</span><span>Ordem da Liturgia em uso:</span><b>${esc(U.titulo||'')}</b></div>
+      <div class="pcbb"><button class="btn sm" data-lit="undo">${icon('restart',12)}Desfazer (voltar a anterior)</button><button class="btn sm" data-lit="hide">Fechar</button></div>`;
+  } else { bar.hidden=true; bar.innerHTML=''; return; }
+  bar.hidden=false; hydrateIcons?.(bar);
+}
+function litApply(){
+  const p=LIT.pub; if(!litOk(p)) return;
+  const old=S.order, byName=new Map(old.map(s=>[norm(s.name), s.id])), used=new Set();
+  const pre=[]; old.forEach(s=>s.items.forEach(it=>{ if(it.kind==='preculto') pre.push({...it, id:uid()}); }));
+  const secs=litList(p.secoes).map((sec,i)=>{ const name=String(sec.nome||'Seção'), k=norm(name);
+    let id=byName.get(k); if(!id || used.has(id)) id=uid(); used.add(id);
+    return {id, name, color:/^#[0-9a-f]{3,8}$/i.test(sec.cor||'')?sec.cor:COLORS[i%COLORS.length], collapsed:false,
+      items:litList(sec.itens).map(it=>it.musica ? {id:uid(), text:String(it.texto||''), kind:'song'} : {id:uid(), text:String(it.texto||'')}).filter(it=>it.text)}; });
+  if(pre.length && secs.length) secs[0].items.unshift(...pre);
+  S.litUndo={order:structuredClone(old), titulo:p.titulo||'', at:Date.now()};
+  S.order=secs; S.litSeen=p.id; save(); renderOrder(); litBar(); litCheck();
+  const faltam=secs.flatMap(s=>s.items).filter(it=>it.kind==='song' && !songByTitle(it.text)).map(it=>it.text);
+  toast('Ordem do culto da Liturgia em uso.'+(faltam.length?` Sem letra no Lumen: ${faltam.slice(0,3).join(', ')}${faltam.length>3?'…':''}.`:''), faltam.length?7000:3500);
+}
+function litUndoNow(){
+  const U=S.litUndo; if(!U) return;
+  S.order=U.order; delete S.litUndo; save(); renderOrder(); litBar(); toast('A Ordem do culto anterior voltou.');
 }
 
 // botão "Trazer agora as que faltam": todas as publicadas que não estão no Lumen (não mexe nas que já existem)
@@ -5761,6 +5834,12 @@ function pcAddClip(name, kind, at){
 }
 function bindPC(){
   const V=$('#pcView');
+  $('#litBar').addEventListener('click',e=>{ const b=e.target.closest('[data-lit]'); if(!b) return; const a=b.dataset.lit;
+    if(a==='use') litApply();
+    if(a==='later'){ if(LIT.pub?.id){ S.litSeen=LIT.pub.id; save(); } litBar(); litCheck(); toast('Tudo bem. Para trazer depois: Config › Cifras Worship Pro › Mostrar de novo a última publicada.', 6000); }
+    if(a==='undo') litUndoNow();
+    if(a==='hide'){ if(S.litUndo){ S.litUndo.hide=true; save(); } litBar(); }
+  });
   $('#pcBar').addEventListener('click',e=>{ const b=e.target.closest('[data-pcb]'); if(!b) return; const a=b.dataset.pcb;
     if(a==='go') return pcStart(false); if(a==='pause') return pcPause(); if(a==='stop') return pcStopAsk();
     if(a==='wel') return pcWelAsk();
@@ -8415,7 +8494,12 @@ function renderCfg(){
       <div class="cfgcard"><h3>Trazer agora as que faltam</h3>
         <div class="teinfo">Traz de uma vez todas as músicas publicadas na Biblioteca que ainda não estão no Lumen (inclusive as que você apagou). As que já existem aqui não são mexidas. Funciona com o automático ligado ou desligado.</div>
         <button class="btn primary" data-cwp="all" style="align-self:flex-start">${icon('download',14)}Trazer agora as que faltam</button>
-        <div class="teinfo" id="cwpAllSt"></div></div>`;
+        <div class="teinfo" id="cwpAllSt"></div></div>
+      <div class="cfgcard"><h3>Receber a Ordem do culto da Liturgia Parque</h3>
+        <div class="teinfo">Quando alguém aperta <b>Publicar no Lumen</b> no app Liturgia Parque, aparece um aviso no alto da <b>Ordem do culto</b> (aba Principal). <b>Usar agora</b> troca toda a coluna e guarda a anterior no botão <b>Desfazer</b>. Nada muda sozinho e nada que está no ar é interrompido. Não precisa de código do grupo.</div>
+        <label class="tg">Ligado<input type="checkbox" id="litAuto" ${S.litAuto!==false?'checked':''}><i></i></label>
+        <button class="btn" data-lit="again" style="align-self:flex-start">${icon('download',14)}Mostrar de novo a última publicada</button>
+        <div class="teinfo" id="litSt">${esc(LIT.st)}</div></div>`;
   }
   if(sec==='backup'){
     const last=S.bkLast;
@@ -8444,6 +8528,8 @@ function bindCfg(){
     if(e.target.id==='cwpCode'){ const c=e.target.value.trim(); if(c===(S.cwpCode||'')) return; S.cwpCode=c; save(); if(S.cwpAuto) cwpStart(); }
   });
   B.addEventListener('click',e=>{ if(e.target.closest('[data-cwp="all"]')) cwpFaltam(e.target.closest('[data-cwp]')); });
+  B.addEventListener('click',e=>{ if(e.target.closest('[data-lit="again"]')){ delete S.litSeen; save(); if(S.litAuto===false){ S.litAuto=true; save(); litStart(); renderCfg(); } else litCheck(); toast(litOk(LIT.pub)?'Pronto: o aviso voltou na Ordem do culto (aba Principal).':'Nenhuma Ordem publicada encontrada ainda.',4500); } });
+  B.addEventListener('change',e=>{ if(e.target.id==='litAuto'){ S.litAuto=e.target.checked; save(); litStart(); } });
   B.addEventListener('click',e=>{ const b=e.target.closest('[data-bk]'); if(b) bkAction(b.dataset.bk); });
   B.addEventListener('change',e=>{ if(e.target.id==='bkMedia'){ S.bkMedia=e.target.checked; save(); } });
   B.addEventListener('click',e=>{ const b=e.target.closest('[data-cfa]'); if(b?.dataset.cfa==='tips') splashStart({tipsNow:true}); });
@@ -8501,6 +8587,7 @@ const TIPS = () => [
   {t:'Ajuda e Aparência', p:`Na aba <b>Config</b> estão todas as dicas (<b>Ajuda</b>) e o <b>contorno de luz</b> que mostra em qual caixa você está trabalhando (<b>Aparência</b>).`},
   {t:'Atalhos do seu jeito', p:`Todos os atalhos de teclado podem ser trocados em <b>Config › Atalhos do teclado</b>: clique na tecla e aperte a combinação nova.`},
   {t:'Mais espaço na tela Principal', p:`Depois de montar o culto, clique na setinha <b>‹</b> ao lado de <b>Músicas</b>: a coluna de Músicas, Vídeos e Fotos vira uma faixa fina e as outras colunas crescem. Clique na faixa para ela voltar.`},
+  {t:'Ordem do culto vinda da Liturgia', p:`Quando alguém aperta <b>Publicar no Lumen</b> no app <b>Liturgia Parque</b>, aparece um aviso no alto da <b>Ordem do culto</b>. <b>Usar agora</b> troca a coluna inteira (as músicas já ligam às letras pelo nome) e a anterior fica no botão <b>Desfazer</b>. Liga e desliga em <b>Config › Cifras Worship Pro</b>.`},
   {t:'Músicas do Cifras chegam sozinhas', p:`Em <b>Config › Cifras Worship Pro</b>, ligue “Trazer músicas novas automaticamente”: cada música que você publicar no Editor de cifras aparece na janela Músicas. As que já existem no Lumen não são mexidas, para não perder o seu ajuste fino.`},
   {t:'O Lumen se atualiza sozinho', p:`No Mac, com a chave configurada, o ícone <b>Lumen</b> da Mesa procura versão nova no GitHub toda vez que abre. Quando acha, baixa, guarda a anterior em <b>Versões antigas</b> e mostra um aviso no canto da tela. Sem internet, abre a versão que já está no computador.`},
   {t:'Esticar o fim de um vídeo', p:`Na aba <b>Pré-culto</b>, clique com o botão direito num vídeo da linha do tempo e escolha <b>Esticar o último quadro…</b>: o vídeo para no fim e o último quadro fica na tela pelos segundos que você escolher. No bloco aparece uma faixa listrada ❄ com esse tempo.`},
@@ -8600,7 +8687,7 @@ function init(){
   bindRep();
   bindPC();
   bindCR();
-  bindCfg(); glowInit(); tabStyleApply(); areaFrameInit(); cwpStart();
+  bindCfg(); glowInit(); tabStyleApply(); areaFrameInit(); cwpStart(); litStart();
   renderPCBar();
   renderChips(); renderTimerUI(); renderPlayer(); renderAviso(); renderWinStatus();
   paint();
