@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cifras Editor 2.8.1</title>
+<title>Cifras Editor 2.8.2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Open+Sans:wght@400;600;700;800&display=swap">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -401,7 +401,7 @@ textarea{flex:1;width:100%;border:0;padding:14px;resize:none;background:transpar
 <div class="app">
 <header class="top">
  <div class="logo" aria-hidden="true"><svg viewBox="0 0 1024 1024"><defs><linearGradient id="lgbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3a48"/><stop offset="1" stop-color="#2c9480"/></linearGradient><linearGradient id="lgpe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><rect width="1024" height="1024" fill="url(#lgbg)"/><path d="M392 282H302V742H392M632 282H722V742H632" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".92"/><g transform="rotate(40 512 512)"><rect x="472" y="318" width="80" height="300" rx="14" fill="url(#lgpe)"/><path d="M472 618H552L512 700Z" fill="#ffe8c2"/><rect x="472" y="318" width="80" height="44" rx="14" fill="#fff" fill-opacity=".85"/></g></svg></div>
- <div><h1>Cifras <span>Worship Pro</span><small class="ver">Editor 2.8.1</small></h1><p>Monte, revise e envie as cifras do ministério</p></div>
+ <div><h1>Cifras <span>Worship Pro</span><small class="ver">Editor 2.8.2</small></h1><p>Monte, revise e envie as cifras do ministério</p></div>
  <nav class="tabs libp" role="tablist" aria-label="Telas do Editor"><button id="tbC" class="tab on" role="tab" aria-selected="true" onclick="tabGo('c')">✎ Cifrar</button><button id="tbR" class="tab" role="tab" aria-selected="false" onclick="tabGo('r')">📚 Repertório</button><button id="tbK" class="tab" role="tab" aria-selected="false" onclick="tabGo('k')">⛪ Culto</button><button id="tbE" class="tab" role="tab" aria-selected="false" onclick="tabGo('e')">👥 Escala</button></nav>
 </header>
 <div id="vC">
@@ -552,7 +552,7 @@ Cole ou digite a cifra aqui. Título, autor, tom, BPM e compasso vão na caixa D
  <button onclick="libClose()">Fechar</button>
 </div></div>
 <div id="splash" class="libp" title="Clique para pular"><div class="spGlow"></div><div class="spStaff"></div><div id="spChs"></div><div class="spSweep"></div>
- <div class="spIn"><span class="spLogo" id="spLogo"></span><h1>Cifras Worship Pro</h1><div class="spVer">Editor 2.8.1</div><div class="spBar"><i></i></div><small>Afinando as cifras do ministério…</small></div>
+ <div class="spIn"><span class="spLogo" id="spLogo"></span><h1>Cifras Worship Pro</h1><div class="spVer">Editor 2.8.2</div><div class="spBar"><i></i></div><small>Afinando as cifras do ministério…</small></div>
  <div class="spSkip">CLIQUE OU APERTE ESC PARA PULAR</div></div>
 <script>
 (function(){
@@ -1540,7 +1540,7 @@ function esDraw(){
  else s.innerHTML='';
  if(!cs.length){b.innerHTML='<p class="cuinfo">Nenhum culto cadastrado em '+escH(mNom(ES.mes))+'. Cadastre na aba ⛪ Culto (ou no tablet) e toque em ↻ Atualizar.</p><button class="p esadd" style="max-width:260px" onclick="esMemEdit(\'\')">＋ Adicionar músico</button>';esTeamDraw();return}
  const th=cs.map(k=>{const c=ES.cu[k],dt=!!ES.dirty[k];
-  return `<th scope="col" style="--c:${esCol(k)}"><div class="eshd"><div class="esband" style="align-self:stretch"><small>${escH(dSem(k))} · ${escH(c.h||'')}</small><b>${escH(dDM(k))}</b><span>${escH(c.t||'Culto')}</span></div><div class="tags"><span class="cutag ${c.pub?'g':'b'}">${c.pub?'📢 Publicado · convite enviado':'📝 Não publicado'}</span>${dt?'<span class="cutag">● não salvo</span>':''}</div><div class="esbt"><button class="tm" onclick="esTeam('${k}')">👥 Escalar equipe</button>${dt?`<button class="p" onclick="esSave('${k}')">💾 Salvar</button>`:''}<button class="${c.pub?'':'p'}" onclick="esPub('${k}')">${c.pub?'🙈 Ocultar':'📢 Publicar'}</button></div></div></th>`}).join('');
+  return `<th scope="col" style="--c:${esCol(k)}"><div class="eshd"><div class="esband" style="align-self:stretch"><small>${escH(dSem(k))} · ${escH(c.h||'')}</small><b>${escH(dDM(k))}</b><span>${escH(c.t||'Culto')}</span></div><div class="tags"><span class="cutag ${c.pub?'g':'b'}">${c.pub?'📢 Publicado · ao salvar, o convite vai na hora':'📝 Não publicado'}</span>${dt?'<span class="cutag">● não salvo</span>':''}</div><div class="esbt"><button class="tm" onclick="esTeam('${k}')">👥 Escalar equipe</button>${dt?`<button class="p" onclick="esSave('${k}')">💾 Salvar${c.pub?' e enviar convite':''}</button>`:''}<button class="${c.pub?'':'p'}" onclick="esPub('${k}')">${c.pub?'🙈 Ocultar':'📢 Publicar'}</button></div></div></th>`}).join('');
  const rows=mem.map(([m,v])=>`<tr><th scope="row" class="esn"><button class="esnm" onclick="esMemEdit('${m}')" title="Editar ou excluir"><b>${escH(v.n)}</b><small>${escH(fnOf(m).join(', '))}</small><small class="cnt">${ct.mo[m]||0} no mês${ct.ok?' · '+(ct.yr[m]||0)+' no ano':''}</small></button></th>`+cs.map(k=>{
   const a=avOf(m,k),sel=scL(k,m),c=ES.cu[k];
   return `<td class="esc" style="--c:${esCol(k)}" onclick="esCell(event,'${k}','${m}')" title="Clique para escalar"><div class="in">${plAv(m,k)}${sel.length?`<span class="fn">${escH(sel.join(', '))}${a===0?' ⚠️':''}</span>${c.pub?plCf(k,m):''}`:''}</div></td>`}).join('')+'</tr>').join('');
@@ -1593,7 +1593,7 @@ function esTeamDraw(top){
  const ps=Object.keys(ES.sc[k]||{}).filter(m=>ES.eq[m]),dt=!!ES.dirty[k],pend=c.pub?ps.filter(m=>cnOf(k,m)!==1&&cnOf(k,m)!==0):[];
  w.innerHTML=`<div class="estm" style="--c:${esCol(k)}" role="dialog" aria-label="Escalar equipe"><div class="esband"><div><small>${escH(dSem(k))} · ${escH(c.h||'')}</small><b>${escH(dDM(k))} · ${escH(c.t||'Culto')}</b><span>${c.pub?'Publicado · convite enviado':'Não publicado'}${dt?' · ● não salvo':''}</span></div><button onclick="esTeamClose()">Fechar</button></div>
  <div class="estb">${mem.length?(ES.av===null?'<p class="cuinfo" style="margin-top:12px">Entre como DM para ver quem pode tocar.</p>':'')+sec('y','Podem tocar',g.y)+sec('x','Não responderam',g.x)+sec('n','Não podem',g.n,1):'<p class="cuinfo" style="margin-top:12px">Nenhum músico cadastrado. Use ＋ Adicionar músico.</p>'}</div>
- <div class="estf"><span>${ps.length} escalado(s)${pend.length?' · '+pend.length+' sem confirmar':''}</span>${pend.length?`<button onclick="esWaConf('${k}')">💬 Lembrar quem não confirmou</button>`:''}<button ${dt?'':'disabled'} onclick="esSave('${k}')">💾 Salvar</button>${c.pub?`<button onclick="esPub('${k}')">🙈 Ocultar</button>`:`<button class="p" onclick="esPub('${k}')">📢 Publicar e enviar convite</button>`}</div></div>`;
+ <div class="estf"><span>${ps.length} escalado(s)${pend.length?' · '+pend.length+' sem confirmar':''}</span>${pend.length?`<button onclick="esWaConf('${k}')">💬 Lembrar quem não confirmou</button>`:''}<button ${dt?'class="p"':'disabled'} onclick="esSave('${k}')">💾 Salvar${c.pub?' e enviar convite':''}</button>${c.pub?`<button onclick="esPub('${k}')">🙈 Ocultar</button>`:`<button class="p" onclick="esPub('${k}')">📢 Publicar e enviar convite</button>`}</div></div>`;
  const nb=w.querySelector('.estb');if(nb)nb.scrollTop=st;
 }
 window.esTT=(m,i)=>esTogF(ES.tm,m,esOpts(ES.tm,m)[i]);
