@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cifras Editor 2.6</title>
+<title>Cifras Editor 2.6.1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Open+Sans:wght@400;600;700;800&display=swap">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -325,7 +325,7 @@ textarea{flex:1;width:100%;border:0;padding:14px;resize:none;background:transpar
 <div class="app">
 <header class="top">
  <div class="logo" aria-hidden="true"><svg viewBox="0 0 1024 1024"><defs><linearGradient id="lgbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3a48"/><stop offset="1" stop-color="#2c9480"/></linearGradient><linearGradient id="lgpe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><rect width="1024" height="1024" fill="url(#lgbg)"/><path d="M392 282H302V742H392M632 282H722V742H632" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".92"/><g transform="rotate(40 512 512)"><rect x="472" y="318" width="80" height="300" rx="14" fill="url(#lgpe)"/><path d="M472 618H552L512 700Z" fill="#ffe8c2"/><rect x="472" y="318" width="80" height="44" rx="14" fill="#fff" fill-opacity=".85"/></g></svg></div>
- <div><h1>Cifras <span>Worship Pro</span><small class="ver">Editor 2.6</small></h1><p>Monte, revise e envie as cifras do ministério</p></div>
+ <div><h1>Cifras <span>Worship Pro</span><small class="ver">Editor 2.6.1</small></h1><p>Monte, revise e envie as cifras do ministério</p></div>
  <nav class="tabs libp" role="tablist" aria-label="Telas do Editor"><button id="tbC" class="tab on" role="tab" aria-selected="true" onclick="tabGo('c')">✎ Cifrar</button><button id="tbR" class="tab" role="tab" aria-selected="false" onclick="tabGo('r')">📚 Repertório</button><button id="tbK" class="tab" role="tab" aria-selected="false" onclick="tabGo('k')">⛪ Culto</button></nav>
 </header>
 <div id="vC">
@@ -420,6 +420,7 @@ Cole ou digite a cifra aqui. Título, autor, tom, BPM e compasso vão na caixa D
     <label class="cusb"><input type="checkbox" id="cuSb" onchange="cuSet('sb',this.checked?1:0)"> 🎸 Culto sem banda (voz e violão) <small>· não aparece na lista de playlists dos músicos</small></label>
    </div>
    <div class="cuh"><span>🎵 Músicas <small id="cuN" style="text-transform:none;letter-spacing:0;color:var(--mut)"></small></span><button onclick="cuSortCat()">⇅ Ordenar por categoria</button></div>
+   <p class="cuinfo" style="margin:-4px 0 10px">A categoria de cada música aqui é o <b>momento dela neste culto</b>: trocar não muda o tema da música no Repertório. É ela que vai para a Liturgia.</p>
    <div id="cuS" class="cusl"></div>
    <div class="cuadd"><input id="cuQ" placeholder="Buscar música da Biblioteca para adicionar" autocomplete="off"></div>
    <div id="cuTm" class="cutm"></div>
@@ -460,7 +461,7 @@ Cole ou digite a cifra aqui. Título, autor, tom, BPM e compasso vão na caixa D
  <button onclick="libClose()">Fechar</button>
 </div></div>
 <div id="splash" class="libp" title="Clique para pular"><div class="spGlow"></div><div class="spStaff"></div><div id="spChs"></div><div class="spSweep"></div>
- <div class="spIn"><span class="spLogo" id="spLogo"></span><h1>Cifras Worship Pro</h1><div class="spVer">Editor 2.6</div><div class="spBar"><i></i></div><small>Afinando as cifras do ministério…</small></div>
+ <div class="spIn"><span class="spLogo" id="spLogo"></span><h1>Cifras Worship Pro</h1><div class="spVer">Editor 2.6.1</div><div class="spBar"><i></i></div><small>Afinando as cifras do ministério…</small></div>
  <div class="spSkip">CLIQUE OU APERTE ESC PARA PULAR</div></div>
 <script>
 (function(){
@@ -1174,7 +1175,7 @@ function cuSongs(){
  $('cuN').textContent=r.length?'('+r.length+')':'';
  $('cuS').innerHTML=r.length?r.map((x,i)=>{
   const tm=TM&&TM[x.c],li=IDX[x.id],st=!li?' · ⚠️ não está na Biblioteca':li.s==='d'?' · rascunho na Biblioteca (será publicada)':'';
-  return `<div class="cusg" data-i="${i}" style="--c:${tm?escH(tm.c):'var(--line2)'}" oncontextmenu="cuSongCtx(event,${i})"><span class="hdl" title="Segure e arraste para mudar a ordem">⋮⋮</span><span class="n">${i+1}</span><span class="t">${escH(x.t||x.id)}<small>${escH((li&&(li.a||li.i))||'')}${st}</small></span><label style="font-size:12px;font-weight:700;color:var(--mut)">Tom <input value="${escH(x.k||'')}" oninput="cuK(${i},this.value)"></label><select onchange="cuC(${i},this.value)" aria-label="Categoria"><option value="">— Categoria —</option>${L.map(t=>`<option value="${escH(t.id)}"${t.id===x.c?' selected':''}>${escH(t.n)}</option>`).join('')}</select><button onclick="cuMv(${i},-1)" aria-label="Subir">↑</button><button onclick="cuMv(${i},1)" aria-label="Descer">↓</button><button class="more" onclick="cuSongCtx(event,${i})" aria-label="Mais opções">⋯</button></div>`;
+  return `<div class="cusg" data-i="${i}" style="--c:${tm?escH(tm.c):'var(--line2)'}" oncontextmenu="cuSongCtx(event,${i})"><span class="hdl" title="Segure e arraste para mudar a ordem">⋮⋮</span><span class="n">${i+1}</span><span class="t">${escH(x.t||x.id)}<small>${escH((li&&(li.a||li.i))||'')}${st}</small></span><label style="font-size:12px;font-weight:700;color:var(--mut)">Tom <input value="${escH(x.k||'')}" oninput="cuK(${i},this.value)"></label><select onchange="cuC(${i},this.value)" aria-label="Categoria"><option value="">— Momento no culto —</option>${L.map(t=>`<option value="${escH(t.id)}"${t.id===x.c?' selected':''}>${escH(t.n)}</option>`).join('')}</select><button onclick="cuMv(${i},-1)" aria-label="Subir">↑</button><button onclick="cuMv(${i},1)" aria-label="Descer">↓</button><button class="more" onclick="cuSongCtx(event,${i})" aria-label="Mais opções">⋯</button></div>`;
  }).join(''):'<p class="cuinfo">Nenhuma música ainda. Busque abaixo ou toque numa categoria para ver as músicas dela.</p>';
 }
 window.cuK=(i,val)=>{CF.rp[i].k=val.trim();cuSave()};
@@ -1310,7 +1311,7 @@ window.cuOpenSong=async i=>{
 // Acha o culto do mesmo dia; se não existir, cria em Rascunho com os 7 blocos.
 // Reenviar troca só os itens com origem 'cifras' e mantém o que o pastor escreveu.
 const LIT_BLOCOS=['abertura','louvor','altar','generosidade','avisos','mensagem','encerramento'];
-const LIT_MAPA={abertura:'abertura',celebracao:'louvor',altar:'altar',generosidade:'generosidade',ensino:'mensagem','pos-mensagem':'encerramento',ceia:'encerramento',evangelismo:'encerramento'};
+const LIT_MAPA={abertura:'abertura',celebracao:'louvor',louvor:'louvor',altar:'altar',generosidade:'generosidade',ensino:'mensagem','pos-mensagem':'encerramento',ceia:'encerramento',evangelismo:'encerramento'};
 const LIT_NOME={abertura:'Abertura',louvor:'Louvor',altar:'Altar',generosidade:'Generosidade',avisos:'Avisos',mensagem:'Mensagem',encerramento:'Encerramento'};
 const litId=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
 const litLista=v=>Array.isArray(v)?v.filter(Boolean):v&&typeof v==='object'?Object.values(v):[];
@@ -1324,7 +1325,8 @@ window.cuLit=async k=>{
   const doDia=Object.entries(all).filter(([,x])=>x&&x.data===k);
   const achado=doDia.find(([,x])=>x.horario===c.h)||doDia[0];
   const quem=(auth.currentUser&&auth.currentUser.email)||'';
-  const itens=rp.map(x=>({b:LIT_MAPA[x.c]||'louvor',it:{id:litId(),tipo:'Música',titulo:x.t||x.id,detalhe:x.k?'Tom '+x.k:'',aConfirmar:false,origem:'cifras'}}));
+  const blocoDe=c=>{if(LIT_MAPA[c])return LIT_MAPA[c];const n=nrm(TM&&TM[c]?TM[c].n:c).replace(/[^a-z]/g,'');const m={abertura:'abertura',celebracao:'louvor',louvor:'louvor',altar:'altar',generosidade:'generosidade',ofertas:'generosidade',ensino:'mensagem',mensagem:'mensagem',posmensagem:'encerramento',ceia:'encerramento',santaceia:'encerramento',evangelismo:'encerramento',encerramento:'encerramento'};return m[n]||'louvor'};
+  const itens=rp.map(x=>({b:blocoDe(x.c),it:{id:litId(),tipo:'Música',titulo:x.t||x.id,detalhe:x.k?'Tom '+x.k:'',aConfirmar:false,origem:'cifras'}}));
   const resumo=LIT_BLOCOS.map(b=>{const n=itens.filter(z=>z.b===b).length;return n?LIT_NOME[b]+' ('+n+')':''}).filter(Boolean).join(', ');
   if(achado){
    const [id,cul]=achado;
