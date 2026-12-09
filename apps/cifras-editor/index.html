@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cifras Editor 2.4</title>
+<title>Cifras Editor 2.4.1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Open+Sans:wght@400;600;700;800&display=swap">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -248,13 +248,40 @@ textarea{flex:1;width:100%;border:0;padding:14px;resize:none;background:transpar
 #chm .row input{flex:1;min-width:120px}
 #chp{background:#18233a;border-radius:14px;padding:10px;width:160px;min-height:60px;color:#c3cfdf;font-size:12px;margin:12px 0}
 #chp svg{width:100%;height:auto;display:block}
+
+/* Abertura (2.4.1), no estilo do Lumina Cut */
+#splash{position:fixed;inset:0;z-index:300;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 30% 20%,#13506a 0%,#0b2a3c 45%,#060d16 100%);transition:opacity .6s ease;cursor:pointer;font-family:Nunito,system-ui,sans-serif}
+#splash.out{opacity:0;pointer-events:none}
+#splash .spGlow{position:absolute;width:70vmax;height:70vmax;left:50%;top:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(44,148,128,.35) 0%,rgba(44,148,128,0) 60%);animation:spBreath 5s ease-in-out both}
+#splash .spStaff{position:absolute;left:-10%;right:-10%;top:50%;height:120px;transform:translateY(-50%) rotate(-6deg);background:repeating-linear-gradient(180deg,rgba(255,255,255,.07) 0 1px,transparent 1px 24px);animation:spStaff 5.6s cubic-bezier(.2,.6,.3,1) both}
+#splash .spCh{position:absolute;font-weight:800;color:rgba(255,210,122,.16);animation:spFloat 5.4s ease-out both;white-space:nowrap}
+#splash .spSweep{position:absolute;top:-20%;bottom:-20%;width:34%;left:-45%;filter:blur(30px);background:linear-gradient(90deg,transparent,rgba(255,210,122,.14),transparent);animation:spSweep 3.4s ease-in-out .6s forwards;transform:skewX(-12deg)}
+#splash .spIn{position:relative;z-index:2;text-align:center;color:#fff;padding:20px}
+#splash .spLogo{display:inline-block;width:104px;height:104px;border-radius:28px;overflow:hidden;animation:spPop .9s cubic-bezier(.2,1.5,.4,1) .15s both;box-shadow:0 0 40px rgba(255,138,61,.45),0 0 0 1px rgba(255,255,255,.15)}
+#splash .spLogo svg{width:100%;height:100%;display:block}
+#splash h1{font-size:clamp(38px,7vw,72px);font-weight:800;letter-spacing:.02em;margin:16px 0 4px;line-height:1.1;background:linear-gradient(90deg,#fff 0%,#fff 35%,#bff1e4 45%,#ffd27a 50%,#bff1e4 55%,#fff 65%,#fff 100%);background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:spTitle 1s ease .4s both,spShine 1.8s ease-in-out 1.2s forwards}
+#splash .spVer{font-size:15px;letter-spacing:.42em;text-transform:uppercase;color:#9fe3d2;animation:spUp .7s ease .95s both}
+#splash .spBar{width:280px;max-width:70vw;height:3px;background:rgba(255,255,255,.14);border-radius:3px;margin:26px auto 10px;overflow:hidden;animation:spUp .5s ease .9s both}
+#splash .spBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2c9480,#5fd3b8,#ff8a3d);box-shadow:0 0 12px #5fd3b8;animation:spLoad 3.9s cubic-bezier(.5,0,.2,1) .9s forwards}
+#splash small{display:block;font-size:12px;color:rgba(236,244,242,.65);letter-spacing:.08em;animation:spUp .5s ease 1.1s both}
+#splash .spSkip{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:11px;color:rgba(255,255,255,.35);letter-spacing:.1em;animation:spUp .5s ease 1.6s both}
+@keyframes spPop{0%{transform:scale(.2) rotate(-40deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes spTitle{0%{opacity:0;letter-spacing:.45em;filter:blur(10px)}100%{opacity:1;letter-spacing:.02em;filter:none}}
+@keyframes spShine{to{background-position:0 0}}
+@keyframes spUp{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+@keyframes spLoad{to{width:100%}}
+@keyframes spSweep{to{left:120%}}
+@keyframes spBreath{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}60%{opacity:1}100%{opacity:.8;transform:translate(-50%,-50%) scale(1.05)}}
+@keyframes spStaff{0%{opacity:0;transform:translateY(-50%) rotate(-6deg) scaleX(.3)}100%{opacity:1;transform:translateY(-50%) rotate(-6deg) scaleX(1)}}
+@keyframes spFloat{0%{opacity:0;transform:translateY(30px)}25%{opacity:1}100%{opacity:.9;transform:translateY(-40px)}}
+@media (prefers-reduced-motion:reduce){#splash *{animation-duration:.01s!important;animation-delay:0s!important}}
 </style>
 </head>
 <body>
 <div class="app">
 <header class="top">
  <div class="logo" aria-hidden="true"><svg viewBox="0 0 1024 1024"><defs><linearGradient id="lgbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3a48"/><stop offset="1" stop-color="#2c9480"/></linearGradient><linearGradient id="lgpe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><rect width="1024" height="1024" fill="url(#lgbg)"/><path d="M392 282H302V742H392M632 282H722V742H632" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".92"/><g transform="rotate(40 512 512)"><rect x="472" y="318" width="80" height="300" rx="14" fill="url(#lgpe)"/><path d="M472 618H552L512 700Z" fill="#ffe8c2"/><rect x="472" y="318" width="80" height="44" rx="14" fill="#fff" fill-opacity=".85"/></g></svg></div>
- <div><h1>Cifras <span>Worship Pro</span><small class="ver">Editor 2.4</small></h1><p>Monte, revise e envie as cifras do ministério</p></div>
+ <div><h1>Cifras <span>Worship Pro</span><small class="ver">Editor 2.4.1</small></h1><p>Monte, revise e envie as cifras do ministério</p></div>
  <nav class="tabs libp" role="tablist" aria-label="Telas do Editor"><button id="tbC" class="tab on" role="tab" aria-selected="true" onclick="tabGo('c')">✎ Cifrar</button><button id="tbR" class="tab" role="tab" aria-selected="false" onclick="tabGo('r')">📚 Repertório</button><button id="tbK" class="tab" role="tab" aria-selected="false" onclick="tabGo('k')">⛪ Culto</button></nav>
 </header>
 <div id="vC">
@@ -384,6 +411,21 @@ Cole ou digite a cifra aqui. Título, autor, tom, BPM e compasso vão na caixa D
  <div id="lbst2"></div>
  <button onclick="libClose()">Fechar</button>
 </div></div>
+<div id="splash" class="libp" title="Clique para pular"><div class="spGlow"></div><div class="spStaff"></div><div id="spChs"></div><div class="spSweep"></div>
+ <div class="spIn"><span class="spLogo" id="spLogo"></span><h1>Cifras Worship Pro</h1><div class="spVer">Editor 2.4.1</div><div class="spBar"><i></i></div><small>Afinando as cifras do ministério…</small></div>
+ <div class="spSkip">CLIQUE OU APERTE ESC PARA PULAR</div></div>
+<script>
+(function(){
+ const sp=document.getElementById('splash');if(!sp)return;
+ const lg=document.querySelector('.top .logo svg');if(lg)document.getElementById('spLogo').innerHTML=lg.outerHTML.replace(/id="lg(bg|pe)"/g,'id="sp$1"').replace(/url\(#lg(bg|pe)\)/g,'url(#sp$1)');
+ const CH=['G','D/F#','Em7','C9','Am','Bm7','A4','F#m','E7','Cmaj7','D','Em','C','G/B','Asus4','Bb'],box=document.getElementById('spChs');
+ CH.forEach((c,i)=>{const e=document.createElement('span');e.className='spCh';e.textContent=c;e.style.left=(4+((i*37)%92))+'%';e.style.top=(i%2?(4+((i*53)%22)):(76+((i*29)%16)))+'%';e.style.fontSize=(18+((i*7)%34))+'px';e.style.animationDelay=(i*0.12)+'s';box.appendChild(e)});
+ let done=false;
+ const end=()=>{if(done)return;done=true;sp.classList.add('out');setTimeout(()=>sp.remove(),700);document.removeEventListener('keydown',k,true)};
+ function k(e){if(e.key==='Escape'||e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();end()}}
+ setTimeout(end,5000);sp.addEventListener('click',end);document.addEventListener('keydown',k,true);
+})();
+</script>
 <script>
 const ed=document.getElementById('ed'),paper=document.getElementById('paper'),sc=document.getElementById('sc');
 const EX=`# INTRODUÇÃO
