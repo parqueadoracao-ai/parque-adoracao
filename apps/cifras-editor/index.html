@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cifras Editor 2.3</title>
+<title>Cifras Editor 2.4</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Open+Sans:wght@400;600;700;800&display=swap">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -164,7 +164,48 @@ textarea{flex:1;width:100%;border:0;padding:14px;resize:none;background:transpar
 .rpl .empty{color:var(--mut);padding:24px 4px;text-align:center}
 /* colar acorde com dois cliques */
 .clipb{display:inline-flex;align-items:center;gap:6px;margin-left:6px;padding:2px 9px;border-radius:999px;background:var(--accs);color:var(--acct);font-weight:700}
-@media print{.cu{text-decoration:none}.info,#msg,.tabs,#vR{display:none}}
+/* Aba Culto: playlist do próximo culto (2.4) */
+.box.cul{height:auto;min-height:60vh;margin-bottom:20px}
+.cupad{padding:14px 18px 18px}
+.culst{display:flex;flex-direction:column;gap:8px}
+.cuc{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:10px 12px}
+.cuc b{font-size:15px}.cuc .lb2{flex:1 1 220px;display:flex;flex-direction:column;gap:3px}
+.cuc small{color:var(--mut);font-weight:600;font-size:12.5px}
+.cuc.nx{border-color:var(--acc);box-shadow:0 0 0 3px var(--accs)}
+.cutag{font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--accs);color:var(--acct);white-space:nowrap}
+.cutag.g{background:color-mix(in srgb,#22a06b 18%,transparent);color:#1b7f55}
+.cutag.b{background:var(--sec);color:var(--sect)}
+.cuf{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:flex-end}
+.cuf label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;color:var(--mut);flex:2 1 200px}
+.cuf label.s{flex:1 1 130px}.cuf label.w{flex:1 1 100%}
+.cuf input,.cuf textarea{font:inherit;font-size:14.5px;font-weight:600;padding:9px 12px;border:1px solid var(--line2);border-radius:11px;background:var(--field);color:var(--ink);width:100%;resize:vertical;white-space:normal}
+.cuf input:focus,.cuf textarea:focus,.cuadd input:focus,.cusg select:focus,.cusg input:focus{outline:none;border-color:var(--acc);background:var(--panel);box-shadow:0 0 0 4px var(--accs)}
+.cuh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:20px 0 10px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--sect)}
+.cuh span{margin-right:auto}
+.cuh button{text-transform:none;letter-spacing:0;min-height:34px;font-size:13px}
+.cusl{display:flex;flex-direction:column;gap:6px}
+.cusg{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-left:6px solid var(--c,var(--line2));border-radius:12px;background:var(--panel);padding:8px 10px}
+.cusg .n{font-weight:800;color:var(--mut);min-width:22px;text-align:right}
+.cusg .t{flex:1 1 180px;font-weight:700;font-size:15px}
+.cusg .t small{display:block;font-weight:600;font-size:12px;color:var(--mut)}
+.cusg input{width:62px;font:inherit;font-weight:700;font-size:14px;padding:6px 8px;border:1px solid var(--line2);border-radius:9px;background:var(--field);color:var(--ink);text-align:center}
+.cusg select{min-height:36px}
+.cusg button{min-height:34px;min-width:34px;padding:0 8px}
+.cuadd{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.cuadd input{flex:1 1 260px;font:inherit;font-size:15px;font-weight:600;padding:10px 12px;border:1px solid var(--line2);border-radius:11px;background:var(--field);color:var(--ink)}
+.cutm{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.cures{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.cures:empty{display:none}
+.cures button{justify-content:space-between;text-align:left;min-height:42px;width:100%}
+.cures button small{color:var(--mut);font-weight:600}
+.cures button[disabled]{opacity:.55;cursor:not-allowed;transform:none}
+.cubar button[hidden]{display:none}
+.cubar{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px dashed var(--line2)}
+.cubar button{min-height:46px;font-size:14.5px;padding:0 18px}
+.cumsg{min-height:20px;font-size:13.5px;font-weight:600;color:var(--mut);margin-top:12px}
+.cumsg.bad{color:#c0392b}.cumsg.ok{color:var(--saget)}
+.cuinfo{font-size:13px;color:var(--mut);margin:0 0 12px;line-height:1.45}
+@media print{.cu{text-decoration:none}.info,#msg,.tabs,#vR,#vK{display:none}}
 @page{size:A4;margin:18mm}
 @media print{
  html,body{margin:0;padding:0;background:#fff}
@@ -213,8 +254,8 @@ textarea{flex:1;width:100%;border:0;padding:14px;resize:none;background:transpar
 <div class="app">
 <header class="top">
  <div class="logo" aria-hidden="true"><svg viewBox="0 0 1024 1024"><defs><linearGradient id="lgbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3a48"/><stop offset="1" stop-color="#2c9480"/></linearGradient><linearGradient id="lgpe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><rect width="1024" height="1024" fill="url(#lgbg)"/><path d="M392 282H302V742H392M632 282H722V742H632" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".92"/><g transform="rotate(40 512 512)"><rect x="472" y="318" width="80" height="300" rx="14" fill="url(#lgpe)"/><path d="M472 618H552L512 700Z" fill="#ffe8c2"/><rect x="472" y="318" width="80" height="44" rx="14" fill="#fff" fill-opacity=".85"/></g></svg></div>
- <div><h1>Cifras <span>Worship Pro</span><small class="ver">Editor 2.3</small></h1><p>Monte, revise e envie as cifras do ministério</p></div>
- <nav class="tabs libp" role="tablist" aria-label="Telas do Editor"><button id="tbC" class="tab on" role="tab" aria-selected="true" onclick="tabGo('c')">✎ Cifrar</button><button id="tbR" class="tab" role="tab" aria-selected="false" onclick="tabGo('r')">📚 Repertório</button></nav>
+ <div><h1>Cifras <span>Worship Pro</span><small class="ver">Editor 2.4</small></h1><p>Monte, revise e envie as cifras do ministério</p></div>
+ <nav class="tabs libp" role="tablist" aria-label="Telas do Editor"><button id="tbC" class="tab on" role="tab" aria-selected="true" onclick="tabGo('c')">✎ Cifrar</button><button id="tbR" class="tab" role="tab" aria-selected="false" onclick="tabGo('r')">📚 Repertório</button><button id="tbK" class="tab" role="tab" aria-selected="false" onclick="tabGo('k')">⛪ Culto</button></nav>
 </header>
 <div id="vC">
 <div class="box info"><div class="bh"><b><i>🎵</i>Dados da música</b><button class="s" onclick="newSong()">＋ Nova música</button></div>
@@ -283,6 +324,34 @@ Cole ou digite a cifra aqui. Título, autor, tom, BPM e compasso vão na caixa D
   <div class="radd"><input id="rpq" placeholder="Buscar, ou digite o título de uma música nova e aperte Enter" autocomplete="off"><button class="p" onclick="repAdd()">＋ Adicionar música</button></div>
   <div id="rpst" class="rpst"></div>
   <div id="rpl" class="rpl"></div>
+ </div>
+</div>
+<div id="vK" class="libp" hidden>
+ <div class="box cul">
+  <div class="bh"><b><i>⛪</i>Playlist do próximo culto</b><span id="cuu" class="rpu"></span><button id="culog" class="s" onclick="cuLogin()">Entrar com Google</button></div>
+  <div class="cupad" id="cuL">
+   <p class="cuinfo">Aqui você monta a playlist do culto e publica para os músicos. Eles baixam pelo botão <b>“Playlist do próximo culto”</b> no app, do mesmo jeito de quando o DM cadastra pelo tablet.</p>
+   <div id="cuList" class="culst"></div>
+   <div class="cubar"><button class="p" onclick="cuNew()">＋ Cadastrar playlist</button><button id="curas" onclick="cuOpenDraft()" hidden>📝 Continuar rascunho</button><button class="q" onclick="cuReload()">↻ Atualizar</button></div>
+   <div id="cuLm" class="cumsg"></div>
+  </div>
+  <div class="cupad" id="cuF" hidden>
+   <div class="cuh"><span id="cuFt">Cadastrar playlist</span><button class="q" onclick="cuBack()">◀ Voltar à lista</button></div>
+   <div class="cuf">
+    <label class="s">Data<input id="cuD" type="date" onchange="cuSet('date',this.value)"></label>
+    <label class="s">Horário<input id="cuH" type="time" oninput="cuSet('h',this.value)"></label>
+    <label>Nome do culto ou tema<input id="cuT" placeholder="Culto de Celebração" oninput="cuSet('t',this.value)"></label>
+    <label>Dirigente<input id="cuDir" oninput="cuSet('d',this.value)"></label>
+    <label class="w">Observações<textarea id="cuO" rows="2" oninput="cuSet('o',this.value)"></textarea></label>
+   </div>
+   <div class="cuh"><span>🎵 Músicas <small id="cuN" style="text-transform:none;letter-spacing:0;color:var(--mut)"></small></span><button onclick="cuSortCat()">⇅ Ordenar por categoria</button></div>
+   <div id="cuS" class="cusl"></div>
+   <div class="cuadd"><input id="cuQ" placeholder="Buscar música da Biblioteca para adicionar" autocomplete="off"></div>
+   <div id="cuTm" class="cutm"></div>
+   <div id="cuR" class="cures"></div>
+   <div class="cubar"><button class="p" id="cuPub" onclick="cuPublish()">📡 Publicar playlist do próximo culto</button><button class="q" onclick="cuDiscard()">🗑 Descartar rascunho</button></div>
+   <div id="cuM" class="cumsg"></div>
+  </div>
  </div>
 </div>
 </div>
@@ -771,10 +840,10 @@ async function setTemas(id,title,tm){
 }
 window.repLogin=async()=>{await needDM();if(isDM())rsay('DM conectado. Pode editar o repertório.','ok')};
 window.tabGo=async w=>{
- const r=w==='r';$('vC').hidden=r;$('vR').hidden=!r;
- $('tbC').classList.toggle('on',!r);$('tbR').classList.toggle('on',r);
- $('tbC').setAttribute('aria-selected',String(!r));$('tbR').setAttribute('aria-selected',String(r));
+ const r=w==='r',k=w==='k',c=!r&&!k;$('vC').hidden=!c;$('vR').hidden=!r;$('vK').hidden=!k;
+ [['tbC',c],['tbR',r],['tbK',k]].forEach(([id,on])=>{$(id).classList.toggle('on',on);$(id).setAttribute('aria-selected',String(on))});
  if(r){rsay('Carregando o repertório…');repPaint();if(await repLoad(true)){rsay('');repPaint()}}
+ else if(k)await cuOpen();
  else tmPaint(true);
 };
 function rows(){
@@ -864,6 +933,163 @@ window.tmTog=async k=>{
  const _d=window.draw;window.draw=(...a)=>{const r=_d(...a);tmPaint();return r}}
 onAuthStateChanged(auth,()=>{if(!$('vR').hidden)repPaint()});
 tmPaint();
+
+// ===== Culto: playlist do próximo culto (2.4) =====
+// Grava no MESMO lugar que o DM usa no app do músico (Escala › Cadastrar culto):
+//   g/<código>/es/<AAAA-MM>/cu/<AAAA-MM-DD> = {h, t, d, o, rp:[{id, t, k, c}], pub}
+//   (c = categoria, um tema do Repertório; o app do músico 2.2.4 ignora esse campo)
+//   e o histórico g/<código>/hi/c<AAAAMMDD> = {d, n, it:[{id, t, k}], u}
+// O app do músico baixa pelo botão "Playlist do próximo culto": o culto de data mais próxima (hoje em diante).
+// O rascunho fica só neste computador (localStorage 'cuRasc') até tocar em Publicar.
+const CUK='cuRasc',p2=n=>String(n).padStart(2,'0');
+const isoOf=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const todayISO=()=>isoOf(new Date());
+const mAdd=(m,k)=>{const [y,mm]=m.split('-').map(Number),d=new Date(y,mm-1+k,1);return d.getFullYear()+'-'+p2(d.getMonth()+1)};
+const DS=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+const dLab=k=>{const [y,m,d]=String(k).split('-').map(Number);if(!d)return k||'';return DS[new Date(y,m-1,d).getDay()]+', '+p2(d)+'/'+p2(m)+'/'+y};
+const rpArr=c=>c&&c.rp?(Array.isArray(c.rp)?c.rp:Object.values(c.rp)).filter(x=>x&&x.id):[];
+let CU2={},CULOAD=false,CF=null,cuTmSel='';
+const cuSay=(t,k)=>{const e=$('cuM');e.textContent=t||'';e.className='cumsg '+(k||'')};
+const cuLSay=(t,k)=>{const e=$('cuLm');e.textContent=t||'';e.className='cumsg '+(k||'')};
+const cuSave=()=>{try{if(CF)localStorage.setItem(CUK,JSON.stringify(CF));else localStorage.removeItem(CUK)}catch(e){}};
+const cuDraft=()=>{try{return JSON.parse(localStorage.getItem(CUK)||'null')}catch(e){return null}};
+function nextSunday(){const d=new Date();d.setDate(d.getDate()+((7-d.getDay())%7));let k=isoOf(d);while(CU2[k]){d.setDate(d.getDate()+7);k=isoOf(d)}return k}
+async function cuLoad(){
+ if(!gcode){libCode();if(!gcode)return false}
+ const m0=todayISO().slice(0,7),ms=[m0,mAdd(m0,1),mAdd(m0,2)];
+ try{
+  const ds=await Promise.all(ms.map(m=>get(R('es/'+m+'/cu')).then(x=>x.val())));
+  CU2={};ds.forEach(cu=>Object.entries(cu||{}).forEach(([k,c])=>{if(c)CU2[k]=c}));
+  CULOAD=true;return true;
+ }catch(e){cuLSay('Sem conexão com o Firebase. Confira o código do grupo e a internet.','bad');return false}
+}
+function cuHead(){
+ const dm=isDM();$('cuu').textContent=dm?'DM conectado':'Entre como DM para publicar';$('cuu').style.color=dm?'var(--saget)':'var(--mut)';
+ $('culog').style.display=dm?'none':'';
+}
+function cuList(){
+ cuHead();
+ const td=todayISO(),ks=Object.keys(CU2).filter(k=>k>=td).sort(),nx=ks[0];
+ const dr=cuDraft();$('curas').hidden=!dr;
+ if(dr)$('curas').textContent='📝 Continuar rascunho ('+dLab(dr.date)+(dr.rp&&dr.rp.length?', '+dr.rp.length+' músicas':'')+')';
+ $('cuList').innerHTML=!CULOAD?'<p class="cuinfo">Carregando os cultos…</p>':ks.length?ks.map(k=>{
+  const c=CU2[k],n=rpArr(c).length;
+  return `<div class="cuc${k===nx?' nx':''}"><div class="lb2"><b>${escH(dLab(k))} · ${escH(c.h||'')}</b><small>${escH(c.t||'Culto')}${c.d?' · Dirigente: '+escH(c.d):''}</small></div>${k===nx?'<span class="cutag">Próximo culto</span>':''}<span class="cutag ${n?'g':'b'}">${n?n+' música'+(n>1?'s':''):'Sem músicas'}</span><button onclick="cuEdit('${escH(k)}')">${n?'✏️ Editar playlist':'➕ Montar playlist'}</button></div>`;
+ }).join(''):'<p class="cuinfo">Nenhum culto cadastrado de hoje em diante. Toque em “＋ Cadastrar playlist”.</p>';
+}
+function cuShow(form){$('cuL').hidden=form;$('cuF').hidden=!form;if(form)cuForm();else cuList()}
+window.cuReload=async()=>{cuLSay('Carregando…');CULOAD=false;cuList();if(await cuLoad())cuLSay('');cuList()};
+window.cuLogin=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){}cuHead();if(!isDM())cuSay('Esta conta do Google não é a do DM.','bad')};
+const cuAskDraft=()=>{const dr=cuDraft();return !dr||confirm('Você tem um rascunho de '+dLab(dr.date)+' não publicado. Começar outro e jogar o rascunho fora?')};
+window.cuNew=()=>{if(!cuAskDraft())return;CF={date:nextSunday(),h:'18:00',t:'Culto de Celebração',d:'',o:'',rp:[],edit:''};cuSave();cuSay('');cuShow(true)};
+window.cuEdit=k=>{
+ const dr=cuDraft();if(dr&&dr.edit===k){CF=dr;cuSay('Continuando o rascunho que você não publicou.');cuShow(true);return}
+ if(!cuAskDraft())return;
+ const c=CU2[k]||{};
+ CF={date:k,h:c.h||'18:00',t:c.t||'',d:c.d||'',o:c.o||'',rp:rpArr(c).map(x=>({id:x.id,t:x.t||'',k:x.k||'',c:x.c||cuCatOf(x.id)})),edit:k};
+ cuSave();cuSay('');cuShow(true);
+};
+window.cuOpenDraft=()=>{CF=cuDraft();if(CF){cuSay('');cuShow(true)}};
+window.cuBack=()=>{cuShow(false)};
+window.cuDiscard=()=>{if(!confirm('Jogar fora este rascunho? O que já foi publicado continua igual.'))return;CF=null;cuSave();cuShow(false)};
+window.cuSet=(k,val)=>{if(!CF)return;CF[k]=val;cuSave();if(k==='date')cuDateWarn()};
+function cuDateWarn(){
+ const k=CF.date;if(!k)return;
+ if(k<todayISO())cuSay('Atenção: essa data já passou. O músico só baixa culto de hoje em diante.','bad');
+ else if(CU2[k]&&CF.edit!==k)cuSay('Já existe um culto cadastrado em '+dLab(k)+'. Ao publicar, ele será substituído por esta playlist.','bad');
+ else cuSay('');
+}
+function cuCatOf(id){
+ const ts=tmsOf(id);if(!ts.length)return '';
+ return ts.map(k=>({k,o:(TM[k]&&TM[k].o)||0})).sort((a,b)=>a.o-b.o)[0].k;
+}
+function cuForm(){
+ cuHead();
+ $('cuFt').textContent=CF.edit?'Editar playlist do culto':'Cadastrar playlist';
+ $('cuD').value=CF.date||'';$('cuH').value=CF.h||'';$('cuT').value=CF.t||'';$('cuDir').value=CF.d||'';$('cuO').value=CF.o||'';
+ cuSongs();cuTmChips();cuRes();cuDateWarn();
+}
+function cuSongs(){
+ const L=tmList(),r=CF.rp;
+ $('cuN').textContent=r.length?'('+r.length+')':'';
+ $('cuS').innerHTML=r.length?r.map((x,i)=>{
+  const tm=TM&&TM[x.c],li=IDX[x.id],st=!li?' · ⚠️ não está na Biblioteca':li.s==='d'?' · rascunho na Biblioteca (será publicada)':'';
+  return `<div class="cusg" style="--c:${tm?escH(tm.c):'var(--line2)'}"><span class="n">${i+1}</span><span class="t">${escH(x.t||x.id)}<small>${escH((li&&(li.a||li.i))||'')}${st}</small></span><label style="font-size:12px;font-weight:700;color:var(--mut)">Tom <input value="${escH(x.k||'')}" oninput="cuK(${i},this.value)"></label><select onchange="cuC(${i},this.value)" aria-label="Categoria"><option value="">— Categoria —</option>${L.map(t=>`<option value="${escH(t.id)}"${t.id===x.c?' selected':''}>${escH(t.n)}</option>`).join('')}</select><button onclick="cuMv(${i},-1)" aria-label="Subir">↑</button><button onclick="cuMv(${i},1)" aria-label="Descer">↓</button><button class="q" onclick="cuRm(${i})" aria-label="Tirar da playlist">✕</button></div>`;
+ }).join(''):'<p class="cuinfo">Nenhuma música ainda. Busque abaixo ou toque numa categoria para ver as músicas dela.</p>';
+}
+window.cuK=(i,val)=>{CF.rp[i].k=val.trim();cuSave()};
+window.cuC=(i,val)=>{CF.rp[i].c=val;cuSave();cuSongs()};
+window.cuMv=(i,d)=>{const r=CF.rp,j=i+d;if(j<0||j>=r.length)return;[r[i],r[j]]=[r[j],r[i]];cuSave();cuSongs()};
+window.cuRm=i=>{CF.rp.splice(i,1);cuSave();cuSongs();cuRes()};
+window.cuSortCat=()=>{
+ const o=k=>TM&&TM[k]?(TM[k].o||0):1e9;
+ CF.rp=CF.rp.map((x,i)=>({x,i})).sort((a,b)=>o(a.x.c)-o(b.x.c)||a.i-b.i).map(a=>a.x);cuSave();cuSongs();
+};
+function cuTmChips(){
+ $('cuTm').innerHTML=tmList().map(x=>`<button class="chip${cuTmSel===x.id?' on':''}" style="--c:${escH(x.c)}" onclick="cuTmPick('${escH(x.id)}')"><i></i>${escH(x.n)}</button>`).join('');
+}
+window.cuTmPick=k=>{cuTmSel=cuTmSel===k?'':k;$('cuQ').value='';cuTmChips();cuRes()};
+function cuRes(){
+ const q=nrm($('cuQ').value).trim();
+ if(!q&&!cuTmSel){$('cuR').innerHTML='';return}
+ const ids=new Set([...Object.keys(IDX),...Object.keys(REP)]),have=new Set(CF.rp.map(x=>x.id));
+ const list=[...ids].map(id=>({id,li:IDX[id],t:(IDX[id]&&IDX[id].t)||(REP[id]&&REP[id].t)||id}))
+  .filter(r=>(!q||nrm(r.t+' '+((r.li&&(r.li.a||r.li.i))||'')).includes(q))&&(!cuTmSel||tmsOf(r.id).includes(cuTmSel)))
+  .sort((a,b)=>a.t.localeCompare(b.t,'pt')).slice(0,40);
+ $('cuR').innerHTML=list.length?list.map(r=>{
+  const why=have.has(r.id)?'já está na playlist':!r.li?'ainda não cifrada':[r.li.s==='d'?'rascunho':'',r.li.k?'Tom '+r.li.k:'',r.li.a||r.li.i||''].filter(Boolean).join(' · ');
+  return `<button ${have.has(r.id)||!r.li?'disabled':''} onclick="cuAdd('${escH(r.id)}')"><span>＋ ${escH(r.t)}</span><small>${escH(why)}</small></button>`;
+ }).join(''):'<p class="cuinfo">Nenhuma música encontrada'+(cuTmSel&&TM[cuTmSel]?' em '+escH(TM[cuTmSel].n):'')+'.</p>';
+}
+window.cuAdd=id=>{
+ const m=IDX[id];if(!m||CF.rp.some(x=>x.id===id))return;
+ CF.rp.push({id,t:m.t||id,k:m.k||'',c:(cuTmSel&&tmsOf(id).includes(cuTmSel))?cuTmSel:cuCatOf(id)});
+ cuSave();cuSongs();cuRes();cuSay('✅ “'+(m.t||id)+'” adicionada.','ok');
+};
+$('cuQ').addEventListener('input',()=>{if($('cuQ').value.trim()&&cuTmSel){cuTmSel='';cuTmChips()}cuRes()});
+window.cuPublish=async()=>{
+ const f=CF;if(!f)return;
+ if(!gcode){libCode();if(!gcode)return}
+ if(!isDM()){try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){}cuHead();if(!isDM()){cuSay('Para publicar, entre com o Google da conta DM.','bad');return}}
+ if(!f.date){cuSay('Escolha a data do culto.','bad');return}
+ if(!f.rp.length){cuSay('A playlist está vazia. Adicione as músicas.','bad');return}
+ $('cuPub').disabled=true;cuSay('Conferindo…');
+ try{
+  IDX=(await get(R('li'))).val()||{};
+  const falta=f.rp.filter(x=>!IDX[x.id]);
+  if(falta.length){cuSay('Estas músicas não estão na Biblioteca (envie a cifra antes): '+falta.map(x=>x.t||x.id).join(', '),'bad');cuSongs();return}
+  const mes=f.date.slice(0,7),old=(await get(R('es/'+mes+'/cu/'+f.date))).val();
+  if(old&&f.edit!==f.date&&!confirm('Já existe um culto em '+dLab(f.date)+' ('+(old.t||'Culto')+', '+rpArr(old).length+' músicas). Substituir pela sua playlist?')){cuSay('');return}
+  const mover=f.edit&&f.edit!==f.date;
+  if(mover&&!confirm('Você mudou a data de '+dLab(f.edit)+' para '+dLab(f.date)+'. O culto vai mudar de dia e a escala de '+dLab(f.edit)+' será apagada (como no app do DM). Continuar?')){cuSay('');return}
+  const rasc=f.rp.filter(x=>IDX[x.id].s!=='p');
+  if(rasc.length&&!confirm('Estas músicas estão como rascunho na Biblioteca e serão publicadas para os músicos:\n'+rasc.map(x=>x.t).join('\n')+'\n\nContinuar?')){cuSay('');return}
+  cuSay('Publicando…');
+  const c={h:f.h||'18:00',t:(f.t||'').trim()||'Culto'};
+  if(old&&old.pub)c.pub=old.pub;
+  if((f.d||'').trim())c.d=f.d.trim();if((f.o||'').trim())c.o=f.o.trim();
+  c.rp=f.rp.map(x=>{const o={id:x.id,t:x.t||'',k:x.k||''};if(x.c)o.c=x.c;return o});
+  const hk='c'+f.date.replace(/-/g,''),up={};
+  up['es/'+mes+'/cu/'+f.date]=c;
+  up['hi/'+hk]={d:f.date,n:c.t,it:c.rp.map(x=>({id:x.id,t:x.t,k:x.k})),u:Date.now()};
+  rasc.forEach(x=>up['li/'+x.id+'/s']='p');
+  if(mover){const om=f.edit.slice(0,7);up['es/'+om+'/cu/'+f.edit]=null;up['es/'+om+'/sc/'+f.edit]=null;up['hi/c'+f.edit.replace(/-/g,'')]=null}
+  await update(ref(db,'g/'+gcode),up);
+  rasc.forEach(x=>IDX[x.id].s='p');
+  CU2[f.date]=c;if(mover)delete CU2[f.edit];
+  const nx=Object.keys(CU2).filter(k=>k>=todayISO()).sort()[0];
+  CF=null;cuSave();cuShow(false);
+  cuLSay('✅ Playlist de '+dLab(f.date)+' publicada ('+c.rp.length+' músicas). '+(nx===f.date?'Os músicos já podem tocar em “Playlist do próximo culto” para baixar.':'Atenção: ainda existe um culto antes deste ('+dLab(nx)+'); o app do músico baixa sempre o mais próximo.'),'ok');
+ }catch(e){cuSay('Não foi possível publicar. Confira o login de DM, o código do grupo e a internet.','bad')}
+ finally{$('cuPub').disabled=false}
+};
+async function cuOpen(){
+ cuHead();cuLSay('');
+ if(!RLOAD)await repLoad();
+ if(!CULOAD){cuList();await cuLoad()}
+ cuShow(!!CF&&!$('cuF').hidden);
+}
+onAuthStateChanged(auth,()=>{if(!$('vK').hidden)cuHead()});
 
 // ===== Acordes personalizados (v2.1) =====
 let CU={},CUM={};
