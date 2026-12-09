@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cifras Editor 2.8</title>
+<title>Cifras Editor 2.8.1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Open+Sans:wght@400;600;700;800&display=swap">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -320,6 +320,9 @@ textarea{flex:1;width:100%;border:0;padding:14px;resize:none;background:transpar
 @keyframes spFloat{0%{opacity:0;transform:translateY(30px)}25%{opacity:1}100%{opacity:.9;transform:translateY(-40px)}}
 @media (prefers-reduced-motion:reduce){#splash *{animation-duration:.01s!important;animation-delay:0s!important}}
 /* ===== Escala dos cultos (2.7 / 2.8) ===== */
+/* 2.8.1: a Escala fica sempre no modo claro, mesmo com o tema escuro (pedido do dono) */
+#vE,#esTm,#esMb,#esPop{--bg:#e7ecf3;--bg2:#dbe3ee;--panel:#ffffff;--field:#f7f9fc;--ink:#18233a;--mut:#5d6b82;--line:#d6dfeb;--line2:#c3cfdf;--sec:#dde6f3;--sect:#20365f;--acc:#ff6a2b;--acc2:#ff8547;--accs:#ffe9de;--acct:#c2440f;--sage:#3d5f99;--sages:#dde6f3;--saget:#20365f;--sh:0 1px 2px rgba(24,35,58,.06),0 8px 24px rgba(24,35,58,.08);--shb:0 1px 2px rgba(24,35,58,.10);color-scheme:light;color:var(--ink)}
+#esMb .lbb{color-scheme:light}
 .box.esb{height:auto;min-height:60vh;margin-bottom:20px}
 .esbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .esbar .esmes{display:flex;align-items:center;gap:6px}
@@ -398,7 +401,7 @@ textarea{flex:1;width:100%;border:0;padding:14px;resize:none;background:transpar
 <div class="app">
 <header class="top">
  <div class="logo" aria-hidden="true"><svg viewBox="0 0 1024 1024"><defs><linearGradient id="lgbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3a48"/><stop offset="1" stop-color="#2c9480"/></linearGradient><linearGradient id="lgpe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><rect width="1024" height="1024" fill="url(#lgbg)"/><path d="M392 282H302V742H392M632 282H722V742H632" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".92"/><g transform="rotate(40 512 512)"><rect x="472" y="318" width="80" height="300" rx="14" fill="url(#lgpe)"/><path d="M472 618H552L512 700Z" fill="#ffe8c2"/><rect x="472" y="318" width="80" height="44" rx="14" fill="#fff" fill-opacity=".85"/></g></svg></div>
- <div><h1>Cifras <span>Worship Pro</span><small class="ver">Editor 2.8</small></h1><p>Monte, revise e envie as cifras do ministério</p></div>
+ <div><h1>Cifras <span>Worship Pro</span><small class="ver">Editor 2.8.1</small></h1><p>Monte, revise e envie as cifras do ministério</p></div>
  <nav class="tabs libp" role="tablist" aria-label="Telas do Editor"><button id="tbC" class="tab on" role="tab" aria-selected="true" onclick="tabGo('c')">✎ Cifrar</button><button id="tbR" class="tab" role="tab" aria-selected="false" onclick="tabGo('r')">📚 Repertório</button><button id="tbK" class="tab" role="tab" aria-selected="false" onclick="tabGo('k')">⛪ Culto</button><button id="tbE" class="tab" role="tab" aria-selected="false" onclick="tabGo('e')">👥 Escala</button></nav>
 </header>
 <div id="vC">
@@ -549,7 +552,7 @@ Cole ou digite a cifra aqui. Título, autor, tom, BPM e compasso vão na caixa D
  <button onclick="libClose()">Fechar</button>
 </div></div>
 <div id="splash" class="libp" title="Clique para pular"><div class="spGlow"></div><div class="spStaff"></div><div id="spChs"></div><div class="spSweep"></div>
- <div class="spIn"><span class="spLogo" id="spLogo"></span><h1>Cifras Worship Pro</h1><div class="spVer">Editor 2.8</div><div class="spBar"><i></i></div><small>Afinando as cifras do ministério…</small></div>
+ <div class="spIn"><span class="spLogo" id="spLogo"></span><h1>Cifras Worship Pro</h1><div class="spVer">Editor 2.8.1</div><div class="spBar"><i></i></div><small>Afinando as cifras do ministério…</small></div>
  <div class="spSkip">CLIQUE OU APERTE ESC PARA PULAR</div></div>
 <script>
 (function(){
