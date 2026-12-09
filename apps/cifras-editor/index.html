@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cifras Editor 2.5</title>
+<title>Cifras Editor 2.5.1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Open+Sans:wght@400;600;700;800&display=swap">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -171,7 +171,8 @@ textarea{flex:1;width:100%;border:0;padding:14px;resize:none;background:transpar
 .cuc{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:10px 12px}
 .cuc b{font-size:15px}.cuc .lb2{flex:1 1 220px;display:flex;flex-direction:column;gap:3px}
 .cuc small{color:var(--mut);font-weight:600;font-size:12.5px}
-.cuc.nx{border-color:var(--acc);box-shadow:0 0 0 3px var(--accs)}
+.cuc{cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.cuc.sel{border-color:var(--acc);box-shadow:0 0 0 3px var(--accs)}
 .cutag{font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--accs);color:var(--acct);white-space:nowrap}
 .cutag.g{background:color-mix(in srgb,#22a06b 18%,transparent);color:#1b7f55}
 .cutag.b{background:var(--sec);color:var(--sect)}
@@ -277,12 +278,12 @@ textarea{flex:1;width:100%;border:0;padding:14px;resize:none;background:transpar
 @media(max-width:800px){.rlay{grid-template-columns:1fr}.rside{border-right:0;border-bottom:1px solid var(--line)}}
 /* menu do botão direito (2.5) */
 .ctx{max-height:calc(100vh - 12px);overflow:auto;position:fixed;z-index:400;min-width:230px;max-width:300px;background:var(--panel);color:var(--ink);border:1px solid var(--line2);border-radius:14px;box-shadow:0 14px 40px rgba(18,26,44,.28);padding:6px;animation:pop .12s ease-out}
-.ctx button{display:flex;width:100%;justify-content:flex-start;min-height:38px;border:0;box-shadow:none;background:transparent;border-radius:9px;font-size:13.5px;padding:0 10px;gap:10px;text-align:left}
+.ctx button{display:flex;width:100%;justify-content:flex-start;align-items:center;min-height:38px;border:0;box-shadow:none;background:transparent;border-radius:9px;font-size:13.5px;line-height:1.3;padding:7px 10px;gap:10px;text-align:left;white-space:normal}
 .ctx button:hover{background:var(--field);transform:none}
 .ctx button.dg{color:#c0392b}
 .ctx button i{width:11px;height:11px;border-radius:50%;background:var(--c);flex:none}
 .ctx hr{border:0;border-top:1px solid var(--line);margin:5px 4px}
-.ctx .ch{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:6px 10px 4px}
+.ctx .cxh{display:block;height:auto;padding-right:10px;font-size:11px;line-height:1.4;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:6px 10px 6px;margin-bottom:2px;border-bottom:1px solid var(--line)}
 /* 2.5: arrastar músicas na playlist do culto, ⋯ e "sem banda" */
 .cusg .hdl{cursor:grab;color:var(--mut);user-select:none;font-size:14px;letter-spacing:-2px;padding:0 2px}
 .cusg.drop-a{box-shadow:inset 0 3px 0 var(--acc)}.cusg.drop-b{box-shadow:inset 0 -3px 0 var(--acc)}.cusg.dragging{opacity:.4}
@@ -324,7 +325,7 @@ textarea{flex:1;width:100%;border:0;padding:14px;resize:none;background:transpar
 <div class="app">
 <header class="top">
  <div class="logo" aria-hidden="true"><svg viewBox="0 0 1024 1024"><defs><linearGradient id="lgbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3a48"/><stop offset="1" stop-color="#2c9480"/></linearGradient><linearGradient id="lgpe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><rect width="1024" height="1024" fill="url(#lgbg)"/><path d="M392 282H302V742H392M632 282H722V742H632" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".92"/><g transform="rotate(40 512 512)"><rect x="472" y="318" width="80" height="300" rx="14" fill="url(#lgpe)"/><path d="M472 618H552L512 700Z" fill="#ffe8c2"/><rect x="472" y="318" width="80" height="44" rx="14" fill="#fff" fill-opacity=".85"/></g></svg></div>
- <div><h1>Cifras <span>Worship Pro</span><small class="ver">Editor 2.5</small></h1><p>Monte, revise e envie as cifras do ministério</p></div>
+ <div><h1>Cifras <span>Worship Pro</span><small class="ver">Editor 2.5.1</small></h1><p>Monte, revise e envie as cifras do ministério</p></div>
  <nav class="tabs libp" role="tablist" aria-label="Telas do Editor"><button id="tbC" class="tab on" role="tab" aria-selected="true" onclick="tabGo('c')">✎ Cifrar</button><button id="tbR" class="tab" role="tab" aria-selected="false" onclick="tabGo('r')">📚 Repertório</button><button id="tbK" class="tab" role="tab" aria-selected="false" onclick="tabGo('k')">⛪ Culto</button></nav>
 </header>
 <div id="vC">
@@ -459,7 +460,7 @@ Cole ou digite a cifra aqui. Título, autor, tom, BPM e compasso vão na caixa D
  <button onclick="libClose()">Fechar</button>
 </div></div>
 <div id="splash" class="libp" title="Clique para pular"><div class="spGlow"></div><div class="spStaff"></div><div id="spChs"></div><div class="spSweep"></div>
- <div class="spIn"><span class="spLogo" id="spLogo"></span><h1>Cifras Worship Pro</h1><div class="spVer">Editor 2.5</div><div class="spBar"><i></i></div><small>Afinando as cifras do ministério…</small></div>
+ <div class="spIn"><span class="spLogo" id="spLogo"></span><h1>Cifras Worship Pro</h1><div class="spVer">Editor 2.5.1</div><div class="spBar"><i></i></div><small>Afinando as cifras do ministério…</small></div>
  <div class="spSkip">CLIQUE OU APERTE ESC PARA PULAR</div></div>
 <script>
 (function(){
@@ -1009,7 +1010,7 @@ window.ctxMenu=(x,y,items)=>{
  ctxClose();const m=document.createElement('div');m.className='ctx';m.setAttribute('role','menu');
  items.forEach(o=>{
   if(o==='-'){m.appendChild(document.createElement('hr'));return}
-  if(o.head){const h=document.createElement('div');h.className='ch';h.textContent=o.head;m.appendChild(h);return}
+  if(o.head){const h=document.createElement('div');h.className='cxh';h.textContent=o.head;m.appendChild(h);return}
   const b=document.createElement('button');b.setAttribute('role','menuitem');if(o.dg)b.className='dg';
   if(o.c){const i=document.createElement('i');i.style.setProperty('--c',o.c);b.appendChild(i)}
   b.appendChild(document.createTextNode(o.t));b.onclick=e=>{e.stopPropagation();ctxClose();o.run()};m.appendChild(b);
@@ -1104,7 +1105,8 @@ const mAdd=(m,k)=>{const [y,mm]=m.split('-').map(Number),d=new Date(y,mm-1+k,1);
 const DS=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
 const dLab=k=>{const [y,m,d]=String(k).split('-').map(Number);if(!d)return k||'';return DS[new Date(y,m-1,d).getDay()]+', '+p2(d)+'/'+p2(m)+'/'+y};
 const rpArr=c=>c&&c.rp?(Array.isArray(c.rp)?c.rp:Object.values(c.rp)).filter(x=>x&&x.id):[];
-let CU2={},CULOAD=false,CF=null,cuTmSel='';
+let CU2={},CULOAD=false,CF=null,cuTmSel='',cuSelK='';
+window.cuSel=k=>{cuSelK=k;document.querySelectorAll('#cuList .cuc').forEach(x=>x.classList.toggle('sel',x.dataset.k===k))};
 const cuSay=(t,k)=>{const e=$('cuM');e.textContent=t||'';e.className='cumsg '+(k||'')};
 const cuLSay=(t,k)=>{const e=$('cuLm');e.textContent=t||'';e.className='cumsg '+(k||'')};
 const cuSave=()=>{try{if(CF)localStorage.setItem(CUK,JSON.stringify(CF));else localStorage.removeItem(CUK)}catch(e){}};
@@ -1125,12 +1127,13 @@ function cuHead(){
 }
 function cuList(){
  cuHead();
- const td=todayISO(),ks=Object.keys(CU2).filter(k=>k>=td).sort(),nx=ks[0];
+ const td=todayISO(),ks=Object.keys(CU2).filter(k=>k>=td).sort(),nx=ks.find(k=>rpArr(CU2[k]).length&&!CU2[k].sb);
+ if(!cuSelK||!CU2[cuSelK])cuSelK=nx||ks[0]||'';
  const dr=cuDraft();$('curas').hidden=!dr;
  if(dr)$('curas').textContent='📝 Continuar rascunho ('+dLab(dr.date)+(dr.rp&&dr.rp.length?', '+dr.rp.length+' músicas':'')+')';
  $('cuList').innerHTML=!CULOAD?'<p class="cuinfo">Carregando os cultos…</p>':ks.length?ks.map(k=>{
   const c=CU2[k],n=rpArr(c).length;
-  return `<div class="cuc${k===nx?' nx':''}" oncontextmenu="cuCtx(event,'${escH(k)}')"><div class="lb2"><b>${escH(dLab(k))} · ${escH(c.h||'')}</b><small>${escH(c.t||'Culto')}${c.d?' · Dirigente: '+escH(c.d):''}</small></div>${k===nx?'<span class="cutag">Próximo culto</span>':''}${c.sb?'<span class="cutag b">🎸 Sem banda</span>':''}<span class="cutag ${n?'g':'b'}">${n?n+' música'+(n>1?'s':''):'Sem músicas'}</span><button onclick="cuEdit('${escH(k)}')">${n?'✏️ Editar playlist':'➕ Montar playlist'}</button><button class="more" onclick="cuCtx(event,'${escH(k)}')" aria-label="Mais opções">⋯</button></div>`;
+  return `<div class="cuc${k===cuSelK?' sel':''}" data-k="${escH(k)}" onmousedown="cuSel('${escH(k)}')" oncontextmenu="cuCtx(event,'${escH(k)}')"><div class="lb2"><b>${escH(dLab(k))} · ${escH(c.h||'')}</b><small>${escH(c.t||'Culto')}${c.d?' · Dirigente: '+escH(c.d):''}</small></div>${k===nx?'<span class="cutag" title="É o primeiro da lista que os músicos veem">Próximo culto</span>':''}${c.sb?'<span class="cutag b">🎸 Sem banda</span>':''}<span class="cutag ${n?'g':'b'}">${n?n+' música'+(n>1?'s':''):'Sem músicas'}</span><button onclick="cuEdit('${escH(k)}')">${n?'✏️ Editar playlist':'➕ Montar playlist'}</button><button class="more" onclick="cuCtx(event,'${escH(k)}')" aria-label="Mais opções">⋯</button></div>`;
  }).join(''):'<p class="cuinfo">Nenhum culto cadastrado de hoje em diante. Toque em “＋ Cadastrar playlist”.</p>';
 }
 function cuShow(form){$('cuL').hidden=form;$('cuF').hidden=!form;if(form)cuForm();else cuList()}
@@ -1139,6 +1142,7 @@ window.cuLogin=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider()
 const cuAskDraft=()=>{const dr=cuDraft();return !dr||confirm('Você tem um rascunho de '+dLab(dr.date)+' não publicado. Começar outro e jogar o rascunho fora?')};
 window.cuNew=()=>{if(!cuAskDraft())return;CF={date:nextSunday(),h:'18:00',t:'Culto de Celebração',d:'',o:'',rp:[],edit:''};cuSave();cuSay('');cuShow(true)};
 window.cuEdit=k=>{
+ cuSelK=k;
  const dr=cuDraft();if(dr&&dr.edit===k){CF=dr;cuSay('Continuando o rascunho que você não publicou.');cuShow(true);return}
  if(!cuAskDraft())return;
  const c=CU2[k]||{};
@@ -1233,7 +1237,7 @@ window.cuPublish=async()=>{
   await update(ref(db,'g/'+gcode),up);
   rasc.forEach(x=>IDX[x.id].s='p');
   CU2[f.date]=c;if(mover)delete CU2[f.edit];
-  const nx=Object.keys(CU2).filter(k=>k>=todayISO()).sort()[0];
+  const nx=Object.keys(CU2).filter(k=>k>=todayISO()&&rpArr(CU2[k]).length&&!CU2[k].sb).sort()[0];cuSelK=f.date;
   CF=null;cuSave();cuShow(false);
   cuLSay('✅ Playlist de '+dLab(f.date)+' publicada ('+c.rp.length+' músicas). '+(c.sb?'Ela está marcada como sem banda, então não aparece na lista dos músicos.':'Os músicos tocam em “Playlist do próximo culto” e escolhem este culto na lista.'+(nx!==f.date?' (No app antigo, 2.2.4 ou anterior, só baixa o culto mais próximo.)':'')),'ok');
  }catch(e){cuSay('Não foi possível publicar. Confira o login de DM, o código do grupo e a internet.','bad')}
@@ -1241,7 +1245,7 @@ window.cuPublish=async()=>{
 };
 // ===== 2.5: opções do culto (botão direito / ⋯), arrastar músicas, WhatsApp, sem banda =====
 window.cuCtx=(e,k)=>{
- const [x,y]=ctxAt(e),c=CU2[k];if(!c)return;const n=rpArr(c).length;
+ const [x,y]=ctxAt(e),c=CU2[k];if(!c)return;cuSel(k);const n=rpArr(c).length;
  ctxMenu(x,y,[{head:dLab(k)+' · '+(c.t||'Culto')},
   {t:n?'✏️ Editar playlist':'➕ Montar playlist',run:()=>cuEdit(k)},
   {t:'📋 Duplicar para outra data',run:()=>cuDup(k)},
