@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cifras Editor 2.6.1</title>
+<title>Cifras Editor 2.6.2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Open+Sans:wght@400;600;700;800&display=swap">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -325,7 +325,7 @@ textarea{flex:1;width:100%;border:0;padding:14px;resize:none;background:transpar
 <div class="app">
 <header class="top">
  <div class="logo" aria-hidden="true"><svg viewBox="0 0 1024 1024"><defs><linearGradient id="lgbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3a48"/><stop offset="1" stop-color="#2c9480"/></linearGradient><linearGradient id="lgpe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><rect width="1024" height="1024" fill="url(#lgbg)"/><path d="M392 282H302V742H392M632 282H722V742H632" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".92"/><g transform="rotate(40 512 512)"><rect x="472" y="318" width="80" height="300" rx="14" fill="url(#lgpe)"/><path d="M472 618H552L512 700Z" fill="#ffe8c2"/><rect x="472" y="318" width="80" height="44" rx="14" fill="#fff" fill-opacity=".85"/></g></svg></div>
- <div><h1>Cifras <span>Worship Pro</span><small class="ver">Editor 2.6.1</small></h1><p>Monte, revise e envie as cifras do ministério</p></div>
+ <div><h1>Cifras <span>Worship Pro</span><small class="ver">Editor 2.6.2</small></h1><p>Monte, revise e envie as cifras do ministério</p></div>
  <nav class="tabs libp" role="tablist" aria-label="Telas do Editor"><button id="tbC" class="tab on" role="tab" aria-selected="true" onclick="tabGo('c')">✎ Cifrar</button><button id="tbR" class="tab" role="tab" aria-selected="false" onclick="tabGo('r')">📚 Repertório</button><button id="tbK" class="tab" role="tab" aria-selected="false" onclick="tabGo('k')">⛪ Culto</button></nav>
 </header>
 <div id="vC">
@@ -461,7 +461,7 @@ Cole ou digite a cifra aqui. Título, autor, tom, BPM e compasso vão na caixa D
  <button onclick="libClose()">Fechar</button>
 </div></div>
 <div id="splash" class="libp" title="Clique para pular"><div class="spGlow"></div><div class="spStaff"></div><div id="spChs"></div><div class="spSweep"></div>
- <div class="spIn"><span class="spLogo" id="spLogo"></span><h1>Cifras Worship Pro</h1><div class="spVer">Editor 2.6.1</div><div class="spBar"><i></i></div><small>Afinando as cifras do ministério…</small></div>
+ <div class="spIn"><span class="spLogo" id="spLogo"></span><h1>Cifras Worship Pro</h1><div class="spVer">Editor 2.6.2</div><div class="spBar"><i></i></div><small>Afinando as cifras do ministério…</small></div>
  <div class="spSkip">CLIQUE OU APERTE ESC PARA PULAR</div></div>
 <script>
 (function(){
@@ -1331,11 +1331,21 @@ window.cuLit=async k=>{
   if(achado){
    const [id,cul]=achado;
    if(cul.status==='publicada'&&!confirm('A Ordem de '+dLab(k)+' já foi publicada na Liturgia. Atualizar as músicas mesmo assim?')){cuLSay('');return}
-   let sec=litLista(cul.secoes).map(s=>s.tipo==='avulso'?s:{...s,itens:litLista(s.itens).filter(i=>i.origem!=='cifras')}).filter(s=>!(s.tipo==='avulso'&&s.item&&s.item.origem==='cifras'));
+   // 2.6.2: cada música uma vez só. Tira as que vieram do Cifras e as escritas à mão com o mesmo nome
+   // (sem ligar para maiúsculas e acentos). As músicas entram no bloco do momento, na ordem da playlist,
+   // no lugar onde estava a primeira música tirada do bloco (oração, leitura etc. ficam onde estão).
+   const nt=t=>nrm(t).replace(/[^a-z0-9]/g,'');const nomes=new Set(rp.map(x=>nt(x.t||x.id)));
+   const sai=i=>i&&(i.origem==='cifras'||((i.tipo||'Música')==='Música'&&nomes.has(nt(i.titulo))));
+   const lugar={};
+   let sec=litLista(cul.secoes).filter(s=>!(s.tipo==='avulso'&&sai(s.item))).map(s=>{
+    if(s.tipo!=='bloco')return s;const its=litLista(s.itens),out=[];
+    its.forEach(i=>{if(sai(i)){if(lugar[s.bloco]===undefined)lugar[s.bloco]=out.length}else out.push(i)});
+    return {...s,itens:out};
+   });
    LIT_BLOCOS.forEach(b=>{if(!sec.some(s=>s.tipo==='bloco'&&s.bloco===b))sec.push({id:litId(),tipo:'bloco',bloco:b,itens:[]})});
-   itens.forEach(z=>{const s=sec.find(s=>s.tipo==='bloco'&&s.bloco===z.b);s.itens.push(z.it)});
+   LIT_BLOCOS.forEach(b=>{const novos=itens.filter(z=>z.b===b).map(z=>z.it);if(!novos.length)return;const s=sec.find(s=>s.tipo==='bloco'&&s.bloco===b);const at=lugar[b]!==undefined?lugar[b]:s.itens.length;s.itens.splice(at,0,...novos)});
    await update(ref(db,'liturgia/cultos/'+id),{secoes:sec,atualizadoEm:serverTimestamp(),atualizadoPor:quem});
-   cuLSay('✅ Músicas de '+dLab(k)+' enviadas à Liturgia, no culto que já existia: '+resumo+'. O que o pastor escreveu foi mantido.','ok');
+   cuLSay('✅ Músicas de '+dLab(k)+' enviadas à Liturgia, no culto que já existia: '+resumo+'. Cada música aparece uma vez só; orações, leituras e outros momentos ficaram onde estavam.','ok');
   }else{
    const av=()=>({id:litId(),fixo:true,nome:'',onde:'',quando:'',horario:'',cadastro:'',levar:'',valor:''});
    const novo={data:k,horario:c.h||'18:00',tema:c.t||'',tipo:'normal',status:'rascunho',
