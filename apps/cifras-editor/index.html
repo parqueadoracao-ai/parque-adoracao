@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cifras Editor 2.6.3</title>
+<title>Cifras Editor 2.7</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Open+Sans:wght@400;600;700;800&display=swap">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -206,7 +206,7 @@ textarea{flex:1;width:100%;border:0;padding:14px;resize:none;background:transpar
 .cumsg{min-height:20px;font-size:13.5px;font-weight:600;color:var(--mut);margin-top:12px}
 .cumsg.bad{color:#c0392b}.cumsg.ok{color:var(--saget)}
 .cuinfo{font-size:13px;color:var(--mut);margin:0 0 12px;line-height:1.45}
-@media print{.cu{text-decoration:none}.info,#msg,.tabs,#vR,#vK{display:none}}
+@media print{.cu{text-decoration:none}.info,#msg,.tabs,#vR,#vK,#vE{display:none}}
 @page{size:A4;margin:18mm}
 @media print{
  html,body{margin:0;padding:0;background:#fff}
@@ -319,14 +319,51 @@ textarea{flex:1;width:100%;border:0;padding:14px;resize:none;background:transpar
 @keyframes spStaff{0%{opacity:0;transform:translateY(-50%) rotate(-6deg) scaleX(.3)}100%{opacity:1;transform:translateY(-50%) rotate(-6deg) scaleX(1)}}
 @keyframes spFloat{0%{opacity:0;transform:translateY(30px)}25%{opacity:1}100%{opacity:.9;transform:translateY(-40px)}}
 @media (prefers-reduced-motion:reduce){#splash *{animation-duration:.01s!important;animation-delay:0s!important}}
+/* ===== Escala dos cultos (2.7) ===== */
+.box.esb{height:auto;min-height:60vh;margin-bottom:20px}
+.esbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.esbar .esmes{display:flex;align-items:center;gap:6px}
+.esbar .esmes b{min-width:170px;text-align:center;font-size:16px}
+.esbar .esmes button{min-height:40px;min-width:44px;font-size:15px}
+.esbar .sp{flex:1}
+.esbar button[hidden]{display:none}
+.essum{font-size:13.5px;color:var(--mut);margin:0 0 12px;line-height:1.5}
+.essum b{color:var(--ink)}
+.eswrap{overflow:auto;border:1px solid var(--line);border-radius:14px;max-height:70vh}
+.est{border-collapse:separate;border-spacing:0;min-width:100%;font-size:13.5px}
+.est th,.est td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:8px;vertical-align:top;background:var(--panel)}
+.est thead th{position:sticky;top:0;z-index:2;background:var(--field);min-width:150px;text-align:left}
+.est .esn{position:sticky;left:0;z-index:1;background:var(--field);min-width:150px;max-width:190px;text-align:left}
+.est thead .esn{z-index:3}
+.est .esn b{display:block;font-size:14px}.est .esn small{color:var(--mut);font-weight:600;font-size:12px}
+.esd b{display:block;font-size:14.5px}.esd small{display:block;color:var(--mut);font-weight:600;font-size:12px;margin:2px 0 6px}
+.esd .cutag{display:inline-block;margin:0 4px 6px 0}
+.esbt{display:flex;gap:6px;flex-wrap:wrap}.esbt button{min-height:36px;font-size:12.5px;padding:0 10px}
+.est td.esc{cursor:pointer;min-height:54px;transition:background .12s}
+.est td.esc:hover{background:var(--field)}
+.est td.esc.no{background:color-mix(in srgb,#e5484d 7%,var(--panel))}
+.est td.esc.on{background:color-mix(in srgb,var(--acc) 13%,var(--panel));box-shadow:inset 3px 0 0 var(--acc)}
+.est td.esc.on.no{box-shadow:inset 3px 0 0 #e5484d}
+.esav{font-weight:800;font-size:12px;white-space:nowrap}.esav.y{color:#1b7f55}.esav.n{color:#c0392b}.esav.x{color:var(--mut);font-weight:600}
+.esfn{display:block;margin-top:4px;font-weight:700;color:var(--ink)}
+.est tfoot td,.est tfoot th{position:sticky;bottom:0;background:var(--field);font-size:12.5px;color:var(--mut);font-weight:700}
+.eslg{font-size:12.5px;color:var(--mut);margin-top:10px;line-height:1.6}
+#esPop{position:fixed;z-index:420;width:300px;max-width:calc(100vw - 12px);background:var(--panel);color:var(--ink);border:1px solid var(--line2);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.25);padding:12px}
+#esPop h4{margin:0 0 2px;font-size:15px}#esPop .lb2{font-size:12.5px;color:var(--mut);margin-bottom:8px}
+#esPop .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+#esPop .chip{min-height:38px;border-radius:999px;padding:0 12px}
+#esPop .chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+#esPop select{width:100%;min-height:38px;border-radius:10px;border:1px solid var(--line2);background:var(--field);color:var(--ink);font:inherit;padding:0 8px;margin-bottom:10px}
+#esPop .row{display:flex;gap:8px}#esPop .row button{flex:1;min-height:40px}
+@media(max-width:700px){.est thead th,.est .esn{min-width:120px}.esbar .esmes b{min-width:130px}}
 </style>
 </head>
 <body>
 <div class="app">
 <header class="top">
  <div class="logo" aria-hidden="true"><svg viewBox="0 0 1024 1024"><defs><linearGradient id="lgbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3a48"/><stop offset="1" stop-color="#2c9480"/></linearGradient><linearGradient id="lgpe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><rect width="1024" height="1024" fill="url(#lgbg)"/><path d="M392 282H302V742H392M632 282H722V742H632" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".92"/><g transform="rotate(40 512 512)"><rect x="472" y="318" width="80" height="300" rx="14" fill="url(#lgpe)"/><path d="M472 618H552L512 700Z" fill="#ffe8c2"/><rect x="472" y="318" width="80" height="44" rx="14" fill="#fff" fill-opacity=".85"/></g></svg></div>
- <div><h1>Cifras <span>Worship Pro</span><small class="ver">Editor 2.6.3</small></h1><p>Monte, revise e envie as cifras do ministério</p></div>
- <nav class="tabs libp" role="tablist" aria-label="Telas do Editor"><button id="tbC" class="tab on" role="tab" aria-selected="true" onclick="tabGo('c')">✎ Cifrar</button><button id="tbR" class="tab" role="tab" aria-selected="false" onclick="tabGo('r')">📚 Repertório</button><button id="tbK" class="tab" role="tab" aria-selected="false" onclick="tabGo('k')">⛪ Culto</button></nav>
+ <div><h1>Cifras <span>Worship Pro</span><small class="ver">Editor 2.7</small></h1><p>Monte, revise e envie as cifras do ministério</p></div>
+ <nav class="tabs libp" role="tablist" aria-label="Telas do Editor"><button id="tbC" class="tab on" role="tab" aria-selected="true" onclick="tabGo('c')">✎ Cifrar</button><button id="tbR" class="tab" role="tab" aria-selected="false" onclick="tabGo('r')">📚 Repertório</button><button id="tbK" class="tab" role="tab" aria-selected="false" onclick="tabGo('k')">⛪ Culto</button><button id="tbE" class="tab" role="tab" aria-selected="false" onclick="tabGo('e')">👥 Escala</button></nav>
 </header>
 <div id="vC">
 <div class="box info"><div class="bh"><b><i>🎵</i>Dados da música</b><button class="s" onclick="newSong()">＋ Nova música</button></div>
@@ -430,6 +467,19 @@ Cole ou digite a cifra aqui. Título, autor, tom, BPM e compasso vão na caixa D
   </div>
  </div>
 </div>
+<div id="vE" class="libp" hidden>
+ <div class="box esb">
+  <div class="bh"><b><i>👥</i>Escala dos cultos</b><span id="esu" class="rpu"></span><button id="eslog" class="s" onclick="esLogin()">Entrar com Google</button></div>
+  <div class="cupad">
+   <p class="cuinfo">Veja quem pode tocar em cada culto do mês e monte a escala clicando no quadradinho do músico. Os músicos continuam marcando a disponibilidade e confirmando no app deles. É o mesmo lugar da Escala do tablet do DM.</p>
+   <div class="esbar"><div class="esmes"><button onclick="esMes(-1)" aria-label="Mês anterior">◀</button><b id="esMesN">—</b><button onclick="esMes(1)" aria-label="Próximo mês">▶</button></div><span class="sp"></span><button id="esAll" class="p" onclick="esSaveAll()" hidden>💾 Salvar tudo</button><button class="q" onclick="esReload()">↻ Atualizar</button></div>
+   <div id="esSum" class="essum"></div>
+   <div id="esB"></div>
+   <div class="eslg"><b>✓</b> pode · <b>✗</b> não pode · <b>·</b> não respondeu &nbsp;|&nbsp; depois de publicar: ✅ confirmou · ❌ não poderá · ⏳ esperando resposta</div>
+   <div id="esM" class="cumsg"></div>
+  </div>
+ </div>
+</div>
 </div>
 <div id="chm" class="libp"><div class="lbb">
  <h3>🎸 Inserir acorde</h3>
@@ -461,7 +511,7 @@ Cole ou digite a cifra aqui. Título, autor, tom, BPM e compasso vão na caixa D
  <button onclick="libClose()">Fechar</button>
 </div></div>
 <div id="splash" class="libp" title="Clique para pular"><div class="spGlow"></div><div class="spStaff"></div><div id="spChs"></div><div class="spSweep"></div>
- <div class="spIn"><span class="spLogo" id="spLogo"></span><h1>Cifras Worship Pro</h1><div class="spVer">Editor 2.6.3</div><div class="spBar"><i></i></div><small>Afinando as cifras do ministério…</small></div>
+ <div class="spIn"><span class="spLogo" id="spLogo"></span><h1>Cifras Worship Pro</h1><div class="spVer">Editor 2.7</div><div class="spBar"><i></i></div><small>Afinando as cifras do ministério…</small></div>
  <div class="spSkip">CLIQUE OU APERTE ESC PARA PULAR</div></div>
 <script>
 (function(){
@@ -931,10 +981,12 @@ async function setTemas(id,title,tm){
 }
 window.repLogin=async()=>{await needDM();if(isDM())rsay('DM conectado. Pode editar o repertório.','ok')};
 window.tabGo=async w=>{
- const r=w==='r',k=w==='k',c=!r&&!k;$('vC').hidden=!c;$('vR').hidden=!r;$('vK').hidden=!k;
- [['tbC',c],['tbR',r],['tbK',k]].forEach(([id,on])=>{$(id).classList.toggle('on',on);$(id).setAttribute('aria-selected',String(on))});
+ const r=w==='r',k=w==='k',e=w==='e',c=!r&&!k&&!e;$('vC').hidden=!c;$('vR').hidden=!r;$('vK').hidden=!k;$('vE').hidden=!e;
+ if(!e&&ES.pop){ES.pop=null;esPopDraw()}
+ [['tbC',c],['tbR',r],['tbK',k],['tbE',e]].forEach(([id,on])=>{$(id).classList.toggle('on',on);$(id).setAttribute('aria-selected',String(on))});
  if(r){rsay('Carregando o repertório…');repPaint();if(await repLoad(true)){rsay('');repPaint()}}
  else if(k)await cuOpen();
+ else if(e)await esOpen();
  else tmPaint(true);
 };
 function rows(){
@@ -1369,6 +1421,149 @@ async function cuOpen(){
  cuShow(!!CF&&!$('cuF').hidden);
 }
 onAuthStateChanged(auth,()=>{if(!$('vK').hidden)cuHead()});
+
+// ===== Escala dos cultos (v2.7) =====
+// Mesmos lugares da Escala do app do músico (tablet do DM). Nada muda no app do músico:
+// equipe g/<código>/eq/<id>={n,i:"Voz, Violão"}; funções extras g/<código>/fn; cultos g/<código>/es/<mês>/cu/<data>;
+// escala g/<código>/es/<mês>/sc/<data>/<id>="Teclado, Voz"; disponibilidade av/<código>/<mês>/<id>={c,d:{<data>:1|0}} (só o DM lê);
+// confirmação cf/<código>/<mês>/<data>/<id>=1|0 (o músico grava). Publicar culto = cu/<data>/pub=Date.now() (convite aos escalados).
+const EFUNC=['Voz','Violão','Guitarra','Baixo','Bateria','Teclado','Backing','Som','Outro'];
+const MNOM=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const DSC=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const ES={mes:'',eq:{},fn:[],cu:{},sc:{},base:{},cn:{},av:null,ok:false,dirty:{},pop:null};
+const esSay=(t,k)=>{const e=$('esM');e.textContent=t||'';e.className='cumsg '+(k||'')};
+const mNom=m=>{const [y,mm]=m.split('-').map(Number);return MNOM[mm-1]+' de '+y};
+const dCurto=k=>{const [y,m,d]=k.split('-').map(Number);return DSC[new Date(y,m-1,d).getDay()]+' '+p2(d)+'/'+p2(m)};
+function esTarget(){const d=new Date(),last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),m=todayISO().slice(0,7);return d.getDate()>=last-7?mAdd(m,1):m}
+const esMem=()=>Object.entries(ES.eq).filter(([,v])=>v&&v.n).sort((a,b)=>String(a[1].n).localeCompare(String(b[1].n),'pt-BR'));
+const esCs=()=>Object.keys(ES.cu).sort();
+const scL=(k,m)=>String((ES.sc[k]||{})[m]||'').split(',').map(x=>x.trim()).filter(Boolean);
+const fnOf=m=>String((ES.eq[m]||{}).i||'').split(',').map(x=>x.trim()).filter(Boolean);
+const fnAll=()=>EFUNC.concat(ES.fn.filter(x=>!EFUNC.includes(x)));
+const avOf=(m,k)=>{const a=ES.av&&ES.av[m];return a&&a.d?a.d[k]:undefined};
+const cnOf=(k,m)=>(ES.cn[k]||{})[m];
+const cnIco=(k,m)=>{const v=cnOf(k,m);return v===1?'✅':v===0?'❌':'⏳'};
+const oSort=o=>Object.keys(o||{}).sort().reduce((r,k)=>(r[k]=o[k],r),{});
+const sameSc=(a,b)=>JSON.stringify(oSort(a))===JSON.stringify(oSort(b));
+const cpy=o=>JSON.parse(JSON.stringify(o||{}));
+const esDirty=()=>Object.keys(ES.dirty).length>0;
+addEventListener('beforeunload',e=>{if(esDirty()){e.preventDefault();e.returnValue=''}});
+async function esLoad(){
+ if(!gcode){libCode();if(!gcode)return false}
+ const m=ES.mes;
+ try{
+  const [eq,fn,es,cf]=await Promise.all([get(R('eq')),get(R('fn')),get(R('es/'+m)),get(ref(db,'cf/'+gcode+'/'+m))]).then(a=>a.map(x=>x.val()));
+  if(m!==ES.mes)return false;
+  ES.eq=eq||{};ES.fn=fn?Object.values(fn).filter(x=>typeof x==='string'):[];
+  const d=es||{};ES.cu={};Object.entries(d.cu||{}).forEach(([k,c])=>{if(c)ES.cu[k]=c});
+  ES.sc=cpy(d.sc);ES.base=cpy(d.sc);ES.cn=cf||{};ES.dirty={};
+ }catch(e){esSay('Sem conexão com o Firebase. Confira o código do grupo e a internet.','bad');return false}
+ ES.av=null;
+ if(isDM()){try{const a=(await get(ref(db,'av/'+gcode+'/'+m))).val();if(m===ES.mes)ES.av=a||{}}catch(e){ES.av=null}}
+ ES.ok=true;return true;
+}
+function esHead(){
+ const dm=isDM();$('esu').textContent=dm?'DM conectado':'Entre como DM para ver as disponibilidades';$('esu').style.color=dm?'var(--saget)':'var(--mut)';
+ $('eslog').style.display=dm?'none':'';
+}
+function esDraw(){
+ esHead();$('esMesN').textContent=mNom(ES.mes);$('esAll').hidden=!esDirty();
+ const b=$('esB'),s=$('esSum');
+ if(!ES.ok){b.innerHTML='<p class="cuinfo">Carregando a escala…</p>';s.innerHTML='';return}
+ const mem=esMem(),cs=esCs();
+ if(!cs.length){s.innerHTML='';b.innerHTML='<p class="cuinfo">Nenhum culto cadastrado em '+escH(mNom(ES.mes))+'. Cadastre na aba ⛪ Culto (ou no tablet) e toque em ↻ Atualizar.</p>';return}
+ if(!mem.length){s.innerHTML='';b.innerHTML='<p class="cuinfo">A equipe ainda não foi cadastrada. Cadastre no app do músico, em Escala › 🎸 Equipe.</p>';return}
+ if(ES.av===null)s.innerHTML=isDM()?'Não foi possível ler as disponibilidades. Toque em ↻ Atualizar.':'Para ver quem pode tocar e salvar a escala, toque em <b>Entrar com Google</b> (conta do DM).';
+ else{const sem=mem.filter(([m])=>!ES.av[m]);s.innerHTML=`Responderam: <b>${mem.length-sem.length} de ${mem.length}</b>`+(sem.length?' · Faltam: '+sem.map(([,v])=>escH(v.n)).join(', '):' · Todos responderam 🎉')}
+ const th=cs.map(k=>{const c=ES.cu[k],dt=!!ES.dirty[k];
+  return `<th><div class="esd"><b>${escH(dCurto(k))} · ${escH(c.h||'')}</b><small>${escH(c.t||'Culto')}</small><span class="cutag ${c.pub?'g':'b'}">${c.pub?'📢 Publicado':'📝 Não publicado'}</span>${dt?'<span class="cutag">● não salvo</span>':''}</div><div class="esbt"><button ${dt?'class="p"':''} onclick="esSave('${k}')" ${dt?'':'disabled'}>💾 Salvar</button><button onclick="esPub('${k}')">${c.pub?'🙈 Ocultar':'📢 Publicar'}</button></div></th>`}).join('');
+ const rows=mem.map(([m,v])=>`<tr><th class="esn"><b>${escH(v.n)}</b><small>${escH(fnOf(m).join(', '))}</small></th>`+cs.map(k=>{
+  const a=avOf(m,k),sel=scL(k,m),c=ES.cu[k];
+  const av=a===1?'<span class="esav y">✓ pode</span>':a===0?'<span class="esav n">✗ não pode</span>':'<span class="esav x">· sem resposta</span>';
+  return `<td class="esc${a===0?' no':''}${sel.length?' on':''}" onclick="esCell(event,'${k}','${m}')" title="Clique para escalar">${av}${sel.length?`<span class="esfn">${escH(sel.join(', '))}${c.pub?' '+cnIco(k,m):''}${a===0?' ⚠️':''}</span>`:''}</td>`}).join('')+'</tr>').join('');
+ const ft=cs.map(k=>{const ps=Object.keys(ES.sc[k]||{}).filter(m=>ES.eq[m]),c=ES.cu[k];if(!ps.length)return '<td>Ninguém escalado</td>';
+  if(!c.pub)return `<td>${ps.length} escalado(s)</td>`;const y=ps.filter(m=>cnOf(k,m)===1).length,n=ps.filter(m=>cnOf(k,m)===0).length;
+  return `<td>${ps.length} escalado(s) · ✅${y} ❌${n} ⏳${ps.length-y-n}</td>`}).join('');
+ b.innerHTML=`<div class="eswrap"><table class="est"><thead><tr><th class="esn">Músico</th>${th}</tr></thead><tbody>${rows}</tbody><tfoot><tr><th class="esn">Total</th>${ft}</tr></tfoot></table></div>`;
+ if(ES.pop)esPopDraw();
+}
+function esSetSc(k,m,a){
+ ES.sc[k]=ES.sc[k]||{};if(a.length)ES.sc[k][m]=a.join(', ');else delete ES.sc[k][m];
+ if(!Object.keys(ES.sc[k]).length)delete ES.sc[k];
+ if(sameSc(ES.sc[k],ES.base[k]))delete ES.dirty[k];else ES.dirty[k]=1;
+ esDraw();
+}
+// Quadradinho: escolher as funções (dá para marcar mais de uma)
+window.esCell=(e,k,m)=>{e.stopPropagation();ES.pop={k,m,x:e.clientX,y:e.clientY};esPopDraw()};
+const esOpts=(k,m)=>{const o=fnOf(m).slice();scL(k,m).forEach(x=>{if(!o.includes(x))o.push(x)});return o};
+function esPopDraw(){
+ const p=ES.pop;let el=$('esPop');if(!p){if(el)el.remove();return}
+ if(!el){el=document.createElement('div');el.id='esPop';el.setAttribute('role','dialog');document.body.appendChild(el)}
+ const {k,m}=p,v=ES.eq[m]||{},a=avOf(m,k),sel=scL(k,m),o=esOpts(k,m),ex=fnAll().filter(x=>!o.includes(x));
+ const at=a===1?'✓ Marcou que pode':a===0?'✗ Marcou que NÃO pode':ES.av===null?'Disponibilidade: entre como DM para ver':'· Não respondeu a disponibilidade';
+ el.innerHTML=`<h4>${escH(v.n||'')}</h4><div class="lb2">${escH(dLab(k))} · ${escH((ES.cu[k]||{}).h||'')}<br>${at}${sel.length&&(ES.cu[k]||{}).pub?' · '+{'✅':'confirmou','❌':'não poderá','⏳':'ainda não respondeu'}[cnIco(k,m)]:''}</div>
+ <div class="chips">${o.map((f,i)=>`<button class="chip${sel.includes(f)?' on':''}" onclick="esTog(${i})">${escH(f)}</button>`).join('')||'<span class="lb2">Sem função cadastrada.</span>'}</div>
+ ${ex.length?`<select onchange="esAdd(this.value)"><option value="">＋ Outra função…</option>${ex.map(f=>`<option>${escH(f)}</option>`).join('')}</select>`:''}
+ <div class="row">${sel.length?'<button onclick="esNone()">Tirar da escala</button>':''}<button class="p" onclick="esPopClose()">Pronto</button></div>`;
+ const r=el.getBoundingClientRect();el.style.left=Math.max(6,Math.min(p.x,innerWidth-r.width-6))+'px';el.style.top=Math.max(6,Math.min(p.y+8,innerHeight-r.height-6))+'px';
+}
+window.esPopClose=()=>{ES.pop=null;esPopDraw()};
+window.esTog=i=>{const {k,m}=ES.pop,f=esOpts(k,m)[i],a=scL(k,m),j=a.indexOf(f);if(j<0)a.push(f);else a.splice(j,1);esSetSc(k,m,a)};
+window.esAdd=f=>{if(!f)return;const {k,m}=ES.pop,a=scL(k,m);if(!a.includes(f))a.push(f);esSetSc(k,m,a)};
+window.esNone=()=>{const {k,m}=ES.pop;esSetSc(k,m,[]);esPopClose()};
+document.addEventListener('mousedown',e=>{const el=$('esPop');if(ES.pop&&el&&!el.contains(e.target)&&!e.target.closest('td.esc'))esPopClose()},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ES.pop)esPopClose()});
+async function esDM(){if(!gcode){libCode();if(!gcode)return false}if(isDM())return true;try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){}esHead();if(!isDM()){esSay('Para isso, entre com o Google da conta DM.','bad');return false}return true}
+// Grava a escala de um culto. Antes confere se alguém (o tablet) mudou depois que a tela carregou.
+async function esPut(k){
+ const mes=k.slice(0,7),cur=(await get(R('es/'+mes+'/sc/'+k))).val();
+ if(!sameSc(cur,ES.base[k])&&!confirm('A escala de '+dLab(k)+' foi mudada em outro lugar (no tablet?) depois que você abriu esta tela. Salvar a sua por cima?\n\nCancelar = não salvar agora (toque em ↻ Atualizar para ver a outra).'))return false;
+ const v=Object.keys(ES.sc[k]||{}).length?ES.sc[k]:null;
+ await set(R('es/'+mes+'/sc/'+k),v);ES.base[k]=cpy(v);if(!v)delete ES.base[k];delete ES.dirty[k];return true;
+}
+window.esSave=async k=>{
+ if(!await esDM())return;esSay('Salvando…');
+ try{if(await esPut(k))esSay('✅ Escala de '+dLab(k)+' salva.'+(ES.cu[k].pub?' Os escalados já veem no app.':' Toque em 📢 Publicar quando quiser mandar o convite.'),'ok');else esSay('')}
+ catch(e){esSay('Não foi possível salvar. Confira o login de DM e a internet.','bad')}
+ esDraw();
+};
+window.esSaveAll=async()=>{
+ if(!await esDM())return;esSay('Salvando…');let n=0;
+ try{for(const k of Object.keys(ES.dirty).sort())if(await esPut(k))n++;esSay('✅ '+n+' culto(s) salvo(s).','ok')}
+ catch(e){esSay('Não foi possível salvar tudo. Confira o login de DM e a internet.','bad')}
+ esDraw();
+};
+window.esPub=async k=>{
+ if(!await esDM())return;const c=ES.cu[k];if(!c)return;const mes=k.slice(0,7);
+ try{
+  if(c.pub){
+   if(!confirm('Ocultar '+dLab(k)+' dos músicos? A escala continua salva.'))return;
+   await set(R('es/'+mes+'/cu/'+k+'/pub'),null);delete c.pub;esSay('Culto oculto dos músicos.','ok');
+  }else{
+   const n=Object.keys(ES.sc[k]||{}).length;
+   if(!n&&!confirm('Ninguém foi escalado em '+dLab(k)+'. Publicar mesmo assim?'))return;
+   if(!await esPut(k))return;
+   c.pub=Date.now();await set(R('es/'+mes+'/cu/'+k+'/pub'),c.pub);
+   esSay('✅ '+dLab(k)+' publicado. Os escalados já recebem o convite no app.','ok');
+  }
+ }catch(e){esSay('Não foi possível. Confira o login de DM e a internet.','bad')}
+ esDraw();
+};
+window.esMes=async d=>{
+ if(esDirty()&&!confirm('Há escala não salva neste mês. Trocar de mês e descartar?'))return;
+ ES.mes=mAdd(ES.mes,d);ES.ok=false;ES.dirty={};ES.pop=null;esPopDraw();esSay('');esDraw();if(await esLoad())esDraw();
+};
+window.esReload=async()=>{
+ if(esDirty()&&!confirm('Há escala não salva. Atualizar e descartar o que não foi salvo?'))return;
+ ES.ok=false;ES.pop=null;esPopDraw();esSay('');esDraw();if(await esLoad())esDraw();
+};
+window.esLogin=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){}esHead();if(!isDM())esSay('Esta conta do Google não é a do DM.','bad');else{esSay('');if(!esDirty()){await esLoad()}else{try{const a=(await get(ref(db,'av/'+gcode+'/'+ES.mes))).val();ES.av=a||{}}catch(e){}}esDraw()}};
+async function esOpen(){
+ if(!ES.mes)ES.mes=esTarget();
+ if(!ES.ok){esDraw();await esLoad()}
+ esDraw();
+}
+onAuthStateChanged(auth,()=>{if(!$('vE').hidden)esHead()});
 
 // ===== Acordes personalizados (v2.1) =====
 let CU={},CUM={};
