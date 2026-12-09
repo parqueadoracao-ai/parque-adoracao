@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cifras Editor 2.5.1</title>
+<title>Cifras Editor 2.6</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Open+Sans:wght@400;600;700;800&display=swap">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -325,7 +325,7 @@ textarea{flex:1;width:100%;border:0;padding:14px;resize:none;background:transpar
 <div class="app">
 <header class="top">
  <div class="logo" aria-hidden="true"><svg viewBox="0 0 1024 1024"><defs><linearGradient id="lgbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3a48"/><stop offset="1" stop-color="#2c9480"/></linearGradient><linearGradient id="lgpe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><rect width="1024" height="1024" fill="url(#lgbg)"/><path d="M392 282H302V742H392M632 282H722V742H632" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".92"/><g transform="rotate(40 512 512)"><rect x="472" y="318" width="80" height="300" rx="14" fill="url(#lgpe)"/><path d="M472 618H552L512 700Z" fill="#ffe8c2"/><rect x="472" y="318" width="80" height="44" rx="14" fill="#fff" fill-opacity=".85"/></g></svg></div>
- <div><h1>Cifras <span>Worship Pro</span><small class="ver">Editor 2.5.1</small></h1><p>Monte, revise e envie as cifras do ministério</p></div>
+ <div><h1>Cifras <span>Worship Pro</span><small class="ver">Editor 2.6</small></h1><p>Monte, revise e envie as cifras do ministério</p></div>
  <nav class="tabs libp" role="tablist" aria-label="Telas do Editor"><button id="tbC" class="tab on" role="tab" aria-selected="true" onclick="tabGo('c')">✎ Cifrar</button><button id="tbR" class="tab" role="tab" aria-selected="false" onclick="tabGo('r')">📚 Repertório</button><button id="tbK" class="tab" role="tab" aria-selected="false" onclick="tabGo('k')">⛪ Culto</button></nav>
 </header>
 <div id="vC">
@@ -460,7 +460,7 @@ Cole ou digite a cifra aqui. Título, autor, tom, BPM e compasso vão na caixa D
  <button onclick="libClose()">Fechar</button>
 </div></div>
 <div id="splash" class="libp" title="Clique para pular"><div class="spGlow"></div><div class="spStaff"></div><div id="spChs"></div><div class="spSweep"></div>
- <div class="spIn"><span class="spLogo" id="spLogo"></span><h1>Cifras Worship Pro</h1><div class="spVer">Editor 2.5.1</div><div class="spBar"><i></i></div><small>Afinando as cifras do ministério…</small></div>
+ <div class="spIn"><span class="spLogo" id="spLogo"></span><h1>Cifras Worship Pro</h1><div class="spVer">Editor 2.6</div><div class="spBar"><i></i></div><small>Afinando as cifras do ministério…</small></div>
  <div class="spSkip">CLIQUE OU APERTE ESC PARA PULAR</div></div>
 <script>
 (function(){
@@ -831,7 +831,7 @@ draw();clean=snap();
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-import {getDatabase,ref,get,update,set} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js';
+import {getDatabase,ref,get,update,set,push,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js';
 const app=initializeApp({apiKey:"AIzaSyChe-hqbQULT73FIiV5Pl57TVMq5n-3Bc0",authDomain:"cifras-worship-pro.firebaseapp.com",databaseURL:"https://cifras-worship-pro-default-rtdb.firebaseio.com",projectId:"cifras-worship-pro",storageBucket:"cifras-worship-pro.firebasestorage.app",messagingSenderId:"568755033577",appId:"1:568755033577:web:5f7d4a3cdf3eab1497a778"});
 const auth=getAuth(app),db=getDatabase(app),ADMIN='edson4krn@gmail.com',$=id=>document.getElementById(id);
 const R=p=>ref(db,'g/'+gcode+'/'+p);
@@ -1240,6 +1240,7 @@ window.cuPublish=async()=>{
   const nx=Object.keys(CU2).filter(k=>k>=todayISO()&&rpArr(CU2[k]).length&&!CU2[k].sb).sort()[0];cuSelK=f.date;
   CF=null;cuSave();cuShow(false);
   cuLSay('✅ Playlist de '+dLab(f.date)+' publicada ('+c.rp.length+' músicas). '+(c.sb?'Ela está marcada como sem banda, então não aparece na lista dos músicos.':'Os músicos tocam em “Playlist do próximo culto” e escolhem este culto na lista.'+(nx!==f.date?' (No app antigo, 2.2.4 ou anterior, só baixa o culto mais próximo.)':'')),'ok');
+  if(confirm('Playlist publicada! Enviar as músicas também à Liturgia (Ordem do Culto do pastor)?'))await cuLit(f.date);
  }catch(e){cuSay('Não foi possível publicar. Confira o login de DM, o código do grupo e a internet.','bad')}
  finally{$('cuPub').disabled=false}
 };
@@ -1249,7 +1250,7 @@ window.cuCtx=(e,k)=>{
  ctxMenu(x,y,[{head:dLab(k)+' · '+(c.t||'Culto')},
   {t:n?'✏️ Editar playlist':'➕ Montar playlist',run:()=>cuEdit(k)},
   {t:'📋 Duplicar para outra data',run:()=>cuDup(k)},
-  ...(n?[{t:'💬 Copiar para WhatsApp',run:()=>cuWa(c,k)}]:[]),
+  ...(n?[{t:'⛪ Enviar à Liturgia (Ordem do Culto)',run:()=>cuLit(k)},{t:'💬 Copiar para WhatsApp',run:()=>cuWa(c,k)}]:[]),
   {t:c.sb?'🎸 Tirar a marca "sem banda"':'🎸 Marcar como sem banda (voz e violão)',run:()=>cuSbTog(k)},'-',
   ...(n?[{t:'🗑 Excluir playlist (mantém o culto e a escala)',dg:1,run:()=>cuDelPl(k)}]:[]),
   {t:'⛔ Excluir culto (e a escala do dia)',dg:1,run:()=>cuDelCulto(k)}]);
@@ -1304,6 +1305,45 @@ window.cuOpenSong=async i=>{
   const a=CF.rp,[it]=a.splice(from,1);let to=to0+(before?0:1);if(from<to)to--;a.splice(to,0,it);cuSave();cuSongs()});
  box.addEventListener('dragend',()=>{DI=-1;clr();box.querySelectorAll('.cusg[draggable=true]').forEach(x=>x.draggable=false)});
 }
+// ===== 2.6: enviar as músicas do culto ao app Liturgia (Ordem do Culto) =====
+// Grava em liturgia/cultos/<id> (mesmo banco; a conta do DM é dona da Liturgia).
+// Acha o culto do mesmo dia; se não existir, cria em Rascunho com os 7 blocos.
+// Reenviar troca só os itens com origem 'cifras' e mantém o que o pastor escreveu.
+const LIT_BLOCOS=['abertura','louvor','altar','generosidade','avisos','mensagem','encerramento'];
+const LIT_MAPA={abertura:'abertura',celebracao:'louvor',altar:'altar',generosidade:'generosidade',ensino:'mensagem','pos-mensagem':'encerramento',ceia:'encerramento',evangelismo:'encerramento'};
+const LIT_NOME={abertura:'Abertura',louvor:'Louvor',altar:'Altar',generosidade:'Generosidade',avisos:'Avisos',mensagem:'Mensagem',encerramento:'Encerramento'};
+const litId=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+const litLista=v=>Array.isArray(v)?v.filter(Boolean):v&&typeof v==='object'?Object.values(v):[];
+window.cuLit=async k=>{
+ const c=CU2[k];if(!c)return;const rp=rpArr(c);
+ if(!rp.length){cuLSay('Este culto ainda não tem músicas para enviar.','bad');return}
+ if(!await cuDM())return;
+ cuLSay('Enviando à Liturgia…');
+ try{
+  const all=(await get(ref(db,'liturgia/cultos'))).val()||{};
+  const doDia=Object.entries(all).filter(([,x])=>x&&x.data===k);
+  const achado=doDia.find(([,x])=>x.horario===c.h)||doDia[0];
+  const quem=(auth.currentUser&&auth.currentUser.email)||'';
+  const itens=rp.map(x=>({b:LIT_MAPA[x.c]||'louvor',it:{id:litId(),tipo:'Música',titulo:x.t||x.id,detalhe:x.k?'Tom '+x.k:'',aConfirmar:false,origem:'cifras'}}));
+  const resumo=LIT_BLOCOS.map(b=>{const n=itens.filter(z=>z.b===b).length;return n?LIT_NOME[b]+' ('+n+')':''}).filter(Boolean).join(', ');
+  if(achado){
+   const [id,cul]=achado;
+   if(cul.status==='publicada'&&!confirm('A Ordem de '+dLab(k)+' já foi publicada na Liturgia. Atualizar as músicas mesmo assim?')){cuLSay('');return}
+   let sec=litLista(cul.secoes).map(s=>s.tipo==='avulso'?s:{...s,itens:litLista(s.itens).filter(i=>i.origem!=='cifras')}).filter(s=>!(s.tipo==='avulso'&&s.item&&s.item.origem==='cifras'));
+   LIT_BLOCOS.forEach(b=>{if(!sec.some(s=>s.tipo==='bloco'&&s.bloco===b))sec.push({id:litId(),tipo:'bloco',bloco:b,itens:[]})});
+   itens.forEach(z=>{const s=sec.find(s=>s.tipo==='bloco'&&s.bloco===z.b);s.itens.push(z.it)});
+   await update(ref(db,'liturgia/cultos/'+id),{secoes:sec,atualizadoEm:serverTimestamp(),atualizadoPor:quem});
+   cuLSay('✅ Músicas de '+dLab(k)+' enviadas à Liturgia, no culto que já existia: '+resumo+'. O que o pastor escreveu foi mantido.','ok');
+  }else{
+   const av=()=>({id:litId(),fixo:true,nome:'',onde:'',quando:'',horario:'',cadastro:'',levar:'',valor:''});
+   const novo={data:k,horario:c.h||'18:00',tema:c.t||'',tipo:'normal',status:'rascunho',
+    secoes:LIT_BLOCOS.map(b=>({id:litId(),tipo:'bloco',bloco:b,itens:itens.filter(z=>z.b===b).map(z=>z.it)})),
+    avisos:[av(),av(),av()],criadoEm:serverTimestamp(),criadoPor:quem,atualizadoEm:serverTimestamp(),atualizadoPor:quem};
+   await set(push(ref(db,'liturgia/cultos')),novo);
+   cuLSay('✅ Culto de '+dLab(k)+' criado na Liturgia (Rascunho) com as músicas: '+resumo+'.','ok');
+  }
+ }catch(e){cuLSay('Não foi possível enviar à Liturgia. Confira o login de DM e a internet.','bad')}
+};
 async function cuOpen(){
  cuHead();cuLSay('');
  if(!RLOAD)await repLoad();
