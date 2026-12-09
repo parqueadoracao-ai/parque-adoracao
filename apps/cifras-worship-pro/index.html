@@ -423,9 +423,8 @@ input[type=range]{width:100%;accent-color:#ff9a3d}
 <div id="fxb" onclick="fxAsk()"></div>
 <div id="fxm"><div class="mb"><h3>🔔 Cifra corrigida pelo DM</h3><p id="fxt" style="margin:6px 0"></p><div class="mr"><button class="p" onclick="fxApply()">✅ Atualizar agora</button><button onclick="fxLater()">Depois</button></div></div></div>
 <div id="nvm"><div class="mb"><h3>✨ Novidades da versão <span id="nvv"></span></h3><ul>
-<li><b>🎸 Desenho dos acordes:</b> o violão aparece sempre a partir da 1ª casa (casas 1 a 5). O número da casa só aparece quando o acorde passa da 5ª casa.</li>
-<li><b>🎸 Pestana:</b> a pestana agora é uma barra fina, sem bolinhas por cima das cordas.</li>
-<li><b>🎙 DM:</b> ao cadastrar a forma de um acorde, dá para marcar a <b>pestana</b> (casa e de qual corda até qual corda), vendo o desenho na hora. Todos os músicos recebem automaticamente.</li>
+<li><b>📥 Playlist do próximo culto:</b> agora abre uma lista com <b>todos os cultos que já têm músicas</b>. O mais próximo vem marcado, e você toca no culto que quer baixar.</li>
+<li><b>🎙 DM:</b> os cultos sem banda (voz e violão) não aparecem nessa lista, e a categoria das músicas montada no Editor não se perde quando você edita o culto pelo tablet.</li>
 </ul><p class="lb" style="margin:10px 0 0">Depois de ler, toque no botão abaixo para ir para a tela principal do app.</p><div class="mr"><button class="p" onclick="nvClose()">🏠 Ir para a tela principal</button></div></div></div>
 <div id="esm"><div class="mb"><h3 id="esmt">📅 Escala</h3><p id="esmx" style="margin:8px 0 14px;line-height:1.45"></p><button class="big pr" onclick="esRemindGo()">Informar agora</button><button class="big" onclick="$('esm').classList.remove('on')">Depois</button></div></div>
 <div id="cfm"><div class="mb"><h3 id="cfmt"></h3><div id="cfmb"></div></div></div>
@@ -476,7 +475,7 @@ input[type=range]{width:100%;accent-color:#ff9a3d}
 </div>
 <div id="fab"><button id="nbtn" onclick="bar(true)" style="display:none" aria-label="Mostrar menu">☰</button><button id="sfl" aria-label="Rolagem automática"><span id="sfI">▶</span><small id="sfs"></small></button><button id="mfl" onclick="mToggle(false)" aria-label="Desligar metrônomo"><span>■</span><small id="mflb"></small></button></div></div>
 <script>
-const VER='2.2.4',$=id=>document.getElementById(id);
+const VER='2.2.5',$=id=>document.getElementById(id);
 ['cfg','nvm','esm','rpm','cfm','fxm','dmt'].forEach(i=>{const e=$(i);if(e)document.body.appendChild(e)});
 const ICON=`<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2f7a"/><stop offset="1" stop-color="#9a3fb4"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="url(#g1)"/><rect x="3" y="3" width="114" height="114" rx="25" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/><path d="M40 30H27v60h13M80 30h13v60H80" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/><ellipse cx="55" cy="75" rx="10" ry="7.5" transform="rotate(-20 55 75)" fill="url(#g2)"/><path d="M63.5 72V40c10 1 15 7 13 17" fill="none" stroke="url(#g2)" stroke-width="5" stroke-linecap="round"/></svg>`;
 $('si').innerHTML=ICON;$('spv').textContent='Versão '+VER;
@@ -1099,18 +1098,33 @@ async function nextCulto(){
  for(const m of ms){const d=await FB.esGet(gcode,m);const cu=(d&&d.cu)||{};for(const k of Object.keys(cu).sort()){if(k>=td){if(!best||k<best.k)best={k,c:cu[k]};break}}if(best)break}
  return best;
 }
+// 2.2.5: lista todos os cultos de hoje em diante que já têm músicas (menos os marcados "sem banda")
+async function cultosComPl(){
+ const td=todayISO(),m0=curMes(),ms=[m0,eNext(m0),eNext(eNext(m0))],all=[];
+ const ds=await Promise.all(ms.map(m=>FB.esGet(gcode,m)));
+ ds.forEach(d=>Object.entries((d&&d.cu)||{}).forEach(([k,c])=>{if(c&&k>=td)all.push({k,c})}));
+ all.sort((a,b)=>a.k<b.k?-1:1);return all;
+}
+let PLC=[];
 async function plDown(){
  if(!gcode){askCode();if(!gcode)return}
  if(!window.FB){alert('Aguarde alguns segundos e tente de novo (conectando).');return}
  const b=$('hpgt'),t0=b.textContent;b.textContent='⏳ Buscando…';
  try{
-  const nx=await nextCulto();
-  if(!nx){alert('O próximo culto ainda não foi cadastrado. O DM está preparando. Volte em breve.');return}
-  const rp=rpArr(nx.c);
-  if(!rp.length){alert('O culto de '+dLabel(nx.k)+' já está cadastrado, mas o repertório ainda está sendo montado pelo DM. Volte em breve.');return}
-  b.textContent='⏳ Baixando…';
-  await dlPl({id:Number(nx.k.replace(/-/g,'')),i:{cNome:nx.c.t||'',cData:nx.k,cHora:nx.c.h||'',cDir:nx.c.d||'',cObs:nx.c.o||''},it:rp});
- }catch(e){alert('Não foi possível buscar o culto. Verifique a internet.')}
+  const all=await cultosComPl();PLC=all.filter(x=>rpArr(x.c).length&&!x.c.sb);
+  if(!all.length){alert('O próximo culto ainda não foi cadastrado. O DM está preparando. Volte em breve.');return}
+  if(!PLC.length){alert('Os cultos já estão cadastrados, mas as músicas ainda estão sendo montadas pelo DM. Volte em breve.');return}
+  $('rpt').textContent='📥 Playlists dos cultos';
+  $('rpb').innerHTML='<p class="lb" style="margin:4px 0 10px">Toque no culto que você quer baixar.</p>'+PLC.map((x,i)=>`<div class="pi${i===0?' cur':''}"><button class="tt col" onclick="plPick(${i})"><span>${esc(dLabel(x.k))} · ${esc(x.c.h||'')}${i===0?' <small class="lb" style="color:var(--or)">PRÓXIMO</small>':''}</span><small class="lb">${esc(x.c.t||'Culto')} · ${rpArr(x.c).length} músicas</small></button><button class="ic" onclick="plPick(${i})" title="Baixar">📥</button></div>`).join('')+'<button class="big" onclick="$(\'rpm\').classList.remove(\'on\')">Fechar</button>';
+  $('rpm').classList.add('on');
+ }catch(e){alert('Não foi possível buscar os cultos. Verifique a internet.')}
+ finally{b.textContent=t0}
+}
+async function plPick(i){
+ const x=PLC[i];if(!x)return;$('rpm').classList.remove('on');
+ const b=$('hpgt'),t0=b.textContent;b.textContent='⏳ Baixando…';
+ try{const c=x.c;await dlPl({id:Number(x.k.replace(/-/g,'')),i:{cNome:c.t||'',cData:x.k,cHora:c.h||'',cDir:c.d||'',cObs:c.o||''},it:rpArr(c)})}
+ catch(e){alert('Não foi possível baixar. Verifique a internet.')}
  finally{b.textContent=t0}
 }
 
@@ -1476,7 +1490,7 @@ function esNewF(){
  for(let d=1;d<=n;d++){const k=ES.mes+'-'+p2(d);if(new Date(y,m-1,d).getDay()===0&&!ES.cu[k]){date=k;break}}
  return{date,h:'18:00',t:'Culto de Celebração',d:'',o:'',rp:[],edit:'',from:''};
 }
-function esEdit(k,from){const c=ES.cu[k]||{};ES.f={date:k,h:c.h||'18:00',t:c.t||'',d:c.d||'',o:c.o||'',rp:rpArr(c).map(x=>({id:x.id,t:x.t||'',k:x.k||''})),edit:k,from:from||'cul',keep:1};ES.tab='cad';scrollTo(0,0);esDraw()}
+function esEdit(k,from){const c=ES.cu[k]||{};ES.f={date:k,h:c.h||'18:00',t:c.t||'',d:c.d||'',o:c.o||'',rp:rpArr(c).map(x=>{const o={id:x.id,t:x.t||'',k:x.k||''};if(x.c)o.c=x.c;return o}),edit:k,from:from||'cul',keep:1};ES.tab='cad';scrollTo(0,0);esDraw()}
 function esBCad(){
  if(!ES.f)ES.f=esNewF();const f=ES.f;
  return `<div class="esc1"><h4>${f.edit?'Editar culto':'Dados do culto'}</h4>
@@ -1525,7 +1539,7 @@ async function esCuSave(){
   if(f.edit!==f.date){const d=await FB.esGet(gcode,mes);if(d&&d.cu&&d.cu[f.date]&&!confirm('Já existe um culto em '+dLabel(f.date)+'. Substituir?'))return}
   const c={h:f.h||'18:00',t:(f.t||'').trim()||'Culto'};const old0=ES.cu[f.edit];if(old0&&old0.pub&&f.edit===f.date)c.pub=old0.pub;
   if((f.d||'').trim())c.d=f.d.trim();if((f.o||'').trim())c.o=f.o.trim();
-  if(f.rp.length)c.rp=f.rp.map(x=>({id:x.id,t:x.t||'',k:x.k||''}));
+  if(f.rp.length)c.rp=f.rp.map(x=>{const o={id:x.id,t:x.t||'',k:x.k||''};if(x.c)o.c=x.c;return o});if(old0&&old0.sb&&f.edit===f.date)c.sb=1;
   if(f.edit&&f.edit!==f.date){const om=f.edit.slice(0,7);await FB.esPut(gcode,om,'cu/'+f.edit,null);await FB.esPut(gcode,om,'sc/'+f.edit,null);try{await hiCulto(f.edit,null)}catch(e){}}
   await FB.esPut(gcode,mes,'cu/'+f.date,c);
   let hm='';try{await hiCulto(f.date,c)}catch(e){hm=' (histórico não gravado)'}

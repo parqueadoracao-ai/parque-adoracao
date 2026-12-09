@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cifras Editor 2.4.1</title>
+<title>Cifras Editor 2.5</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Open+Sans:wght@400;600;700;800&display=swap">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -249,6 +249,49 @@ textarea{flex:1;width:100%;border:0;padding:14px;resize:none;background:transpar
 #chp{background:#18233a;border-radius:14px;padding:10px;width:160px;min-height:60px;color:#c3cfdf;font-size:12px;margin:12px 0}
 #chp svg{width:100%;height:auto;display:block}
 
+/* 2.5: Repertório com menu de categorias à esquerda */
+.rlay{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:60vh}
+.rside{border-right:1px solid var(--line);background:var(--field);padding:14px 10px;display:flex;flex-direction:column;gap:4px}
+.rside .rsh{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding:2px 8px 6px}
+.rmain{min-width:0}
+.rit{display:flex;align-items:center;gap:6px;border-radius:12px;border:1px solid transparent;position:relative}
+.rit .hdl{width:18px;flex:none;text-align:center;color:var(--mut);cursor:grab;font-size:14px;letter-spacing:-2px;user-select:none;opacity:.55}
+.rit:hover .hdl{opacity:1}
+.rit .hdl.no{visibility:hidden}
+.rit button.rb{flex:1;justify-content:flex-start;min-height:40px;padding:0 10px;border-radius:10px;font-size:14px;gap:9px;box-shadow:none;border-color:transparent;background:transparent;text-align:left}
+.rit button.rb:hover{background:var(--panel);transform:none}
+.rit button.rb i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+.rit button.rb span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rit button.rb em{font-style:normal;font-size:11.5px;font-weight:800;color:var(--mut);background:var(--panel);border-radius:999px;padding:2px 8px}
+.rit.on button.rb{background:var(--c);color:#fff}
+.rit.on button.rb i{background:#fff}.rit.on button.rb em{background:rgba(0,0,0,.22);color:#fff}
+.rit .more{min-height:32px;min-width:30px;padding:0 6px;box-shadow:none;border-color:transparent;background:transparent;color:var(--mut)}
+.rit.drop-a{box-shadow:inset 0 3px 0 var(--acc)}.rit.drop-b{box-shadow:inset 0 -3px 0 var(--acc)}
+.rit.drop-in{outline:2px dashed var(--acc);outline-offset:-2px;background:var(--accs)}
+.rit.dragging{opacity:.4}
+.rtl{display:flex;gap:6px;flex-wrap:wrap;padding:6px 8px 10px 30px}
+.rtl button{min-height:32px;font-size:12.5px;padding:0 10px}
+.rnew{margin-top:6px;justify-content:flex-start;box-shadow:none;background:transparent;border:1px dashed var(--line2);color:var(--mut)}
+.rhint{font-size:11.5px;color:var(--mut);padding:10px 8px 0;line-height:1.4}
+.rr[draggable=true]{cursor:grab}
+@media(max-width:800px){.rlay{grid-template-columns:1fr}.rside{border-right:0;border-bottom:1px solid var(--line)}}
+/* menu do botão direito (2.5) */
+.ctx{max-height:calc(100vh - 12px);overflow:auto;position:fixed;z-index:400;min-width:230px;max-width:300px;background:var(--panel);color:var(--ink);border:1px solid var(--line2);border-radius:14px;box-shadow:0 14px 40px rgba(18,26,44,.28);padding:6px;animation:pop .12s ease-out}
+.ctx button{display:flex;width:100%;justify-content:flex-start;min-height:38px;border:0;box-shadow:none;background:transparent;border-radius:9px;font-size:13.5px;padding:0 10px;gap:10px;text-align:left}
+.ctx button:hover{background:var(--field);transform:none}
+.ctx button.dg{color:#c0392b}
+.ctx button i{width:11px;height:11px;border-radius:50%;background:var(--c);flex:none}
+.ctx hr{border:0;border-top:1px solid var(--line);margin:5px 4px}
+.ctx .ch{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:6px 10px 4px}
+/* 2.5: arrastar músicas na playlist do culto, ⋯ e "sem banda" */
+.cusg .hdl{cursor:grab;color:var(--mut);user-select:none;font-size:14px;letter-spacing:-2px;padding:0 2px}
+.cusg.drop-a{box-shadow:inset 0 3px 0 var(--acc)}.cusg.drop-b{box-shadow:inset 0 -3px 0 var(--acc)}.cusg.dragging{opacity:.4}
+.cuc .more,.cusg .more{min-height:36px;min-width:36px;padding:0 8px}
+.cusb{display:flex;align-items:center;gap:10px;flex:1 1 100%;font-size:13.5px;font-weight:700;color:var(--ink);padding:10px 12px;border:1px dashed var(--line2);border-radius:12px;cursor:pointer}
+.cusb input{width:20px;height:20px;accent-color:var(--acc)}
+.cusb small{color:var(--mut);font-weight:600}
+.cuf label.cusb{flex-direction:row;align-items:center;font-size:13.5px;color:var(--ink)}
+.cuf .cusb input{width:20px;height:20px;padding:0;flex:none}
 /* Abertura (2.4.1), no estilo do Lumina Cut */
 #splash{position:fixed;inset:0;z-index:300;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 30% 20%,#13506a 0%,#0b2a3c 45%,#060d16 100%);transition:opacity .6s ease;cursor:pointer;font-family:Nunito,system-ui,sans-serif}
 #splash.out{opacity:0;pointer-events:none}
@@ -281,7 +324,7 @@ textarea{flex:1;width:100%;border:0;padding:14px;resize:none;background:transpar
 <div class="app">
 <header class="top">
  <div class="logo" aria-hidden="true"><svg viewBox="0 0 1024 1024"><defs><linearGradient id="lgbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3a48"/><stop offset="1" stop-color="#2c9480"/></linearGradient><linearGradient id="lgpe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><rect width="1024" height="1024" fill="url(#lgbg)"/><path d="M392 282H302V742H392M632 282H722V742H632" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".92"/><g transform="rotate(40 512 512)"><rect x="472" y="318" width="80" height="300" rx="14" fill="url(#lgpe)"/><path d="M472 618H552L512 700Z" fill="#ffe8c2"/><rect x="472" y="318" width="80" height="44" rx="14" fill="#fff" fill-opacity=".85"/></g></svg></div>
- <div><h1>Cifras <span>Worship Pro</span><small class="ver">Editor 2.4.1</small></h1><p>Monte, revise e envie as cifras do ministério</p></div>
+ <div><h1>Cifras <span>Worship Pro</span><small class="ver">Editor 2.5</small></h1><p>Monte, revise e envie as cifras do ministério</p></div>
  <nav class="tabs libp" role="tablist" aria-label="Telas do Editor"><button id="tbC" class="tab on" role="tab" aria-selected="true" onclick="tabGo('c')">✎ Cifrar</button><button id="tbR" class="tab" role="tab" aria-selected="false" onclick="tabGo('r')">📚 Repertório</button><button id="tbK" class="tab" role="tab" aria-selected="false" onclick="tabGo('k')">⛪ Culto</button></nav>
 </header>
 <div id="vC">
@@ -346,18 +389,21 @@ Cole ou digite a cifra aqui. Título, autor, tom, BPM e compasso vão na caixa D
 <div id="vR" class="libp" hidden>
  <div class="box rep" id="rpbox">
   <div class="bh"><b><i>📚</i>Repertório do ministério</b><span id="rpu" class="rpu"></span><button id="rplog" class="s" onclick="repLogin()">Entrar com Google</button></div>
-  <div class="rtabs" id="rtabs" role="tablist" aria-label="Temas"></div>
-  <div id="rtool" class="rtool"></div>
-  <div class="radd"><input id="rpq" placeholder="Buscar, ou digite o título de uma música nova e aperte Enter" autocomplete="off"><button class="p" onclick="repAdd()">＋ Adicionar música</button></div>
-  <div id="rpst" class="rpst"></div>
-  <div id="rpl" class="rpl"></div>
+  <div class="rlay">
+   <aside class="rside" id="rtabs" aria-label="Categorias"></aside>
+   <div class="rmain">
+    <div class="radd"><input id="rpq" placeholder="Buscar, ou digite o título de uma música nova e aperte Enter" autocomplete="off"><button class="p" onclick="repAdd()">＋ Adicionar música</button></div>
+    <div id="rpst" class="rpst"></div>
+    <div id="rpl" class="rpl"></div>
+   </div>
+  </div>
  </div>
 </div>
 <div id="vK" class="libp" hidden>
  <div class="box cul">
   <div class="bh"><b><i>⛪</i>Playlist do próximo culto</b><span id="cuu" class="rpu"></span><button id="culog" class="s" onclick="cuLogin()">Entrar com Google</button></div>
   <div class="cupad" id="cuL">
-   <p class="cuinfo">Aqui você monta a playlist do culto e publica para os músicos. Eles baixam pelo botão <b>“Playlist do próximo culto”</b> no app, do mesmo jeito de quando o DM cadastra pelo tablet.</p>
+   <p class="cuinfo">Aqui você monta a playlist do culto e publica para os músicos. Eles tocam em <b>“Playlist do próximo culto”</b> no app e escolhem o culto na lista. Botão direito (ou ⋯) num culto abre mais opções.</p>
    <div id="cuList" class="culst"></div>
    <div class="cubar"><button class="p" onclick="cuNew()">＋ Cadastrar playlist</button><button id="curas" onclick="cuOpenDraft()" hidden>📝 Continuar rascunho</button><button class="q" onclick="cuReload()">↻ Atualizar</button></div>
    <div id="cuLm" class="cumsg"></div>
@@ -370,6 +416,7 @@ Cole ou digite a cifra aqui. Título, autor, tom, BPM e compasso vão na caixa D
     <label>Nome do culto ou tema<input id="cuT" placeholder="Culto de Celebração" oninput="cuSet('t',this.value)"></label>
     <label>Dirigente<input id="cuDir" oninput="cuSet('d',this.value)"></label>
     <label class="w">Observações<textarea id="cuO" rows="2" oninput="cuSet('o',this.value)"></textarea></label>
+    <label class="cusb"><input type="checkbox" id="cuSb" onchange="cuSet('sb',this.checked?1:0)"> 🎸 Culto sem banda (voz e violão) <small>· não aparece na lista de playlists dos músicos</small></label>
    </div>
    <div class="cuh"><span>🎵 Músicas <small id="cuN" style="text-transform:none;letter-spacing:0;color:var(--mut)"></small></span><button onclick="cuSortCat()">⇅ Ordenar por categoria</button></div>
    <div id="cuS" class="cusl"></div>
@@ -412,7 +459,7 @@ Cole ou digite a cifra aqui. Título, autor, tom, BPM e compasso vão na caixa D
  <button onclick="libClose()">Fechar</button>
 </div></div>
 <div id="splash" class="libp" title="Clique para pular"><div class="spGlow"></div><div class="spStaff"></div><div id="spChs"></div><div class="spSweep"></div>
- <div class="spIn"><span class="spLogo" id="spLogo"></span><h1>Cifras Worship Pro</h1><div class="spVer">Editor 2.4.1</div><div class="spBar"><i></i></div><small>Afinando as cifras do ministério…</small></div>
+ <div class="spIn"><span class="spLogo" id="spLogo"></span><h1>Cifras Worship Pro</h1><div class="spVer">Editor 2.5</div><div class="spBar"><i></i></div><small>Afinando as cifras do ministério…</small></div>
  <div class="spSkip">CLIQUE OU APERTE ESC PARA PULAR</div></div>
 <script>
 (function(){
@@ -896,13 +943,13 @@ function repPaint(){
  const dm=isDM();
  $('rpu').textContent=dm?'DM conectado':'Só leitura: entre como DM para editar';$('rpu').style.color=dm?'var(--saget)':'var(--mut)';
  $('rplog').style.display=dm?'none':'';
- if(!TM){$('rtabs').innerHTML='';$('rpl').innerHTML='';$('rtool').innerHTML='';return}
+ if(!TM){$('rtabs').innerHTML='';$('rpl').innerHTML='';return}
  const all=rows(),L=tmList(),cnt=id=>id==='todas'?all.length:id==='sem'?all.filter(r=>!r.tms.length).length:all.filter(r=>r.tms.includes(id)).length;
  if(rtab!=='todas'&&rtab!=='sem'&&!TM[rtab])rtab='todas';
- const tb=(id,n,c)=>`<button class="rtab${rtab===id?' on':''}" role="tab" aria-selected="${rtab===id}" style="--c:${escH(c)}" onclick="repTab('${escH(id)}')"><i></i>${escH(n)}<em>${cnt(id)}</em></button>`;
- $('rtabs').innerHTML=tb('todas','Todas','#5d6b82')+L.map(x=>tb(x.id,x.n,x.c)).join('')+tb('sem','Sem tema','#9aa7bd')+'<button class="rtab" onclick="repTmNew()" title="Criar um tema novo" aria-label="Criar um tema novo">＋</button>';
+ const it=(id,n,c,real)=>`<div class="rit${rtab===id?' on':''}" data-tm="${escH(id)}" style="--c:${escH(c)}"${real?' oncontextmenu="repTmCtx(event,\''+escH(id)+'\')"':''}><span class="hdl${real?'':' no'}" title="Segure e arraste para mudar a ordem">⋮⋮</span><button class="rb" onclick="repTab('${escH(id)}')"><i></i><span>${escH(n)}</span><em>${cnt(id)}</em></button>${real?`<button class="more" onclick="repTmCtx(event,'${escH(id)}')" aria-label="Opções de ${escH(n)}">⋯</button>`:''}</div>`+
+  (real&&rtab===id?`<div class="rtl"><button onclick="repTmRen()">✎ Renomear</button><button onclick="repTmCorPick()">🎨 Cor</button><button onclick="repTmDel()">🗑 Excluir</button></div>`:'');
+ $('rtabs').innerHTML='<div class="rsh">Categorias</div>'+it('todas','Todas','#5d6b82')+L.map(x=>it(x.id,x.n,x.c,1)).join('')+it('sem','Sem tema','#9aa7bd')+'<button class="rnew" onclick="repTmNew()">＋ Nova categoria</button><div class="rhint">Arraste pela alça ⋮⋮ para mudar a ordem. Solte uma música em cima de uma categoria para marcar o tema. Botão direito abre mais opções.</div>';
  const cur=TM[rtab];$('rpbox').style.setProperty('--tc',cur?cur.c:'var(--sect)');
- $('rtool').innerHTML=cur?`Tema <b style="color:${escH(cur.c)}">${escH(cur.n)}</b>: <button onclick="repTmRen()">✎ Renomear</button><label class="btnc"><button onclick="this.nextElementSibling.click()">🎨 Cor</button><input type="color" value="${escH(cur.c)}" hidden onchange="repTmCor(this.value)"></label><button onclick="repTmDel()">🗑 Excluir tema</button>`:'';
  const q=nrm($('rpq').value).trim();
  const list=all.filter(r=>(rtab==='todas'||(rtab==='sem'?!r.tms.length:r.tms.includes(rtab)))&&(!q||nrm(r.t).includes(q)));
  if(!list.length){$('rpl').innerHTML=`<p class="empty">${q?'Nenhuma música com esse nome. Aperte Enter ou “＋ Adicionar música” para cadastrar.':'Nenhuma música neste tema ainda.'}</p>`;return}
@@ -910,7 +957,7 @@ function repPaint(){
   const st=r.li?(r.li.s==='d'?'<span class="st dr">Rascunho</span>':'<span class="st ok">✓ Cifrada</span>'):'<span class="st nd">A cifrar</span>';
   const dots=r.tms.map(k=>`<i style="--c:${escH(TM[k].c)}" title="${escH(TM[k].n)}"></i>`).join('');
   const chips=ropen===r.id?`<div class="tmc">${L.map(x=>`<button class="chip${r.tms.includes(x.id)?' on':''}" style="--c:${escH(x.c)}" onclick="repTog('${escH(r.id)}','${escH(x.id)}')"><i></i>${escH(x.n)}</button>`).join('')}</div>`:'';
-  return `<div class="rr"><div class="l1"><span class="dots">${dots}</span><b>${escH(r.t)}</b>${st}<span class="ra"><button onclick="repOpenTm('${escH(r.id)}')">🏷 Temas</button><button class="${r.li?'':'p'}" onclick="repGo('${escH(r.id)}')">${r.li?'📂 Abrir':'✎ Cifrar'}</button>${r.li?'':`<button class="q" onclick="repDel('${escH(r.id)}')" aria-label="Tirar do repertório">🗑</button>`}</span></div>${chips}</div>`;
+  return `<div class="rr" draggable="true" data-song="${escH(r.id)}" oncontextmenu="repSongCtx(event,'${escH(r.id)}')"><div class="l1"><span class="dots">${dots}</span><b>${escH(r.t)}</b>${st}<span class="ra"><button onclick="repOpenTm('${escH(r.id)}')">🏷 Temas</button><button class="${r.li?'':'p'}" onclick="repGo('${escH(r.id)}')">${r.li?'📂 Abrir':'✎ Cifrar'}</button>${r.li?'':`<button class="q" onclick="repDel('${escH(r.id)}')" aria-label="Tirar do repertório">🗑</button>`}</span></div>${chips}</div>`;
  }).join('');
 }
 window.repTab=id=>{rtab=id;ropen='';repPaint()};
@@ -950,10 +997,77 @@ window.repTmNew=async()=>{
  try{await saveTM();rtab=id;repPaint();tmPaint(true)}catch(e){delete TM[id];rsay('Não foi possível criar o tema.','bad')}
 };
 window.repTmRen=async()=>{const x=TM[rtab];if(!x)return;const n=(prompt('Novo nome do tema:',x.n)||'').trim();if(!n||n===x.n)return;if(!await needDM())return;const o=x.n;x.n=n;try{await saveTM();repPaint();tmPaint(true)}catch(e){x.n=o;rsay('Não foi possível renomear.','bad')}};
+window.repTmCorPick=()=>{const x=TM[rtab];if(!x)return;const inp=document.createElement('input');inp.type='color';inp.value=x.c;inp.style.cssText='position:fixed;left:-99px;top:0;opacity:0';document.body.appendChild(inp);inp.onchange=()=>{repTmCor(inp.value);inp.remove()};inp.onblur=()=>setTimeout(()=>inp.remove(),300);inp.click()};
 window.repTmCor=async c=>{const x=TM[rtab];if(!x)return;if(!await needDM()){repPaint();return}const o=x.c;x.c=c;try{await saveTM();repPaint();tmPaint(true)}catch(e){x.c=o;rsay('Não foi possível mudar a cor.','bad')}};
 window.repTmDel=async()=>{const x=TM[rtab];if(!x)return;if(!confirm('Excluir o tema “'+x.n+'”? As músicas continuam no repertório; só perdem esse tema.'))return;if(!await needDM())return;const k=rtab;delete TM[k];try{await saveTM();rtab='todas';repPaint();tmPaint(true)}catch(e){TM[k]=x;rsay('Não foi possível excluir.','bad')}};
 $('rpq').addEventListener('input',()=>repPaint());
 $('rpq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();repAdd()}});
+// ===== 2.5: menu do botão direito (também abre pelo botão ⋯, para tablet) =====
+let CTX=null;
+function ctxClose(){if(CTX){CTX.remove();CTX=null}}
+window.ctxMenu=(x,y,items)=>{
+ ctxClose();const m=document.createElement('div');m.className='ctx';m.setAttribute('role','menu');
+ items.forEach(o=>{
+  if(o==='-'){m.appendChild(document.createElement('hr'));return}
+  if(o.head){const h=document.createElement('div');h.className='ch';h.textContent=o.head;m.appendChild(h);return}
+  const b=document.createElement('button');b.setAttribute('role','menuitem');if(o.dg)b.className='dg';
+  if(o.c){const i=document.createElement('i');i.style.setProperty('--c',o.c);b.appendChild(i)}
+  b.appendChild(document.createTextNode(o.t));b.onclick=e=>{e.stopPropagation();ctxClose();o.run()};m.appendChild(b);
+ });
+ document.body.appendChild(m);CTX=m;
+ const r=m.getBoundingClientRect();m.style.left=Math.max(6,Math.min(x,innerWidth-r.width-6))+'px';m.style.top=Math.max(6,Math.min(y,innerHeight-r.height-6))+'px';
+ const f=m.querySelector('button');if(f)f.focus();
+};
+const ctxAt=e=>{e.preventDefault();e.stopPropagation();if(e.type==='contextmenu')return[e.clientX,e.clientY];const r=e.currentTarget.getBoundingClientRect();return[r.left,r.bottom+4]};
+document.addEventListener('mousedown',e=>{if(CTX&&!CTX.contains(e.target))ctxClose()},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&CTX){e.stopPropagation();ctxClose()}},true);
+addEventListener('resize',ctxClose);addEventListener('scroll',ctxClose,true);
+// Categorias (Repertório)
+window.repTmCtx=(e,k)=>{
+ const [x,y]=ctxAt(e),L=tmList(),i=L.findIndex(t=>t.id===k);if(i<0)return;
+ ctxMenu(x,y,[{head:L[i].n},
+  {t:'📂 Ver as músicas',run:()=>repTab(k)},
+  {t:'✎ Renomear',run:()=>{rtab=k;repPaint();repTmRen()}},
+  {t:'🎨 Mudar a cor',run:()=>{rtab=k;repPaint();repTmCorPick()}},'-',
+  {t:'⬆ Subir na lista',run:()=>repTmMove(k,i-1)},{t:'⬇ Descer na lista',run:()=>repTmMove(k,i+1)},'-',
+  {t:'🗑 Excluir categoria',dg:1,run:()=>{rtab=k;repPaint();repTmDel()}}]);
+};
+async function repTmMove(k,to){
+ const L=tmList().map(t=>t.id),from=L.indexOf(k);if(from<0||to<0||to>=L.length||to===from)return;
+ if(!await needDM())return;
+ L.splice(from,1);L.splice(to,0,k);const old={};L.forEach((id,n)=>{old[id]=TM[id].o;TM[id].o=n});
+ try{await saveTM();repPaint();tmPaint(true)}catch(e){L.forEach(id=>TM[id].o=old[id]);repPaint();rsay('Não foi possível mudar a ordem.','bad')}
+}
+// Músicas (Repertório)
+window.repSongCtx=(e,id)=>{
+ const [x,y]=ctxAt(e),r=rows().find(z=>z.id===id);if(!r)return;
+ const it=[{head:r.t},{t:r.li?'📂 Abrir no Cifrar':'✎ Cifrar agora',run:()=>repGo(id)},{t:'🏷 Escolher temas',run:()=>{ropen=id;repPaint()}},'-',{head:'Marcar / desmarcar tema'}];
+ tmList().forEach(t=>it.push({t:(r.tms.includes(t.id)?'✓ ':'')+t.n,c:t.c,run:()=>repTog(id,t.id)}));
+ if(!r.li)it.push('-',{t:'🗑 Tirar do repertório',dg:1,run:()=>repDel(id)});
+ ctxMenu(x,y,it);
+};
+// Arrastar: categorias (reordenar) e músicas (soltar numa categoria)
+{let DR=null;const side=$('rtabs'),clr=()=>side.querySelectorAll('.rit').forEach(x=>x.classList.remove('drop-a','drop-b','drop-in','dragging'));
+ side.addEventListener('mousedown',e=>{const h=e.target.closest('.hdl');if(h&&!h.classList.contains('no'))h.parentElement.draggable=true});
+ side.addEventListener('dragstart',e=>{const r=e.target.closest&&e.target.closest('.rit');if(!r||!r.draggable){return}DR={type:'tm',id:r.dataset.tm};r.classList.add('dragging');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','tm:'+r.dataset.tm)});
+ $('rpl').addEventListener('dragstart',e=>{const r=e.target.closest&&e.target.closest('.rr');if(!r)return;DR={type:'song',id:r.dataset.song};e.dataTransfer.effectAllowed='copy';e.dataTransfer.setData('text/plain','song:'+r.dataset.song)});
+ side.addEventListener('dragover',e=>{
+  if(!DR)return;const r=e.target.closest('.rit');clr();if(DR.type==='tm'){const s=side.querySelector('.rit[data-tm="'+CSS.escape(DR.id)+'"]');if(s)s.classList.add('dragging')}
+  if(!r||!TM[r.dataset.tm])return;
+  if(DR.type==='tm'){if(r.dataset.tm===DR.id)return;e.preventDefault();const b=r.getBoundingClientRect();r.classList.add(e.clientY<b.top+b.height/2?'drop-a':'drop-b')}
+  else{e.preventDefault();r.classList.add('drop-in')}
+ });
+ side.addEventListener('dragleave',e=>{if(!side.contains(e.relatedTarget))clr()});
+ side.addEventListener('drop',async e=>{
+  const r=e.target.closest('.rit'),d=DR;DR=null;const before=r&&r.classList.contains('drop-a');clr();if(!d||!r||!TM[r.dataset.tm])return;e.preventDefault();
+  const k=r.dataset.tm;
+  if(d.type==='tm'){const L=tmList().map(t=>t.id).filter(x=>x!==d.id);let to=L.indexOf(k)+(before?0:1);L.splice(to,0,d.id);await repTmMove(d.id,L.indexOf(d.id))}
+  else{const id=d.id;if(tmsOf(id).includes(k)){rsay('Essa música já está em '+TM[k].n+'.');return}
+   if(!await needDM())return;const tm={};tmsOf(id).forEach(x=>tm[x]=true);tm[k]=true;
+   try{await setTemas(id,(REP[id]&&REP[id].t)||(IDX[id]&&IDX[id].t)||id,tm);rsay('✅ Tema '+TM[k].n+' marcado em “'+((REP[id]&&REP[id].t)||id)+'”.','ok');repPaint();tmPaint(true)}catch(x){rsay('Não foi possível salvar.','bad')}}
+ });
+ document.addEventListener('dragend',()=>{DR=null;clr();side.querySelectorAll('.rit[draggable=true]').forEach(x=>x.draggable=false)});
+}
 // Linha "Temas" na tela Cifrar
 async function tmPaint(force){
  const t=v('fTitulo').trim(),id=t?slug(t):'';
@@ -1016,7 +1130,7 @@ function cuList(){
  if(dr)$('curas').textContent='📝 Continuar rascunho ('+dLab(dr.date)+(dr.rp&&dr.rp.length?', '+dr.rp.length+' músicas':'')+')';
  $('cuList').innerHTML=!CULOAD?'<p class="cuinfo">Carregando os cultos…</p>':ks.length?ks.map(k=>{
   const c=CU2[k],n=rpArr(c).length;
-  return `<div class="cuc${k===nx?' nx':''}"><div class="lb2"><b>${escH(dLab(k))} · ${escH(c.h||'')}</b><small>${escH(c.t||'Culto')}${c.d?' · Dirigente: '+escH(c.d):''}</small></div>${k===nx?'<span class="cutag">Próximo culto</span>':''}<span class="cutag ${n?'g':'b'}">${n?n+' música'+(n>1?'s':''):'Sem músicas'}</span><button onclick="cuEdit('${escH(k)}')">${n?'✏️ Editar playlist':'➕ Montar playlist'}</button></div>`;
+  return `<div class="cuc${k===nx?' nx':''}" oncontextmenu="cuCtx(event,'${escH(k)}')"><div class="lb2"><b>${escH(dLab(k))} · ${escH(c.h||'')}</b><small>${escH(c.t||'Culto')}${c.d?' · Dirigente: '+escH(c.d):''}</small></div>${k===nx?'<span class="cutag">Próximo culto</span>':''}${c.sb?'<span class="cutag b">🎸 Sem banda</span>':''}<span class="cutag ${n?'g':'b'}">${n?n+' música'+(n>1?'s':''):'Sem músicas'}</span><button onclick="cuEdit('${escH(k)}')">${n?'✏️ Editar playlist':'➕ Montar playlist'}</button><button class="more" onclick="cuCtx(event,'${escH(k)}')" aria-label="Mais opções">⋯</button></div>`;
  }).join(''):'<p class="cuinfo">Nenhum culto cadastrado de hoje em diante. Toque em “＋ Cadastrar playlist”.</p>';
 }
 function cuShow(form){$('cuL').hidden=form;$('cuF').hidden=!form;if(form)cuForm();else cuList()}
@@ -1028,7 +1142,7 @@ window.cuEdit=k=>{
  const dr=cuDraft();if(dr&&dr.edit===k){CF=dr;cuSay('Continuando o rascunho que você não publicou.');cuShow(true);return}
  if(!cuAskDraft())return;
  const c=CU2[k]||{};
- CF={date:k,h:c.h||'18:00',t:c.t||'',d:c.d||'',o:c.o||'',rp:rpArr(c).map(x=>({id:x.id,t:x.t||'',k:x.k||'',c:x.c||cuCatOf(x.id)})),edit:k};
+ CF={date:k,h:c.h||'18:00',t:c.t||'',d:c.d||'',o:c.o||'',sb:c.sb?1:0,rp:rpArr(c).map(x=>({id:x.id,t:x.t||'',k:x.k||'',c:x.c||cuCatOf(x.id)})),edit:k};
  cuSave();cuSay('');cuShow(true);
 };
 window.cuOpenDraft=()=>{CF=cuDraft();if(CF){cuSay('');cuShow(true)}};
@@ -1048,7 +1162,7 @@ function cuCatOf(id){
 function cuForm(){
  cuHead();
  $('cuFt').textContent=CF.edit?'Editar playlist do culto':'Cadastrar playlist';
- $('cuD').value=CF.date||'';$('cuH').value=CF.h||'';$('cuT').value=CF.t||'';$('cuDir').value=CF.d||'';$('cuO').value=CF.o||'';
+ $('cuD').value=CF.date||'';$('cuH').value=CF.h||'';$('cuT').value=CF.t||'';$('cuDir').value=CF.d||'';$('cuO').value=CF.o||'';$('cuSb').checked=!!CF.sb;
  cuSongs();cuTmChips();cuRes();cuDateWarn();
 }
 function cuSongs(){
@@ -1056,7 +1170,7 @@ function cuSongs(){
  $('cuN').textContent=r.length?'('+r.length+')':'';
  $('cuS').innerHTML=r.length?r.map((x,i)=>{
   const tm=TM&&TM[x.c],li=IDX[x.id],st=!li?' · ⚠️ não está na Biblioteca':li.s==='d'?' · rascunho na Biblioteca (será publicada)':'';
-  return `<div class="cusg" style="--c:${tm?escH(tm.c):'var(--line2)'}"><span class="n">${i+1}</span><span class="t">${escH(x.t||x.id)}<small>${escH((li&&(li.a||li.i))||'')}${st}</small></span><label style="font-size:12px;font-weight:700;color:var(--mut)">Tom <input value="${escH(x.k||'')}" oninput="cuK(${i},this.value)"></label><select onchange="cuC(${i},this.value)" aria-label="Categoria"><option value="">— Categoria —</option>${L.map(t=>`<option value="${escH(t.id)}"${t.id===x.c?' selected':''}>${escH(t.n)}</option>`).join('')}</select><button onclick="cuMv(${i},-1)" aria-label="Subir">↑</button><button onclick="cuMv(${i},1)" aria-label="Descer">↓</button><button class="q" onclick="cuRm(${i})" aria-label="Tirar da playlist">✕</button></div>`;
+  return `<div class="cusg" data-i="${i}" style="--c:${tm?escH(tm.c):'var(--line2)'}" oncontextmenu="cuSongCtx(event,${i})"><span class="hdl" title="Segure e arraste para mudar a ordem">⋮⋮</span><span class="n">${i+1}</span><span class="t">${escH(x.t||x.id)}<small>${escH((li&&(li.a||li.i))||'')}${st}</small></span><label style="font-size:12px;font-weight:700;color:var(--mut)">Tom <input value="${escH(x.k||'')}" oninput="cuK(${i},this.value)"></label><select onchange="cuC(${i},this.value)" aria-label="Categoria"><option value="">— Categoria —</option>${L.map(t=>`<option value="${escH(t.id)}"${t.id===x.c?' selected':''}>${escH(t.n)}</option>`).join('')}</select><button onclick="cuMv(${i},-1)" aria-label="Subir">↑</button><button onclick="cuMv(${i},1)" aria-label="Descer">↓</button><button class="more" onclick="cuSongCtx(event,${i})" aria-label="Mais opções">⋯</button></div>`;
  }).join(''):'<p class="cuinfo">Nenhuma música ainda. Busque abaixo ou toque numa categoria para ver as músicas dela.</p>';
 }
 window.cuK=(i,val)=>{CF.rp[i].k=val.trim();cuSave()};
@@ -1107,7 +1221,7 @@ window.cuPublish=async()=>{
   const rasc=f.rp.filter(x=>IDX[x.id].s!=='p');
   if(rasc.length&&!confirm('Estas músicas estão como rascunho na Biblioteca e serão publicadas para os músicos:\n'+rasc.map(x=>x.t).join('\n')+'\n\nContinuar?')){cuSay('');return}
   cuSay('Publicando…');
-  const c={h:f.h||'18:00',t:(f.t||'').trim()||'Culto'};
+  const c={h:f.h||'18:00',t:(f.t||'').trim()||'Culto'};if(f.sb)c.sb=1;
   if(old&&old.pub)c.pub=old.pub;
   if((f.d||'').trim())c.d=f.d.trim();if((f.o||'').trim())c.o=f.o.trim();
   c.rp=f.rp.map(x=>{const o={id:x.id,t:x.t||'',k:x.k||''};if(x.c)o.c=x.c;return o});
@@ -1121,10 +1235,71 @@ window.cuPublish=async()=>{
   CU2[f.date]=c;if(mover)delete CU2[f.edit];
   const nx=Object.keys(CU2).filter(k=>k>=todayISO()).sort()[0];
   CF=null;cuSave();cuShow(false);
-  cuLSay('✅ Playlist de '+dLab(f.date)+' publicada ('+c.rp.length+' músicas). '+(nx===f.date?'Os músicos já podem tocar em “Playlist do próximo culto” para baixar.':'Atenção: ainda existe um culto antes deste ('+dLab(nx)+'); o app do músico baixa sempre o mais próximo.'),'ok');
+  cuLSay('✅ Playlist de '+dLab(f.date)+' publicada ('+c.rp.length+' músicas). '+(c.sb?'Ela está marcada como sem banda, então não aparece na lista dos músicos.':'Os músicos tocam em “Playlist do próximo culto” e escolhem este culto na lista.'+(nx!==f.date?' (No app antigo, 2.2.4 ou anterior, só baixa o culto mais próximo.)':'')),'ok');
  }catch(e){cuSay('Não foi possível publicar. Confira o login de DM, o código do grupo e a internet.','bad')}
  finally{$('cuPub').disabled=false}
 };
+// ===== 2.5: opções do culto (botão direito / ⋯), arrastar músicas, WhatsApp, sem banda =====
+window.cuCtx=(e,k)=>{
+ const [x,y]=ctxAt(e),c=CU2[k];if(!c)return;const n=rpArr(c).length;
+ ctxMenu(x,y,[{head:dLab(k)+' · '+(c.t||'Culto')},
+  {t:n?'✏️ Editar playlist':'➕ Montar playlist',run:()=>cuEdit(k)},
+  {t:'📋 Duplicar para outra data',run:()=>cuDup(k)},
+  ...(n?[{t:'💬 Copiar para WhatsApp',run:()=>cuWa(c,k)}]:[]),
+  {t:c.sb?'🎸 Tirar a marca "sem banda"':'🎸 Marcar como sem banda (voz e violão)',run:()=>cuSbTog(k)},'-',
+  ...(n?[{t:'🗑 Excluir playlist (mantém o culto e a escala)',dg:1,run:()=>cuDelPl(k)}]:[]),
+  {t:'⛔ Excluir culto (e a escala do dia)',dg:1,run:()=>cuDelCulto(k)}]);
+};
+async function cuDM(){if(!gcode){libCode();if(!gcode)return false}if(isDM())return true;try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){}cuHead();if(!isDM()){cuLSay('Para isso, entre com o Google da conta DM.','bad');return false}return true}
+window.cuDup=k=>{
+ const c=CU2[k];if(!c||!cuAskDraft())return;
+ const [y,m,d]=k.split('-').map(Number),dt=new Date(y,m-1,d);let nk;do{dt.setDate(dt.getDate()+7);nk=isoOf(dt)}while(CU2[nk]);
+ CF={date:nk,h:c.h||'18:00',t:c.t||'',d:c.d||'',o:c.o||'',sb:c.sb?1:0,rp:rpArr(c).map(x=>({id:x.id,t:x.t||'',k:x.k||'',c:x.c||cuCatOf(x.id)})),edit:''};
+ cuSave();cuShow(true);cuSay('Cópia de '+dLab(k)+'. Escolha a nova data e toque em Publicar.','ok');
+};
+window.cuWa=async(c,k)=>{
+ const L=[];L.push('*'+(c.t||'Culto')+'*');L.push(dLab(k)+' · '+(c.h||''));if(c.d)L.push('Dirigente: '+c.d);if(c.o)L.push(c.o);
+ let last=null,n=0;rpArr(c).forEach(x=>{const cat=x.c||'';if(cat!==last){L.push('');if(TM&&TM[cat])L.push('*'+TM[cat].n+'*');last=cat}n++;L.push(n+'. '+(x.t||x.id)+(x.k?' ('+x.k+')':''))});
+ const tx=L.join('\n');
+ try{await navigator.clipboard.writeText(tx);cuLSay('✅ Playlist copiada. É só colar no WhatsApp.','ok')}catch(e){prompt('Copie o texto abaixo:',tx)}
+};
+window.cuSbTog=async k=>{
+ const c=CU2[k];if(!c||!await cuDM())return;const v=c.sb?null:1;
+ try{await set(R('es/'+k.slice(0,7)+'/cu/'+k+'/sb'),v);if(v)c.sb=1;else delete c.sb;cuList();cuLSay(v?'🎸 '+dLab(k)+' marcado como sem banda: não aparece na lista dos músicos.':'Marca "sem banda" tirada de '+dLab(k)+'.','ok')}
+ catch(e){cuLSay('Não foi possível alterar. Confira o login de DM e a internet.','bad')}
+};
+window.cuDelPl=async k=>{
+ const c=CU2[k];if(!c||!confirm('Excluir a playlist de '+dLab(k)+'? O culto e a escala continuam, só as músicas saem.'))return;if(!await cuDM())return;
+ try{await update(ref(db,'g/'+gcode),{['es/'+k.slice(0,7)+'/cu/'+k+'/rp']:null,['hi/c'+k.replace(/-/g,'')]:null});delete c.rp;cuList();cuLSay('Playlist de '+dLab(k)+' excluída. O culto continua cadastrado.','ok')}
+ catch(e){cuLSay('Não foi possível excluir. Confira o login de DM e a internet.','bad')}
+};
+window.cuDelCulto=async k=>{
+ if(!CU2[k]||!confirm('Excluir o culto de '+dLab(k)+' inteiro? A playlist e a escala deste dia também são apagadas (igual ao tablet do DM).'))return;if(!await cuDM())return;
+ const m=k.slice(0,7);
+ try{await update(ref(db,'g/'+gcode),{['es/'+m+'/cu/'+k]:null,['es/'+m+'/sc/'+k]:null,['hi/c'+k.replace(/-/g,'')]:null});delete CU2[k];const dr=cuDraft();if(dr&&dr.edit===k){CF=null;cuSave()}cuList();cuLSay('Culto de '+dLab(k)+' excluído.','ok')}
+ catch(e){cuLSay('Não foi possível excluir. Confira o login de DM e a internet.','bad')}
+};
+// músicas da playlist
+window.cuSongCtx=(e,i)=>{
+ const [x,y]=ctxAt(e),s=CF&&CF.rp[i];if(!s)return;
+ const it=[{head:s.t||s.id},{t:'📂 Abrir no Cifrar',run:()=>cuOpenSong(i)},{t:'⬆ Subir',run:()=>cuMv(i,-1)},{t:'⬇ Descer',run:()=>cuMv(i,1)},'-',{head:'Categoria'}];
+ tmList().forEach(t=>it.push({t:(s.c===t.id?'✓ ':'')+t.n,c:t.c,run:()=>cuC(i,t.id)}));
+ it.push({t:(s.c?'':'✓ ')+'Sem categoria',run:()=>cuC(i,'')},'-',{t:'✕ Tirar da playlist',dg:1,run:()=>cuRm(i)});
+ ctxMenu(x,y,it);
+};
+window.cuOpenSong=async i=>{
+ const s=CF.rp[i],m=IDX[s.id];if(!m){cuSay('Esta música não está na Biblioteca.','bad');return}
+ if(dirty()&&!confirm('Há alterações não salvas no Cifrar. Abrir mesmo assim? (A playlist fica guardada como rascunho.)'))return;
+ try{const t=(await get(R('lt/'+s.id))).val();if(t==null)throw 0;loadFromLib(m,t);await tabGo('c');msg('Aberta da Biblioteca: '+(m.t||s.id)+'. A playlist do culto continua no rascunho.')}catch(e){cuSay('Não foi possível abrir a música.','bad')}
+};
+{let DI=-1;const box=$('cuS'),clr=()=>box.querySelectorAll('.cusg').forEach(x=>x.classList.remove('drop-a','drop-b','dragging'));
+ box.addEventListener('mousedown',e=>{const h=e.target.closest('.hdl');if(h)h.parentElement.draggable=true});
+ box.addEventListener('dragstart',e=>{const r=e.target.closest&&e.target.closest('.cusg');if(!r||!r.draggable)return;DI=+r.dataset.i;r.classList.add('dragging');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','rp:'+DI)});
+ box.addEventListener('dragover',e=>{if(DI<0)return;const r=e.target.closest('.cusg');if(!r||+r.dataset.i===DI)return;e.preventDefault();box.querySelectorAll('.cusg').forEach(x=>x.classList.remove('drop-a','drop-b'));const b=r.getBoundingClientRect();r.classList.add(e.clientY<b.top+b.height/2?'drop-a':'drop-b')});
+ box.addEventListener('drop',e=>{const r=e.target.closest('.cusg');if(DI<0||!r)return;e.preventDefault();const before=r.classList.contains('drop-a'),to0=+r.dataset.i,from=DI;DI=-1;clr();
+  const a=CF.rp,[it]=a.splice(from,1);let to=to0+(before?0:1);if(from<to)to--;a.splice(to,0,it);cuSave();cuSongs()});
+ box.addEventListener('dragend',()=>{DI=-1;clr();box.querySelectorAll('.cusg[draggable=true]').forEach(x=>x.draggable=false)});
+}
 async function cuOpen(){
  cuHead();cuLSay('');
  if(!RLOAD)await repLoad();
