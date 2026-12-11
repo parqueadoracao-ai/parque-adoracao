@@ -451,6 +451,7 @@ input[type=range]{width:100%;accent-color:#ff9a3d}
 <div id="fxb" onclick="fxAsk()"></div>
 <div id="fxm"><div class="mb"><h3>🔔 Cifra corrigida pelo DM</h3><p id="fxt" style="margin:6px 0"></p><div class="mr"><button class="p" onclick="fxApply()">✅ Atualizar agora</button><button onclick="fxLater()">Depois</button></div></div></div>
 <div id="nvm"><div class="mb"><h3>✨ Novidades da versão <span id="nvv"></span></h3><ul>
+<li><b>🔄 Atualização automática:</b> quando sair versão nova, aparece no topo a faixa <b>Nova versão</b>. Toque em <b>Atualizar</b> (ou em <b>Depois</b>, se estiver no meio do culto). Não precisa reinstalar.</li>
 <li><b>📣 Alertas novos (DM):</b> Subir/Baixar volume, Subir/Baixar retorno, Falta voz nos fones, Microfone e Instrumento sem som abrem a lista <b>de quem</b> (mics, teclado, violão, guitarra, baixo, bateria). Novos: tela de retorno sem letra, púlpito, pilhas pro DM, retorno de chão, playback, luz e outros.</li>
 <li><b>📣 Alerta para a House Mix</b> (só o DM): no modo DM aparece o botão <b>📣 House</b> no menu de baixo. Um toque manda o recado em vermelho para a tela do Lumen.</li>
 <li><b>📝 Minhas cifras:</b> na tela principal, toque em <b>Minhas cifras › ＋ Minha cifra</b>. Preencha a ficha (nome, autor, tom, BPM, YouTube e categoria) e depois digite ou cole a cifra, com os acordes em cima da letra ou no texto.</li>
@@ -524,7 +525,7 @@ input[type=range]{width:100%;accent-color:#ff9a3d}
 </div>
 <div id="fab"><button id="nbtn" onclick="bar(true)" style="display:none" aria-label="Mostrar menu">☰</button><button id="sfl" aria-label="Rolagem automática"><span id="sfI">▶</span><small id="sfs"></small></button><button id="mfl" onclick="mToggle(false)" aria-label="Desligar metrônomo"><span>■</span><small id="mflb"></small></button></div></div>
 <script>
-const VER='2.4.1',$=id=>document.getElementById(id);
+const VER='2.4.2',$=id=>document.getElementById(id);
 ['cfg','alv','nvm','esm','rpm','cfm','fxm','dmt','mce'].forEach(i=>{const e=$(i);if(e)document.body.appendChild(e)});
 const ICON=`<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2f7a"/><stop offset="1" stop-color="#9a3fb4"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="url(#g1)"/><rect x="3" y="3" width="114" height="114" rx="25" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/><path d="M40 30H27v60h13M80 30h13v60H80" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/><ellipse cx="55" cy="75" rx="10" ry="7.5" transform="rotate(-20 55 75)" fill="url(#g2)"/><path d="M63.5 72V40c10 1 15 7 13 17" fill="none" stroke="url(#g2)" stroke-width="5" stroke-linecap="round"/></svg>`;
 $('si').innerHTML=ICON;$('spv').textContent='Versão '+VER;
@@ -1855,6 +1856,46 @@ hiPut:(c,id,d)=>set(R(c,'hi/'+id),d),hiGet:c=>get(R(c,'hi')).then(x=>x.val()),hi
 onAuthStateChanged(auth,()=>window.dispatchEvent(new Event('fbauth')));
 window.dispatchEvent(new Event('fbready'));
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+<!-- ===== Autoatualização: avisa quando há versão nova (não recarrega sozinho) ===== -->
+<style>
+#upd{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:100000;display:none;align-items:center;gap:8px;background:#1f7a4d;color:#fff;border-radius:16px;padding:8px 8px 8px 14px;box-shadow:0 8px 28px rgba(0,0,0,.45);font:600 15px/1.25 system-ui,-apple-system,Segoe UI,sans-serif;max-width:94vw}
+#upd.on{display:flex}
+#upd button{border:0;border-radius:12px;min-height:44px;padding:0 14px;font:700 15px system-ui,-apple-system,Segoe UI,sans-serif;cursor:pointer}
+#updGo{background:#fff;color:#1f7a4d}
+#updNo{background:transparent;color:#fff;opacity:.85}
+</style>
+<div id="upd" role="status"><span id="updTx">🔄 Nova versão</span><button id="updGo" type="button">Atualizar</button><button id="updNo" type="button">Depois</button></div>
+<script>
+(()=>{
+ const CUR=VER, RX=/const VER='([\d.]+)'/;
+ const num=v=>String(v||'0').split('.').map(n=>+n||0);
+ const maior=(a,b)=>{a=num(a);b=num(b);for(let i=0;i<Math.max(a.length,b.length);i++){if((a[i]||0)!==(b[i]||0))return (a[i]||0)>(b[i]||0)}return false};
+ let novo=null,ult=0;
+ const box=document.getElementById('upd');
+ async function checar(forcar){
+  if(!navigator.onLine||!CUR)return;
+  if(!forcar&&Date.now()-ult<120000)return; ult=Date.now();
+  try{
+   // "no-cache" pergunta ao servidor se o arquivo mudou; se não mudou, quase nada é baixado
+   const r=await fetch(location.pathname,{cache:'no-cache'});
+   if(!r.ok)return;
+   const m=(await r.text()).match(RX);
+   if(m&&maior(m[1],CUR)&&m[1]!==sessionStorage.getItem('updNao')){novo=m[1];document.getElementById('updTx').textContent='🔄 Nova versão '+novo;box.classList.add('on')}
+  }catch(e){}
+ }
+ document.getElementById('updGo').onclick=async()=>{
+  box.classList.remove('on');
+  try{const g=await navigator.serviceWorker?.getRegistration();if(g)await g.update()}catch(e){}
+  location.reload();
+ };
+ document.getElementById('updNo').onclick=()=>{box.classList.remove('on');if(novo)sessionStorage.setItem('updNao',novo)};
+ setTimeout(()=>checar(true),15000);
+ setInterval(()=>checar(true),10*60*1000);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checar()});
+ window.addEventListener('online',()=>checar());
+ window.__checarVersao=()=>checar(true);
+})();
 </script>
 </body>
 </html>
