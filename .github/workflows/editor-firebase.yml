@@ -1,11 +1,15 @@
-# Publica o Cifras Editor no Firebase Hosting (https://cifras-worship-pro.web.app)
-# sempre que algo em apps/cifras-editor muda na main. Não usa o Netlify.
-name: Publicar Cifras Editor no Firebase
+# Publica no Firebase Hosting (https://cifras-worship-pro.web.app):
+#  - o Cifras Editor (pasta apps/cifras-editor) na raiz do site;
+#  - o app do músico (pasta apps/cifras-worship-pro) em /musico/.
+# Os músicos continuam abrindo o endereço do Netlify, que virou só uma "ponte":
+# o _redirects da pasta do músico busca tudo em https://cifras-worship-pro.web.app/musico/.
+name: Publicar Cifras (Editor e Músico) no Firebase
 on:
   push:
     branches: [main]
     paths:
       - 'apps/cifras-editor/**'
+      - 'apps/cifras-worship-pro/**'
       - 'firebase.json'
       - '.github/workflows/editor-firebase.yml'
   workflow_dispatch:
@@ -14,6 +18,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Copiar o app do músico para /musico
+        run: |
+          mkdir -p apps/cifras-editor/musico
+          rsync -a --exclude 'versoes-antigas' --exclude '_redirects' --exclude 'firebase-regras.json' apps/cifras-worship-pro/ apps/cifras-editor/musico/
+          ls apps/cifras-editor/musico
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
