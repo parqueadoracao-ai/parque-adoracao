@@ -2249,7 +2249,7 @@ const P = {
 const icon = (n, s=16) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[n]||''}</svg>`;
 function hydrateIcons(root=document){ root.querySelectorAll('[data-i]').forEach(el=>{ el.insertAdjacentHTML('afterbegin', icon(el.dataset.i, +(el.dataset.s||16))); el.removeAttribute('data-i'); }); }
 
-const VERSION = '2.17.0';
+const VERSION = '2.17.1';
 let toastT;
 function toast(msg, ms=2600){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),ms); }
 
@@ -6490,81 +6490,96 @@ const VCOL={accent:['#D7FF3A','#F4FFC2'], azul:['#4CC9F0','#D6F6FF'], ambar:['#F
 function vizCol(i,n,a){ const c=VCOL[S.ap.vcol]; if(!c) return `hsla(${Math.round(90+ i/n*270)},95%,62%,${a})`; return a>=1?c[0]:hexA(c[0],a); }
 const hexA=(h,a)=>{ const n=parseInt(h.slice(1),16); return `rgba(${n>>16},${n>>8&255},${n&255},${a})`; };
 function bandVals(N, playing, st){
-  if(!st.h){ st.h=new Float32Array(N); st.pk=new Float32Array(N); }
+  // 2.17.1: refaz a memória quando o número de faixas muda (Barras 64, Círculo 48, Caixas/Fone 32).
+  // Antes ficava presa no tamanho do primeiro estilo aberto: Barras saía só na metade e o Círculo sumia.
+  if(!st.h || st.h.length!==N){ st.h=new Float32Array(N); st.pk=new Float32Array(N); st.raw=new Float32Array(N); }
   const t=performance.now()/1000;
-  for(let i=0;i<N;i++){
-    let v;
-    if(playing){
-      const n=eqData.length*.55, a=Math.floor(Math.pow(i/N,1.9)*n)+1, b=Math.max(a+1,Math.floor(Math.pow((i+1)/N,1.9)*n)+1);
-      let sm=0; for(let j=a;j<b;j++) sm+=eqData[j];
-      v=Math.min(1, Math.pow(sm/(b-a)/255,1.35)*(1+i/N*.7));
-    } else v=.05+.035*(1+Math.sin(t*1.6+i*.45));
-    st.h[i]+=(v-st.h[i])*(v>st.h[i]?.55:.10);
-    st.pk[i]=Math.max(st.pk[i]-.006, st.h[i]);
+  if(playing && eqData){
+    // faixas em escala de ouvido (40 Hz a 16 kHz), com as estreitas interpoladas: alturas regulares
+    const L=eqData.length, ny=((actx&&actx.sampleRate)||48000)/2, f0=40, r=Math.min(16000,ny*.95)/f0;
+    for(let i=0;i<N;i++){
+      const lo=f0*Math.pow(r,i/N)/ny*L, hi=f0*Math.pow(r,(i+1)/N)/ny*L;
+      let v;
+      if(hi-lo<1.5){ const c=(lo+hi)/2, j=Math.min(L-2,Math.floor(c)), f=c-j; v=eqData[j]*(1-f)+eqData[j+1]*f; }
+      else { let s=0,m=0,n=0; for(let j=Math.floor(lo);j<Math.ceil(hi)&&j<L;j++){ const e=eqData[j]; s+=e; n++; if(e>m) m=e; } v=(s/Math.max(1,n)+m)/2; }
+      st.raw[i]=Math.min(1, Math.pow(v/255,1.5)*(1+i/N*.8));   // os agudos chegam mais fracos: compensa um pouco
+    }
+    for(let i=0;i<N;i++){
+      const v=st.raw[i]*.5+(st.raw[i?i-1:0]+st.raw[i<N-1?i+1:i])*.25;   // suaviza com as vizinhas
+      st.h[i]+=(v-st.h[i])*(v>st.h[i]?.5:.12);
+      st.pk[i]=Math.max(st.pk[i]-.006, st.h[i]);
+    }
+  } else for(let i=0;i<N;i++){
+    const v=.05+.035*(1+Math.sin(t*1.6+i*.45));
+    st.h[i]+=(v-st.h[i])*.1; st.pk[i]=Math.max(st.pk[i]-.006, st.h[i]);
   }
   return st;
 }
 function sizeCanvas(c){
   const w=c.clientWidth, h=c.clientHeight; if(!w||!h) return null;
-  const dpr=window.devicePixelRatio||1;
+  const dpr=Math.min(2, window.devicePixelRatio||1);
   if(c.width!==Math.round(w*dpr) || c.height!==Math.round(h*dpr)){ c.width=Math.round(w*dpr); c.height=Math.round(h*dpr); }
   const g=c.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,w,h); return {g,w,h};
 }
+// 2.17.1: sem sombra borrada (shadowBlur), que pesava no MacBook Air; o brilho é um traço largo e transparente por baixo
 function drawBars(c, N, style, playing, st){
   const z=sizeCanvas(c); if(!z) return; const {g,w,h}=z;
   bandVals(N, playing, st);
+  const c0=VCOL[S.ap.vcol];
   if(style==='wave'){
-    const t=performance.now()/1000, mid=h/2; g.lineWidth=3; g.lineJoin='round';
-    g.shadowColor=vizCol(0,1,.6); g.shadowBlur=playing?18:0;
-    const gr=g.createLinearGradient(0,0,w,0); for(let k=0;k<=4;k++) gr.addColorStop(k/4, vizCol(k,4,1)); g.strokeStyle=gr;
-    g.beginPath();
+    const t=performance.now()/1000, mid=h/2, amp=h/2-10;
+    const gr=g.createLinearGradient(0,0,w,0); for(let k=0;k<=4;k++) gr.addColorStop(k/4, vizCol(k,4,1));
+    g.globalAlpha=.25; g.beginPath(); g.moveTo(0,mid); g.lineTo(w,mid); g.strokeStyle=vizCol(0,1,.5); g.lineWidth=1; g.stroke(); g.globalAlpha=1;
     const M=Math.min(waveData?.length||0, 1024);
+    g.beginPath();
     for(let x=0;x<=w;x+=2){
       let y;
-      if(playing && M){ const k=Math.floor(x/w*(M-1)); y=mid+(waveData[k]-128)/128*mid*.9; }
+      if(playing && M){ const k=Math.floor(x/w*(M-1)); y=mid+(waveData[k]-128)/128*amp; }
       else y=mid+Math.sin(x/w*Math.PI*4+t*2)*6*Math.sin(x/w*Math.PI);
       x?g.lineTo(x,y):g.moveTo(x,y);
     }
-    g.stroke(); g.shadowBlur=0;
-    g.globalAlpha=.25; g.beginPath(); g.moveTo(0,mid); g.lineTo(w,mid); g.strokeStyle=vizCol(0,1,.5); g.lineWidth=1; g.stroke(); g.globalAlpha=1;
+    g.lineJoin='round'; g.lineCap='round'; g.strokeStyle=gr;
+    if(playing){ g.globalAlpha=.18; g.lineWidth=10; g.stroke(); g.globalAlpha=1; }
+    g.lineWidth=3; g.stroke();
     return;
   }
   if(style==='ring'){
-    const cx=w/2, cy=h/2, R0=Math.min(w,h)*.22, L=Math.min(w,h)*.26;
+    const m=Math.min(w,h), cx=w/2, cy=h/2, R0=m*.19, L=m*.25;
     let avg=0; for(let i=0;i<N;i++) avg+=st.h[i]; avg/=N;
-    const r0=R0*(1+avg*.25);
+    const r0=R0*(1+avg*.2), NN=N*2, lw=Math.max(2,(Math.PI*2*r0)/NN*.55);
     g.beginPath(); g.arc(cx,cy,r0-6,0,Math.PI*2); g.fillStyle=vizCol(0,1,.08+avg*.2); g.fill();
-    g.lineCap='round'; g.lineWidth=Math.max(2, (Math.PI*2*r0)/(N*2)*.55);
-    for(let i=0;i<N*2;i++){
-      const k=i<N?i:2*N-1-i, v=st.h[k], a=i/(N*2)*Math.PI*2-Math.PI/2;
-      const len=4+v*L;
-      g.strokeStyle=vizCol(k,N,1); g.shadowColor=vizCol(k,N,.5); g.shadowBlur=playing?10:0;
-      g.beginPath(); g.moveTo(cx+Math.cos(a)*r0, cy+Math.sin(a)*r0); g.lineTo(cx+Math.cos(a)*(r0+len), cy+Math.sin(a)*(r0+len)); g.stroke();
-    }
-    g.shadowBlur=0;
+    g.lineCap='round';
+    const ray=(i)=>{ const k=i<N?i:NN-1-i, a=i/NN*Math.PI*2-Math.PI/2, len=4+st.h[k]*L, co=Math.cos(a), si=Math.sin(a);
+      g.moveTo(cx+co*r0, cy+si*r0); g.lineTo(cx+co*(r0+len), cy+si*(r0+len)); };
+    if(c0){
+      g.beginPath(); for(let i=0;i<NN;i++) ray(i);
+      if(playing){ g.strokeStyle=hexA(c0[0],.22); g.lineWidth=lw*2.4; g.stroke(); }
+      g.strokeStyle=c0[0]; g.lineWidth=lw; g.stroke();
+    } else for(let i=0;i<NN;i++){ const k=i<N?i:NN-1-i; g.beginPath(); ray(i); g.strokeStyle=vizCol(k,N,1); g.lineWidth=lw; g.stroke(); }
     // marca do Lumen no centro
-    const im=lumImg(); if(im.complete && im.naturalWidth){ const z=r0*1.45*(1+avg*.08); g.globalAlpha=.92; g.drawImage(im, cx-z/2, cy-z/2, z, z); g.globalAlpha=1; }
+    const im=lumImg(); if(im.complete && im.naturalWidth){ const s=r0*1.45*(1+avg*.08); g.globalAlpha=.92; g.drawImage(im, cx-s/2, cy-s/2, s, s); g.globalAlpha=1; }
     return;
   }
   if(style==='spk') return drawSpeakers(g,w,h,st,N,playing);
   if(style==='phones') return drawPhones(g,w,h,st,N,playing);
   if(style==='dap') return drawDap(g,w,h,st,N,playing);
+  // Barras e Espelho: ocupam a largura toda do painel
   const mirror=style==='mirror', gap=N>40?3:4, bw=Math.max(2,(w-gap*(N-1))/N);
-  const base = mirror ? h/2 : h-2, room = mirror ? h/2-4 : h-8;
-  const c0=VCOL[S.ap.vcol];
-  for(let i=0;i<N;i++){
-    const bh=Math.max(3,st.h[i]*room), x=i*(bw+gap), r=Math.min(3,bw/2);
-    let fill;
-    if(c0){ const gr=g.createLinearGradient(0,base,0,base-room); gr.addColorStop(0,hexA(c0[0],.18)); gr.addColorStop(.55,hexA(c0[0],.85)); gr.addColorStop(1,c0[1]); fill=gr; }
-    else fill=vizCol(i,N,.9);
-    g.fillStyle=fill; g.shadowColor=vizCol(i,N,.35); g.shadowBlur=playing?10:0;
-    g.beginPath();
+  const base = mirror ? h/2 : h-2, room = mirror ? h/2-4 : h-10, r=Math.min(3,bw/2);
+  const bar=(i)=>{ const bh=Math.max(3,st.h[i]*room), x=i*(bw+gap);
     if(mirror){ g.roundRect?g.roundRect(x,base-bh,bw,bh*2,r):g.rect(x,base-bh,bw,bh*2); }
-    else { g.roundRect?g.roundRect(x,base-bh,bw,bh,[r,r,1,1]):g.rect(x,base-bh,bw,bh); }
-    g.fill();
-    if(playing && !mirror){ g.shadowBlur=0; g.fillStyle=c0?hexA(c0[1],.9):vizCol(i,N,1); g.fillRect(x, base-Math.max(3,st.pk[i]*room)-5, bw, 2); }
+    else { g.roundRect?g.roundRect(x,base-bh,bw,bh,[r,r,1,1]):g.rect(x,base-bh,bw,bh); } };
+  if(c0){
+    // um degradê só para todas as barras (um único desenho por quadro)
+    let gr;
+    if(mirror){ gr=g.createLinearGradient(0,base-room,0,base+room); gr.addColorStop(0,c0[1]); gr.addColorStop(.3,hexA(c0[0],.9)); gr.addColorStop(.5,hexA(c0[0],.45)); gr.addColorStop(.7,hexA(c0[0],.9)); gr.addColorStop(1,c0[1]); }
+    else { gr=g.createLinearGradient(0,base,0,base-room); gr.addColorStop(0,hexA(c0[0],.2)); gr.addColorStop(.55,hexA(c0[0],.85)); gr.addColorStop(1,c0[1]); }
+    g.beginPath(); for(let i=0;i<N;i++) bar(i); g.fillStyle=gr; g.fill();
+  } else for(let i=0;i<N;i++){ g.beginPath(); bar(i); g.fillStyle=vizCol(i,N,.9); g.fill(); }
+  if(playing && !mirror){
+    if(c0){ g.fillStyle=hexA(c0[1],.9); for(let i=0;i<N;i++) g.fillRect(i*(bw+gap), base-Math.max(3,st.pk[i]*room)-5, bw, 2); }
+    else for(let i=0;i<N;i++){ g.fillStyle=vizCol(i,N,1); g.fillRect(i*(bw+gap), base-Math.max(3,st.pk[i]*room)-5, bw, 2); }
   }
-  g.shadowBlur=0;
 }
 // curva do equalizador (aproximada) com o espectro ao vivo atrás
 function eqResp(f){
@@ -6604,15 +6619,16 @@ function ledCol(u,a){ const c=VCOL[S.ap.vcol], x=((u%1)+1)%1;
   if(!c) return `hsla(${Math.round(x*360)},95%,60%,${a})`;
   const f=(1-Math.cos(x*Math.PI*2))/2*.75, A=parseInt(c[0].slice(1),16), B=parseInt(c[1].slice(1),16), m=(p,q)=>Math.round(p+(q-p)*f);
   return `rgba(${m(A>>16,B>>16)},${m(A>>8&255,B>>8&255)},${m(A&255,B&255)},${a})`; }
-function drawSpeakers(g,w,h,st,N,playing){
-  // duas caixas de som em pé: tela de furinhos, dois alto-falantes e um "8" de LED em volta deles
-  const t=performance.now()/1000, bass=bandAvg(st,0,6), all=bandAvg(st,0,N);
-  const ch=Math.min(h*.9, w*.37/.5), cw=ch*.5, gy=h*.49, side=cw*.06;
-  [w*.28, w*.72].forEach((cx,sd)=>{
+// 2.17.1: o corpo das caixas (tela de furinhos etc.) não muda, então é desenhado uma vez numa imagem guardada
+const spkCache={};
+function spkGeo(w,h){ const ch=Math.min(h*.9, w*.37/.5), cw=ch*.5; return {ch,cw,gy:h*.49,side:cw*.06}; }
+function spkBodies(w,h,dpr){
+  const key=w+'x'+h+'@'+dpr; if(spkCache.k===key && spkCache.c) return spkCache.c;
+  const c=document.createElement('canvas'); c.width=Math.round(w*dpr); c.height=Math.round(h*dpr);
+  const g=c.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0);
+  const {ch,cw,gy,side}=spkGeo(w,h);
+  [w*.28, w*.72].forEach(cx=>{
     const x=cx-cw/2, y=gy-ch/2, rad=cw*.16;
-    // brilho no chão e atrás
-    const gl=g.createRadialGradient(cx,gy+ch*.1,0,cx,gy+ch*.1,ch*.7); gl.addColorStop(0,ledCol(t*.05+sd*.5,.06+bass*.22)); gl.addColorStop(1,ledCol(t*.05,0)); g.fillStyle=gl; g.fillRect(cx-ch,gy-ch,ch*2,ch*2);
-    g.beginPath(); g.ellipse(cx+side/2,y+ch+ch*.025,cw*.55,ch*.02,0,0,Math.PI*2); g.fillStyle='rgba(0,0,0,.55)'; g.fill();
     // corpo: lateral (dá profundidade) + frente
     rr(g,x+side,y+ch*.01,cw,ch*.99,rad); g.fillStyle='#07080a'; g.fill();
     const body=g.createLinearGradient(x,0,x+cw,0); body.addColorStop(0,'#1d1f25'); body.addColorStop(.5,'#26282f'); body.addColorStop(1,'#141519'); rr(g,x,y,cw,ch,rad); g.fillStyle=body; g.fill();
@@ -6624,6 +6640,23 @@ function drawSpeakers(g,w,h,st,N,playing){
     const ix=x+cw*.07, iy=y+ch*.045, iw=cw*.86, ih=ch*.91;
     rr(g,ix,iy,iw,ih,rad*.6); g.fillStyle=grillPat(g); g.fill(); g.strokeStyle='rgba(0,0,0,.6)'; g.lineWidth=2; g.stroke();
     const sh=g.createLinearGradient(ix,0,ix+iw,0); sh.addColorStop(0,'rgba(255,255,255,.05)'); sh.addColorStop(.5,'rgba(255,255,255,0)'); sh.addColorStop(1,'rgba(0,0,0,.25)'); rr(g,ix,iy,iw,ih,rad*.6); g.fillStyle=sh; g.fill();
+  });
+  spkCache.k=key; spkCache.c=c; return c;
+}
+function drawSpeakers(g,w,h,st,N,playing){
+  // duas caixas de som em pé: tela de furinhos, dois alto-falantes e um "8" de LED em volta deles
+  const t=performance.now()/1000, bass=bandAvg(st,0,6), all=bandAvg(st,0,N);
+  const {ch,cw,gy,side}=spkGeo(w,h), dpr=Math.min(2,window.devicePixelRatio||1);
+  [w*.28, w*.72].forEach((cx,sd)=>{
+    const x=cx-cw/2, y=gy-ch/2;
+    // brilho no chão e atrás
+    const gl=g.createRadialGradient(cx,gy+ch*.1,0,cx,gy+ch*.1,ch*.7); gl.addColorStop(0,ledCol(t*.05+sd*.5,.06+bass*.22)); gl.addColorStop(1,ledCol(t*.05,0)); g.fillStyle=gl; g.fillRect(cx-ch,gy-ch,ch*2,ch*2);
+    g.beginPath(); g.ellipse(cx+side/2,y+ch+ch*.025,cw*.55,ch*.02,0,0,Math.PI*2); g.fillStyle='rgba(0,0,0,.55)'; g.fill();
+  });
+  g.save(); g.setTransform(1,0,0,1,0,0); g.drawImage(spkBodies(w,h,dpr),0,0); g.restore();
+  [w*.28, w*.72].forEach((cx,sd)=>{
+    const x=cx-cw/2, y=gy-ch/2, rad=cw*.16;
+    const ix=x+cw*.07, iy=y+ch*.045, iw=cw*.86, ih=ch*.91;
     // dois alto-falantes (atrás da tela, aparecem escurinhos) que pulsam com o grave
     const R0=iw*.36, c1=gy-R0*1.04, c2=gy+R0*1.04, pump=1+bass*.07;
     [c1,c2].forEach((cy,k)=>{ const wg=g.createRadialGradient(cx,cy,R0*.05,cx,cy,R0*.92*pump); wg.addColorStop(0,'rgba(0,0,0,.15)'); wg.addColorStop(.35,'rgba(0,0,0,.55)'); wg.addColorStop(.8,'rgba(0,0,0,.35)'); wg.addColorStop(1,'rgba(0,0,0,0)');
@@ -6634,7 +6667,7 @@ function drawSpeakers(g,w,h,st,N,playing){
       const ig=g.createRadialGradient(cx+ox,cy+oy,0,cx,cy,R0*.95); ig.addColorStop(0,ledCol(t*.18+k*.5+sd*.25,(playing?.30:.18)+bass*.35)); ig.addColorStop(.55,ledCol(t*.18+k*.5+sd*.25+.25,(playing?.12:.07)+bass*.12)); ig.addColorStop(1,ledCol(0,0));
       g.beginPath(); g.arc(cx,cy,R0*.95,0,Math.PI*2); g.fillStyle=ig; g.fill(); });
     // o "8" de LED: cada anel em gomos, com as cores correndo em volta e um "cometa" mais claro dando a volta
-    const tw=Math.max(3,iw*.045), seg=44, lv=playing?.45+bass*.75:.32+.08*Math.sin(t*1.6), spd=playing?.32:.14;
+    const tw=Math.max(3,iw*.045), seg=30, lv=playing?.45+bass*.75:.32+.08*Math.sin(t*1.6), spd=playing?.32:.14;
     for(const pass of [0,1,2]){
       [c1,c2].forEach((cy,k)=>{ const hd=(((t*spd*1.6+k*.5+sd*.25)%1)+1)%1;
         for(let i=0;i<seg;i++){ const p=i/seg, a0=p*Math.PI*2+(k?Math.PI/2:-Math.PI/2), a1=a0+Math.PI*2/seg+.01, u=p*(k?-1:1)+t*spd+sd*.33+k*.5;
