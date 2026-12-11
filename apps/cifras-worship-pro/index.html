@@ -156,6 +156,15 @@ body.pen .pc{pointer-events:auto;touch-action:none}
 
 #edm{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.82);display:none;overflow:auto;padding:10px}
 #edm.on{display:block}
+#mce{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.82);display:none;overflow:auto;padding:10px}
+#mce.on{display:block}
+#mce .edb{max-width:640px}
+#mce input,#mce select,#mcX{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:16px;font-family:inherit}
+#mcX{width:100%;box-sizing:border-box;min-height:55vh;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;line-height:1.5;white-space:pre;overflow:auto}
+#mce .edr button{min-height:48px;padding:0 14px;font-size:16px;font-weight:700}
+.mcg{margin:14px 0 6px;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--or)}
+.mchint{font-size:13px;line-height:1.45;color:var(--mut);margin:6px 0 8px}
+.mchint code{background:var(--bg);padding:1px 5px;border-radius:5px;color:var(--ink)}
 #chq{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.82);display:none;overflow:auto;padding:10px}
 #chq.on{display:block}
 #chq .edb{max-width:460px}
@@ -271,8 +280,12 @@ body.hm{background:#0a0c12}
 @media(max-width:350px){.hb em{display:none}.hb{gap:8px}}
 .hft{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:6px}
 .hft .lk{font-size:15px;color:#c9d2f2;height:40px}
-#cfg{position:fixed;inset:0;z-index:65;background:rgba(0,0,0,.35);display:none;align-items:flex-end;justify-content:center}
-#cfg.on{display:flex}
+#cfg,#alv{position:fixed;inset:0;z-index:65;background:rgba(0,0,0,.35);display:none;align-items:flex-end;justify-content:center}
+#cfg.on,#alv.on{display:flex}
+.alg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.alg button{min-height:56px;font-size:15px;line-height:1.2;padding:6px 8px;white-space:normal}
+#alt{width:100%;min-height:60px;font-size:16px;border-radius:12px;padding:8px 10px;background:var(--bg,#0b0f1a);color:var(--ink);border:1px solid var(--line);box-sizing:border-box;font-family:inherit}
+#alst{font-size:13px;margin-top:8px;color:#c9d2f2}
 .cfb{width:100%;max-width:560px;max-height:72vh;overflow:auto;background:var(--bar);border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;padding:14px 16px calc(var(--nb,48px) + 14px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.6)}
 .cfh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:18px;color:var(--or)}
 .cfh button{min-width:40px;height:36px}
@@ -378,6 +391,7 @@ input[type=range]{width:100%;accent-color:#ff9a3d}
   <button class="hr" id="hes" onclick="esOpen()"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="22" height="20" rx="4"/><path d="M5 13h22M11 4v5M21 4v5M12 20l3 3 6-6"/></svg><span>Escala</span><b class="bdg" id="hesb"></b><em>›</em></button>
   <button class="hr" id="hpg" onclick="plDown()"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22a5.5 5.5 0 0 1-.5-11A7.5 7.5 0 0 1 23 9.5 6.3 6.3 0 0 1 23 22"/><path d="M16 14v11M12 21.5l4 4 4-4"/></svg><span id="hpgt">Playlist do próximo culto</span><em>›</em></button>
   <button class="hr" onclick="libOpen()"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="6" width="6" height="20" rx="1.5"/><rect x="13" y="6" width="6" height="20" rx="1.5"/><path d="M21.5 9l5.5 1.5-4.3 15.5-5.5-1.5z"/></svg><span>Biblioteca de cifras</span><em>›</em></button>
+  <button class="hr" onclick="mcOpen()"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h10l6 6v18H9z"/><path d="M19 4v6h6M13 17h8M17 13v8"/></svg><span>Minhas cifras</span><b class="bdg" id="hmcb"></b><em>›</em></button>
   <button class="hr" onclick="listaPl()"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="5" width="18" height="22" rx="3"/><path d="M12 3.5h8v4h-8zM11.5 14h9M11.5 18.5h9M11.5 23h5"/></svg><span>Abrir playlist</span><em>›</em></button>
   <button class="hr" id="hcr" onclick="novaPl()"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="5" width="18" height="22" rx="3"/><path d="M16 12v10M11 17h10"/></svg><span id="hcrt">Criar playlist</span><em>›</em></button>
   <label class="hr"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V7l12-3v15"/><circle cx="9" cy="22" r="3.2"/><circle cx="21" cy="19" r="3.2"/></svg><span>Abrir música</span><em>›</em><input id="fOne" type="file" accept=".html,.htm,.txt,text/plain,text/html" hidden></label>
@@ -388,6 +402,16 @@ input[type=range]{width:100%;accent-color:#ff9a3d}
 <div id="lv" class="view" style="display:none"><div id="top"><button class="bk" onclick="home()"><i>◀</i> Início</button><span class="lb">MINHAS PLAYLISTS</span></div><div id="lvl" style="margin:12px 0"></div><label class="big pr">📥 Importar playlist recebida<input id="fImp" type="file" accept=".txt,.json,text/plain,application/json" hidden></label></div>
 <div id="bv" class="view" style="display:none"><div id="top"><button class="bk" id="bbk" onclick="libBack()"><i>◀</i> Início</button><span class="lb" id="bti">📚 BIBLIOTECA</span></div>
  <div class="row2" style="margin:12px 0 8px;align-items:center"><input id="bq" placeholder="Buscar por título, autor ou intérprete" oninput="libDraw()" style="flex:1;min-width:0;margin:0;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bar);color:var(--ink);font:inherit;font-size:15px"><button id="bmic" style="display:none" onclick="libMic()" aria-label="Buscar falando">🎤</button></div><div id="bmsg" class="lb" style="min-height:18px;text-align:center;margin-bottom:6px"></div><div id="bl"></div></div>
+<div id="mcv" class="view" style="display:none"><div id="top"><button class="bk" id="mcbk" onclick="mcBack()"><i>◀</i> Início</button><span class="lb" id="mcti">📝 MINHAS CIFRAS</span></div>
+ <p class="lb" style="margin:10px 2px">Cifras que você cadastrou. Ficam só neste aparelho (não vão para a Biblioteca).</p>
+ <button class="big pr" onclick="mcNew()">＋ Minha cifra</button>
+ <input id="mcq" placeholder="Buscar nas minhas cifras" oninput="mcDraw()" style="width:100%;box-sizing:border-box;margin:0 0 4px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bar);color:var(--ink);font:inherit;font-size:16px">
+ <div id="mcmsg" class="lb" style="text-align:center;min-height:18px;margin:6px 0"></div>
+ <div id="mcl"></div>
+ <div class="mcg">CÓPIA DE SEGURANÇA</div>
+ <button class="big" onclick="mcExport()">📤 Exportar / enviar por e-mail</button>
+ <label class="big">📥 Importar cópia de segurança<input id="mcImp" type="file" accept=".json,application/json,text/plain" hidden></label>
+</div>
 <div id="esv" class="view" style="display:none"><div id="top"><button class="bk" id="esbk" onclick="esBack()"><i>◀</i> <span id="esbkt">Início</span></button><span class="lb">📅 ESCALA</span></div><div id="esh"></div><div id="esb"></div></div>
 <div id="hiv" class="view" style="display:none"><div id="top"><button class="bk" onclick="home()"><i>◀</i> Início</button><span class="lb">📊 HISTÓRICO DE CULTOS</span></div><div class="seg" id="hitabs"></div><div id="hil" style="margin:12px 0"></div></div>
 <div id="plv" class="view" style="display:none">
@@ -399,6 +423,7 @@ input[type=range]{width:100%;accent-color:#ff9a3d}
  <textarea id="cObs" rows="2" placeholder="Observações"></textarea></div>
  <div id="pll" style="margin:12px 0"></div>
  <button class="big pr" onclick="libOpen('add')">📚 Adicionar da Biblioteca</button>
+ <button class="big pr" onclick="mcOpen('add')">📝 Adicionar das Minhas cifras</button>
  <label class="big">📥 Importar músicas do aparelho<input id="fAdd" type="file" accept=".html,.htm,.txt,text/plain,text/html" multiple hidden></label>
  <div id="plmsg" class="lb" style="text-align:center;margin:6px 0;min-height:16px"></div>
  <button class="big pr" id="plpub" style="display:none" onclick="plPublish()">📡 Publicar playlist para os músicos (online)</button>
@@ -423,12 +448,22 @@ input[type=range]{width:100%;accent-color:#ff9a3d}
 <div id="fxb" onclick="fxAsk()"></div>
 <div id="fxm"><div class="mb"><h3>🔔 Cifra corrigida pelo DM</h3><p id="fxt" style="margin:6px 0"></p><div class="mr"><button class="p" onclick="fxApply()">✅ Atualizar agora</button><button onclick="fxLater()">Depois</button></div></div></div>
 <div id="nvm"><div class="mb"><h3>✨ Novidades da versão <span id="nvv"></span></h3><ul>
-<li><b>📥 Playlist do próximo culto:</b> agora abre uma lista com <b>todos os cultos que já têm músicas</b>. O mais próximo vem marcado, e você toca no culto que quer baixar.</li>
-<li><b>🎙 DM:</b> os cultos sem banda (voz e violão) não aparecem nessa lista, e a categoria das músicas montada no Editor não se perde quando você edita o culto pelo tablet.</li>
+<li><b>📣 Alerta para a House Mix</b> (só o DM): no modo DM aparece o botão <b>📣 House</b> no menu de baixo. Um toque manda o recado em vermelho para a tela do Lumen.</li>
+<li><b>📝 Minhas cifras:</b> na tela principal, toque em <b>Minhas cifras › ＋ Minha cifra</b>. Preencha a ficha (nome, autor, tom, BPM, YouTube e categoria) e depois digite ou cole a cifra, com os acordes em cima da letra ou no texto.</li>
+<li>Suas cifras ficam <b>só no seu aparelho</b>. Você pode abrir, editar, excluir e colocar nas suas playlists (botão <b>📝 Adicionar das Minhas cifras</b>).</li>
+<li><b>📤 Cópia de segurança:</b> em Minhas cifras, toque em <b>Exportar / enviar por e-mail</b> e guarde o arquivo. Para recuperar, use <b>Importar cópia de segurança</b>.</li>
 </ul><p class="lb" style="margin:10px 0 0">Depois de ler, toque no botão abaixo para ir para a tela principal do app.</p><div class="mr"><button class="p" onclick="nvClose()">🏠 Ir para a tela principal</button></div></div></div>
 <div id="esm"><div class="mb"><h3 id="esmt">📅 Escala</h3><p id="esmx" style="margin:8px 0 14px;line-height:1.45"></p><button class="big pr" onclick="esRemindGo()">Informar agora</button><button class="big" onclick="$('esm').classList.remove('on')">Depois</button></div></div>
 <div id="cfm"><div class="mb"><h3 id="cfmt"></h3><div id="cfmb"></div></div></div>
 <div id="rpm"><div class="mb"><h3 id="rpt">🎵 Repertório</h3><div id="rpb"></div></div></div>
+<div id="alv" onclick="if(event.target===this)alClose()"><div class="cfb">
+ <div class="cfh"><b>📣 Alerta para a House Mix</b><button onclick="alClose()" aria-label="Fechar">✖</button></div>
+ <div class="lb" style="margin-bottom:10px;font-size:13px">Aparece em vermelho, com bipe, na tela do Lumen (só para o operador, nunca no telão). Um toque já envia.</div>
+ <div class="alg" id="alg"></div>
+ <textarea id="alt" maxlength="140" placeholder="Ou escreva o recado…"></textarea>
+ <div class="row2" style="display:flex;gap:8px;margin-top:8px"><button class="big" style="flex:2" onclick="alSend($('alt').value)">📣 Enviar recado</button><button class="big" style="flex:1" onclick="alClear()">🧹 Tirar da tela</button></div>
+ <div id="alst"></div>
+</div></div>
 <div id="cfg" onclick="if(event.target===this)cfgClose()"><div class="cfb">
  <div class="cfh"><b>⚙️ Configurações</b><button onclick="cfgClose()" aria-label="Fechar">✖</button></div>
  <div class="cft"><button id="cft1" onclick="cfgTab(1)">🎨 Aparência</button><button id="cft2" onclick="cfgTab(2)">📊 Histórico</button><button id="cft3" onclick="cfgTab(3)">👥 Grupo</button><button id="cft4" onclick="cfgTab(4)">ℹ️ App</button></div>
@@ -442,6 +477,14 @@ input[type=range]{width:100%;accent-color:#ff9a3d}
  <div class="cfp" id="cfp4"><div class="cfs"><p class="lb" id="cfv"></p><button class="big" onclick="closeApp()">✖ Fechar app</button></div></div>
 </div></div>
 <div id="chq"><div class="edb"><h3>✏️ Forma de <span id="chqn"></span></h3><input id="chqs" placeholder="Ex.: 244222" autocapitalize="off" autocorrect="off" spellcheck="false" oninput="chqDraw()"><div class="lb" style="margin-top:6px">As 6 cordas, da mais grave para a mais aguda. x = não toca. Casa 10 ou mais: entre parênteses.</div><div class="edr"><button id="chqbt" onclick="chqBar()">🎸 Pestana: não</button></div><div id="chqbf" hidden>Casa <select id="chqc" onchange="chqDraw()"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option></select> da corda <select id="chqa" onchange="chqDraw()"><option>6</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select> até a corda <select id="chqz" onchange="chqDraw()"><option>6</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div><div id="chqp"></div><div id="chqst"></div><div class="edr"><button class="p" onclick="chqSave()">💾 Salvar</button><button onclick="chqDel()">🗑 Apagar forma</button><button onclick="chqClose()">✖ Cancelar</button></div></div></div>
+<div id="mce"><div class="edb"><h3 id="mceh">＋ Minha cifra</h3>
+ <div id="mcs1"><div class="edg"><label class="w">Nome da música *<input id="mcT" autocomplete="off"></label><label>Autor / intérprete<input id="mcA" autocomplete="off"></label><label>Tom<input id="mcK" placeholder="Ex.: G" autocapitalize="characters" autocomplete="off"></label><label>BPM<input id="mcB" inputmode="numeric" autocomplete="off"></label><label>Categoria<input id="mcC" list="mccl" placeholder="Ex.: Celebração" autocomplete="off"></label><label class="w">Link do YouTube<input id="mcY" placeholder="https://youtu.be/..." autocapitalize="off" autocomplete="off"></label></div><datalist id="mccl"></datalist>
+ <div class="edr"><button class="p" onclick="mcStep(2)">Próximo: a cifra ›</button><button onclick="mcClose()">✖ Cancelar</button></div></div>
+ <div id="mcs2" style="display:none"><div class="lb" id="mcs2t" style="margin-bottom:4px"></div>
+ <div class="mchint">Digite ou cole a cifra. Vale do jeito que você achar: <b>acordes em cima da letra</b> ou <b>acordes no texto</b>, como <code>Em Seu [C]Nome</code>. Para marcar as partes, use uma linha como <code># REFRÃO</code>, <code>[Refrão]</code> ou <code>Refrão:</code>.</div>
+ <textarea id="mcX" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="[Intro] G  D  Em  C&#10;&#10;G            D&#10;Só um Nome há..."></textarea>
+ <div class="edr"><button class="p" onclick="mcSave()">💾 Salvar</button><button onclick="mcStep(1)">‹ Voltar à ficha</button><button onclick="mcClose()">✖ Cancelar</button></div></div>
+</div></div>
 <div id="edm"><div class="edb"><h3>✏️ Editar cifra (somente DM)</h3><div class="edg"><label>Título<input id="eT"></label><label>Tom<input id="eTom"></label><label>Autor<input id="eA"></label><label>Intérprete<input id="eI"></label><label>BPM<input id="eB"></label><label>Compasso<input id="eC"></label><label class="w">Link do YouTube<input id="eY" placeholder="https://youtu.be/..."></label></div><textarea id="eX" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea><div class="edr"><button class="p" onclick="edSave()">💾 Salvar</button><button onclick="edSave(true)">📚 Salvar na Biblioteca</button><button onclick="edDown()">⬇ Arquivo para o Editor</button><button onclick="edClose()">✖ Cancelar</button></div></div></div>
 <div id="ytp"><div class="yh"><button id="ytpp" onclick="ytPP()" aria-label="Tocar ou pausar">⏸</button><span id="ytt">🎵 Música de referência</span><button id="ytx" onclick="ytTog()" aria-label="Mostrar ou esconder vídeo">▾ Vídeo</button><button onclick="ytClose()" aria-label="Fechar">✖</button></div><div id="ytv"><iframe id="ytf" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div>
 <div id="fp"><div id="pp"><button id="pbp" class="p" onclick="pTool('pen')">✏️ Caneta</button><button id="pbe" onclick="pTool('er')">🧽 Borracha</button><button onclick="pUndo()">↶</button><button onclick="pClear()">🗑</button><button id="pall" onclick="pAll()" style="display:none"></button><button style="flex-basis:100%" onclick="pOff()">▾ Recolher</button></div>
@@ -469,14 +512,15 @@ input[type=range]{width:100%;accent-color:#ff9a3d}
   <button class="nv" id="pl" aria-label="Rolagem automática (segure para ajustar)"><span id="plI">▶</span>Rolagem</button>
   <button class="nv" onclick="cfgOpen()"><span>⚙️</span><i class="l1">Configurações</i><i class="l2">Config.</i></button>
   <button class="nv" id="ned" style="display:none" onclick="edOpen()"><span>✏️</span>Editar</button>
+  <button class="nv" id="nal" style="display:none" onclick="alOpen()" aria-label="Mandar alerta para a House Mix"><span>📣</span>House</button>
   <button class="nv hide" onclick="bar(false)" aria-label="Ocultar menu"><span>▾</span></button>
  </div>
  <input id="file" type="file" hidden>
 </div>
 <div id="fab"><button id="nbtn" onclick="bar(true)" style="display:none" aria-label="Mostrar menu">☰</button><button id="sfl" aria-label="Rolagem automática"><span id="sfI">▶</span><small id="sfs"></small></button><button id="mfl" onclick="mToggle(false)" aria-label="Desligar metrônomo"><span>■</span><small id="mflb"></small></button></div></div>
 <script>
-const VER='2.2.5',$=id=>document.getElementById(id);
-['cfg','nvm','esm','rpm','cfm','fxm','dmt'].forEach(i=>{const e=$(i);if(e)document.body.appendChild(e)});
+const VER='2.4',$=id=>document.getElementById(id);
+['cfg','alv','nvm','esm','rpm','cfm','fxm','dmt','mce'].forEach(i=>{const e=$(i);if(e)document.body.appendChild(e)});
 const ICON=`<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2f7a"/><stop offset="1" stop-color="#9a3fb4"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="url(#g1)"/><rect x="3" y="3" width="114" height="114" rx="25" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/><path d="M40 30H27v60h13M80 30h13v60H80" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/><ellipse cx="55" cy="75" rx="10" ry="7.5" transform="rotate(-20 55 75)" fill="url(#g2)"/><path d="M63.5 72V40c10 1 15 7 13 17" fill="none" stroke="url(#g2)" stroke-width="5" stroke-linecap="round"/></svg>`;
 $('si').innerHTML=ICON;$('spv').textContent='Versão '+VER;
 const hide=()=>{const sp=$('splash');if(!sp||sp.classList.contains('out'))return;try{home()}catch(e){}sp.classList.add('out');setTimeout(()=>{const x=$('splash');if(x)x.remove()},800)};
@@ -586,7 +630,7 @@ let LISTS=get('pls')||[];
 const mkPl=()=>({id:Date.now(),items:[],i:-1,info:{}});
 let PL=LISTS.find(p=>p.id===get('plLast'))||LISTS[0]||mkPl();
 const savePl=()=>{if(PL.items.length&&!LISTS.includes(PL))LISTS.push(PL);save('pls',LISTS);save('plLast',PL.id)};
-const view=v=>{if(v!=='bv'&&typeof libU!=='undefined'&&libU){libU();libU=null}['home','lv','plv','sv','bv','hiv','esv'].forEach(x=>$(x).style.display=x===v?'':'none');document.body.classList.toggle('hm',v==='home');toggle(false);if(typeof mToggle==='function'){mToggle(false);pOff();sxPanel(false);cfgClose();tunerClose();cClose();if(v!=='sv')ytClose()}scrollTo(0,0);if(typeof mapFix==='function')mapFix()};
+const view=v=>{if(v!=='bv'&&typeof libU!=='undefined'&&libU){libU();libU=null}['home','lv','plv','sv','bv','hiv','esv','mcv'].forEach(x=>$(x).style.display=x===v?'':'none');document.body.classList.toggle('hm',v==='home');toggle(false);if(typeof mToggle==='function'){mToggle(false);pOff();sxPanel(false);cfgClose();tunerClose();cClose();if(v!=='sv')ytClose()}scrollTo(0,0);if(typeof mapFix==='function')mapFix()};
 async function rd(f){
  const t=await f.text();
  if(/<textarea|<html/i.test(t)){
@@ -641,7 +685,7 @@ function home(){
  $('hcrt').textContent='Criar playlist ('+n+'/5)';
  b.classList.toggle('dis',!p);
  $('hct').textContent=p?plName(p):'Nenhuma playlist salva';
- $('hesb').textContent=(typeof esPend==='function'&&esPend())?'!':'';if(typeof renderHcf==='function')renderHcf();
+ {const b=$('hmcb');if(b&&typeof MYC!=='undefined'){const n=Object.keys(MYC).length;b.textContent=n||'';b.style.background=n?'#3a4a6a':''}}$('hesb').textContent=(typeof esPend==='function'&&esPend())?'!':'';if(typeof renderHcf==='function')renderHcf();
  view('home');
 }
 function goCont(){
@@ -678,7 +722,7 @@ try{gcode=localStorage.getItem('gcode')||''}catch(e){}
 const ADMIN='edson4krn@gmail.com';
 function banner(t){const e=$('dmt');e.textContent=t;e.style.display='block';clearTimeout(banner.t);banner.t=setTimeout(()=>{e.style.display='none'},2600)}
 function askCode(){const c=(prompt('Digite o código do grupo (peça ao responsável do louvor):',gcode)||'').trim();if(!c)return;gcode=c;try{localStorage.setItem('gcode',c)}catch(e){}dmStart();dmUI()}
-function dmUI(){mapFix();const b=$('dmb');b.style.display='';const m=!gcode?['🔑','Grupo']:canDM?(dm?['🎙','DM ativo']:['🎙','Ser DM']):(follow?['📡','Seguindo']:['📡','Não seguir']);b.innerHTML='<span>'+m[0]+'</span>'+m[1];$('ned').style.display=canDM?'':'none'}
+function dmUI(){mapFix();const b=$('dmb');b.style.display='';const m=!gcode?['🔑','Grupo']:canDM?(dm?['🎙','DM ativo']:['🎙','Ser DM']):(follow?['📡','Seguindo']:['📡','Não seguir']);b.innerHTML='<span>'+m[0]+'</span>'+m[1];$('ned').style.display=canDM?'':'none';$('nal').style.display=canDM&&gcode?'':'none'}
 function dmClick(){if(!gcode){askCode();return}if(!window.FB){alert('Sem conexão com a internet.');return}if(canDM){dm=!dm;lastSent=''}else follow=!follow;dmUI()}
 async function dmLogin(){if(!window.FB){alert('Sem conexão com a internet.');return}try{await FB.login();const u=FB.user();canDM=!!(u&&u.email===ADMIN);if(!canDM)alert('Este login não tem permissão de DM.')}catch(e){alert('Não foi possível entrar com o Google.')}dmUI()}
 function dmApply(d){
@@ -1196,6 +1240,16 @@ function ulApply(){document.body.classList.remove('nul')}
 function cfgTab(n){for(let i=1;i<=4;i++){$('cfp'+i).classList.toggle('on',i===n);$('cft'+i).classList.toggle('on',i===n)}}
 function cfgOpen(){cfgTab(1);$('cfv').textContent='Cifras Worship Pro · versão '+VER;$('ccd').style.display=canDM?'':'none';tintApply();ulApply();$('fsv').textContent=fs+'px';$('cdm').textContent=canDM?'🚪 Sair do modo DM':'🎙 Entrar como DM';$('cfg').classList.add('on')}
 function cfgClose(){const c=$('cfg');if(c)c.classList.remove('on')}
+/* Alerta para a House Mix (2.4): o DM grava g/<código>/al = {id, m, t}. O Lumen escuta e mostra em vermelho
+   só na tela do operador. "Tirar da tela" grava null. Só o DM consegue gravar (regra do g/). */
+const ALQ=['🔊 Subir meu retorno','🔉 Baixar meu retorno','🎤 Microfone sem som','🎸 Instrumento sem som','📢 Baixar o volume','🗣 Falta voz no PA','⚡ Microfonia!','🙋 Venha ao palco'];
+let alLast=null;
+function alOpen(){if(!canDM||!gcode){alert('Só o DM, com o código do grupo, manda alerta.');return}$('alg').innerHTML=ALQ.map((q,i)=>'<button onclick="alSend(ALQ['+i+'])">'+esc(q)+'</button>').join('');alStat();$('alv').classList.add('on')}
+function alClose(){$('alv').classList.remove('on')}
+function alStat(){const h=x=>{const d=new Date(x);return String(d.getHours()).padStart(2,'0')+'h'+String(d.getMinutes()).padStart(2,'0')};$('alst').textContent=alLast?(alLast.m?'Último enviado às '+h(alLast.t)+': '+alLast.m:'Alerta tirado da tela às '+h(alLast.t)+'.'):''}
+async function alSend(m){m=String(m||'').trim().slice(0,140);if(!m){alert('Escolha um alerta ou escreva o recado.');return}if(!window.FB||!gcode||!canDM){alert('Sem conexão ou sem login de DM.');return}
+ const d={id:Date.now(),m,t:Date.now()};try{await FB.alPut(gcode,d);alLast=d;$('alt').value='';alStat();banner('📣 Enviado para a House Mix');alClose()}catch(e){alert('Não foi possível enviar o alerta. Confira a internet e o login de DM.')}}
+async function alClear(){if(!window.FB||!gcode||!canDM)return;try{await FB.alPut(gcode,null);alLast={m:'',t:Date.now()};alStat();banner('🧹 Alerta tirado da tela do Lumen')}catch(e){alert('Não foi possível tirar o alerta.')}}
 async function cfgDM(){
  if(!window.FB){alert('Sem conexão com a internet.');return}
  if(canDM){if(!confirm('Sair do modo DM neste aparelho?'))return;try{await FB.logout()}catch(e){}canDM=false;dm=false;lastSent='';dmUI();$('cdm').textContent='🎙 Entrar como DM';banner('Você saiu do modo DM');return}
@@ -1663,6 +1717,106 @@ async function cfgCode(){
  if(confirm('Código trocado neste aparelho. Apagar AGORA os dados do código ANTIGO? Quem ainda usar o antigo deixa de ver tudo. Recomendado só depois de avisar os músicos.')){try{await FB.rmGroup(old);banner('Código antigo apagado')}catch(e){alert('Não consegui apagar o antigo.')}}
  else banner('Código novo ativo. O antigo continua funcionando.');
 }
+// ===== Minhas cifras (v2.3) — ficam só neste aparelho =====
+var MYC={};try{MYC=JSON.parse(localStorage.getItem('myc')||'{}')||{}}catch(e){MYC={}}
+let mcMode='',mcEd=null;
+const mcSave0=()=>{try{localStorage.setItem('myc',JSON.stringify(MYC))}catch(e){alert('Não foi possível salvar: o aparelho está sem espaço para o app.')}};
+const MCH=/^\(?[A-G][#b]?(maj|min|m|M|dim|aug|sus|add|º|°|\+)?[0-9]*(M|maj|sus[0-9]*|add[0-9]+|[b#][0-9]+|\+|º|°|[0-9]|-)*(\([^)]*\))?(\/[A-G][#b]?)?\)?$/;
+const MFILL=/^(\||\/|-+|\.+|x?\d+x|\(\d+x\)|x\d+|:\||\|:)$/i;
+const mcIsCh=l=>{const t=l.trim().split(/\s+/);return !!l.trim()&&t.every(x=>MCH.test(x)||MFILL.test(x))&&t.some(x=>MCH.test(x))};
+const MSEC=/^(intro(du[cç][aã]o)?|verso|estrofe|parte|pr[eé][- ]?refr[aã]o|refr[aã]o|coro|ponte|ponte instrumental|final|solo|interl[uú]dio|instrumental|rampa|tag|turnaround|outro)(\s*\d+)?$/i;
+function mcConv(t){
+ const out=[];
+ for(let l of String(t||'').replace(/\r\n?/g,'\n').replace(/\t/g,'    ').split('\n')){
+  const tr=l.trim();let m;
+  // [Refrão] sozinho na linha (e não é acorde) = parte
+  if((m=tr.match(/^\[([^\]]+)\]$/))&&!MCH.test(m[1].trim())){out.push('# '+m[1].trim().toUpperCase());continue}
+  // [Intro] G D Em
+  if((m=tr.match(/^\[([^\]]+)\]\s+(.+)$/))&&!MCH.test(m[1].trim())&&mcIsCh(m[2])){out.push('# '+m[1].trim().toUpperCase());out.push(m[2]);continue}
+  // Refrão:   /  Intro: G D Em
+  if((m=tr.match(/^([^:]{2,30}):\s*(.*)$/))&&MSEC.test(m[1].trim())&&(!m[2]||mcIsCh(m[2]))){out.push('# '+m[1].trim().toUpperCase());if(m[2])out.push(m[2]);continue}
+  if(MSEC.test(tr)){out.push('# '+tr.toUpperCase());continue}
+  out.push(l.replace(/\s+$/,''));
+ }
+ // acordes em cima da letra -> acordes no texto
+ const o=[];
+ for(let i=0;i<out.length;i++){
+  const l=out[i],n=out[i+1];
+  if(mcIsCh(l)){
+   const toks=[...l.matchAll(/\S+/g)].filter(x=>MCH.test(x[0])).map(x=>({i:x.index,c:x[0].replace(/^\((.*)\)$/,'$1')}));
+   if(n!==undefined&&n.trim()&&!mcIsCh(n)&&!/^[#>]/.test(n)&&!/\[[^\]]+\]/.test(n)){
+    let t=n;for(const x of toks.reverse()){let p=Math.min(x.i,t.length);while(t[p]===' '&&p<t.length-1&&/\S/.test(t.slice(p))&&t[p+1]!=='[')p++;t=t.slice(0,p).padEnd(p)+'['+x.c+']'+t.slice(p)}
+    o.push(t);i++;continue;
+   }
+   o.push(toks.map(x=>'['+x.c+']').join(' '));continue;
+  }
+  o.push(l);
+ }
+ return o.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+function mcFirstCh(x){const m=mcConv(x).match(/\[([A-G][#b]?m?)/);return m?m[1]:''}
+function mcItem(id){const c=MYC[id];const it={text:mcConv(c.x),meta:{titulo:c.t||'',autor:c.a||'',tom:c.k||'',bpm:c.b||'',yt:c.y||''}};it.myc=id;return it}
+function mcOpen(mode){mcMode=mode==='add'?'add':'';$('mcbk').innerHTML=mcMode?'<i>◀</i> Playlist':'<i>◀</i> Início';$('mcti').textContent=mcMode?'📝 ADICIONAR À PLAYLIST':'📝 MINHAS CIFRAS';$('mcq').value='';$('mcmsg').textContent='';view('mcv');mcDraw()}
+function mcBack(){if(mcMode==='add'){mcMode='';showPl()}else home()}
+function mcDraw(){
+ const q=nrm($('mcq').value).trim();
+ const rows=Object.entries(MYC).filter(([id,c])=>!q||nrm((c.t||'')+' '+(c.a||'')+' '+(c.c||'')).includes(q)).sort((a,b)=>String(a[1].t||'').localeCompare(String(b[1].t||''),'pt'));
+ if(!rows.length){$('mcl').innerHTML='<p class="lb" style="text-align:center;margin:18px 0">'+(q?'Nada encontrado.':'Você ainda não cadastrou nenhuma cifra. Toque em ＋ Minha cifra.')+'</p>';return}
+ const gs={};for(const r of rows){const g=(r[1].c||'').trim()||'Sem categoria';(gs[g]=gs[g]||[]).push(r)}
+ const ks=Object.keys(gs).sort((a,b)=>a==='Sem categoria'?1:b==='Sem categoria'?-1:a.localeCompare(b,'pt'));
+ $('mcl').innerHTML=ks.map(g=>`<div class="mcg">${esc(g.toUpperCase())}</div>`+gs[g].map(([id,c])=>`<div class="pi"><button class="tt col" onclick="mcPick('${id}')"><span>${esc(c.t||'Sem título')}</span><small class="lb">${esc([c.a,c.k&&'Tom '+c.k].filter(Boolean).join(' · '))}</small></button><button class="ic" title="Adicionar à playlist" aria-label="Adicionar à playlist" onclick="mcAdd('${id}')">＋</button><button class="ic" title="Editar" aria-label="Editar" onclick="mcEdit('${id}')">✏️</button><button class="ic" title="Excluir" aria-label="Excluir" onclick="mcDel('${id}')">🗑</button></div>`).join('')).join('');
+}
+function mcPick(id){if(!MYC[id])return;S=mcItem(id);PL.i=-1;tr=0;save('song',S);save('tr',0);scrollTo(0,0);render();view('sv')}
+function mcAdd(id){
+ const c=MYC[id];if(!c)return;
+ if(PL.items.some(x=>x.myc===id)){$('mcmsg').textContent='Esta música já está na playlist.';return}
+ if(!LISTS.includes(PL)&&LISTS.length>=5){alert('Limite de 5 playlists atingido. Exclua uma playlist para criar outra.');return}
+ PL.items.push(mcItem(id));savePl();$('mcmsg').textContent='✅ "'+(c.t||'')+'" adicionada em '+plName(PL);
+}
+function mcCats(){const s=new Set(['Abertura','Celebração','Adoração','Altar','Ceia','Generosidade','Ensino','Natal']);for(const c of Object.values(MYC))if(c.c)s.add(c.c);$('mccl').innerHTML=[...s].map(x=>`<option value="${esc(x)}">`).join('')}
+function mcNew(){mcEd=null;$('mceh').textContent='＋ Minha cifra';['mcT','mcA','mcK','mcB','mcC','mcY'].forEach(k=>$(k).value='');$('mcX').value='';mcCats();mcStep(1);$('mce').classList.add('on');setTimeout(()=>$('mcT').focus(),50)}
+function mcEdit(id){const c=MYC[id];if(!c)return;mcEd=id;$('mceh').textContent='✏️ Editar minha cifra';$('mcT').value=c.t||'';$('mcA').value=c.a||'';$('mcK').value=c.k||'';$('mcB').value=c.b||'';$('mcC').value=c.c||'';$('mcY').value=c.y||'';$('mcX').value=c.x||'';mcCats();mcStep(1);$('mce').classList.add('on')}
+function mcStep(n){
+ if(n===2&&!$('mcT').value.trim()){alert('Escreva o nome da música.');$('mcT').focus();return}
+ $('mcs1').style.display=n===1?'':'none';$('mcs2').style.display=n===2?'':'none';
+ if(n===2){$('mcs2t').textContent='🎵 '+$('mcT').value.trim()+($('mcK').value.trim()?' · Tom '+$('mcK').value.trim():'');setTimeout(()=>$('mcX').focus(),50)}
+ $('mce').scrollTop=0;
+}
+function mcClose(){$('mce').classList.remove('on')}
+function mcSave(){
+ const x=$('mcX').value;if(!x.trim()){alert('A cifra está vazia. Digite ou cole a cifra.');return}
+ const id=mcEd||('mc'+Date.now().toString(36));
+ const c={t:$('mcT').value.trim(),a:$('mcA').value.trim(),k:$('mcK').value.trim(),b:$('mcB').value.trim(),c:$('mcC').value.trim(),y:$('mcY').value.trim(),x,u:Date.now()};
+ if(!c.k)c.k=mcFirstCh(x);
+ const old=mcEd&&MYC[mcEd]?MYC[mcEd].t:'';
+ MYC[id]=c;mcSave0();
+ // atualiza esta música nas playlists do aparelho
+ const it=mcItem(id);for(const p of LISTS)for(const s of p.items)if(s.myc===id){s.text=it.text;s.meta={...s.meta,...it.meta}}savePl();
+ if(old&&old!==c.t&&ANN[old]){ANN[c.t]=ANN[old];delete ANN[old];save('ann',ANN)}
+ mcClose();mcEd=null;if(!(S.myc===id))S=it;else{S.text=it.text;S.meta={...S.meta,...it.meta}}
+ PL.i=PL.items.indexOf(S);save('song',S);render();view('sv');banner('✅ Salva em Minhas cifras');
+}
+function mcDel(id){const c=MYC[id];if(!c)return;if(!confirm('Excluir "'+(c.t||'')+'" das Minhas cifras? As playlists que já têm esta música continuam com ela.'))return;delete MYC[id];mcSave0();mcDraw()}
+async function mcExport(){
+ const n=Object.keys(MYC).length;if(!n){alert('Você ainda não tem cifras para exportar.');return}
+ const d=new Date(),fn='Minhas cifras '+String(d.getDate()).padStart(2,'0')+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+d.getFullYear()+'.json';
+ const bl=new Blob([JSON.stringify({app:'cwp-minhas-cifras',v:1,em:Date.now(),d:MYC})],{type:'application/json'});
+ try{
+  const f=new File([bl],fn,{type:'application/json'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Minhas cifras',text:'Cópia de segurança das minhas cifras ('+n+') do Cifras Worship Pro. Para recuperar: app › Minhas cifras › Importar cópia de segurança.'});$('mcmsg').textContent='✅ Cópia enviada';return}
+ }catch(e){if(e&&e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+ $('mcmsg').textContent='✅ Arquivo baixado: '+fn+'. Guarde ou mande por e-mail.';
+}
+$('mcImp').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ let j;try{j=JSON.parse(await f.text())}catch(x){j=null}
+ if(!j||j.app!=='cwp-minhas-cifras'||!j.d||typeof j.d!=='object'){alert('Este arquivo não é uma cópia das Minhas cifras.');return}
+ let nv=0,at=0;
+ for(const [id,c] of Object.entries(j.d)){if(!c||typeof c.x!=='string')continue;const o=MYC[id];if(!o){MYC[id]=c;nv++}else if((c.u||0)>(o.u||0)){MYC[id]=c;at++}}
+ mcSave0();mcDraw();$('mcmsg').textContent='✅ Importadas: '+nv+' nova(s)'+(at?', '+at+' atualizada(s)':'')+'.';
+};
+
 // ===== Novidades =====
 function nvShow(){$('nvv').textContent=VER;$('nvm').classList.add('on')}
 function nvClose(){$('nvm').classList.remove('on');try{localStorage.setItem('seenVer',JSON.stringify(VER))}catch(e){}home();setTimeout(openChecks,500)}
@@ -1677,7 +1831,7 @@ const auth=getAuth(app),db=getDatabase(app);
 const R=(c,p)=>ref(db,'g/'+c+'/'+p);
 const AV=(c,m,id)=>ref(db,'av/'+c+'/'+m+(id?'/'+id:''));
 const CF=(c,m,d,id)=>ref(db,'cf/'+c+'/'+m+(d?'/'+d+(id?'/'+id:''):''));
-window.FB={fnGet:c=>get(R(c,'fn')).then(x=>x.val()),fnPut:(c,v)=>set(R(c,'fn'),v),cfGet:(c,m)=>get(CF(c,m)).then(x=>x.val()),cfPut:(c,m,d,id,v)=>set(CF(c,m,d,id),v),eqGet:c=>get(R(c,'eq')).then(x=>x.val()),eqPut:(c,id,d)=>set(R(c,'eq/'+id),d),esGet:(c,m)=>get(R(c,'es/'+m)).then(x=>x.val()),esPut:(c,m,p,v)=>set(R(c,'es/'+m+'/'+p),v),avPut:(c,m,id,d)=>set(AV(c,m,id),d),avGet:(c,m)=>get(AV(c,m)).then(x=>x.val()),
+window.FB={alPut:(c,d)=>set(R(c,'al'),d),fnGet:c=>get(R(c,'fn')).then(x=>x.val()),fnPut:(c,v)=>set(R(c,'fn'),v),cfGet:(c,m)=>get(CF(c,m)).then(x=>x.val()),cfPut:(c,m,d,id,v)=>set(CF(c,m,d,id),v),eqGet:c=>get(R(c,'eq')).then(x=>x.val()),eqPut:(c,id,d)=>set(R(c,'eq/'+id),d),esGet:(c,m)=>get(R(c,'es/'+m)).then(x=>x.val()),esPut:(c,m,p,v)=>set(R(c,'es/'+m+'/'+p),v),avPut:(c,m,id,d)=>set(AV(c,m,id),d),avGet:(c,m)=>get(AV(c,m)).then(x=>x.val()),
 cpGroup:async(a,b)=>{const s=await get(ref(db,'g/'+a));if(!s.exists())throw new Error('vazio');await set(ref(db,'g/'+b),s.val());try{const v=await get(ref(db,'av/'+a));if(v.exists())await set(ref(db,'av/'+b),v.val())}catch(e){}try{const v=await get(ref(db,'cf/'+a));if(v.exists())await set(ref(db,'cf/'+b),v.val())}catch(e){}},
 rmGroup:async c=>{await set(ref(db,'g/'+c),null);try{await set(ref(db,'av/'+c),null)}catch(e){}try{await set(ref(db,'cf/'+c),null)}catch(e){}},
 hiPut:(c,id,d)=>set(R(c,'hi/'+id),d),hiGet:c=>get(R(c,'hi')).then(x=>x.val()),hiDel:(c,id)=>set(R(c,'hi/'+id),null),logout:()=>signOut(auth),chList:(c,cb)=>onValue(R(c,'ch'),x=>cb(x.val())),chPut:(c,id,d)=>set(R(c,'ch/'+id),d),lsList:(c,cb)=>onValue(R(c,'li'),x=>cb(x.val())),lsIdx:c=>get(R(c,'li')).then(x=>x.val()),lsText:(c,id)=>get(R(c,'lt/'+id)).then(x=>x.val()),lsPut:(c,id,m,t)=>update(ref(db,'g/'+c),{['li/'+id]:m,['lt/'+id]:t}),lsStat:(c,id,st)=>update(R(c,'li/'+id),{s:st}),lsDel:(c,id)=>update(ref(db,'g/'+c),{['li/'+id]:null,['lt/'+id]:null}),plPut:(c,d)=>set(R(c,'pl'),d),plGet:c=>get(R(c,'pl')).then(x=>x.val()),login:()=>signInWithPopup(auth,new GoogleAuthProvider()),user:()=>auth.currentUser,send:(c,d)=>set(ref(db,'g/'+c+'/dm'),d),listen:(c,cb)=>onValue(ref(db,'g/'+c+'/dm'),x=>cb(x.val())),sendN:(c,d)=>set(ref(db,'g/'+c+'/notes'),d),listenN:(c,cb)=>onValue(ref(db,'g/'+c+'/notes'),x=>cb(x.val())),sendF:(c,d)=>set(ref(db,'g/'+c+'/fix'),d),listenF:(c,cb)=>onValue(ref(db,'g/'+c+'/fix'),x=>cb(x.val()))};

@@ -1,9 +1,11 @@
 {
   "hosting": {
     "public": "apps/cifras-editor",
-    "ignore": ["versoes-antigas/**", "**/.*"],
+    "ignore": ["**/versoes-antigas/**", "**/.*", "**/_redirects", "**/firebase-regras.json"],
     "headers": [
-      { "source": "**/*.@(html|webmanifest)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+      { "source": "**/*.@(html|webmanifest)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+      { "source": "**/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+      { "source": "/musico/**", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
     ]
   }
 }

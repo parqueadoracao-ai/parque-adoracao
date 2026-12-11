@@ -1569,6 +1569,27 @@ body.glow-on .panel.inuse,body.glow-on .crcol.inuse{border-color:rgba(215,255,58
 .tmods{grid-template-columns:repeat(4,1fr)}
 .cfgdemo div{flex:1;height:80px;border-radius:12px;background:var(--panel);border:1px solid rgba(215,255,58,.16);display:grid;place-items:center;font-size:12px;color:var(--dim)}
 </style>
+<style id="alCss">
+#alBar{position:fixed;left:50%;top:10px;transform:translate(-50%,-140%);z-index:2147483000;display:flex;align-items:center;gap:18px;
+  min-width:min(720px,94vw);max-width:96vw;padding:16px 18px 16px 22px;border-radius:16px;background:#c4141c;color:#fff;
+  box-shadow:0 0 0 3px #ff6b6b,0 18px 60px rgba(0,0,0,.6);font-family:inherit;transition:transform .35s cubic-bezier(.2,.9,.3,1.2);pointer-events:none}
+#alBar.on{transform:translate(-50%,0);pointer-events:auto;animation:alPulse 1.1s ease-in-out infinite}
+@keyframes alPulse{0%,100%{box-shadow:0 0 0 3px #ff6b6b,0 18px 60px rgba(0,0,0,.6)}50%{box-shadow:0 0 0 9px rgba(255,107,107,.55),0 18px 60px rgba(0,0,0,.6)}}
+#alBar .alw{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+#alBar .alb{font-size:12px;letter-spacing:.14em;font-weight:700;opacity:.9}
+#alBar .alm{font-size:30px;line-height:1.15;font-weight:800;word-break:break-word}
+#alBar small{font-size:12px;opacity:.85}
+#alBar .alok{flex:none;font-size:18px;font-weight:700;padding:14px 22px;border-radius:12px;border:0;background:#fff;color:#c4141c;cursor:pointer}
+#alBar .alok:hover{background:#ffe4e4}
+#alBell{position:fixed;left:50%;top:50%;width:75vw;height:75vh;transform:translate(-50%,-50%) scale(.6);opacity:0;z-index:2147482999;pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;border-radius:4vmin;background:rgba(10,10,14,.82);
+  box-shadow:0 0 0 4px rgba(255,26,26,.55),0 30px 120px rgba(0,0,0,.7);transition:opacity .3s ease,transform .35s cubic-bezier(.2,.9,.3,1.2)}
+#alBell.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#alBell .tmbell{position:relative;left:auto;top:auto;transform:none;margin:0;width:min(52vw,52vh);height:min(52vw,52vh)}
+#alBell .tmbell svg{width:58%;height:58%}
+#alBell .tmbell i{border-width:max(8px,1.2vmin)}
+#alBell .albt{color:#fff;font-weight:800;font-size:min(5vw,6vh);text-align:center;max-width:90%;line-height:1.1;word-break:break-word}
+</style>
 </head>
 <body>
 <div class="app">
@@ -2228,7 +2249,7 @@ const P = {
 const icon = (n, s=16) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[n]||''}</svg>`;
 function hydrateIcons(root=document){ root.querySelectorAll('[data-i]').forEach(el=>{ el.insertAdjacentHTML('afterbegin', icon(el.dataset.i, +(el.dataset.s||16))); el.removeAttribute('data-i'); }); }
 
-const VERSION = '2.16.0';
+const VERSION = '2.17.0';
 let toastT;
 function toast(msg, ms=2600){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),ms); }
 
@@ -2655,6 +2676,70 @@ function litUndoNow(){
   const U=S.litUndo; if(!U) return;
   S.order=U.order; delete S.litUndo; save(); renderOrder(); litBar(); toast('A Ordem do culto anterior voltou.');
 }
+
+/* ---------- Alerta do palco (2.17.0) ----------
+   O DM manda, pelo app do músico (modo DM, botão 📣 House), um recado em g/<código>/al = {id, m, t}.
+   O Lumen escuta (Firebase do Cifras, só leitura, mesmo código do grupo) e mostra uma faixa vermelha
+   grande no alto da TELA DO OPERADOR, com bipe, e o sino do Contador no centro (75% da tela) por 5 s. Nunca vai para o telão, o retorno nem a live.
+   · S.alSeen guarda o último recado marcado como Visto (não volta ao reabrir);
+   · recado com mais de 15 minutos, ao abrir o Lumen, não aparece;
+   · liga/desliga em Config › Cifras Worship Pro (S.alAuto, padrão ligado; S.alSom = bipe, padrão ligado). */
+const AL={es:null, retry:0, code:'', cur:null, beepT:0, st:'Desligado.'};
+function alSt(t){ AL.st=t; const e=$('#alSt'); if(e) e.textContent=t; }
+function alStop(){ if(AL.es){ AL.es.close(); AL.es=null; } clearTimeout(AL.retry); AL.code=''; }
+function alStart(){
+  alStop();
+  const code=(S.cwpCode||'').trim();
+  if(S.alAuto===false){ alSt('Desligado.'); alHide(); return; }
+  if(!code){ alSt('Falta o código do grupo (no alto desta página).'); return; }
+  if(typeof EventSource==='undefined'){ alSt('Este navegador não consegue receber alertas.'); return; }
+  alSt('Conectando…'); AL.code=code; alFirst=true;
+  const url=`${CWP_DB}/g/${encodeURIComponent(code)}/al.json`;
+  const es=new EventSource(url); AL.es=es;
+  const onData=async ev=>{ let d; try{ d=JSON.parse(ev.data); }catch(e){ return; } if(!d) return;
+    let v=d.data;
+    if(String(d.path||'/')!=='/'){ try{ const r=await fetch(url,{cache:'no-store'}); if(r.ok) v=await r.json(); }catch(e){ return; } }
+    alSt('Ligado. Esperando alertas do DM.');
+    alGot(v); };
+  es.addEventListener('put',onData);
+  es.addEventListener('patch',onData);
+  es.addEventListener('cancel',()=>{ alSt('O Firebase recusou a leitura. Confira o código do grupo.'); alStop(); });
+  es.onerror=()=>{ alSt('Sem internet. Tentando de novo…'); if(es.readyState===2){ AL.es=null; AL.retry=setTimeout(alStart, 30000); } };
+}
+let alFirst=true;
+function alGot(v){
+  const first=alFirst; alFirst=false;
+  if(!v || !v.m){ alHide(); return; }                       // DM tirou da tela
+  if(String(v.id)===String(S.alSeen||'')) return;           // já marcado como Visto
+  if(first && Date.now()-(+v.t||0) > 15*60*1000) return;    // recado velho ao abrir o Lumen
+  alShow(v);
+}
+function alBeep(){ if(S.alSom===false) return;
+  try{ const A=new (window.AudioContext||window.webkitAudioContext)();
+    [0,.28,.56].forEach(dt=>{ const o=A.createOscillator(), g=A.createGain(); o.type='square'; o.frequency.value=dt===.28?1175:988;
+      g.gain.setValueAtTime(.0001,A.currentTime+dt); g.gain.exponentialRampToValueAtTime(.12,A.currentTime+dt+.02); g.gain.exponentialRampToValueAtTime(.0001,A.currentTime+dt+.22);
+      o.connect(g); g.connect(A.destination); o.start(A.currentTime+dt); o.stop(A.currentTime+dt+.25); });
+    setTimeout(()=>A.close(),1400); }catch(e){} }
+function alShow(v){
+  AL.cur=v; let b=$('#alBar');
+  if(!b){ b=document.createElement('div'); b.id='alBar'; document.body.appendChild(b);
+    b.addEventListener('click',e=>{ if(e.target.closest('[data-al="ok"]')) alOk(); }); }
+  const d=new Date(+v.t||Date.now()), hh=String(d.getHours()).padStart(2,'0')+'h'+String(d.getMinutes()).padStart(2,'0');
+  b.innerHTML=`<div class="alw"><span class="alb">📣 DM · PALCO</span><b class="alm">${esc(v.m)}</b><small>enviado às ${hh}</small></div><button class="alok" data-al="ok">Visto ✓</button>`;
+  b.classList.remove('on'); void b.offsetWidth; b.classList.add('on');
+  alBellShow(v.m); alBeep(); clearInterval(AL.beepT); let n=0;
+  AL.beepT=setInterval(()=>{ if(!AL.cur || ++n>4){ clearInterval(AL.beepT); return; } alBeep(); }, 20000); // lembra a cada 20 s, até 4 vezes
+}
+// sino do Contador regressivo, no centro da tela, 75% do tamanho, por 5 segundos
+function alBellShow(m){
+  let w=$('#alBell'); if(!w){ w=document.createElement('div'); w.id='alBell'; document.body.appendChild(w); }
+  w.innerHTML=BELL+`<div class="albt">${esc(m||'')}</div>`;
+  w.classList.remove('on'); void w.offsetWidth; w.classList.add('on');
+  clearTimeout(AL.bellT); AL.bellT=setTimeout(()=>w.classList.remove('on'), 5000);
+}
+function alHide(){ AL.cur=null; clearInterval(AL.beepT); clearTimeout(AL.bellT); $('#alBell')?.classList.remove('on'); const b=$('#alBar'); if(b) b.classList.remove('on'); }
+function alOk(){ if(AL.cur && AL.cur.id!=='teste'){ S.alSeen=AL.cur.id; save(); } alHide(); }
+function alTeste(){ alShow({id:'teste', m:'Teste: é assim que o recado do DM aparece', t:Date.now()}); }
 
 // botão "Trazer agora as que faltam": todas as publicadas que não estão no Lumen (não mexe nas que já existem)
 async function cwpFaltam(btn){
@@ -8499,7 +8584,13 @@ function renderCfg(){
         <div class="teinfo">Quando alguém aperta <b>Publicar no Lumen</b> no app Liturgia Parque, aparece um aviso no alto da <b>Ordem do culto</b> (aba Principal). <b>Usar agora</b> troca toda a coluna e guarda a anterior no botão <b>Desfazer</b>. Nada muda sozinho e nada que está no ar é interrompido. Não precisa de código do grupo.</div>
         <label class="tg">Ligado<input type="checkbox" id="litAuto" ${S.litAuto!==false?'checked':''}><i></i></label>
         <button class="btn" data-lit="again" style="align-self:flex-start">${icon('download',14)}Mostrar de novo a última publicada</button>
-        <div class="teinfo" id="litSt">${esc(LIT.st)}</div></div>`;
+        <div class="teinfo" id="litSt">${esc(LIT.st)}</div></div>
+      <div class="cfgcard"><h3>Alertas do palco (DM)</h3>
+        <div class="teinfo">O DM manda um recado pelo app do músico (modo DM, botão <b>📣 House</b>), como "Subir meu retorno" ou "Microfone sem som". Ele aparece com o <b>sino do Contador</b> grande no centro desta tela por 5 segundos e numa <b>faixa vermelha no alto</b>, com bipe, até alguém clicar em <b>Visto</b>. <b>Nunca aparece no telão, no retorno nem na live.</b> Usa o mesmo código do grupo lá de cima e precisa de internet.</div>
+        <label class="tg">Ligado<input type="checkbox" id="alAuto" ${S.alAuto!==false?'checked':''}><i></i></label>
+        <label class="tg">Bipe<input type="checkbox" id="alSom" ${S.alSom!==false?'checked':''}><i></i></label>
+        <button class="btn" data-al="teste" style="align-self:flex-start">Testar como aparece</button>
+        <div class="teinfo" id="alSt">${esc(AL.st)}</div></div>`;
   }
   if(sec==='backup'){
     const last=S.bkLast;
@@ -8530,6 +8621,10 @@ function bindCfg(){
   B.addEventListener('click',e=>{ if(e.target.closest('[data-cwp="all"]')) cwpFaltam(e.target.closest('[data-cwp]')); });
   B.addEventListener('click',e=>{ if(e.target.closest('[data-lit="again"]')){ delete S.litSeen; save(); if(S.litAuto===false){ S.litAuto=true; save(); litStart(); renderCfg(); } else litCheck(); toast(litOk(LIT.pub)?'Pronto: o aviso voltou na Ordem do culto (aba Principal).':'Nenhuma Ordem publicada encontrada ainda.',4500); } });
   B.addEventListener('change',e=>{ if(e.target.id==='litAuto'){ S.litAuto=e.target.checked; save(); litStart(); } });
+  B.addEventListener('change',e=>{ if(e.target.id==='alAuto'){ S.alAuto=e.target.checked; save(); alStart(); }
+    if(e.target.id==='alSom'){ S.alSom=e.target.checked; save(); }
+    if(e.target.id==='cwpCode' && (S.cwpCode||'')!==AL.code) alStart(); });
+  B.addEventListener('click',e=>{ if(e.target.closest('[data-al="teste"]')) alTeste(); });
   B.addEventListener('click',e=>{ const b=e.target.closest('[data-bk]'); if(b) bkAction(b.dataset.bk); });
   B.addEventListener('change',e=>{ if(e.target.id==='bkMedia'){ S.bkMedia=e.target.checked; save(); } });
   B.addEventListener('click',e=>{ const b=e.target.closest('[data-cfa]'); if(b?.dataset.cfa==='tips') splashStart({tipsNow:true}); });
@@ -8687,7 +8782,7 @@ function init(){
   bindRep();
   bindPC();
   bindCR();
-  bindCfg(); glowInit(); tabStyleApply(); areaFrameInit(); cwpStart(); litStart();
+  bindCfg(); glowInit(); tabStyleApply(); areaFrameInit(); cwpStart(); litStart(); alStart();
   renderPCBar();
   renderChips(); renderTimerUI(); renderPlayer(); renderAviso(); renderWinStatus();
   paint();
