@@ -280,8 +280,12 @@ body.hm{background:#0a0c12}
 @media(max-width:350px){.hb em{display:none}.hb{gap:8px}}
 .hft{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:6px}
 .hft .lk{font-size:15px;color:#c9d2f2;height:40px}
-#cfg{position:fixed;inset:0;z-index:65;background:rgba(0,0,0,.35);display:none;align-items:flex-end;justify-content:center}
-#cfg.on{display:flex}
+#cfg,#alv{position:fixed;inset:0;z-index:65;background:rgba(0,0,0,.35);display:none;align-items:flex-end;justify-content:center}
+#cfg.on,#alv.on{display:flex}
+.alg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.alg button{min-height:56px;font-size:15px;line-height:1.2;padding:6px 8px;white-space:normal}
+#alt{width:100%;min-height:60px;font-size:16px;border-radius:12px;padding:8px 10px;background:var(--bg,#0b0f1a);color:var(--ink);border:1px solid var(--line);box-sizing:border-box;font-family:inherit}
+#alst{font-size:13px;margin-top:8px;color:#c9d2f2}
 .cfb{width:100%;max-width:560px;max-height:72vh;overflow:auto;background:var(--bar);border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;padding:14px 16px calc(var(--nb,48px) + 14px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.6)}
 .cfh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:18px;color:var(--or)}
 .cfh button{min-width:40px;height:36px}
@@ -444,6 +448,7 @@ input[type=range]{width:100%;accent-color:#ff9a3d}
 <div id="fxb" onclick="fxAsk()"></div>
 <div id="fxm"><div class="mb"><h3>🔔 Cifra corrigida pelo DM</h3><p id="fxt" style="margin:6px 0"></p><div class="mr"><button class="p" onclick="fxApply()">✅ Atualizar agora</button><button onclick="fxLater()">Depois</button></div></div></div>
 <div id="nvm"><div class="mb"><h3>✨ Novidades da versão <span id="nvv"></span></h3><ul>
+<li><b>📣 Alerta para a House Mix</b> (só o DM): no modo DM aparece o botão <b>📣 House</b> no menu de baixo. Um toque manda o recado em vermelho para a tela do Lumen.</li>
 <li><b>📝 Minhas cifras:</b> na tela principal, toque em <b>Minhas cifras › ＋ Minha cifra</b>. Preencha a ficha (nome, autor, tom, BPM, YouTube e categoria) e depois digite ou cole a cifra, com os acordes em cima da letra ou no texto.</li>
 <li>Suas cifras ficam <b>só no seu aparelho</b>. Você pode abrir, editar, excluir e colocar nas suas playlists (botão <b>📝 Adicionar das Minhas cifras</b>).</li>
 <li><b>📤 Cópia de segurança:</b> em Minhas cifras, toque em <b>Exportar / enviar por e-mail</b> e guarde o arquivo. Para recuperar, use <b>Importar cópia de segurança</b>.</li>
@@ -451,6 +456,14 @@ input[type=range]{width:100%;accent-color:#ff9a3d}
 <div id="esm"><div class="mb"><h3 id="esmt">📅 Escala</h3><p id="esmx" style="margin:8px 0 14px;line-height:1.45"></p><button class="big pr" onclick="esRemindGo()">Informar agora</button><button class="big" onclick="$('esm').classList.remove('on')">Depois</button></div></div>
 <div id="cfm"><div class="mb"><h3 id="cfmt"></h3><div id="cfmb"></div></div></div>
 <div id="rpm"><div class="mb"><h3 id="rpt">🎵 Repertório</h3><div id="rpb"></div></div></div>
+<div id="alv" onclick="if(event.target===this)alClose()"><div class="cfb">
+ <div class="cfh"><b>📣 Alerta para a House Mix</b><button onclick="alClose()" aria-label="Fechar">✖</button></div>
+ <div class="lb" style="margin-bottom:10px;font-size:13px">Aparece em vermelho, com bipe, na tela do Lumen (só para o operador, nunca no telão). Um toque já envia.</div>
+ <div class="alg" id="alg"></div>
+ <textarea id="alt" maxlength="140" placeholder="Ou escreva o recado…"></textarea>
+ <div class="row2" style="display:flex;gap:8px;margin-top:8px"><button class="big" style="flex:2" onclick="alSend($('alt').value)">📣 Enviar recado</button><button class="big" style="flex:1" onclick="alClear()">🧹 Tirar da tela</button></div>
+ <div id="alst"></div>
+</div></div>
 <div id="cfg" onclick="if(event.target===this)cfgClose()"><div class="cfb">
  <div class="cfh"><b>⚙️ Configurações</b><button onclick="cfgClose()" aria-label="Fechar">✖</button></div>
  <div class="cft"><button id="cft1" onclick="cfgTab(1)">🎨 Aparência</button><button id="cft2" onclick="cfgTab(2)">📊 Histórico</button><button id="cft3" onclick="cfgTab(3)">👥 Grupo</button><button id="cft4" onclick="cfgTab(4)">ℹ️ App</button></div>
@@ -499,13 +512,14 @@ input[type=range]{width:100%;accent-color:#ff9a3d}
   <button class="nv" id="pl" aria-label="Rolagem automática (segure para ajustar)"><span id="plI">▶</span>Rolagem</button>
   <button class="nv" onclick="cfgOpen()"><span>⚙️</span><i class="l1">Configurações</i><i class="l2">Config.</i></button>
   <button class="nv" id="ned" style="display:none" onclick="edOpen()"><span>✏️</span>Editar</button>
+  <button class="nv" id="nal" style="display:none" onclick="alOpen()" aria-label="Mandar alerta para a House Mix"><span>📣</span>House</button>
   <button class="nv hide" onclick="bar(false)" aria-label="Ocultar menu"><span>▾</span></button>
  </div>
  <input id="file" type="file" hidden>
 </div>
 <div id="fab"><button id="nbtn" onclick="bar(true)" style="display:none" aria-label="Mostrar menu">☰</button><button id="sfl" aria-label="Rolagem automática"><span id="sfI">▶</span><small id="sfs"></small></button><button id="mfl" onclick="mToggle(false)" aria-label="Desligar metrônomo"><span>■</span><small id="mflb"></small></button></div></div>
 <script>
-const VER='2.3',$=id=>document.getElementById(id);
+const VER='2.4',$=id=>document.getElementById(id);
 ['cfg','nvm','esm','rpm','cfm','fxm','dmt','mce'].forEach(i=>{const e=$(i);if(e)document.body.appendChild(e)});
 const ICON=`<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2f7a"/><stop offset="1" stop-color="#9a3fb4"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="url(#g1)"/><rect x="3" y="3" width="114" height="114" rx="25" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/><path d="M40 30H27v60h13M80 30h13v60H80" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/><ellipse cx="55" cy="75" rx="10" ry="7.5" transform="rotate(-20 55 75)" fill="url(#g2)"/><path d="M63.5 72V40c10 1 15 7 13 17" fill="none" stroke="url(#g2)" stroke-width="5" stroke-linecap="round"/></svg>`;
 $('si').innerHTML=ICON;$('spv').textContent='Versão '+VER;
@@ -708,7 +722,7 @@ try{gcode=localStorage.getItem('gcode')||''}catch(e){}
 const ADMIN='edson4krn@gmail.com';
 function banner(t){const e=$('dmt');e.textContent=t;e.style.display='block';clearTimeout(banner.t);banner.t=setTimeout(()=>{e.style.display='none'},2600)}
 function askCode(){const c=(prompt('Digite o código do grupo (peça ao responsável do louvor):',gcode)||'').trim();if(!c)return;gcode=c;try{localStorage.setItem('gcode',c)}catch(e){}dmStart();dmUI()}
-function dmUI(){mapFix();const b=$('dmb');b.style.display='';const m=!gcode?['🔑','Grupo']:canDM?(dm?['🎙','DM ativo']:['🎙','Ser DM']):(follow?['📡','Seguindo']:['📡','Não seguir']);b.innerHTML='<span>'+m[0]+'</span>'+m[1];$('ned').style.display=canDM?'':'none'}
+function dmUI(){mapFix();const b=$('dmb');b.style.display='';const m=!gcode?['🔑','Grupo']:canDM?(dm?['🎙','DM ativo']:['🎙','Ser DM']):(follow?['📡','Seguindo']:['📡','Não seguir']);b.innerHTML='<span>'+m[0]+'</span>'+m[1];$('ned').style.display=canDM?'':'none';$('nal').style.display=canDM&&gcode?'':'none'}
 function dmClick(){if(!gcode){askCode();return}if(!window.FB){alert('Sem conexão com a internet.');return}if(canDM){dm=!dm;lastSent=''}else follow=!follow;dmUI()}
 async function dmLogin(){if(!window.FB){alert('Sem conexão com a internet.');return}try{await FB.login();const u=FB.user();canDM=!!(u&&u.email===ADMIN);if(!canDM)alert('Este login não tem permissão de DM.')}catch(e){alert('Não foi possível entrar com o Google.')}dmUI()}
 function dmApply(d){
@@ -1226,6 +1240,16 @@ function ulApply(){document.body.classList.remove('nul')}
 function cfgTab(n){for(let i=1;i<=4;i++){$('cfp'+i).classList.toggle('on',i===n);$('cft'+i).classList.toggle('on',i===n)}}
 function cfgOpen(){cfgTab(1);$('cfv').textContent='Cifras Worship Pro · versão '+VER;$('ccd').style.display=canDM?'':'none';tintApply();ulApply();$('fsv').textContent=fs+'px';$('cdm').textContent=canDM?'🚪 Sair do modo DM':'🎙 Entrar como DM';$('cfg').classList.add('on')}
 function cfgClose(){const c=$('cfg');if(c)c.classList.remove('on')}
+/* Alerta para a House Mix (2.4): o DM grava g/<código>/al = {id, m, t}. O Lumen escuta e mostra em vermelho
+   só na tela do operador. "Tirar da tela" grava null. Só o DM consegue gravar (regra do g/). */
+const ALQ=['🔊 Subir meu retorno','🔉 Baixar meu retorno','🎤 Microfone sem som','🎸 Instrumento sem som','📢 Baixar o volume','🗣 Falta voz no PA','⚡ Microfonia!','🙋 Venha ao palco'];
+let alLast=null;
+function alOpen(){if(!canDM||!gcode){alert('Só o DM, com o código do grupo, manda alerta.');return}$('alg').innerHTML=ALQ.map((q,i)=>'<button onclick="alSend(ALQ['+i+'])">'+esc(q)+'</button>').join('');alStat();$('alv').classList.add('on')}
+function alClose(){$('alv').classList.remove('on')}
+function alStat(){const h=x=>{const d=new Date(x);return String(d.getHours()).padStart(2,'0')+'h'+String(d.getMinutes()).padStart(2,'0')};$('alst').textContent=alLast?(alLast.m?'Último enviado às '+h(alLast.t)+': '+alLast.m:'Alerta tirado da tela às '+h(alLast.t)+'.'):''}
+async function alSend(m){m=String(m||'').trim().slice(0,140);if(!m){alert('Escolha um alerta ou escreva o recado.');return}if(!window.FB||!gcode||!canDM){alert('Sem conexão ou sem login de DM.');return}
+ const d={id:Date.now(),m,t:Date.now()};try{await FB.alPut(gcode,d);alLast=d;$('alt').value='';alStat();banner('📣 Enviado para a House Mix');alClose()}catch(e){alert('Não foi possível enviar o alerta. Confira a internet e o login de DM.')}}
+async function alClear(){if(!window.FB||!gcode||!canDM)return;try{await FB.alPut(gcode,null);alLast={m:'',t:Date.now()};alStat();banner('🧹 Alerta tirado da tela do Lumen')}catch(e){alert('Não foi possível tirar o alerta.')}}
 async function cfgDM(){
  if(!window.FB){alert('Sem conexão com a internet.');return}
  if(canDM){if(!confirm('Sair do modo DM neste aparelho?'))return;try{await FB.logout()}catch(e){}canDM=false;dm=false;lastSent='';dmUI();$('cdm').textContent='🎙 Entrar como DM';banner('Você saiu do modo DM');return}
@@ -1807,7 +1831,7 @@ const auth=getAuth(app),db=getDatabase(app);
 const R=(c,p)=>ref(db,'g/'+c+'/'+p);
 const AV=(c,m,id)=>ref(db,'av/'+c+'/'+m+(id?'/'+id:''));
 const CF=(c,m,d,id)=>ref(db,'cf/'+c+'/'+m+(d?'/'+d+(id?'/'+id:''):''));
-window.FB={fnGet:c=>get(R(c,'fn')).then(x=>x.val()),fnPut:(c,v)=>set(R(c,'fn'),v),cfGet:(c,m)=>get(CF(c,m)).then(x=>x.val()),cfPut:(c,m,d,id,v)=>set(CF(c,m,d,id),v),eqGet:c=>get(R(c,'eq')).then(x=>x.val()),eqPut:(c,id,d)=>set(R(c,'eq/'+id),d),esGet:(c,m)=>get(R(c,'es/'+m)).then(x=>x.val()),esPut:(c,m,p,v)=>set(R(c,'es/'+m+'/'+p),v),avPut:(c,m,id,d)=>set(AV(c,m,id),d),avGet:(c,m)=>get(AV(c,m)).then(x=>x.val()),
+window.FB={alPut:(c,d)=>set(R(c,'al'),d),fnGet:c=>get(R(c,'fn')).then(x=>x.val()),fnPut:(c,v)=>set(R(c,'fn'),v),cfGet:(c,m)=>get(CF(c,m)).then(x=>x.val()),cfPut:(c,m,d,id,v)=>set(CF(c,m,d,id),v),eqGet:c=>get(R(c,'eq')).then(x=>x.val()),eqPut:(c,id,d)=>set(R(c,'eq/'+id),d),esGet:(c,m)=>get(R(c,'es/'+m)).then(x=>x.val()),esPut:(c,m,p,v)=>set(R(c,'es/'+m+'/'+p),v),avPut:(c,m,id,d)=>set(AV(c,m,id),d),avGet:(c,m)=>get(AV(c,m)).then(x=>x.val()),
 cpGroup:async(a,b)=>{const s=await get(ref(db,'g/'+a));if(!s.exists())throw new Error('vazio');await set(ref(db,'g/'+b),s.val());try{const v=await get(ref(db,'av/'+a));if(v.exists())await set(ref(db,'av/'+b),v.val())}catch(e){}try{const v=await get(ref(db,'cf/'+a));if(v.exists())await set(ref(db,'cf/'+b),v.val())}catch(e){}},
 rmGroup:async c=>{await set(ref(db,'g/'+c),null);try{await set(ref(db,'av/'+c),null)}catch(e){}try{await set(ref(db,'cf/'+c),null)}catch(e){}},
 hiPut:(c,id,d)=>set(R(c,'hi/'+id),d),hiGet:c=>get(R(c,'hi')).then(x=>x.val()),hiDel:(c,id)=>set(R(c,'hi/'+id),null),logout:()=>signOut(auth),chList:(c,cb)=>onValue(R(c,'ch'),x=>cb(x.val())),chPut:(c,id,d)=>set(R(c,'ch/'+id),d),lsList:(c,cb)=>onValue(R(c,'li'),x=>cb(x.val())),lsIdx:c=>get(R(c,'li')).then(x=>x.val()),lsText:(c,id)=>get(R(c,'lt/'+id)).then(x=>x.val()),lsPut:(c,id,m,t)=>update(ref(db,'g/'+c),{['li/'+id]:m,['lt/'+id]:t}),lsStat:(c,id,st)=>update(R(c,'li/'+id),{s:st}),lsDel:(c,id)=>update(ref(db,'g/'+c),{['li/'+id]:null,['lt/'+id]:null}),plPut:(c,d)=>set(R(c,'pl'),d),plGet:c=>get(R(c,'pl')).then(x=>x.val()),login:()=>signInWithPopup(auth,new GoogleAuthProvider()),user:()=>auth.currentUser,send:(c,d)=>set(ref(db,'g/'+c+'/dm'),d),listen:(c,cb)=>onValue(ref(db,'g/'+c+'/dm'),x=>cb(x.val())),sendN:(c,d)=>set(ref(db,'g/'+c+'/notes'),d),listenN:(c,cb)=>onValue(ref(db,'g/'+c+'/notes'),x=>cb(x.val())),sendF:(c,d)=>set(ref(db,'g/'+c+'/fix'),d),listenF:(c,cb)=>onValue(ref(db,'g/'+c+'/fix'),x=>cb(x.val()))};
