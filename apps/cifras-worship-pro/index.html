@@ -284,6 +284,9 @@ body.hm{background:#0a0c12}
 #cfg.on,#alv.on{display:flex}
 .alg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
 .alg button{min-height:56px;font-size:15px;line-height:1.2;padding:6px 8px;white-space:normal}
+.alg button.all b{color:var(--or);margin-left:4px}
+.alg button.alb{grid-column:1/-1;min-height:48px;opacity:.85}
+@media(min-width:700px){.alg{grid-template-columns:1fr 1fr 1fr}}
 #alt{width:100%;min-height:60px;font-size:16px;border-radius:12px;padding:8px 10px;background:var(--bg,#0b0f1a);color:var(--ink);border:1px solid var(--line);box-sizing:border-box;font-family:inherit}
 #alst{font-size:13px;margin-top:8px;color:#c9d2f2}
 .cfb{width:100%;max-width:560px;max-height:72vh;overflow:auto;background:var(--bar);border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;padding:14px 16px calc(var(--nb,48px) + 14px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.6)}
@@ -448,6 +451,7 @@ input[type=range]{width:100%;accent-color:#ff9a3d}
 <div id="fxb" onclick="fxAsk()"></div>
 <div id="fxm"><div class="mb"><h3>🔔 Cifra corrigida pelo DM</h3><p id="fxt" style="margin:6px 0"></p><div class="mr"><button class="p" onclick="fxApply()">✅ Atualizar agora</button><button onclick="fxLater()">Depois</button></div></div></div>
 <div id="nvm"><div class="mb"><h3>✨ Novidades da versão <span id="nvv"></span></h3><ul>
+<li><b>📣 Alertas novos (DM):</b> Subir/Baixar volume, Subir/Baixar retorno, Falta voz nos fones, Microfone e Instrumento sem som abrem a lista <b>de quem</b> (mics, teclado, violão, guitarra, baixo, bateria). Novos: tela de retorno sem letra, púlpito, pilhas pro DM, retorno de chão, playback, luz e outros.</li>
 <li><b>📣 Alerta para a House Mix</b> (só o DM): no modo DM aparece o botão <b>📣 House</b> no menu de baixo. Um toque manda o recado em vermelho para a tela do Lumen.</li>
 <li><b>📝 Minhas cifras:</b> na tela principal, toque em <b>Minhas cifras › ＋ Minha cifra</b>. Preencha a ficha (nome, autor, tom, BPM, YouTube e categoria) e depois digite ou cole a cifra, com os acordes em cima da letra ou no texto.</li>
 <li>Suas cifras ficam <b>só no seu aparelho</b>. Você pode abrir, editar, excluir e colocar nas suas playlists (botão <b>📝 Adicionar das Minhas cifras</b>).</li>
@@ -459,6 +463,7 @@ input[type=range]{width:100%;accent-color:#ff9a3d}
 <div id="alv" onclick="if(event.target===this)alClose()"><div class="cfb">
  <div class="cfh"><b>📣 Alerta para a House Mix</b><button onclick="alClose()" aria-label="Fechar">✖</button></div>
  <div class="lb" style="margin-bottom:10px;font-size:13px">Aparece em vermelho, com bipe, na tela do Lumen (só para o operador, nunca no telão). Um toque já envia.</div>
+ <div id="alq" class="lb" style="font-size:15px;margin-bottom:8px"></div>
  <div class="alg" id="alg"></div>
  <textarea id="alt" maxlength="140" placeholder="Ou escreva o recado…"></textarea>
  <div class="row2" style="display:flex;gap:8px;margin-top:8px"><button class="big" style="flex:2" onclick="alSend($('alt').value)">📣 Enviar recado</button><button class="big" style="flex:1" onclick="alClear()">🧹 Tirar da tela</button></div>
@@ -519,7 +524,7 @@ input[type=range]{width:100%;accent-color:#ff9a3d}
 </div>
 <div id="fab"><button id="nbtn" onclick="bar(true)" style="display:none" aria-label="Mostrar menu">☰</button><button id="sfl" aria-label="Rolagem automática"><span id="sfI">▶</span><small id="sfs"></small></button><button id="mfl" onclick="mToggle(false)" aria-label="Desligar metrônomo"><span>■</span><small id="mflb"></small></button></div></div>
 <script>
-const VER='2.4',$=id=>document.getElementById(id);
+const VER='2.4.1',$=id=>document.getElementById(id);
 ['cfg','alv','nvm','esm','rpm','cfm','fxm','dmt','mce'].forEach(i=>{const e=$(i);if(e)document.body.appendChild(e)});
 const ICON=`<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2f7a"/><stop offset="1" stop-color="#9a3fb4"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="url(#g1)"/><rect x="3" y="3" width="114" height="114" rx="25" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/><path d="M40 30H27v60h13M80 30h13v60H80" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/><ellipse cx="55" cy="75" rx="10" ry="7.5" transform="rotate(-20 55 75)" fill="url(#g2)"/><path d="M63.5 72V40c10 1 15 7 13 17" fill="none" stroke="url(#g2)" stroke-width="5" stroke-linecap="round"/></svg>`;
 $('si').innerHTML=ICON;$('spv').textContent='Versão '+VER;
@@ -1240,11 +1245,23 @@ function ulApply(){document.body.classList.remove('nul')}
 function cfgTab(n){for(let i=1;i<=4;i++){$('cfp'+i).classList.toggle('on',i===n);$('cft'+i).classList.toggle('on',i===n)}}
 function cfgOpen(){cfgTab(1);$('cfv').textContent='Cifras Worship Pro · versão '+VER;$('ccd').style.display=canDM?'':'none';tintApply();ulApply();$('fsv').textContent=fs+'px';$('cdm').textContent=canDM?'🚪 Sair do modo DM':'🎙 Entrar como DM';$('cfg').classList.add('on')}
 function cfgClose(){const c=$('cfg');if(c)c.classList.remove('on')}
-/* Alerta para a House Mix (2.4): o DM grava g/<código>/al = {id, m, t}. O Lumen escuta e mostra em vermelho
+/* Alerta para a House Mix (2.4; recados com lista na 2.4.1): o DM grava g/<código>/al = {id, m, t}. O Lumen escuta e mostra em vermelho
    só na tela do operador. "Tirar da tela" grava null. Só o DM consegue gravar (regra do g/). */
-const ALQ=['🔊 Subir meu retorno','🔉 Baixar meu retorno','🎤 Microfone sem som','🎸 Instrumento sem som','📢 Baixar o volume','🗣 Falta voz no PA','⚡ Microfonia!','🙋 Venha ao palco'];
+/* 2.4.1: recados com lista ("de quem?"). [rótulo, lista]: 'i' = instrumentos/mics, 't' = todos + instrumentos/mics.
+   O recado vai como texto, ex.: "🔉 Baixar volume: Teclado". O Lumen só mostra o texto (não precisa mudar). */
+const ALI=['🎤 Mic ministro','🎤 Mic ministra','🎤 Mic backvocal','🎹 Teclado','🪕 Violão','🎸 Guitarra','🎸 Baixo','🥁 Bateria'];
+const ALQ=[['🔊 Subir volume','i'],['🔉 Baixar volume','i'],['🎧 Subir retorno','i'],['🎧 Baixar retorno','i'],['🎧 Falta voz nos fones','t'],
+ ['🎤 Microfone sem som','i'],['🎸 Instrumento sem som','i'],['⬆️ Aumentar retorno de chão'],['⬇️ Diminuir retorno de chão'],
+ ['🗣 Falta voz no PA'],['⚡ Microfonia!'],['📺 Tela de retorno sem letra'],['🎤 Alguém para levar o púlpito para o palco'],['🔋 Pilhas pro DM'],
+ ['🙋 Venha ao palco'],['🔇 Chiado ou ruído no som'],['▶️ Soltar o playback'],['⏹ Parar o playback'],['💡 Luz do palco'],['👍 Som está bom, obrigado!']];
+const alClean=q=>q.replace(/^\S+\s/,'');
+function alGrid(){$('alg').innerHTML=ALQ.map((q,i)=>'<button onclick="alPick('+i+')"'+(q[1]?' class="all"':'')+'>'+esc(q[0])+(q[1]?' <b>›</b>':'')+'</button>').join('');$('alq').textContent=''}
+function alPick(i){const q=ALQ[i];if(!q[1]){alSend(q[0]);return}
+ const L=(q[1]==='t'?['👥 Todos']:[]).concat(ALI);
+ $('alq').innerHTML='<b>'+esc(q[0])+'</b> · de quem?';
+ $('alg').innerHTML=L.map(x=>'<button onclick="alSend(this.dataset.m)" data-m="'+esc(q[0]+': '+alClean(x))+'">'+esc(x)+'</button>').join('')+'<button class="alb" onclick="alGrid()">↩ Voltar</button>'}
 let alLast=null;
-function alOpen(){if(!canDM||!gcode){alert('Só o DM, com o código do grupo, manda alerta.');return}$('alg').innerHTML=ALQ.map((q,i)=>'<button onclick="alSend(ALQ['+i+'])">'+esc(q)+'</button>').join('');alStat();$('alv').classList.add('on')}
+function alOpen(){if(!canDM||!gcode){alert('Só o DM, com o código do grupo, manda alerta.');return}alGrid();alStat();$('alv').classList.add('on')}
 function alClose(){$('alv').classList.remove('on')}
 function alStat(){const h=x=>{const d=new Date(x);return String(d.getHours()).padStart(2,'0')+'h'+String(d.getMinutes()).padStart(2,'0')};$('alst').textContent=alLast?(alLast.m?'Último enviado às '+h(alLast.t)+': '+alLast.m:'Alerta tirado da tela às '+h(alLast.t)+'.'):''}
 async function alSend(m){m=String(m||'').trim().slice(0,140);if(!m){alert('Escolha um alerta ou escreva o recado.');return}if(!window.FB||!gcode||!canDM){alert('Sem conexão ou sem login de DM.');return}
