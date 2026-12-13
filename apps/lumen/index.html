@@ -525,6 +525,11 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
 .vctl .vt{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;margin-left:auto}
 
 /* ordem do culto */
+.logobtn{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 9px 0 4px;margin-right:2px;border-radius:7px;border:1px solid var(--line2);background:var(--panel2);color:var(--muted);font:700 11px Inter,system-ui,sans-serif;letter-spacing:.1em;cursor:pointer;transition:.12s;flex:none}
+.logobtn:hover{background:var(--hover);color:var(--text)}
+.logobtn .lgth{width:18px;height:18px;border-radius:4px;background:#2a2f37 center/contain no-repeat;border:1px dashed #4a4f5a;flex:none}
+.logobtn.has .lgth{border:0;background-color:#000}
+.logobtn.on{color:#fff;background:rgba(255,77,79,.14);border-color:rgba(255,77,79,.6)}
 .sec{border-radius:11px;margin-bottom:7px;background:var(--panel2);border:1px solid color-mix(in srgb,var(--c) 60%,transparent);overflow:hidden;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 10%,transparent)}
 .sec-h{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 11px;cursor:pointer;user-select:none}
 .sec-h .dot{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent);flex:none}
@@ -1667,6 +1672,7 @@ body.glow-on .panel.inuse,body.glow-on .crcol.inuse{border-color:rgba(215,255,58
     <div class="col">
       <section class="panel" id="pOrder" style="flex:1.7">
         <div class="ph"><h3>Ordem do culto</h3><span class="sp"></span>
+          <button class="logobtn" id="btnLogo" title="LOGO: clique para pôr a logo no ar na hora (clique de novo para tirar). Botão direito: trocar a imagem."><i class="lgth"></i>LOGO</button>
           <button class="icon-btn" id="btnAddSec" title="Nova seção" data-i="plus"></button></div>
         <div class="pcbar" id="pcBar" hidden></div>
         <div class="pcbar litbar" id="litBar" hidden></div>
@@ -2249,7 +2255,7 @@ const P = {
 const icon = (n, s=16) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[n]||''}</svg>`;
 function hydrateIcons(root=document){ root.querySelectorAll('[data-i]').forEach(el=>{ el.insertAdjacentHTML('afterbegin', icon(el.dataset.i, +(el.dataset.s||16))); el.removeAttribute('data-i'); }); }
 
-const VERSION = '2.17.1';
+const VERSION = '2.18.0';
 let toastT;
 function toast(msg, ms=2600){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),ms); }
 
@@ -3324,7 +3330,7 @@ async function netPing(){
   renderNet(); if(NET.up){ netPush(); netUpload(); }
 }
 const hashStr = x => { let h=2166136261; for(const c of x){ h^=c.codePointAt(0); h=Math.imul(h,16777619); } return (h>>>0).toString(36); };
-function liveItem(){ const L=R.live; if(!L || (L.type!=='video' && L.type!=='image')) return null; return (L.type==='video'?R.videos:R.images).find(x=>x.id===L.id)||null; }
+function liveItem(){ const L=R.live; if(!L || (L.type!=='video' && L.type!=='image')) return null; if(L.id==='logo') return R.logo; return (L.type==='video'?R.videos:R.images).find(x=>x.id===L.id)||null; }
 function netMediaHTML(k){
   const L=R.live; if(!L || (L.type!=='video' && L.type!=='image') || !S.mto[L.type][k]) return '';
   const it=liveItem();
@@ -3624,6 +3630,45 @@ function goMedia(type,item){
   if(NET.up && !item.up) setTimeout(netUpload, 0);
   paint(); markLive(); markMediaLive(); renderOrder(); renderThemes(); logLive();
 }
+/* ---------- LOGO (2.18.0): botão de escape na Ordem do culto ----------
+   A imagem fica guardada no próprio navegador (IndexedDB 'projecao-app', chave 'logo'), então não depende
+   da pasta de mídias. Clique = logo no ar em todas as telas (desliga Tela Lumen e tela preta). Clique com a
+   logo no ar = tira do ar. Sem logo escolhida, o clique abre a escolha da imagem. */
+function logoUI(){
+  const b=$('#btnLogo'); if(!b) return; const L=R.logo, on=!!L && R.live?.id==='logo' && !R.black && !R.lumen;
+  b.classList.toggle('has', !!L); b.classList.toggle('on', on);
+  const th=b.querySelector('.lgth'); const u=L?`url("${L.src}")`:''; if(th && th.style.backgroundImage!==u) th.style.backgroundImage=u;
+  b.title = L ? `LOGO (${L.name}): clique para ${on?'tirar do ar':'pôr no ar na hora'}. Botão direito: trocar a imagem.` : 'LOGO: clique para escolher a imagem da logo. Depois, um clique põe a logo no ar.';
+}
+async function logoLoad(){
+  try{ const d=await idb.get('logo'); if(d && d.blob) R.logo={id:'logo', name:d.name||'Logo', src:URL.createObjectURL(d.blob), key:'logo|'+d.blob.size, fname:d.name||'logo'}; }catch(e){}
+  logoUI();
+}
+async function logoSet(blob, name){
+  if(!blob) return;
+  const was=R.live?.id==='logo', old=R.logo;
+  try{ await idb.set('logo', {name, blob}); }catch(e){ return toast('Não consegui guardar a logo: '+e.message, 5000); }
+  R.logo={id:'logo', name, src:URL.createObjectURL(blob), key:'logo|'+blob.size, fname:name};
+  if(was) goMedia('image', R.logo);
+  if(old) setTimeout(()=>URL.revokeObjectURL(old.src), 3000);
+  logoUI(); toast(`“${name}” agora é a LOGO. Um clique no botão LOGO põe no ar.`, 3500);
+}
+function logoPick(){
+  const f=document.createElement('input'); f.type='file'; f.accept='image/*';
+  f.onchange=()=>{ const x=f.files[0]; if(x && isImg(x)) logoSet(x, nm(x)); else if(x) toast('Escolha um arquivo de imagem (jpg, png…).', 4000); };
+  f.click();
+}
+async function logoFromItem(v){ try{ const b=await (await fetch(v.src)).blob(); logoSet(b, v.name); }catch(e){ toast('Não consegui usar esta imagem: '+e.message, 5000); } }
+function logoGo(){
+  if(!R.logo) return logoPick();
+  if(R.live?.id==='logo' && !R.black && !R.lumen) return stopLive();
+  R.lumen=false; R.black=false; goMedia('image', R.logo);
+}
+function logoMenu(x,y){
+  ctxMenu(x,y,[...(R.logo?[{label:R.live?.id==='logo'?'Tirar a logo do ar':'Pôr a logo no ar',icon:'play',run:logoGo}]:[]),
+    {label:R.logo?'Trocar a imagem da logo…':'Escolher a imagem da logo…',icon:'image',run:logoPick},
+    ...(R.logo?['-',{label:'Esquecer a logo',icon:'trash',danger:true,run:async()=>{ if(R.live?.id==='logo') stopLive(); try{ await idb.del('logo'); }catch(e){} R.logo=null; logoUI(); toast('Logo esquecida.'); }}]:[])]);
+}
 function stopLive(){ R.live=null; R.tOv=null; paint(); markLive(); markMediaLive(); renderOrder(); renderThemes(); }
 function toggleHide(){ R.hide=!R.hide; paint(); }
 function toggleBlack(){ R.black=!R.black; paint(); }
@@ -3645,7 +3690,7 @@ function renderLiveUI(){
   $('.screen[data-kind="proj"]').classList.toggle('onair', on);
   $('#qaHide').classList.toggle('on', R.hide);
   $('#qaBlack').classList.toggle('on', R.black);
-  $('#lumBtn').classList.toggle('on', !!R.lumen);
+  $('#lumBtn').classList.toggle('on', !!R.lumen); logoUI();
   $$('[data-qa="hide"]').forEach(x=>x.classList.toggle('on',R.hide)); $$('[data-qa="black"]').forEach(x=>x.classList.toggle('on',R.black));
   $$('.bpill').forEach(x=>x.classList.toggle('on', !!R.live && !R.black));
   const L=liveInfo();
@@ -3889,7 +3934,7 @@ function mMoveMenu(list,v,x,y){
 function mItemMenu(list,v,x,y){
   const vid=list==='videos', inMax=!$('#mediaMax').hidden;
   ctxMenu(x,y,[{label:'Pôr no ar',icon:'play',run:()=>goMedia(MK[list].type,v)},
-    ...(vid?[{label:v.loop?'Desligar loop':'Repetir (loop)',icon:'loop',run:()=>toggleLoop(v)}]:[]),
+    ...(vid?[{label:v.loop?'Desligar loop':'Repetir (loop)',icon:'loop',run:()=>toggleLoop(v)}]:[{label:'Usar como LOGO',icon:'star',run:()=>logoFromItem(v)}]),
     '-',...addToItems(v.name,MK[list].type),'-',
     {label:'Mover para outra pasta…',icon:'folder',run:()=>mMoveMenu(list,v,x,y)},
     ...(inMax?[]:[{label:'Maximizar esta caixa',icon:'expand',run:()=>mmOpen(list)}]),
@@ -8699,6 +8744,7 @@ function lumenSet(on){
 
 const TIPS = () => [
   {t:'Tela Lumen enquanto prepara', p:`O app sempre abre com a <b>Tela Lumen</b> ligada: telão, Retorno e Outra tela ficam com a imagem do Lumen enquanto você monta o culto. Quando for começar, desligue no botão do topo ou com ${kbdHTML(keysOf('lumen')[0])}.`},
+  {t:'Botão LOGO', p:`No alto da <b>Ordem do culto</b>, o botão <b>LOGO</b> põe a logo no ar na hora, em qualquer momento do culto (clique de novo para tirar). Para escolher a imagem, clique com o botão direito nele ou, em <b>Fotos e Cartelas</b>, clique com o botão direito numa imagem e escolha <b>Usar como LOGO</b>.`},
   {t:'Ordem do culto', p:`Na aba <b>Principal</b>, monte a <b>Ordem do culto</b> por seções: músicas, vídeos, fotos, versículos e o Pré-culto. No culto, é só seguir a lista de cima para baixo.`},
   {t:'Passar as telas da letra', p:`${kbdHTML(keysOf('next')[0])} avança e ${kbdHTML(keysOf('prev')[0])} volta. Para limpar só o texto use ${kbdHTML(keysOf('hide')[0])}; para tela preta, ${kbdHTML(keysOf('black')[0])}.`},
   {t:'Bíblia rápida', p:`Na aba <b>Bíblia</b>, digite a referência (ex.: <b>jo 3 16</b>) e aperte <kbd>Enter</kbd>. <kbd>Shift</kbd>+clique junta vários versículos, e o botão direito manda para a Ordem do culto.`},
@@ -8806,6 +8852,7 @@ function init(){
   if($('#pcPrev')) scrOvInit($('#pcPrev'), 'pcPrev', false, ()=>drawPCPrev());
   bind();
   $('#lumBtn').onclick=()=>lumenSet(!R.lumen);
+  $('#btnLogo').onclick=logoGo; $('#btnLogo').oncontextmenu=e=>{ e.preventDefault(); logoMenu(e.clientX,e.clientY); }; logoLoad();
   splashStart();
   renderLib(); renderSong(); renderOrder(); renderMedia(); renderMto(); renderThemes(); renderDisplay(); renderFxChip();
   applyCollapse(); renderKeysBar(); renderFmt(); folderInit(); loadBibles();
