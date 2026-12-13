@@ -719,6 +719,16 @@ textarea{resize:vertical;line-height:1.55}
 .bver .bvn small{color:var(--dim);font-size:11px}
 .bver.ok small{color:#4ADE80}
 .bonair{font-size:12px}
+/* 2.19.0: prévia do versículo em outra versão (mouse parado no botão da versão) */
+#bVerTip{position:fixed;z-index:120;width:380px;max-width:calc(100vw - 24px);padding:12px 14px 11px;border-radius:12px;background:#15181e;border:1px solid var(--line2);box-shadow:0 14px 40px rgba(0,0,0,.55);pointer-events:none;opacity:0;transform:translateY(-4px);transition:opacity .15s,transform .15s}
+#bVerTip.on{opacity:1;transform:none}
+#bVerTip .bvh{display:flex;align-items:baseline;gap:8px;margin-bottom:7px}
+#bVerTip .bvh b{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--ink);background:var(--accent);padding:2px 7px;border-radius:6px}
+#bVerTip .bvh span{font-size:11.5px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bVerTip .bvr{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+#bVerTip p{margin:0 0 6px;font-size:14.5px;line-height:1.5;color:#E8EAED}
+#bVerTip p sup{color:var(--accent);font-weight:700;font-size:10px;margin-right:4px}
+#bVerTip .bvf{font-size:11px;color:var(--dim);border-top:1px solid var(--line);padding-top:7px;margin-top:4px}
 .vchip.add{border-style:dashed;color:var(--accent);border-color:rgba(215,255,58,.45);min-width:30px}
 .panel.collapsed{min-height:0!important;max-height:none!important}
 .bsec{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-top:4px}
@@ -2255,7 +2265,7 @@ const P = {
 const icon = (n, s=16) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[n]||''}</svg>`;
 function hydrateIcons(root=document){ root.querySelectorAll('[data-i]').forEach(el=>{ el.insertAdjacentHTML('afterbegin', icon(el.dataset.i, +(el.dataset.s||16))); el.removeAttribute('data-i'); }); }
 
-const VERSION = '2.18.1';
+const VERSION = '2.19.0';
 let toastT;
 function toast(msg, ms=2600){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),ms); }
 
@@ -2348,7 +2358,9 @@ if(!Array.isArray(S.thDirs)) S.thDirs=[];
 if(!S.thIn || typeof S.thIn!=='object') S.thIn={};
 if(!S.thClosed || typeof S.thClosed!=='object') S.thClosed={};
 if(typeof S.thView!=='string') S.thView='all';
-const FX_TEXT=[0,250,500,1000,1500,2000];
+const FX_TEXT=[250,500,1000,1500,2000];   // 2.19.0: sem "Corte": toda troca tem fade
+if(!S.fxSoft){ S.fx.video=Math.max(S.fx.video||0,1500); S.fx.image=Math.max(S.fx.image||0,1500); S.fxSoft=1; }   // 2.19.0: foto ↔ vídeo com fade de 1,5 s
+for(const k of ['video','image','black']) S.fx[k]=Math.max(300, +S.fx[k]||0);
 if(!FX_TEXT.includes(S.fx.text)) S.fx.text = FX_TEXT.reduce((a,b)=>Math.abs(b-S.fx.text)<Math.abs(a-S.fx.text)?b:a);
 S.ui = {...(S.ui||{}), col:{...DEF.ui.col, ...(S.ui?.col||{})}};
 S.keys = S.keys || {}; S.scr = S.scr || {}; S.vloop = S.vloop || {};
@@ -2789,23 +2801,37 @@ function fadeVol(v, ms){
   if(!v || v.muted || !ms){ return; } const v0=v.volume, t0=performance.now();
   const id=setInterval(()=>{ const k=Math.min(1,(performance.now()-t0)/ms); try{ v.volume=Math.max(0, v0*Math.pow(1-k,2)); }catch(e){} if(k>=1) clearInterval(id); }, 25);
 }
-// pré-culto: corte seco sem tela preta. O item novo entra escondido por baixo e só aparece
-// quando já tem imagem; aí o anterior sai na hora.
-function setLSwap(el, html){
-  if(!el || el._h===html) return false; el._h=html;
-  const olds=[...el.children];
+// 2.19.0: troca de mídia sempre suave (nunca corte seco). O item novo entra escondido por cima e só
+// começa a aparecer quando já tem imagem (nunca pisca preto); aí acende em ms enquanto o anterior
+// continua por baixo e só depois sai. Sem item novo, o anterior apaga em ms. ms = 0 → troca na hora (Retorno).
+// onShown: chamado quando a troca terminou (o novo já cobre a tela toda).
+function setLSwap(el, html, ms, onShown){
+  if(!el || el._h===html) return false; el._h=html; ms=ms||0;
+  const olds=[...el.children].filter(o=>!o._going);
   const kill=o=>{ o.querySelectorAll('video').forEach(v=>{ try{ v.pause(); v.removeAttribute('src'); v.load(); }catch(e){} }); o.remove(); };
-  olds.forEach(o=>{ o.classList.add('out'); o.style.transition='none'; o.querySelectorAll('video').forEach(v=>{ v.muted=true; }); });
-  if(!html){ olds.forEach(kill); return true; }
-  const d=el.ownerDocument.createElement('div'); d.className='fx'; d.innerHTML=html; d.style.opacity='.002'; d.style.transition='none';  // quase invisível (não 0): assim o Chrome já desenha os quadros do vídeo novo
+  const sndOut=o=>{ const vs=[...o.querySelectorAll('video')], snd=vs.filter(v=>!v.muted && !v.paused), aMs=snd.length ? Math.max(ms, S.fx.audio||0) : 0;
+    if(aMs) snd.forEach(v=>fadeVol(v,aMs)); else vs.forEach(v=>{ v.muted=true; }); return aMs; };
+  olds.forEach(o=>{ o._going=1; o.classList.add('out');
+    if(o._pending){ o._dead=1; kill(o); return; } });           // o que ainda nem tinha aparecido sai na hora (é invisível)
+  const live=olds.filter(o=>!o._dead);
+  if(!html){
+    live.forEach(o=>{ const aMs=sndOut(o); if(ms>0){ o.style.transition=`opacity ${ms}ms ease`; o.style.opacity='0'; } else o.style.opacity='0';
+      const life=Math.max(ms,aMs); if(life>0) setTimeout(()=>kill(o), life+80); else kill(o); });
+    if(onShown) setTimeout(onShown, ms); return true;
+  }
+  const d=el.ownerDocument.createElement('div'); d.className='fx'; d.innerHTML=html; d.style.opacity='.002'; d.style.transition='none'; d._pending=1;  // quase invisível (não 0): assim o Chrome já desenha os quadros do vídeo novo
   el.appendChild(d);
-  let done=false; const show=()=>{ if(done) return; done=true; d.style.opacity='1'; setTimeout(()=>olds.forEach(kill), 450); };  // o anterior fica por baixo mais um instante: nunca aparece preto no meio
+  let done=false; const show=()=>{ if(done || d._dead) return; done=true; d._pending=0;
+    if(ms>0){ d.style.transition=`opacity ${ms}ms ease`; void d.offsetWidth; }
+    d.style.opacity='1';
+    live.forEach(o=>{ const aMs=sndOut(o); setTimeout(()=>kill(o), Math.max(ms,aMs)+120); });   // o anterior fica por baixo até o novo cobrir tudo
+    setTimeout(()=>{ if(d._dead) return; d._full=1; if(onShown) onShown(); }, ms+40); };
   const v=d.querySelector('video'), im=d.querySelector('img');
   if(v){ const pin=+(v.dataset.in||0), w=el.ownerDocument.defaultView;
     const chk=()=>{ if(!done && v.readyState>=2 && !v.seeking && v.currentTime>=pin-.05){ v.removeEventListener('timeupdate',chk); (w.requestAnimationFrame||setTimeout)(()=>(w.requestAnimationFrame||setTimeout)(show)); } };
-    v.addEventListener('timeupdate',chk); v.addEventListener('playing',chk); }
+    v.addEventListener('timeupdate',chk); v.addEventListener('playing',chk); v.addEventListener('loadeddata',()=>{ if(v.paused) setTimeout(()=>{ if(v.paused) show(); },120); }); }
   else if(im){ if(im.complete && im.naturalWidth) show(); else { im.onload=show; im.onerror=show; } }
-  else show();
+  else { const w=el.ownerDocument.defaultView; (w.requestAnimationFrame||setTimeout)(show); }
   setTimeout(show, 2500);
   return true;
 }
@@ -2832,7 +2858,7 @@ function setLF(el, html, ms, seq){
   }
   return true;
 }
-function fxMs(k){ if(k==='ret') return 0; let t=R.live?.type || R.lastType || 'text'; if(t==='bible') t='text'; return S.fx[t]||0; }
+function fxMs(k){ if(k==='ret') return 0; let t=R.live?.type || R.lastType || 'text'; if(t==='bible') t='text'; if(t==='cria') t='image'; return S.fx[t] || S.fx.image || 1500; }   // 2.19.0: nunca corte seco
 const mtoT = t => S.mto[t==='cria'?'image':t];
 const liveLoop = () => R.live?.type==='video' && !R.live.pc && !!R.videos.find(x=>x.id===R.live.id)?.loop;
 
@@ -3242,10 +3268,11 @@ function drawStage(st, k, isPreview){
   }
   const ret = k==='ret';
   const mOn = !!(R.live && (R.live.type==='video'||R.live.type==='image'||R.live.type==='cria') && mtoT(R.live.type)?.[k]);
-  st.className = 'stage k-'+k + (!ret && R.black ? ' is-black' : '') + (mOn ? ' media-on' : '') + (lumOn(k) ? ' is-lumen' : '');
+  if(!mOn) st._mOk=false;   // 2.19.0: o fundo do tema só some depois que a foto/vídeo já cobriu a tela (sem piscar preto na troca)
+  st.className = 'stage k-'+k + (!ret && R.black ? ' is-black' : '') + (mOn && st._mOk ? ' media-on' : '') + (lumOn(k) ? ' is-lumen' : '');
   setL(st.querySelector('.L.black'), lumenHTML());
   const Q = n => st.querySelector('.L.'+n);
-  if(setL(Q('bg'), ret ? '' : (R.bgImg ? `<div class="bgimg" style="background-image:url('${R.bgImg}')"></div>` : bgHTML(effTheme(), isPreview)))) bgVideoRate(Q('bg'));
+  if(setLSwap(Q('bg'), ret ? '' : (R.bgImg ? `<div class="bgimg" style="background-image:url('${R.bgImg}')"></div>` : bgHTML(effTheme(), isPreview)), ret ? 0 : Math.max(600, S.fx.text||0))) bgVideoRate(Q('bg').lastElementChild);   // 2.19.0: troca de fundo também com fade
   let media='';
   const mt = R.live && (R.live.type==='image' || R.live.type==='video' || R.live.type==='cria') ? mtoT(R.live.type) : null;
   if(mt && (mt[k] || (k==='proj' && R.live.id==='logo')))   // 2.18.1: a LOGO sempre vai para a Projeção
@@ -3253,7 +3280,10 @@ function drawStage(st, k, isPreview){
   Q('media').classList.toggle('fill', !!(mt && mt.fill) && R.live?.type!=='cria');
   const ms=fxMs(k);
   Q('black').style.transition=`opacity ${ret?0:S.fx.black}ms ease`;
-  if(((R.live?.pc || !ms) ? setLSwap(Q('media'), media) : setLF(Q('media'), media, ms)) && media && R.live?.type==='video'){
+  const mDone=()=>{ if(!st._mOk && st.querySelector('.L.media>.fx:not(.out)')){ st._mOk=true; st.classList.add('media-on'); } };
+  const mChg=setLSwap(Q('media'), media, ms, media ? mDone : null);
+  if(mOn && !mChg && !st._mOk && Q('media').querySelector('.fx:not(.out)')?._full) mDone();
+  if(mChg && media && R.live?.type==='video'){
     const v=Q('media').lastElementChild.querySelector('video');
     v.loop=liveLoop();
     const name=R.live.name, ref = R.live.pc ? (allVideos().find(x=>x!==v && x.dataset.n===String(R.live.pc.n) && x.readyState>0) || null) : mainVideo(v);   // pré-culto: só sincroniza com o mesmo clipe
@@ -5398,7 +5428,8 @@ function renderRepForm(){
     <div class="rsts">${stepper('m.batismos','Batismos',r.marcos.batismos,'#5A616C')}${stepper('m.decisoes','Decisões no apelo',r.marcos.decisoes,'#5A616C')}${stepper('m.membros','Novos membros',r.marcos.membros,'#5A616C')}</div>
     <label>Observações<textarea data-rf="obs" rows="3" placeholder="Algo que vale lembrar deste culto">${esc(r.obs||'')}</textarea></label>
     ${r.dur?`<div class="teinfo">Duração cronometrada: <b>${r.dur} min</b>${r.ini?` (início ${r.ini})`:''}</div>`:''}
-    <label class="tg">Incluir as músicas no texto do WhatsApp<input type="checkbox" data-ra="wasongs" ${REP.wa.songs?'checked':''}><i></i></label>`;
+    <label class="tg">Incluir as músicas no texto do WhatsApp<input type="checkbox" data-ra="wasongs" ${REP.wa.songs?'checked':''}><i></i></label>
+    <label class="tg">Incluir as observações no texto do WhatsApp<input type="checkbox" data-ra="waobs" ${REP.wa.obs?'checked':''}><i></i></label>`;
 }
 function repWA(r){
   const t = r.nome ? r.nome : r.tipo==='Celebração' ? 'Culto de Celebração' : r.tipo==='Santa Ceia' ? 'Culto de Santa Ceia' : r.tipo;
@@ -5414,6 +5445,7 @@ function repWA(r){
   const mk=[]; if(repN(r.marcos.batismos)) mk.push(`Batismos: ${r.marcos.batismos}`); if(repN(r.marcos.decisoes)) mk.push(`Decisões: ${r.marcos.decisoes}`); if(repN(r.marcos.membros)) mk.push(`Novos membros: ${r.marcos.membros}`);
   if(mk.length) L.push('', ...mk);
   if(REP.wa.songs && r.musicas.length){ L.push('', 'Músicas:', ...r.musicas.map(m=>'• '+m)); }
+  if(REP.wa.obs && String(r.obs||'').trim()){ L.push('', 'Observações:', String(r.obs).trim()); }   // 2.19.0
   return L.join('\n');
 }
 function repCopy(txt, ok){ (navigator.clipboard?.writeText(txt)||Promise.reject()).then(()=>toast(ok)).catch(()=>{ modal({title:'Copie o texto', ok:'Fechar', body:`<textarea rows="14" style="width:100%">${esc(txt)}</textarea>`, onOk:()=>{} }); }); }
@@ -5562,7 +5594,7 @@ function bindRep(){
   V.addEventListener('click',e=>{
     const b=e.target.closest('[data-ra],[data-step]'); if(!b) return;
     if(b.dataset.ra==='new') return repNew();
-    if(b.dataset.ra==='wasongs') return;
+    if(b.dataset.ra==='wasongs' || b.dataset.ra==='waobs') return;
     const r=cur(); if(!r) return;
     if(b.dataset.step){ const k=b.dataset.step, tgt=k.startsWith('m.')?r.marcos:r.c, kk=k.replace(/^m\./,''); tgt[kk]=Math.max(0, repN(tgt[kk])+ +b.dataset.d); const inp=V.querySelector(`[data-rc="${k}"]`); if(inp) inp.value=tgt[kk]; return touch(r); }
     const a=b.dataset.ra;
@@ -5582,6 +5614,7 @@ function bindRep(){
     if(x.dataset.rl && x.tagName!=='SELECT'){ setPath(r, x.dataset.rl, x.value); return touch(r); } });
   V.addEventListener('change',e=>{ const x=e.target, r=cur();
     if(x.dataset.ra==='wasongs'){ REP.wa.songs=x.checked; repSave(); return; }
+    if(x.dataset.ra==='waobs'){ REP.wa.obs=x.checked; repSave(); return; }
     if(!r) return;
     if(x.dataset.rf==='date'){ if(!x.value) return; r.date=x.value; return touch(r,true); }
     if(x.dataset.rf==='tipo'){ if(x.value==='__new'){ x.value=r.tipo; return modal({title:'Novo tipo de culto', ok:'Criar', body:'<label>Nome<input id="fRt" placeholder="Ex.: Culto de Jovens"></label>', onOk:m=>{ const v=m.querySelector('#fRt').value.trim(); if(!v) return false; if(!REP.types.includes(v)) REP.types.push(v); r.tipo=v; touch(r,true); }}); } r.tipo=x.value; return touch(r,true); }
@@ -7028,7 +7061,7 @@ function renderBible(){
   $('#bBookName').textContent=bk.n;
   $('#bChaps').innerHTML=`<div class="bchaps">${Array.from({length:bk.c},(_,i)=>`<button class="ch ${i+1===B.c?'on':''}" data-c="${i+1}">${i+1}</button>`).join('')}</div>`;
   const vers=[...B.vers, {sig:'DEMO'}];
-  $('#bVers').innerHTML=vers.map(v=>{ const has = v.sig==='DEMO' || !!R.bibles[v.sig]; return `<button class="vchip ${B.ver===v.sig?'on':''} ${has?'':'off'}" data-ver="${v.sig}" title="${esc(verOf(v.sig)?.name||'')}${has?'':' · ainda não importada'}">${verLbl(v.sig)}</button>`; }).join('')
+  $('#bVers').innerHTML=vers.map(v=>{ const has = v.sig==='DEMO' || !!R.bibles[v.sig]; return `<button class="vchip ${B.ver===v.sig?'on':''} ${has?'':'off'}" data-ver="${v.sig}">${verLbl(v.sig)}</button>`; }).join('')
     + `<button class="vchip add" data-addver title="Importar outra versão (ex.: ACF, AA, NAA)">+</button>`;
   $('#bTitle').textContent=`${bk.n} ${B.c}`;
   $('#bSub').textContent=verOf(B.ver)?.name||'';
@@ -7348,8 +7381,8 @@ function fxModal(){
   const textRow=`<div class="fxr" style="display:flex;align-items:center;gap:14px"><span style="width:130px;flex:none">Letras (música)</span><div class="fx-seg" id="fxText">${FX_TEXT.map(v=>`<button type="button" data-ft="${v}" class="${S.fx.text===v?'on':''}">${v?(v/1000).toLocaleString('pt-BR')+' s':'Corte'}</button>`).join('')}</div></div>
     <div class="fx-note" style="margin-top:-6px">Na letra, o trecho atual <b>apaga por completo</b> e só então o próximo <b>acende</b>. O tempo escolhido vale para cada etapa (apagar e acender).</div>`;
   modal({ title:'Transições', ok:'Pronto',
-    body:`<div class="fx-note">Duração do fade quando o conteúdo troca na Projeção e na Outra tela. Arraste até o início para <b>corte seco</b>.<br>O Retorno troca na hora, para o palco nunca ficar esperando.</div>`
-      + textRow + rows.map(([k,n])=>`<label class="fxr"><span>${n}</span><input type="range" min="0" max="3000" step="100" value="${S.fx[k]}" data-fx="${k}"><b>${fxLbl(S.fx[k])}</b></label>`).join(''),
+    body:`<div class="fx-note">Duração do fade quando o conteúdo troca na Projeção e na Outra tela. Nenhuma troca é em corte seco: o mínimo é um fade curto.<br>O Retorno troca na hora, para o palco nunca ficar esperando.</div>`
+      + textRow + rows.map(([k,n])=>`<label class="fxr"><span>${n}</span><input type="range" min="${k==='audio'?0:300}" max="3000" step="100" value="${S.fx[k]}" data-fx="${k}"><b>${fxLbl(S.fx[k])}</b></label>`).join(''),
     onOk:()=>{},
     onClick:(e,m)=>{ const b=e.target.closest('[data-ft]'); if(!b) return; S.fx.text=+b.dataset.ft; save(); m.querySelectorAll('[data-ft]').forEach(x=>x.classList.toggle('on',x===b)); renderFxChip(); return true; } });
   const m=$('#modal');
@@ -7497,7 +7530,24 @@ function bind(){
   const pickBook=b=>{ S.bible.b=b; S.bible.c=1; S.bible.test=b>=39?'nt':'at'; save();
     const q=$('#bQuery'); q.value=BOOKS[b].n+' '; showHint(); renderBible(); $('#bVerses').scrollTop=0; q.focus(); q.setSelectionRange(q.value.length,q.value.length); };
   $('#bChaps').onclick=e=>{ const x=e.target.closest('[data-c]'); if(!x) return; S.bible.c=+x.dataset.c; save(); renderBible(); $('#bVerses').scrollTop=0; };
-  $('#bVers').onclick=e=>{ if(e.target.closest('[data-addver]')){ R.impSig='__new'; return $('#fBible').click(); } const x=e.target.closest('[data-ver]'); if(!x) return; S.bible.ver=x.dataset.ver; save();
+  // 2.19.0: mouse parado sobre outra versão = o mesmo versículo nessa versão, numa caixinha
+  const bvTip=(x)=>{ let t=$('#bVerTip'); if(!x){ if(t) t.classList.remove('on'); return; }
+    if(!t){ t=document.createElement('div'); t.id='bVerTip'; document.body.appendChild(t); }
+    const sig=x.dataset.ver, L=R.live?.type==='bible' ? R.live : null;
+    const b=L?L.b:S.bible.b, c=L?L.c:S.bible.c, v=L?L.v:1, ve=L?Math.min(L.ve||L.v, L.v+3):1;
+    const ch=bibleChapter(sig,b,c), ref=`${BOOKS[b].n} ${c}:${v}${ve>v?'-'+ve:''}`;
+    const body = !ch ? `<div class="bvf" style="border:0;padding:0">A versão <b>${esc(verLbl(sig))}</b> ainda não foi importada.</div>`
+      : Array.from({length:ve-v+1},(_,i)=>v+i).map(n=>`<p><sup>${n}</sup>${esc(ch[n-1]??'(este versículo não existe nesta versão)')}</p>`).join('')
+        + (L&&(L.ve||L.v)>ve?'<p style="color:var(--dim)">…</p>':'')
+        + `<div class="bvf">${sig===S.bible.ver?'Esta é a versão em uso.':L?'Clique para trocar o telão para esta versão.':'Clique para usar esta versão.'}</div>`;
+    t.innerHTML=`<div class="bvh"><b>${esc(verLbl(sig))}</b><span>${esc(verOf(sig)?.name||'')}</span></div><div class="bvr">${esc(ref)}${L?'':' · nada projetado'}</div>${body}`;
+    const r=x.getBoundingClientRect(), w=t.offsetWidth; t.style.left=Math.max(12,Math.min(innerWidth-w-12, r.left+r.width/2-w/2))+'px'; t.style.top=(r.bottom+8)+'px';
+    requestAnimationFrame(()=>t.classList.add('on')); };
+  let bvT=0, bvCur=null;
+  $('#bVers').addEventListener('mouseover',e=>{ const x=e.target.closest('[data-ver]'); if(x===bvCur) return; bvCur=x; clearTimeout(bvT); if(!x) return bvTip(null);
+    bvT=setTimeout(()=>bvTip(x), $('#bVerTip.on')?0:220); });
+  $('#bVers').addEventListener('mouseleave',()=>{ bvCur=null; clearTimeout(bvT); bvTip(null); });
+  $('#bVers').onclick=e=>{ bvCur=null; clearTimeout(bvT); bvTip(null); if(e.target.closest('[data-addver]')){ R.impSig='__new'; return $('#fBible').click(); } const x=e.target.closest('[data-ver]'); if(!x) return; S.bible.ver=x.dataset.ver; save();
     if(R.live?.type==='bible' && bibleChapter(S.bible.ver,R.live.b,R.live.c)){ R.live.ver=S.bible.ver; paint(); }
     renderBible(); };
   let bAnchor=null;
@@ -8554,7 +8604,7 @@ function tabStyleApply(){ const v=S.ui?.tabSty||'box'; document.body.className=d
 // desenha uma linha só: sobe pela lateral da aba, passa por cima dela e contorna toda a área de trabalho embaixo
 function areaFrame(){
   if(!document.body.classList.contains('area-frame')) return;
-  const t=$('.tab.on'), m=[...document.querySelectorAll('.app>main')].find(x=>!x.hidden && x.style.display!=='none' && x.offsetParent);
+  const t=$('.tab.on'), m=[...document.querySelectorAll('.app>main,.app>#connView')].find(x=>!x.hidden && x.style.display!=='none' && x.offsetParent);
   const P=$('#afPath'); if(!t||!m||!P) return;
   const tr=t.getBoundingClientRect(), mr=m.getBoundingClientRect();
   const L=mr.left+4, Rt=mr.right-4, B=mr.bottom-4, T=mr.top+3, x1=tr.left+3, x2=tr.right-3, ty=tr.top+10, r=9, R=12, j=5;
@@ -8567,7 +8617,7 @@ function areaFrame(){
 function areaFrameInit(){
   const go=()=>requestAnimationFrame(areaFrame);
   addEventListener('resize',go);
-  if(window.ResizeObserver){ const ro=new ResizeObserver(go); ro.observe($('#tabs')); document.querySelectorAll('.app>main,.tab').forEach(x=>ro.observe(x)); }
+  if(window.ResizeObserver){ const ro=new ResizeObserver(go); ro.observe($('#tabs')); document.querySelectorAll('.app>main,.app>#connView,.tab').forEach(x=>ro.observe(x)); }
   $('#tabs').addEventListener('click',()=>setTimeout(go,0));
   document.fonts?.ready?.then(go); setTimeout(go,600);
 }
@@ -8746,6 +8796,7 @@ function lumenSet(on){
 
 const TIPS = () => [
   {t:'Tela Lumen enquanto prepara', p:`O app sempre abre com a <b>Tela Lumen</b> ligada: telão, Retorno e Outra tela ficam com a imagem do Lumen enquanto você monta o culto. Quando for começar, desligue no botão do topo ou com ${kbdHTML(keysOf('lumen')[0])}.`},
+  {t:'Qual versão o pastor está lendo?', p:`Na aba <b>Bíblia</b>, pare o mouse sobre uma versão (ARC, NVI…): abre uma caixinha com o <b>mesmo versículo que está no telão</b> naquela versão. Achou a certa? Clique nela e o telão troca na hora.`},
   {t:'Botão LOGO', p:`No alto da <b>Ordem do culto</b>, o botão <b>LOGO</b> (ou a tecla ${kbdHTML(keysOf('logo')[0])}) põe a logo no ar na hora, em qualquer momento do culto (de novo para tirar). Ela sempre aparece na Projeção e vai junto no Backup. Para escolher a imagem, clique com o botão direito nele ou, em <b>Fotos e Cartelas</b>, clique com o botão direito numa imagem e escolha <b>Usar como LOGO</b>.`},
   {t:'Ordem do culto', p:`Na aba <b>Principal</b>, monte a <b>Ordem do culto</b> por seções: músicas, vídeos, fotos, versículos e o Pré-culto. No culto, é só seguir a lista de cima para baixo.`},
   {t:'Passar as telas da letra', p:`${kbdHTML(keysOf('next')[0])} avança e ${kbdHTML(keysOf('prev')[0])} volta. Para limpar só o texto use ${kbdHTML(keysOf('hide')[0])}; para tela preta, ${kbdHTML(keysOf('black')[0])}.`},
