@@ -2255,7 +2255,7 @@ const P = {
 const icon = (n, s=16) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[n]||''}</svg>`;
 function hydrateIcons(root=document){ root.querySelectorAll('[data-i]').forEach(el=>{ el.insertAdjacentHTML('afterbegin', icon(el.dataset.i, +(el.dataset.s||16))); el.removeAttribute('data-i'); }); }
 
-const VERSION = '2.18.0';
+const VERSION = '2.18.1';
 let toastT;
 function toast(msg, ms=2600){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),ms); }
 
@@ -3248,7 +3248,7 @@ function drawStage(st, k, isPreview){
   if(setL(Q('bg'), ret ? '' : (R.bgImg ? `<div class="bgimg" style="background-image:url('${R.bgImg}')"></div>` : bgHTML(effTheme(), isPreview)))) bgVideoRate(Q('bg'));
   let media='';
   const mt = R.live && (R.live.type==='image' || R.live.type==='video' || R.live.type==='cria') ? mtoT(R.live.type) : null;
-  if(mt && mt[k])
+  if(mt && (mt[k] || (k==='proj' && R.live.id==='logo')))   // 2.18.1: a LOGO sempre vai para a Projeção
     media = R.live.type==='cria' ? crLiveHTML(R.live) : R.live.type==='image' ? `<img src="${R.live.src}" alt=""${R.live.pc?` data-n="${R.live.pc.n}"`:''}>` : `<video src="${R.live.src}${R.live.pc?.in?`#t=${R.live.pc.in}`:''}" playsinline preload="auto" data-id="${R.live.id}"${R.live.pc?` data-n="${R.live.pc.n}" data-in="${R.live.pc.in||0}"`:''}></video>`;
   Q('media').classList.toggle('fill', !!(mt && mt.fill) && R.live?.type!=='cria');
   const ms=fxMs(k);
@@ -3638,7 +3638,7 @@ function logoUI(){
   const b=$('#btnLogo'); if(!b) return; const L=R.logo, on=!!L && R.live?.id==='logo' && !R.black && !R.lumen;
   b.classList.toggle('has', !!L); b.classList.toggle('on', on);
   const th=b.querySelector('.lgth'); const u=L?`url("${L.src}")`:''; if(th && th.style.backgroundImage!==u) th.style.backgroundImage=u;
-  b.title = L ? `LOGO (${L.name}): clique para ${on?'tirar do ar':'pôr no ar na hora'}. Botão direito: trocar a imagem.` : 'LOGO: clique para escolher a imagem da logo. Depois, um clique põe a logo no ar.';
+  b.title = L ? `LOGO (${L.name}): clique ou ${keysOf('logo')[0]||'G'} para ${on?'tirar do ar':'pôr no ar na hora'}. Botão direito: trocar a imagem.` : 'LOGO: clique para escolher a imagem da logo. Depois, um clique põe a logo no ar.';
 }
 async function logoLoad(){
   try{ const d=await idb.get('logo'); if(d && d.blob) R.logo={id:'logo', name:d.name||'Logo', src:URL.createObjectURL(d.blob), key:'logo|'+d.blob.size, fname:d.name||'logo'}; }catch(e){}
@@ -7863,6 +7863,7 @@ const ACTIONS=[
   {id:'hide',  g:'Telas',              n:'Limpar texto / mostrar de novo', def:['Escape']},
   {id:'black', g:'Telas',              n:'Tela preta',                  def:['B']},
   {id:'lumen', g:'Telas',              n:'Tela Lumen (liga / desliga)',  def:['Alt+L']},
+  {id:'logo',  g:'Telas',              n:'LOGO (põe / tira do ar)',      def:['G']},
   {id:'liveHide',g:'Telas',            n:'Esconder / mostrar a letra na live (OBS)', def:['L']},
   {id:'orderGo',g:'Ordem do culto',    n:'Projetar o item selecionado', def:['Enter']},
   {id:'tmToggle',g:'Cronômetro',       n:'Iniciar / pausar (mostrar / ocultar)', def:['T']},
@@ -7874,7 +7875,7 @@ const ACTIONS=[
 ];
 const RUN={ next:()=>step(1), prev:()=>step(-1), first:()=>goLive(0),
   verse:()=>goSection('v'), chorus:()=>goSection('r'), bridge:()=>goSection('p'),
-  hide:()=>toggleHide(), black:()=>toggleBlack(), lumen:()=>lumenSet(!R.lumen), liveHide:()=>liveToggleHide(),
+  hide:()=>toggleHide(), black:()=>toggleBlack(), lumen:()=>lumenSet(!R.lumen), logo:()=>logoGo(), liveHide:()=>liveToggleHide(),
   orderGo:()=>{ if(R.selIt) goOrderItem(findItem(R.selIt)?.item); },
   tmToggle:()=>tmToggle(), tmPlus:()=>tmAdj(1), tmMinus:()=>tmAdj(-1), tmReset:()=>tmLocked() ? tmStopAsk() : tmReset(),
   pcGo:()=>{ if(pcCdLive()) pcStopAsk(); else pcStart(false); }, pcWel:()=>pcWelAsk() };
@@ -8467,7 +8468,8 @@ async function bkMake(media){
       const meta={name:sn, keyPath:st.keyPath, autoIncrement:st.autoIncrement,
         indexes:[...st.indexNames].map(n=>{ const ix=st.index(n); return {name:n, keyPath:ix.keyPath, unique:ix.unique, multiEntry:ix.multiEntry}; }), rows:[]};
       const [keys, vals] = await Promise.all([bkReq(st.getAllKeys()), bkReq(st.getAll())]);
-      for(let i=0;i<vals.length;i++){ o.row=false; const k=await bkEnc(keys[i],o), v=await bkEnc(vals[i],o); meta.rows.push([k, o.row ? {__lb:'skip'} : v]); }
+      for(let i=0;i<vals.length;i++){ o.row=false; const lg=d.name==='projecao-app' && keys[i]==='logo', m0=o.media; if(lg) o.media=true;   // 2.18.1: a LOGO vai sempre junto, mesmo sem as mídias
+        const k=await bkEnc(keys[i],o), v=await bkEnc(vals[i],o); o.media=m0; meta.rows.push([k, o.row ? {__lb:'skip'} : v]); }
       out.stores.push(meta);
     }
     db.close(); dbs.push(out);
@@ -8744,7 +8746,7 @@ function lumenSet(on){
 
 const TIPS = () => [
   {t:'Tela Lumen enquanto prepara', p:`O app sempre abre com a <b>Tela Lumen</b> ligada: telão, Retorno e Outra tela ficam com a imagem do Lumen enquanto você monta o culto. Quando for começar, desligue no botão do topo ou com ${kbdHTML(keysOf('lumen')[0])}.`},
-  {t:'Botão LOGO', p:`No alto da <b>Ordem do culto</b>, o botão <b>LOGO</b> põe a logo no ar na hora, em qualquer momento do culto (clique de novo para tirar). Para escolher a imagem, clique com o botão direito nele ou, em <b>Fotos e Cartelas</b>, clique com o botão direito numa imagem e escolha <b>Usar como LOGO</b>.`},
+  {t:'Botão LOGO', p:`No alto da <b>Ordem do culto</b>, o botão <b>LOGO</b> (ou a tecla ${kbdHTML(keysOf('logo')[0])}) põe a logo no ar na hora, em qualquer momento do culto (de novo para tirar). Ela sempre aparece na Projeção e vai junto no Backup. Para escolher a imagem, clique com o botão direito nele ou, em <b>Fotos e Cartelas</b>, clique com o botão direito numa imagem e escolha <b>Usar como LOGO</b>.`},
   {t:'Ordem do culto', p:`Na aba <b>Principal</b>, monte a <b>Ordem do culto</b> por seções: músicas, vídeos, fotos, versículos e o Pré-culto. No culto, é só seguir a lista de cima para baixo.`},
   {t:'Passar as telas da letra', p:`${kbdHTML(keysOf('next')[0])} avança e ${kbdHTML(keysOf('prev')[0])} volta. Para limpar só o texto use ${kbdHTML(keysOf('hide')[0])}; para tela preta, ${kbdHTML(keysOf('black')[0])}.`},
   {t:'Bíblia rápida', p:`Na aba <b>Bíblia</b>, digite a referência (ex.: <b>jo 3 16</b>) e aperte <kbd>Enter</kbd>. <kbd>Shift</kbd>+clique junta vários versículos, e o botão direito manda para a Ordem do culto.`},
