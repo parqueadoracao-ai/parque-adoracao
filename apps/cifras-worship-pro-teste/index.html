@@ -425,6 +425,37 @@ body.sol .sb.noly{padding:16px 14px 0}
 .pda{width:100%;height:42px;margin:0 0 4px;font-size:15px}
 .mcsh{margin:4px 0 6px}
 .cfck{display:flex;align-items:center;gap:10px;font-size:15px;margin:4px 0 14px;cursor:pointer}.cfck input{width:22px;height:22px;accent-color:#ff9a3d}
+
+/* ===== 2.5: tela inicial nova (opção B) ===== */
+#home .hx{display:flex;align-items:center;gap:14px;text-align:left;padding:calc(env(safe-area-inset-top,0px) + 22px) 52px 0 4px;margin:0}
+#home #hi svg{width:60px;height:60px;filter:none;display:block}
+#home .hxt{min-width:0}
+#hola{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(26px,8vw,32px);margin:0;line-height:1.1;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#hola b{color:#ffc61a;font-weight:400}
+.hsub{color:#a9b4d8;font-size:14px;margin-top:4px}.hsub span{color:#6c7794;font-size:12px}
+.hgl{height:2px;margin:16px 4px 0;background:linear-gradient(90deg,#ffb020,#ffd21a 30%,transparent)}
+.hpc{display:block;width:100%;margin:18px 0 0;padding:0;border-radius:22px;position:relative;overflow:hidden;text-align:left;color:#fff;font:inherit;cursor:pointer;background:linear-gradient(135deg,#2a2f7a,#9a3fb4);border:1.5px solid rgba(255,210,122,.55);box-shadow:0 10px 26px rgba(154,63,180,.35);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.hpc:active{transform:scale(.985);filter:brightness(1.08)}
+.hpw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hpi{position:relative;display:block;padding:14px 16px 12px}.hpi small{display:block;font-size:10px;letter-spacing:.22em;color:#ffd27a;font-weight:700}.hpi b{display:block;font-size:18px;font-weight:700;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hpa{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;height:46px;background:#ffb020;color:#1a1304;font-weight:800;font-size:16px}.hpa em{font-style:normal;font-size:22px;line-height:1}
+.hg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 8px;margin:22px 0 0;align-items:start}
+.ht{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;cursor:pointer;min-width:0;height:auto;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.ht .sq{width:min(72px,19vw);aspect-ratio:1;border-radius:22px;display:flex;align-items:center;justify-content:center;position:relative;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 92%,#fff 8%),color-mix(in srgb,var(--c) 70%,#000));box-shadow:0 6px 16px color-mix(in srgb,var(--c) 30%,transparent),inset 0 1px 0 rgba(255,255,255,.25)}
+.ht .sq svg{width:46%;height:46%;color:#fff}
+.ht:active .sq{transform:scale(.94);filter:brightness(1.12)}
+.ht .lbt{font-size:10px;letter-spacing:.1em;font-weight:700;color:#d8dcea;text-transform:uppercase;text-align:center;line-height:1.25}
+.ht .bdg{position:absolute;top:-6px;right:-6px;margin:0;border:2px solid #0a0c12;font-size:11px}
+.ht #hmcb{display:none!important}
+#home #hcf{margin:22px 0 0}#home .hct{text-align:left}
+#home .hft{margin-top:14px}
+#hnav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:none;align-items:flex-start;justify-content:space-around;padding:8px 6px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(10,12,18,.94);border-top:1px solid #1c2233}
+body.hm #hnav{display:flex}
+#hnav button{display:flex;flex-direction:column;align-items:center;gap:3px;width:64px;min-width:0;height:auto;padding:2px 0;background:none;border:0;color:#8b93a8;font-size:10.5px}#hnav button span{font-size:20px;line-height:1}#hnav button.on{color:#ffb454}
+#hnav .hfab{width:58px;height:58px;margin-top:-26px;border-radius:50%;background:linear-gradient(135deg,#ffd27a,#ff8a3d);color:#1a1304;justify-content:center;box-shadow:0 8px 22px rgba(255,154,61,.45),0 0 0 6px #0a0c12}
+#hnav .hfab svg{width:22px;height:22px}#hnav .hfab.dis{opacity:.5}
+#home #hc{display:none!important}.hsub span#hv{display:none}
+.hpc{height:auto!important;min-height:0!important}
+#home{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))!important}
 </style>
 </head>
 <body>
@@ -432,21 +463,15 @@ body.sol .sb.noly{padding:16px 14px 0}
 <div id="home" class="view" style="display:none">
  <button id="hcfg" onclick="cfgOpen()" aria-label="Configurações">⚙</button>
  <i id="wvl" hidden></i><i id="wvr" hidden></i>
- <div class="hx"><div id="hi"></div><h2 class="hti">CIFRAS <b>WORSHIP</b> PRO</h2><div class="hvl" id="hv"></div></div>
+ <div class="hx"><div id="hi"></div><div class="hxt"><h1 id="hola">Olá!</h1><div class="hsub">Cifras Worship Pro · Músico <span id="hv"></span></div></div></div>
+ <div class="hgl"></div>
+ <button class="hpc" id="hpg" onclick="plDown()"><svg class="hpw" viewBox="0 0 350 120" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="2"><path d="M0 60 C80 20 160 100 350 40"/><path d="M0 69 C80 29 160 109 350 49"/><path d="M0 78 C80 38 160 118 350 58"/><path d="M0 87 C80 47 160 127 350 67"/><path d="M0 96 C80 56 160 136 350 76"/><path d="M0 105 C80 65 160 145 350 85"/></g><circle cx="300" cy="30" r="60" fill="#ffb020" opacity=".18"/></svg><span class="hpi"><small id="hpgk">PRÓXIMO CULTO</small><b id="hpgn">Playlist do próximo culto</b></span><span class="hpa"><span id="hpgt">⬇ Baixar a playlist</span><em>›</em></span></button>
+ <div class="hg"><button class="ht" style="--c:#4f7ff0" id="hes" onclick="esOpen()"><span class="sq"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="22" height="20" rx="4"/><path d="M5 13h22M11 4v5M21 4v5M12 20l3 3 6-6"/></svg><b class="bdg" id="hesb"></b></span><span class="lbt">Escala</span></button><button class="ht" style="--c:#43a832" onclick="listaPl()"><span class="sq"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="5" width="18" height="22" rx="3"/><path d="M12 3.5h8v4h-8zM11.5 14h9M11.5 18.5h9M11.5 23h5"/></svg></span><span class="lbt">Playlists</span></button><button class="ht" style="--c:#22a596" onclick="libOpen()"><span class="sq"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="6" width="6" height="20" rx="1.5"/><rect x="13" y="6" width="6" height="20" rx="1.5"/><path d="M21.5 9l5.5 1.5-4.3 15.5-5.5-1.5z"/></svg></span><span class="lbt">Biblioteca</span></button><label class="ht" style="--c:#c9a32c"><span class="sq"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V7l12-3v15"/><circle cx="9" cy="22" r="3.2"/><circle cx="21" cy="19" r="3.2"/></svg></span><span class="lbt">Abrir música</span><input id="fOne" type="file" accept=".html,.htm,.txt,text/plain,text/html" hidden></label><button class="ht" style="--c:#2fa6d4" onclick="suOpen()"><span class="sq"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c0-3-4-5-4-10a8 8 0 0 1 16 0c0 5-4 7-4 10z"/><path d="M12.5 26h7M14 29h4"/></svg><b class="bdg" id="hsub"></b></span><span class="lbt"><span id="hsut">Sugerir</span></span></button><button class="ht" style="--c:#9a7ce8" onclick="mcOpen()"><span class="sq"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h10l6 6v18H9z"/><path d="M19 4v6h6M13 17h8M17 13v8"/></svg><b class="bdg" id="hshb"></b><b class="bdg" id="hmcb"></b></span><span class="lbt">Minhas cifras</span></button><button class="ht" style="--c:#d75f90" id="hcr" onclick="novaPl()"><span class="sq"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="5" width="18" height="22" rx="3"/><path d="M16 12v10M11 17h10"/></svg></span><span class="lbt"><span id="hcrt">Criar playlist</span></span></button></div>
+ <label hidden><input id="fMany" type="file" accept=".html,.htm,.txt,text/plain,text/html" multiple hidden></label>
  <div id="hcf"></div>
- <button class="hh" id="hc" onclick="goCont()"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 8l14 8-14 8z" fill="currentColor"/></svg><span><small>CONTINUAR</small><b id="hct"></b></span><em>›</em></button>
- <div class="hl">
-  <button class="hr" id="hes" onclick="esOpen()"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="22" height="20" rx="4"/><path d="M5 13h22M11 4v5M21 4v5M12 20l3 3 6-6"/></svg><span>Escala</span><b class="bdg" id="hesb"></b><em>›</em></button>
-  <button class="hr" id="hpg" onclick="plDown()"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22a5.5 5.5 0 0 1-.5-11A7.5 7.5 0 0 1 23 9.5 6.3 6.3 0 0 1 23 22"/><path d="M16 14v11M12 21.5l4 4 4-4"/></svg><span id="hpgt">Playlist do próximo culto</span><em>›</em></button>
-  <button class="hr" onclick="libOpen()"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="6" width="6" height="20" rx="1.5"/><rect x="13" y="6" width="6" height="20" rx="1.5"/><path d="M21.5 9l5.5 1.5-4.3 15.5-5.5-1.5z"/></svg><span>Biblioteca de cifras</span><em>›</em></button>
-  <button class="hr" onclick="mcOpen()"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h10l6 6v18H9z"/><path d="M19 4v6h6M13 17h8M17 13v8"/></svg><span>Minhas cifras</span><b class="bdg" id="hshb"></b><b class="bdg" id="hmcb"></b><em>›</em></button>
-  <button class="hr" onclick="listaPl()"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="5" width="18" height="22" rx="3"/><path d="M12 3.5h8v4h-8zM11.5 14h9M11.5 18.5h9M11.5 23h5"/></svg><span>Abrir playlist</span><em>›</em></button>
-  <button class="hr" id="hcr" onclick="novaPl()"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="5" width="18" height="22" rx="3"/><path d="M16 12v10M11 17h10"/></svg><span id="hcrt">Criar playlist</span><em>›</em></button>
-  <label class="hr"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V7l12-3v15"/><circle cx="9" cy="22" r="3.2"/><circle cx="21" cy="19" r="3.2"/></svg><span>Abrir música</span><em>›</em><input id="fOne" type="file" accept=".html,.htm,.txt,text/plain,text/html" hidden></label>
-  <button class="hr" onclick="suOpen()"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c0-3-4-5-4-10a8 8 0 0 1 16 0c0 5-4 7-4 10z"/><path d="M12.5 26h7M14 29h4"/></svg><span id="hsut">Sugerir música</span><b class="bdg" id="hsub"></b><em>›</em></button>
-  <label hidden><input id="fMany" type="file" accept=".html,.htm,.txt,text/plain,text/html" multiple hidden></label>
- </div>
+ <button class="hh" id="hc" onclick="goCont()" hidden><span><small>CONTINUAR</small><b id="hct"></b></span></button>
  <div class="hft"><button class="lk" onclick="askCode()">🔑 Código do grupo</button></div>
+ <nav id="hnav"><button class="on" onclick="home()"><span>🏠</span>Início</button><button onclick="goSet()"><span>📋</span>Playlist</button><button class="hfab" id="hfab" onclick="goCont()" aria-label="Continuar de onde parei"><svg viewBox="0 0 32 32"><path d="M11 8l14 8-14 8z" fill="currentColor"/></svg></button><button onclick="tunerOpen()"><span>🎵</span>Afinador</button><button onclick="cfgOpen()"><span>⚙️</span>Config.</button></nav>
 </div>
 <div id="lv" class="view" style="display:none"><div id="top"><button class="bk" onclick="home()"><i>◀</i> Início</button><span class="lb">MINHAS PLAYLISTS</span></div><div id="lvl" style="margin:12px 0"></div><label class="big pr">📥 Importar playlist recebida<input id="fImp" type="file" accept=".txt,.json,text/plain,application/json" hidden></label></div>
 <div id="bv" class="view" style="display:none"><div id="top"><button class="bk" id="bbk" onclick="libBack()"><i>◀</i> Início</button><span class="lb" id="bti">📚 BIBLIOTECA</span></div>
@@ -498,6 +523,7 @@ body.sol .sb.noly{padding:16px 14px 0}
 <div id="fxb" onclick="fxAsk()"></div>
 <div id="fxm"><div class="mb"><h3>🔔 Cifra corrigida pelo DM</h3><p id="fxt" style="margin:6px 0"></p><div class="mr"><button class="p" onclick="fxApply()">✅ Atualizar agora</button><button onclick="fxLater()">Depois</button></div></div></div>
 <div id="nvm"><div class="mb"><h3>✨ Novidades da versão <span id="nvv"></span></h3><ul>
+<li><b>🏠 Tela inicial nova:</b> cartão do próximo culto com o botão <b>Baixar a playlist</b>, ícones coloridos e, embaixo, o botão redondo ▶ que volta para a música onde você parou.</li>
 <li><b>🎼 Tom:</b> toda música abre no tom em que foi cifrada. Mude o tom à vontade com − e +: vale só no seu celular e não muda nada para os outros músicos nem para o DM.</li>
 <li><b>🎹 Pad contínuo:</b> na barra da música, toque em <b>Pad</b> e ele já toca no tom da música (o botão acende). Toque de novo para parar. <b>Segure o botão</b> para escolher outro tom e o volume. Ele continua tocando quando você troca de música.</li>
 <li><b>🎙 Gravar:</b> na barra da música, toque em <b>Gravar</b>, grave você tocando e depois em <b>Enviar ao DM</b> (abre o WhatsApp com o áudio).</li>
@@ -726,7 +752,7 @@ function step(d){const j=PL.i+d;if(PL.items[j])openAt(j)}
 function mv(i,d){const j=i+d;if(j<0||j>=PL.items.length)return;const c=PL.items[PL.i];[PL.items[i],PL.items[j]]=[PL.items[j],PL.items[i]];PL.i=PL.items.indexOf(c);savePl();showPl()}
 function rm(i){const c=PL.items[PL.i];PL.items.splice(i,1);PL.i=PL.items.indexOf(c);savePl();showPl()}
 function clr(){if(confirm('Limpar a playlist?')){PL={items:[],i:-1};savePl();showPl()}}
-$('hi').innerHTML=ICON;$('hv').textContent='Versão '+VER;
+$('hi').innerHTML=ICON;$('hv').textContent='· versão '+VER;
 const CI=['cNome','cData','cHora','cDir','cObs'];
 const loadInfo=()=>{const f=PL.info||{};CI.forEach(k=>$(k).value=f[k]||'')};
 CI.forEach(k=>$(k).oninput=()=>{PL.info=PL.info||{};PL.info[k]=$(k).value;savePl()});
@@ -743,7 +769,7 @@ function plName(p){const i=p.info||{};return (i.cNome||'Playlist')+(i.cData?', '
 const lastPl=()=>LISTS.find(p=>p.id===get('plLast'))||LISTS[0];
 function home(){
  const n=LISTS.length,p=lastPl(),b=$('hc');
- $('hcrt').textContent='Criar playlist ('+n+'/5)';
+ $('hcrt').textContent='Criar playlist';$('hfab').classList.toggle('dis',!p);if(typeof hpgInfo==='function')hpgInfo();{const nm=typeof myName==='function'?myName():'';$('hola').innerHTML=nm?'Olá, <b>'+esc(nm.split(' ')[0])+'</b>.':'Olá!'}
  b.classList.toggle('dis',!p);
  $('hct').textContent=p?plName(p):'Nenhuma playlist salva';
  {const b=$('hmcb');if(b&&typeof MYC!=='undefined'){const n=Object.keys(MYC).length;b.textContent=n||'';b.style.background=n?'#3a4a6a':''}}$('hesb').textContent=(typeof esPend==='function'&&esPend())?'!':'';if(typeof renderHcf==='function')renderHcf();
@@ -1980,7 +2006,7 @@ function suList(){
  <div class="mr"><button onclick="suForm()">＋ Sugerir</button><button class="p" onclick="xmClose()">Fechar</button></div>`);
 }
 async function suDel(k){const x=SU[k];if(!confirm('Apagar a sugestão "'+((x&&x.n)||'')+'"?'))return;try{await FB.suDel(gcode,k);delete SU[k];suList()}catch(e){alert('Não foi possível apagar. Confira o login de DM.')}}
-function suBadge(){const b=$('hsub'),t=$('hsut');if(!b)return;if(t)t.textContent=canDM?'Sugestões de músicas':'Sugerir música';const seen=get('suSeen')||0,n=canDM?Object.values(SU||{}).filter(x=>(x.u||0)>seen).length:0;b.textContent=n||'';b.style.display=n?'flex':'none'}
+function suBadge(){const b=$('hsub'),t=$('hsut');if(!b)return;if(t)t.textContent=canDM?'Sugestões':'Sugerir';const seen=get('suSeen')||0,n=canDM?Object.values(SU||{}).filter(x=>(x.u||0)>seen).length:0;b.textContent=n||'';b.style.display=n?'flex':'none'}
 function suWatch(){if(suUn){suUn();suUn=null}SU={};if(canDM&&window.FB&&gcode&&FB.suListen)suUn=FB.suListen(gcode,d=>{SU=d||{};suBadge();if($('xm').classList.contains('on')&&$('sul'))suList()});suBadge()}
 window.addEventListener('fbauth',()=>setTimeout(suWatch,50));
 
@@ -2009,7 +2035,7 @@ async function mcShFile(id){
 const shSeen=()=>get('shSeen')||{};
 const shMine=()=>{const s=new Set();for(const c of Object.values(MYC))if(c.sk)s.add(c.sk);return s};
 function shRows(){const mine=shMine();return Object.entries(SHR||{}).filter(([k,x])=>x&&x.x&&!mine.has(k)).sort((a,b)=>(b[1].u||0)-(a[1].u||0))}
-function shBadge(){const b=$('hshb');if(!b)return;const s=shSeen(),n=shRows().filter(([k])=>!s[k]).length;b.textContent=n?n+' nova'+(n>1?'s':''):'';b.style.display=n?'flex':'none'}
+function shBadge(){const b=$('hshb');if(!b)return;const s=shSeen(),n=shRows().filter(([k])=>!s[k]).length;b.textContent=n?String(n):'';b.style.display=n?'flex':'none'}
 function shDraw(){
  const e=$('mcsh');if(!e)return;const rows=shRows();
  if(!rows.length){e.innerHTML='';return}
@@ -2135,6 +2161,17 @@ function pdUI(){
  <div class="lb">Volume <b id="pdvv">${PAD.vol}%</b></div><input type="range" min="5" max="100" step="5" value="${PAD.vol}" oninput="padVol(+this.value)">
  <p class="lb" style="margin:6px 0 0">O pad continua tocando quando você troca de música. Em <b>Tom da música</b> ele muda junto, também quando você muda o tom. No iPhone, tire do modo silencioso.</p>`;
 }
+
+
+// Tela inicial 2.5: cartão do próximo culto (usa o que ficou guardado e atualiza em segundo plano)
+var hpgT=0;
+function hpgDraw(){const x=get('hpgc');const k=$('hpgk'),n=$('hpgn');if(!k)return;
+ if(x&&x.k>=todayISO()){k.textContent='PRÓXIMO CULTO · '+dLabel(x.k).toUpperCase()+(x.h?' · '+x.h:'');n.textContent=(x.t||'Culto')+' · '+x.n+' música'+(x.n>1?'s':'')}
+ else{k.textContent='PRÓXIMO CULTO';n.textContent='Playlist do próximo culto'}}
+async function hpgInfo(){hpgDraw();if(Date.now()-hpgT<120000||!window.FB||!gcode)return;hpgT=Date.now();
+ try{const all=await cultosComPl(),x=all.find(y=>rpArr(y.c).length&&!y.c.sb);save('hpgc',x?{k:x.k,t:x.c.t||'',h:x.c.h||'',n:rpArr(x.c).length}:null);hpgDraw()}catch(e){}}
+{const _gc=goCont;goCont=function(){if(!lastPl()){banner('Nenhuma playlist salva ainda. Baixe a do próximo culto.');return}_gc()}}
+window.addEventListener('fbready',()=>setTimeout(()=>{if($('home').style.display!=='none')hpgInfo()},800));
 
 // ===== Novidades =====
 function nvShow(){$('nvv').textContent=VER;$('nvm').classList.add('on')}
