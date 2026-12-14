@@ -446,7 +446,7 @@ body.sol .sb.noly{padding:16px 14px 0}
 .ht .lbt{font-size:10px;letter-spacing:.1em;font-weight:700;color:#d8dcea;text-transform:uppercase;text-align:center;line-height:1.25}
 .ht .bdg{position:absolute;top:-6px;right:-6px;margin:0;border:2px solid #0a0c12;font-size:11px}
 .ht #hmcb{display:none!important}
-#home #hcf{margin:22px 0 0}#home .hct{text-align:left}
+#home #hcf{margin:22px 0 0}#home .hct{text-align:left;display:flex;align-items:center;gap:8px;margin:0 0 10px}#home .hcb{font-size:22px;line-height:1;margin-left:-3px;letter-spacing:0}
 #home .hft{margin-top:14px}
 #hnav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:none;align-items:flex-start;justify-content:space-around;padding:8px 6px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(10,12,18,.94);border-top:1px solid #1c2233}
 body.hm #hnav{display:flex}
@@ -1738,7 +1738,7 @@ async function esEqDel(id){
 // ----- convite / confirmação de presença (tela inicial e ao abrir o app)
 var MYCF=[];try{MYCF=JSON.parse(localStorage.getItem('mycf')||'[]')||[]}catch(e){MYCF=[]}
 const cfLine=x=>`<div class="hcc"><b>${dLabel(x.k)}${x.h?' · '+esc(x.h):''}</b> <small class="lb">${esc(x.t||'Culto')}</small><div class="lb" style="margin:2px 0 8px">Você está escalado: ${esc(x.f)}</div><div class="esr2" style="margin:0"><button style="${x.v===1?'border-color:#4fb53a;color:#4fb53a':''}" onclick="cfAnswer('${x.k}',1)">✅ Confirmo</button><button style="${x.v===0?'border-color:#e5484d;color:#e5484d':''}" onclick="cfAnswer('${x.k}',0)">❌ Não poderei</button></div></div>`;
-function renderHcf(){const e=$('hcf');if(!e)return;e.innerHTML=(MYCF&&MYCF.length)?'<div class="hct">🔔 SUA ESCALA</div>'+MYCF.map(cfLine).join(''):''}
+function renderHcf(){const e=$('hcf');if(!e)return;e.innerHTML=(MYCF&&MYCF.length)?'<div class="hct"><span class="hcb">🔔</span>SUA ESCALA</div>'+MYCF.map(cfLine).join(''):''}
 async function cfFresh(){
  try{
   for(let i=0;i<25&&!window.FB;i++)await new Promise(r=>setTimeout(r,300));
