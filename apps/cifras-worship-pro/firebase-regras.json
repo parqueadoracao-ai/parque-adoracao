@@ -40,6 +40,67 @@
           }
         }
       }
+    },
+    "su": {
+      "$code": {
+        ".read": "auth != null && auth.token.email === 'edson4krn@gmail.com' && auth.token.email_verified === true",
+        ".write": "auth != null && auth.token.email === 'edson4krn@gmail.com' && auth.token.email_verified === true",
+        "$id": {
+          ".write": "!data.exists() && newData.exists() && root.child('g').child($code).exists()",
+          ".validate": "newData.hasChildren(['n','u']) && newData.child('u').isNumber()",
+          "n": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120"
+          },
+          "l": {
+            ".validate": "newData.isString() && newData.val().length <= 400"
+          },
+          "q": {
+            ".validate": "newData.isString() && newData.val().length <= 60"
+          },
+          "u": {},
+          "$outro": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "sh": {
+      "$code": {
+        ".read": true,
+        ".write": "auth != null && auth.token.email === 'edson4krn@gmail.com' && auth.token.email_verified === true",
+        "$id": {
+          ".write": "!data.exists() && newData.exists() && root.child('g').child($code).exists()",
+          ".validate": "newData.hasChildren(['t','x','u']) && newData.child('u').isNumber()",
+          "t": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120"
+          },
+          "x": {
+            ".validate": "newData.isString() && newData.val().length <= 30000"
+          },
+          "a": {
+            ".validate": "newData.isString() && newData.val().length <= 120"
+          },
+          "k": {
+            ".validate": "newData.isString() && newData.val().length <= 12"
+          },
+          "b": {
+            ".validate": "newData.isString() && newData.val().length <= 10"
+          },
+          "c": {
+            ".validate": "newData.isString() && newData.val().length <= 60"
+          },
+          "y": {
+            ".validate": "newData.isString() && newData.val().length <= 400"
+          },
+          "q": {
+            ".validate": "newData.isString() && newData.val().length <= 60"
+          },
+          "u": {},
+          "$outro": {
+            ".validate": false
+          }
+        }
+      }
     }
   }
 }
