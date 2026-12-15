@@ -2261,7 +2261,7 @@ hiPut:(c,id,d)=>set(R(c,'hi/'+id),d),hiGet:c=>get(R(c,'hi')).then(x=>x.val()),hi
 suAdd:(c,d)=>set(push(ref(db,'su/'+c)),d),suGet:c=>get(ref(db,'su/'+c)).then(x=>x.val()),suListen:(c,cb)=>onValue(ref(db,'su/'+c),x=>cb(x.val()),()=>cb(null)),suDel:(c,id)=>set(ref(db,'su/'+c+'/'+id),null),
 shAdd:(c,d)=>set(push(ref(db,'sh/'+c)),d),shListen:(c,cb)=>onValue(ref(db,'sh/'+c),x=>cb(x.val()),()=>cb(null)),shDel:(c,id)=>set(ref(db,'sh/'+c+'/'+id),null),
 msgListen:(c,cb)=>onValue(R(c,'msg'),x=>cb(x.val()),()=>{}),
-pushOn:async c=>{if(!(await isSupported()))throw new Error('aparelho sem suporte');const reg=await navigator.serviceWorker.ready;const t=await getToken(getMessaging(app),{serviceWorkerRegistration:reg});if(!t)throw new Error('sem token');
+pushOn:async c=>{if(!(await isSupported()))throw new Error('aparelho sem suporte');const reg=await navigator.serviceWorker.ready;let t='',er=null;for(let i=0;i<4&&!t;i++){try{t=await getToken(getMessaging(app),{serviceWorkerRegistration:reg})}catch(e){er=e;await new Promise(r=>setTimeout(r,2500))}}if(!t&&er)throw er;if(!t)throw new Error('sem token');
  const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)),k=[...new Uint8Array(h)].slice(0,12).map(b=>b.toString(16).padStart(2,'0')).join('');
  await set(ref(db,'nt/'+c+'/'+k),{t,u:Date.now(),o:location.host+location.pathname.replace(/[^/]*$/,'')});return k},
 pushDel:(c,k)=>set(ref(db,'nt/'+c+'/'+k),null).catch(()=>{})};
