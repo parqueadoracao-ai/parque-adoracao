@@ -34,6 +34,10 @@ def rodar():
       ok = 0
       for k, a in aparelhos.items():
           tok = (a or {}).get('t')
+          if 'github.io' in str((a or {}).get('o', '')):
+              db('DELETE', f'/nt/{c}/{k}')  # aparelho da cópia de teste (já apagada)
+              print('  aparelho da cópia de teste apagado de nt.')
+              continue
           if not tok:
               continue
           r = requests.post(FCM, headers=H, timeout=30, json={'message': {
