@@ -1,20 +1,21 @@
-# Acrescenta as regras do app do músico 2.5 (su = Sugerir música, sh = Compartilhar cifra)
+# Acrescenta as regras do app do músico (su = Sugerir música, sh = Compartilhar cifra, nt = avisos no celular)
 # no Realtime Database, mantendo todas as outras regras (Liturgia etc.). Guarda as regras de antes como artefato.
-name: Regras do Firebase (músico 2.5)
+name: Regras do Firebase (músico)
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths:
       - '.github/workflows/firebase-regras-musico.yml'
-      - '.github/scripts/regras-novas-musico.json'
+      - '.github/scripts/regras-novas-*.json'
+      - '.github/scripts/regras_musico.py'
 jobs:
   regras:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: pip install google-auth requests
-      - name: Acrescentar regras su e sh
+      - name: Acrescentar regras do músico
         env:
           SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: python3 .github/scripts/regras_musico.py

@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cifras Editor 2.8.3</title>
+<title>Cifras Editor 2.9</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Open+Sans:wght@400;600;700;800&display=swap">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -222,8 +222,16 @@ textarea{flex:1;width:100%;border:0;padding:14px;resize:none;background:transpar
 .exp .page{border-radius:0}
 
 /* Janelas (Biblioteca e Inserir acorde) */
-#lbm,#chm{position:fixed;inset:0;background:rgba(18,26,44,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:50;padding:14px}
-#lbm.on,#chm.on{display:flex}
+#lbm,#chm,#msm{position:fixed;inset:0;background:rgba(18,26,44,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:50;padding:14px}
+#lbm.on,#chm.on,#msm.on{display:flex}
+/* 2.9: Mensagem aos músicos */
+.msgb{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:0 14px;min-height:44px;font-weight:700;box-shadow:var(--sh);white-space:nowrap}
+#msm textarea{width:100%;min-height:120px;padding:10px 12px;border:1px solid var(--line2);border-radius:11px;background:var(--field);color:var(--ink);font:inherit;font-size:15px;line-height:1.45;resize:vertical;white-space:pre-wrap}
+#msm textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px var(--accs)}
+.mscur{margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--sec);font-size:14.5px;line-height:1.45;white-space:pre-wrap}
+.mscur small{display:block;color:var(--mut);font-weight:700;margin-bottom:4px;white-space:normal}
+.msbt{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.msbt button{min-height:44px}
+#msst{margin-top:10px;font-size:14px}#msst.ok{color:#1f7a4d}#msst.bad{color:#b4232a}
 .lbb{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:22px;width:min(580px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 60px rgba(18,26,44,.3);animation:pop .18s ease-out}
 @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}}
 @media (prefers-reduced-motion:reduce){.lbb{animation:none}button{transition:none}}
@@ -401,8 +409,9 @@ textarea{flex:1;width:100%;border:0;padding:14px;resize:none;background:transpar
 <div class="app">
 <header class="top">
  <div class="logo" aria-hidden="true"><svg viewBox="0 0 1024 1024"><defs><linearGradient id="lgbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3a48"/><stop offset="1" stop-color="#2c9480"/></linearGradient><linearGradient id="lgpe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><rect width="1024" height="1024" fill="url(#lgbg)"/><path d="M392 282H302V742H392M632 282H722V742H632" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".92"/><g transform="rotate(40 512 512)"><rect x="472" y="318" width="80" height="300" rx="14" fill="url(#lgpe)"/><path d="M472 618H552L512 700Z" fill="#ffe8c2"/><rect x="472" y="318" width="80" height="44" rx="14" fill="#fff" fill-opacity=".85"/></g></svg></div>
- <div><h1>Cifras <span>Worship Pro</span><small class="ver">Editor 2.8.3</small></h1><p>Monte, revise e envie as cifras do ministério</p></div>
+ <div><h1>Cifras <span>Worship Pro</span><small class="ver">Editor 2.9</small></h1><p>Monte, revise e envie as cifras do ministério</p></div>
  <nav class="tabs libp" role="tablist" aria-label="Telas do Editor"><button id="tbC" class="tab on" role="tab" aria-selected="true" onclick="tabGo('c')">✎ Cifrar</button><button id="tbR" class="tab" role="tab" aria-selected="false" onclick="tabGo('r')">📚 Repertório</button><button id="tbK" class="tab" role="tab" aria-selected="false" onclick="tabGo('k')">⛪ Culto</button><button id="tbE" class="tab" role="tab" aria-selected="false" onclick="tabGo('e')">👥 Escala</button></nav>
+ <button class="msgb libp" onclick="msOpen()" title="Enviar uma mensagem a todos os músicos">📨 Mensagem</button>
 </header>
 <div id="vC">
 <div class="box info"><div class="bh"><b><i>🎵</i>Dados da música</b><button class="s" onclick="newSong()">＋ Nova música</button></div>
@@ -551,8 +560,18 @@ Cole ou digite a cifra aqui. Título, autor, tom, BPM e compasso vão na caixa D
  <div id="lbst2"></div>
  <button onclick="libClose()">Fechar</button>
 </div></div>
+<div id="msm" class="libp"><div class="lbb">
+ <h3>📨 Mensagem aos músicos</h3>
+ <div class="lbr"><span id="msu">Não conectado</span><button id="mslg" onclick="msLogin()">Entrar com Google</button></div>
+ <p style="margin:0 0 12px;font-size:13.5px;color:var(--mut);line-height:1.45">Só existe <b>uma mensagem por vez</b>: ao enviar uma nova, a anterior é apagada. Os músicos veem a mensagem ao abrir o app (depois da abertura) e, quem ativou os avisos, recebe uma notificação no celular em até uns 15 minutos.</p>
+ <div id="mscur" class="mscur"><small>Mensagem atual</small>—</div>
+ <textarea id="msx" maxlength="1000" placeholder="Escreva aqui a mensagem para todos os músicos"></textarea>
+ <div class="msbt"><button class="p" id="msgo" onclick="msSend()">📨 Enviar aos músicos</button><button id="msdel" onclick="msDel()">🗑 Apagar a mensagem atual</button></div>
+ <div id="msst"></div>
+ <button onclick="msClose()">Fechar</button>
+</div></div>
 <div id="splash" class="libp" title="Clique para pular"><div class="spGlow"></div><div class="spStaff"></div><div id="spChs"></div><div class="spSweep"></div>
- <div class="spIn"><span class="spLogo" id="spLogo"></span><h1>Cifras Worship Pro</h1><div class="spVer">Editor 2.8.3</div><div class="spBar"><i></i></div><small>Afinando as cifras do ministério…</small></div>
+ <div class="spIn"><span class="spLogo" id="spLogo"></span><h1>Cifras Worship Pro</h1><div class="spVer">Editor 2.9</div><div class="spBar"><i></i></div><small>Afinando as cifras do ministério…</small></div>
  <div class="spSkip">CLIQUE OU APERTE ESC PARA PULAR</div></div>
 <script>
 (function(){
@@ -986,6 +1005,41 @@ async function pick(id,m){
  say('Abrindo…');
  try{const t=(await get(R('lt/'+id))).val();if(t==null)throw 0;loadFromLib(m,t);libClose();msg('Aberta da Biblioteca: '+(m.t||id))}catch(e){say('Não foi possível abrir a música.','bad')}
 }
+
+// ===== Mensagem aos músicos (2.9) =====
+// Uma mensagem só, em g/<código>/msg = {id, t, d}. Enviar uma nova SUBSTITUI a anterior (nada fica arquivado).
+// O app do músico mostra ao abrir; o "carteiro" do GitHub (avisos-musicos.yml) manda a notificação e marca pz:true.
+let MSG=null;
+const msSay=(t,k)=>{const e=$('msst');e.textContent=t||'';e.className=k||''};
+const msWhen=d=>{try{return new Date(d).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}};
+function msPaint(){
+ const u=auth.currentUser;$('msu').textContent=u?(isDM()?'DM conectado':'Esta conta não é DM'):'Não conectado';
+ $('mslg').style.display=isDM()?'none':'';
+ const c=$('mscur');c.innerHTML='';const sm=document.createElement('small');
+ if(MSG&&MSG.t){sm.textContent='Mensagem atual · enviada em '+msWhen(MSG.d)+(MSG.pz!=null?' · aviso no celular enviado a '+MSG.pz+' aparelho(s)':' · aviso no celular: aguardando o envio');c.append(sm,document.createTextNode(MSG.t))}
+ else{sm.textContent='Mensagem atual';c.append(sm,document.createTextNode('Nenhuma mensagem no momento.'))}
+ $('msdel').disabled=!(MSG&&MSG.t);
+}
+async function msLoad(){if(!gcode||!isDM())return;try{MSG=(await get(R('msg'))).val()}catch(e){msSay('Sem conexão. Confira a internet.','bad')}msPaint()}
+window.msOpen=async()=>{msSay('');$('msm').classList.add('on');if(!gcode){libCode();if(!gcode){msPaint();return}}msPaint();if(!isDM()){msSay('Entre com o Google da conta DM para continuar.');return}await msLoad();$('msx').focus()};
+window.msClose=()=>$('msm').classList.remove('on');
+window.msLogin=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){}msPaint();if(!isDM())msSay('Esta conta do Google não tem permissão de DM.','bad');else{msSay('');msLoad()}};
+window.msSend=async()=>{
+ if(!gcode){libCode();return}
+ if(!isDM()){msSay('Entre com o Google da conta DM.','bad');return}
+ const t=$('msx').value.trim();if(!t){msSay('Escreva a mensagem primeiro.','bad');return}
+ if(MSG&&MSG.t&&!confirm('A mensagem atual será apagada e substituída por esta. Enviar?'))return;
+ $('msgo').disabled=true;msSay('Enviando…');
+ try{const n=Date.now();await set(R('msg'),{id:n,t:t.slice(0,1000),d:n});MSG={id:n,t,d:n};$('msx').value='';msPaint();msSay('✅ Mensagem enviada. Os músicos veem ao abrir o app; a notificação chega em até uns 15 minutos.','ok')}
+ catch(e){msSay('Não foi possível enviar. Confira o código do grupo, o login de DM e a internet.','bad')}
+ $('msgo').disabled=false;
+};
+window.msDel=async()=>{
+ if(!isDM()||!(MSG&&MSG.t))return;
+ if(!confirm('Apagar a mensagem atual? Ela some do app dos músicos.'))return;
+ try{await set(R('msg'),null);MSG=null;msPaint();msSay('🗑 Mensagem apagada.','ok')}catch(e){msSay('Não foi possível apagar. Confira a internet.','bad')}
+};
+onAuthStateChanged(auth,()=>{if($('msm').classList.contains('on'))msPaint()});
 
 // ===== Repertório por tema (2.3) =====
 // Dados no Firebase: g/<código>/tm (temas) e g/<código>/rep/<id> = {t: título, tm: {tema: true}, u}

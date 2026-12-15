@@ -1,0 +1,21 @@
+{
+  "nt": {
+    "$code": {
+      ".read": false,
+      "$k": {
+        ".write": "root.child('g').child($code).exists()",
+        ".validate": "newData.hasChildren(['t','u']) && newData.child('u').isNumber()",
+        "t": {
+          ".validate": "newData.isString() && newData.val().length > 20 && newData.val().length <= 600"
+        },
+        "u": {},
+        "o": {
+          ".validate": "newData.isString() && newData.val().length <= 100"
+        },
+        "$outro": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}

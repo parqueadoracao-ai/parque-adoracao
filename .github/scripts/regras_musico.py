@@ -1,7 +1,8 @@
-# Acrescenta as regras su (Sugerir música) e sh (Compartilhar cifra) do app do músico 2.5
+# Acrescenta as regras do app do músico (arquivos .github/scripts/regras-novas-*.json):
+# su = Sugerir música, sh = Compartilhar cifra (2.5); nt = aparelhos que recebem avisos do DM (2.6)
 # nas regras do Realtime Database, SEM mexer nas outras (Liturgia, g, av, cf...).
 # Usa a conta de serviço que já existe no GitHub (segredo FIREBASE_SERVICE_ACCOUNT).
-import json, os, sys, requests
+import glob, json, os, sys, requests
 from google.oauth2 import service_account
 from google.auth.transport.requests import Request
 URL = 'https://cifras-worship-pro-default-rtdb.firebaseio.com/.settings/rules.json'
@@ -18,10 +19,13 @@ try:
     atual = json.loads(r.text)
 except Exception as e:
     print('As regras atuais têm comentários ou formato que não sei ler com segurança. Nada foi mudado.', e); sys.exit(1)
-novas = json.load(open('.github/scripts/regras-novas-musico.json'))
+novas = {}
+for f in sorted(glob.glob('.github/scripts/regras-novas-*.json')):
+    novas.update(json.load(open(f)))
+print('Nós novos/conferidos:', list(novas))
 regras = atual.setdefault('rules', {})
 if all(regras.get(k) == v for k, v in novas.items()):
-    print('As regras su e sh já estão iguais. Nada a fazer.'); sys.exit(0)
+    print('As regras', list(novas), 'já estão iguais. Nada a fazer.'); sys.exit(0)
 print('Nós que já existiam (ficam como estão):', [k for k in regras if k not in novas])
 regras.update(novas)
 r = requests.put(URL, headers=H, data=json.dumps(atual), timeout=30)
