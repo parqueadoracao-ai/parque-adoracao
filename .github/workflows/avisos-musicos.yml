@@ -1,6 +1,6 @@
 # "Carteiro" dos avisos do DM: a cada ~5 minutos confere se há mensagem nova do DM
 # (Editor › 📨 Mensagem) e manda a notificação ao celular dos músicos que ativaram os avisos.
-# O GitHub às vezes atrasa os horários: o aviso pode levar até uns 15 minutos.
+# O GitHub às vezes atrasa os horários: o aviso pode levar até uns 15 minutos. Ok
 name: Avisos do DM aos músicos
 on:
   schedule:
