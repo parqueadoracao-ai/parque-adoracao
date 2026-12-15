@@ -188,8 +188,12 @@ body.pen .pc{pointer-events:auto;touch-action:none}
 #fxb.ok{background:#2e9d3a;color:#fff}
 body.fx{padding-top:calc(env(safe-area-inset-top,0px) + 42px)}
 body.fx #cb{top:calc(env(safe-area-inset-top,0px) + 42px)}
-#fxm,#nvm,#esm,#rpm,#cfm{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;padding:14px}
-#fxm.on,#nvm.on,#esm.on,#rpm.on,#cfm.on{display:flex}
+#fxm,#nvm,#esm,#rpm,#cfm,#mgm{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;padding:14px}
+#fxm.on,#nvm.on,#esm.on,#rpm.on,#cfm.on,#mgm.on{display:flex}
+#mgm .mb{border-color:#4f8cff}#mgm h3{color:#7fb0ff}
+#mgx{margin:6px 0 4px;font-size:17px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+#mgd{font-size:13px;opacity:.7;margin-bottom:10px}
+#mgpn{font-size:13.5px;line-height:1.4;opacity:.85;margin:4px 0 0}
 .mb{max-width:460px;width:100%;max-height:92vh;overflow:auto;background:var(--bar);border:2px solid var(--or);border-radius:16px;padding:16px;box-sizing:border-box}
 .mb h3{margin:0 0 8px;color:var(--or)}
 .mb ul{padding-left:18px;margin:6px 0;line-height:1.55}
@@ -524,6 +528,8 @@ body.hm #hnav{display:flex}
 <div id="fxb" onclick="fxAsk()"></div>
 <div id="fxm"><div class="mb"><h3>🔔 Cifra corrigida pelo DM</h3><p id="fxt" style="margin:6px 0"></p><div class="mr"><button class="p" onclick="fxApply()">✅ Atualizar agora</button><button onclick="fxLater()">Depois</button></div></div></div>
 <div id="nvm"><div class="mb"><h3>✨ Novidades da versão <span id="nvv"></span></h3><ul>
+<li><b>📨 Mensagem do DM:</b> quando o DM mandar um recado para todos, ele aparece aqui logo depois da abertura. Toque em <b>OK, li</b>. Só existe uma mensagem por vez.</li>
+<li><b>🔔 Avisos no celular:</b> toque em <b>Receber avisos no celular</b> (na mensagem ou em ⚙️ Config › App) para ser avisado mesmo com o app fechado. No iPhone, o app precisa estar na Tela de Início (Compartilhar › Adicionar à Tela de Início).</li>
 <li><b>🏠 Tela inicial nova:</b> cartão do próximo culto com o botão <b>Baixar a playlist</b>, ícones coloridos e, embaixo, o botão redondo ▶ que volta para a música onde você parou.</li>
 <li><b>🎼 Tom:</b> toda música abre no tom em que foi cifrada. Mude o tom à vontade com − e +: vale só no seu celular e não muda nada para os outros músicos nem para o DM.</li>
 <li><b>🎹 Pad contínuo:</b> na barra da música, toque em <b>Pad</b> e ele já toca no tom da música (o botão acende). Toque de novo para parar. <b>Segure o botão</b> para escolher outro tom e o volume. Ele continua tocando quando você troca de música.</li>
@@ -534,6 +540,7 @@ body.hm #hnav{display:flex}
 <li><b>✋ Arrastar:</b> na playlist, toque e segure uma música e arraste para mudar a ordem.</li>
 <li><b>⚙️ Config › Aparência:</b> voltou a opção de sublinhar (ou não) a sílaba do acorde.</li>
 </ul><p class="lb" style="margin:10px 0 0">Depois de ler, toque no botão abaixo para ir para a tela principal do app.</p><div class="mr"><button class="p" onclick="nvClose()">🏠 Ir para a tela principal</button></div></div></div>
+<div id="mgm"><div class="mb"><h3>📨 Mensagem do DM</h3><div id="mgd"></div><div id="mgx"></div><button class="big pr" onclick="mgOk()">👍 OK, li</button><button class="big" id="mgpb" style="display:none" onclick="pushAsk()">🔔 Receber avisos no celular</button><p id="mgpn"></p></div></div>
 <div id="esm"><div class="mb"><h3 id="esmt">📅 Escala</h3><p id="esmx" style="margin:8px 0 14px;line-height:1.45"></p><button class="big pr" onclick="esRemindGo()">Informar agora</button><button class="big" onclick="$('esm').classList.remove('on')">Depois</button></div></div>
 <div id="cfm"><div class="mb"><h3 id="cfmt"></h3><div id="cfmb"></div></div></div>
 <div id="rpm"><div class="mb"><h3 id="rpt">🎵 Repertório</h3><div id="rpb"></div></div></div>
@@ -557,7 +564,7 @@ body.hm #hnav{display:flex}
  </div>
  <div class="cfp" id="cfp2"><div class="cfs"><button class="big" onclick="cfgClose();histOpen('c')">📊 Histórico de cultos</button><button class="big" onclick="cfgClose();histOpen('e')">📈 Estatística das músicas</button></div></div>
  <div class="cfp" id="cfp3"><div class="cfs"><button class="big" id="cdm" onclick="cfgDM()">🎙 Entrar como DM</button><button class="big" onclick="askCode()">🔑 Código do grupo</button><button class="big" id="ccd" style="display:none" onclick="cfgCode()">🔐 Trocar código do grupo (DM)</button></div></div>
- <div class="cfp" id="cfp4"><div class="cfs"><p class="lb" id="cfv"></p><button class="big" onclick="closeApp()">✖ Fechar app</button></div></div>
+ <div class="cfp" id="cfp4"><div class="cfs"><p class="lb" id="cfv"></p><button class="big" id="cpush" onclick="pushAsk()">🔔 Avisos do DM no celular</button><p class="lb" id="cpushx" style="margin:-4px 0 12px"></p><button class="big" onclick="cfgClose();mgShow(true)">📨 Ver a mensagem do DM</button><button class="big" onclick="closeApp()">✖ Fechar app</button></div></div>
 </div></div>
 <div id="chq"><div class="edb"><h3>✏️ Forma de <span id="chqn"></span></h3><input id="chqs" placeholder="Ex.: 244222" autocapitalize="off" autocorrect="off" spellcheck="false" oninput="chqDraw()"><div class="lb" style="margin-top:6px">As 6 cordas, da mais grave para a mais aguda. x = não toca. Casa 10 ou mais: entre parênteses.</div><div class="edr"><button id="chqbt" onclick="chqBar()">🎸 Pestana: não</button></div><div id="chqbf" hidden>Casa <select id="chqc" onchange="chqDraw()"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option></select> da corda <select id="chqa" onchange="chqDraw()"><option>6</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select> até a corda <select id="chqz" onchange="chqDraw()"><option>6</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div><div id="chqp"></div><div id="chqst"></div><div class="edr"><button class="p" onclick="chqSave()">💾 Salvar</button><button onclick="chqDel()">🗑 Apagar forma</button><button onclick="chqClose()">✖ Cancelar</button></div></div></div>
 <div id="mce"><div class="edb"><h3 id="mceh">＋ Minha cifra</h3>
@@ -605,8 +612,8 @@ body.hm #hnav{display:flex}
 </div>
 <div id="fab"><button id="nbtn" onclick="bar(true)" style="display:none" aria-label="Mostrar menu">☰</button><button id="sfl" aria-label="Rolagem automática"><span id="sfI">▶</span><small id="sfs"></small></button><button id="mfl" onclick="mToggle(false)" aria-label="Desligar metrônomo"><span>■</span><small id="mflb"></small></button></div></div>
 <script>
-const VER='2.5.2',$=id=>document.getElementById(id);
-['cfg','alv','nvm','esm','rpm','cfm','fxm','dmt','mce'].forEach(i=>{const e=$(i);if(e)document.body.appendChild(e)});
+const VER='2.6',$=id=>document.getElementById(id);
+['cfg','alv','nvm','esm','rpm','cfm','fxm','dmt','mce','mgm'].forEach(i=>{const e=$(i);if(e)document.body.appendChild(e)});
 const ICON=`<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2f7a"/><stop offset="1" stop-color="#9a3fb4"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="url(#g1)"/><rect x="3" y="3" width="114" height="114" rx="25" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/><path d="M40 30H27v60h13M80 30h13v60H80" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/><ellipse cx="55" cy="75" rx="10" ry="7.5" transform="rotate(-20 55 75)" fill="url(#g2)"/><path d="M63.5 72V40c10 1 15 7 13 17" fill="none" stroke="url(#g2)" stroke-width="5" stroke-linecap="round"/></svg>`;
 $('si').innerHTML=ICON;$('spv').textContent='Versão '+VER;
 const hide=()=>{const sp=$('splash');if(!sp||sp.classList.contains('out'))return;try{home()}catch(e){}sp.classList.add('out');setTimeout(()=>{const x=$('splash');if(x)x.remove()},800)};
@@ -2181,11 +2188,67 @@ window.addEventListener('fbready',()=>setTimeout(()=>{if($('home').style.display
 function nvShow(){$('nvv').textContent=VER;$('nvm').classList.add('on')}
 function nvClose(){$('nvm').classList.remove('on');try{localStorage.setItem('seenVer',JSON.stringify(VER))}catch(e){}home();setTimeout(openChecks,500)}
 {const w=setInterval(()=>{if(!$('splash')){clearInterval(w);if(get('seenVer')!==VER)setTimeout(nvShow,400)}},300)}
+// ===== Mensagem do DM (2.6) =====
+// g/<código>/msg = {id,t,d} (só o DM grava, pelo Editor). Uma por vez: a nova substitui a anterior.
+// Ordem ao abrir: Abertura → faixa "Nova versão" (se houver) e Novidades → outros avisos → esta mensagem.
+let MG=get('mgc'),mgC='',mgOff=null,mgVerOk=false,mgFor=/[?&]msg=1/.test(location.search);
+const mgBusy=()=>['fxm','nvm','esm','rpm','cfm','cfg'].some(i=>{const e=$(i);return e&&e.classList.contains('on')});
+function mgFill(){if(!MG)return;$('mgx').textContent=MG.t||'';let d='';try{d=new Date(MG.d).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}catch(e){}$('mgd').textContent=d?'Enviada em '+d:'';pushPaint()}
+function mgShow(force){
+ if(!MG||!MG.t){if(force)alert('Nenhuma mensagem do DM no momento.');return}
+ mgFill();$('mgm').classList.add('on');
+}
+function mgOk(){$('mgm').classList.remove('on');if(MG)save('mgVisto',MG.id)}
+function mgTry(){
+ if(!MG||!MG.t){$('mgm').classList.remove('on');return}
+ if($('mgm').classList.contains('on')){mgFill();return}
+ if(!mgFor&&get('mgVisto')===MG.id)return;
+ if($('splash')||get('seenVer')!==VER||mgBusy()||mgVerOk<2)return;
+ const u=$('upd');if(u&&u.classList.contains('on')&&Date.now()-mgVerOk<20000)return; // espera a faixa de atualização um pouco
+ mgFor=false;mgShow();
+}
+function mgStart(){
+ if(!window.FB||!gcode||mgC===gcode)return;
+ if(mgOff)try{mgOff()}catch(e){}
+ mgC=gcode;mgOff=FB.msgListen(gcode,v=>{MG=v&&v.t?v:null;save('mgc',MG);mgTry()});
+}
+{const w=setInterval(()=>{if($('splash'))return;mgStart();if(!mgVerOk){if(get('seenVer')!==VER)return;mgVerOk=1;const c=window.__checarVersao;Promise.race([c?c():0,new Promise(r=>setTimeout(r,6000))]).finally(()=>{mgVerOk=Date.now();setTimeout(mgTry,1500)});return}mgTry()},1500)}
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.msg){mgFor=true;mgTry()}});
+// ----- Avisos no celular (notificação). O "carteiro" do GitHub envia; aqui só registramos este aparelho em nt/<código>.
+const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function pushState(){
+ if(!('Notification' in window)||!('serviceWorker' in navigator)||!('PushManager' in window))return isIOS()&&!isApp()?'ios':'nao';
+ if(Notification.permission==='denied')return 'bloq';
+ if(Notification.permission==='granted'&&get('ntk'))return 'on';
+ return 'off';
+}
+function pushPaint(){
+ const st=pushState(),T={on:'✅ Avisos ligados neste aparelho.',off:'Toque para receber um aviso no celular quando o DM mandar mensagem, mesmo com o app fechado.',bloq:'Os avisos estão bloqueados. Libere as notificações deste app nas configurações do celular e tente de novo.',ios:'No iPhone: toque em Compartilhar › Adicionar à Tela de Início, abra o app pelo ícone e ative os avisos por lá.',nao:'Este navegador não recebe avisos. Use o Chrome (Android) ou o app na Tela de Início (iPhone).'};
+ const b=$('cpush'),x=$('cpushx');if(b){b.textContent=st==='on'?'🔔 Avisos ligados ✓':'🔔 Receber avisos no celular';x.textContent=T[st]}
+ const mb=$('mgpb');if(mb){mb.style.display=st==='off'||st==='ios'?'':'none';$('mgpn').textContent=st==='ios'?T.ios:''}
+}
+async function pushAsk(){
+ const st=pushState();
+ if(st==='ios'||st==='nao'||st==='bloq'){pushPaint();alert(({ios:'No iPhone, os avisos só funcionam com o app na Tela de Início: toque em Compartilhar › Adicionar à Tela de Início e abra o app pelo ícone.',nao:'Este navegador não recebe avisos. No Android, use o Chrome.',bloq:'As notificações estão bloqueadas para este app. Libere nas configurações do celular e tente de novo.'})[st]);return}
+ if(!gcode){askCode();if(!gcode)return}
+ if(!window.FB||!FB.pushOn){alert('Sem conexão com a internet.');return}
+ try{
+  const p=await Notification.requestPermission();
+  if(p!=='granted'){pushPaint();alert('Sem permissão, o celular não pode mostrar os avisos.');return}
+  const k=await FB.pushOn(gcode);save('ntk',k);save('ntc',gcode);pushPaint();
+  alert('✅ Pronto! Você vai receber um aviso quando o DM mandar mensagem.');
+ }catch(e){pushPaint();alert('Não foi possível ligar os avisos agora. Confira a internet e tente de novo.\n('+(e&&e.message||e)+')')}
+}
+// renova o registro do aparelho de vez em quando (o endereço do aviso pode mudar)
+setTimeout(async()=>{try{if(pushState()!=='on'||!gcode||!window.FB||!FB.pushOn)return;if(get('ntc')===gcode&&Date.now()-(get('ntu')||0)<5*864e5)return;const k=await FB.pushOn(gcode);if(k!==get('ntk')&&get('ntk')&&get('ntc'))FB.pushDel(get('ntc'),get('ntk'));save('ntk',k);save('ntc',gcode);save('ntu',Date.now())}catch(e){}},20000);
+setTimeout(pushPaint,1000);
 </script>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import {getDatabase,ref,onValue,set,get,update,push} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js';
+import {getMessaging,getToken,isSupported} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging.js';
 const app=initializeApp({apiKey:"AIzaSyChe-hqbQULT73FIiV5Pl57TVMq5n-3Bc0",authDomain:"cifras-worship-pro.firebaseapp.com",databaseURL:"https://cifras-worship-pro-default-rtdb.firebaseio.com",projectId:"cifras-worship-pro",storageBucket:"cifras-worship-pro.firebasestorage.app",messagingSenderId:"568755033577",appId:"1:568755033577:web:5f7d4a3cdf3eab1497a778"});
 const auth=getAuth(app),db=getDatabase(app);
 const R=(c,p)=>ref(db,'g/'+c+'/'+p);
@@ -2196,7 +2259,12 @@ cpGroup:async(a,b)=>{const s=await get(ref(db,'g/'+a));if(!s.exists())throw new 
 rmGroup:async c=>{await set(ref(db,'g/'+c),null);try{await set(ref(db,'av/'+c),null)}catch(e){}try{await set(ref(db,'cf/'+c),null)}catch(e){}for(const n of ['su','sh'])try{await set(ref(db,n+'/'+c),null)}catch(e){}},
 hiPut:(c,id,d)=>set(R(c,'hi/'+id),d),hiGet:c=>get(R(c,'hi')).then(x=>x.val()),hiDel:(c,id)=>set(R(c,'hi/'+id),null),logout:()=>signOut(auth),chList:(c,cb)=>onValue(R(c,'ch'),x=>cb(x.val())),chPut:(c,id,d)=>set(R(c,'ch/'+id),d),lsList:(c,cb)=>onValue(R(c,'li'),x=>cb(x.val())),lsIdx:c=>get(R(c,'li')).then(x=>x.val()),lsText:(c,id)=>get(R(c,'lt/'+id)).then(x=>x.val()),lsPut:(c,id,m,t)=>update(ref(db,'g/'+c),{['li/'+id]:m,['lt/'+id]:t}),lsStat:(c,id,st)=>update(R(c,'li/'+id),{s:st}),lsDel:(c,id)=>update(ref(db,'g/'+c),{['li/'+id]:null,['lt/'+id]:null}),plPut:(c,d)=>set(R(c,'pl'),d),plGet:c=>get(R(c,'pl')).then(x=>x.val()),login:()=>signInWithPopup(auth,new GoogleAuthProvider()),user:()=>auth.currentUser,send:(c,d)=>set(ref(db,'g/'+c+'/dm'),d),listen:(c,cb)=>onValue(ref(db,'g/'+c+'/dm'),x=>cb(x.val())),sendN:(c,d)=>set(ref(db,'g/'+c+'/notes'),d),listenN:(c,cb)=>onValue(ref(db,'g/'+c+'/notes'),x=>cb(x.val())),sendF:(c,d)=>set(ref(db,'g/'+c+'/fix'),d),listenF:(c,cb)=>onValue(ref(db,'g/'+c+'/fix'),x=>cb(x.val())),
 suAdd:(c,d)=>set(push(ref(db,'su/'+c)),d),suGet:c=>get(ref(db,'su/'+c)).then(x=>x.val()),suListen:(c,cb)=>onValue(ref(db,'su/'+c),x=>cb(x.val()),()=>cb(null)),suDel:(c,id)=>set(ref(db,'su/'+c+'/'+id),null),
-shAdd:(c,d)=>set(push(ref(db,'sh/'+c)),d),shListen:(c,cb)=>onValue(ref(db,'sh/'+c),x=>cb(x.val()),()=>cb(null)),shDel:(c,id)=>set(ref(db,'sh/'+c+'/'+id),null)};
+shAdd:(c,d)=>set(push(ref(db,'sh/'+c)),d),shListen:(c,cb)=>onValue(ref(db,'sh/'+c),x=>cb(x.val()),()=>cb(null)),shDel:(c,id)=>set(ref(db,'sh/'+c+'/'+id),null),
+msgListen:(c,cb)=>onValue(R(c,'msg'),x=>cb(x.val()),()=>{}),
+pushOn:async c=>{if(!(await isSupported()))throw new Error('aparelho sem suporte');const reg=await navigator.serviceWorker.ready;const t=await getToken(getMessaging(app),{serviceWorkerRegistration:reg});if(!t)throw new Error('sem token');
+ const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)),k=[...new Uint8Array(h)].slice(0,12).map(b=>b.toString(16).padStart(2,'0')).join('');
+ await set(ref(db,'nt/'+c+'/'+k),{t,u:Date.now(),o:location.host+location.pathname.replace(/[^/]*$/,'')});return k},
+pushDel:(c,k)=>set(ref(db,'nt/'+c+'/'+k),null).catch(()=>{})};
 onAuthStateChanged(auth,()=>window.dispatchEvent(new Event('fbauth')));
 window.dispatchEvent(new Event('fbready'));
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
