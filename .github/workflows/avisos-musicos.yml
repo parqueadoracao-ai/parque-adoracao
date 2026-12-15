@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: '*/5 * * * *'
   workflow_dispatch:
+    inputs:
+      teste:
+        description: 'Só conferir se o serviço de avisos está ligado'
+        type: boolean
+        default: false
 concurrency:
   group: avisos-musicos
   cancel-in-progress: false
@@ -21,4 +26,5 @@ jobs:
       - name: Enviar avisos
         env:
           SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          TESTE: ${{ inputs.teste }}
         run: python3 .github/scripts/avisos_musicos.py

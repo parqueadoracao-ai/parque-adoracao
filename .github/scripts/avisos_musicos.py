@@ -56,6 +56,12 @@ def rodar():
       if isinstance(agora, dict) and agora.get('id') == msg.get('id'):
           db('PATCH', f'/g/{c}/msg', json={'pz': ok})
       print(f'{c[:2]}…: aviso enviado a {ok} de {len(aparelhos)} aparelho(s).')
+if os.environ.get('TESTE') == 'true':
+    # só confere se o serviço de avisos está ligado (manda para um aparelho falso)
+    r = requests.post(FCM, headers=H, timeout=30, json={'message': {'token': 'aparelho-falso-de-teste', 'data': {'x': '1'}}})
+    print('Teste do Cloud Messaging:', r.status_code, r.text[:400])
+    print('=> LIGADO (o erro de aparelho falso é esperado)' if r.status_code in (400, 404) and 'SERVICE_DISABLED' not in r.text else '=> PROBLEMA')
+    raise SystemExit(0)
 try:
     rodar()
 except Exception as e:
