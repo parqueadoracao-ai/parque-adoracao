@@ -528,6 +528,7 @@ body.hm #hnav{display:flex}
 <div id="fxb" onclick="fxAsk()"></div>
 <div id="fxm"><div class="mb"><h3>🔔 Cifra corrigida pelo DM</h3><p id="fxt" style="margin:6px 0"></p><div class="mr"><button class="p" onclick="fxApply()">✅ Atualizar agora</button><button onclick="fxLater()">Depois</button></div></div></div>
 <div id="nvm"><div class="mb"><h3>✨ Novidades da versão <span id="nvv"></span></h3><ul>
+<li><b>🎸 Correção (2.6.1):</b> o desenho do acorde (violão e teclado) sumia depois de abrir a Config. Voltou.</li>
 <li><b>📨 Mensagem do DM:</b> quando o DM mandar um recado para todos, ele aparece aqui logo depois da abertura. Toque em <b>OK, li</b>. Só existe uma mensagem por vez.</li>
 <li><b>🔔 Avisos no celular:</b> toque em <b>Receber avisos no celular</b> (na mensagem ou em ⚙️ Config › App) para ser avisado mesmo com o app fechado. No iPhone, o app precisa estar na Tela de Início (Compartilhar › Adicionar à Tela de Início).</li>
 <li><b>🏠 Tela inicial nova:</b> cartão do próximo culto com o botão <b>Baixar a playlist</b>, ícones coloridos e, embaixo, o botão redondo ▶ que volta para a música onde você parou.</li>
@@ -563,7 +564,7 @@ body.hm #hnav{display:flex}
   <div class="cfs"><span class="lb">Tamanho da letra</span><div class="row2"><button onclick="fz(-1)">A−</button><b id="fsv"></b><button onclick="fz(1)">A+</button></div></div>
  </div>
  <div class="cfp" id="cfp2"><div class="cfs"><button class="big" onclick="cfgClose();histOpen('c')">📊 Histórico de cultos</button><button class="big" onclick="cfgClose();histOpen('e')">📈 Estatística das músicas</button></div></div>
- <div class="cfp" id="cfp3"><div class="cfs"><button class="big" id="cdm" onclick="cfgDM()">🎙 Entrar como DM</button><button class="big" onclick="askCode()">🔑 Código do grupo</button><button class="big" id="ccd" style="display:none" onclick="cfgCode()">🔐 Trocar código do grupo (DM)</button></div></div>
+ <div class="cfp" id="cfp3"><div class="cfs"><button class="big" id="cdm" onclick="cfgDM()">🎙 Entrar como DM</button><button class="big" onclick="askCode()">🔑 Código do grupo</button><button class="big" id="ccdm" style="display:none" onclick="cfgCode()">🔐 Trocar código do grupo (DM)</button></div></div>
  <div class="cfp" id="cfp4"><div class="cfs"><p class="lb" id="cfv"></p><button class="big" id="cpush" onclick="pushAsk()">🔔 Avisos do DM no celular</button><p class="lb" id="cpushx" style="margin:-4px 0 12px"></p><button class="big" onclick="cfgClose();mgShow(true)">📨 Ver a mensagem do DM</button><button class="big" onclick="closeApp()">✖ Fechar app</button></div></div>
 </div></div>
 <div id="chq"><div class="edb"><h3>✏️ Forma de <span id="chqn"></span></h3><input id="chqs" placeholder="Ex.: 244222" autocapitalize="off" autocorrect="off" spellcheck="false" oninput="chqDraw()"><div class="lb" style="margin-top:6px">As 6 cordas, da mais grave para a mais aguda. x = não toca. Casa 10 ou mais: entre parênteses.</div><div class="edr"><button id="chqbt" onclick="chqBar()">🎸 Pestana: não</button></div><div id="chqbf" hidden>Casa <select id="chqc" onchange="chqDraw()"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option></select> da corda <select id="chqa" onchange="chqDraw()"><option>6</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select> até a corda <select id="chqz" onchange="chqDraw()"><option>6</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div><div id="chqp"></div><div id="chqst"></div><div class="edr"><button class="p" onclick="chqSave()">💾 Salvar</button><button onclick="chqDel()">🗑 Apagar forma</button><button onclick="chqClose()">✖ Cancelar</button></div></div></div>
@@ -612,7 +613,7 @@ body.hm #hnav{display:flex}
 </div>
 <div id="fab"><button id="nbtn" onclick="bar(true)" style="display:none" aria-label="Mostrar menu">☰</button><button id="sfl" aria-label="Rolagem automática"><span id="sfI">▶</span><small id="sfs"></small></button><button id="mfl" onclick="mToggle(false)" aria-label="Desligar metrônomo"><span>■</span><small id="mflb"></small></button></div></div>
 <script>
-const VER='2.6',$=id=>document.getElementById(id);
+const VER='2.6.1',$=id=>document.getElementById(id);
 ['cfg','alv','nvm','esm','rpm','cfm','fxm','dmt','mce','mgm'].forEach(i=>{const e=$(i);if(e)document.body.appendChild(e)});
 const ICON=`<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2f7a"/><stop offset="1" stop-color="#9a3fb4"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="url(#g1)"/><rect x="3" y="3" width="114" height="114" rx="25" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/><path d="M40 30H27v60h13M80 30h13v60H80" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/><ellipse cx="55" cy="75" rx="10" ry="7.5" transform="rotate(-20 55 75)" fill="url(#g2)"/><path d="M63.5 72V40c10 1 15 7 13 17" fill="none" stroke="url(#g2)" stroke-width="5" stroke-linecap="round"/></svg>`;
 $('si').innerHTML=ICON;$('spv').textContent='Versão '+VER;
@@ -1333,7 +1334,7 @@ plUI();
 function ulSet(v){save('ul',v?1:0);ulApply()}
 function ulApply(){const on=get('ul')!==0;document.body.classList.toggle('nul',!on);const c=$('ulc');if(c)c.checked=on;if(typeof lyApply==='function')lyApply()}
 function cfgTab(n){for(let i=1;i<=4;i++){$('cfp'+i).classList.toggle('on',i===n);$('cft'+i).classList.toggle('on',i===n)}}
-function cfgOpen(){cfgTab(1);$('cfv').textContent='Cifras Worship Pro · versão '+VER;$('ccd').style.display=canDM?'':'none';tintApply();ulApply();$('fsv').textContent=fs+'px';$('cdm').textContent=canDM?'🚪 Sair do modo DM':'🎙 Entrar como DM';$('cfg').classList.add('on')}
+function cfgOpen(){cfgTab(1);$('cfv').textContent='Cifras Worship Pro · versão '+VER;$('ccdm').style.display=canDM?'':'none';tintApply();ulApply();$('fsv').textContent=fs+'px';$('cdm').textContent=canDM?'🚪 Sair do modo DM':'🎙 Entrar como DM';$('cfg').classList.add('on')}
 function cfgClose(){const c=$('cfg');if(c)c.classList.remove('on')}
 /* Alerta para a House Mix (2.4; recados com lista na 2.4.1): o DM grava g/<código>/al = {id, m, t}. O Lumen escuta e mostra em vermelho
    só na tela do operador. "Tirar da tela" grava null. Só o DM consegue gravar (regra do g/). */
