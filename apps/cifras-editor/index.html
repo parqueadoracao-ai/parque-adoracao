@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cifras Editor 2.10.1</title>
+<title>Cifras Editor 2.10.2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Open+Sans:wght@400;600;700;800&display=swap">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -411,7 +411,7 @@ textarea{flex:1;width:100%;border:0;padding:14px;resize:none;background:transpar
 <div class="app">
 <header class="top">
  <div class="logo" aria-hidden="true"><svg viewBox="0 0 1024 1024"><defs><linearGradient id="lgbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3a48"/><stop offset="1" stop-color="#2c9480"/></linearGradient><linearGradient id="lgpe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><rect width="1024" height="1024" fill="url(#lgbg)"/><path d="M392 282H302V742H392M632 282H722V742H632" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".92"/><g transform="rotate(40 512 512)"><rect x="472" y="318" width="80" height="300" rx="14" fill="url(#lgpe)"/><path d="M472 618H552L512 700Z" fill="#ffe8c2"/><rect x="472" y="318" width="80" height="44" rx="14" fill="#fff" fill-opacity=".85"/></g></svg></div>
- <div><h1>Cifras <span>Worship Pro</span><small class="ver">Editor 2.10.1</small></h1><p>Monte, revise e envie as cifras do ministério</p></div>
+ <div><h1>Cifras <span>Worship Pro</span><small class="ver">Editor 2.10.2</small><small class="ver" id="hgrp" title="Grupo aberto neste Editor (Biblioteca › Enviar › Trocar código)"></small></h1><p>Monte, revise e envie as cifras do ministério</p></div>
  <nav class="tabs libp" role="tablist" aria-label="Telas do Editor"><button id="tbC" class="tab on" role="tab" aria-selected="true" onclick="tabGo('c')">✎ Cifrar</button><button id="tbR" class="tab" role="tab" aria-selected="false" onclick="tabGo('r')">📚 Repertório</button><button id="tbK" class="tab" role="tab" aria-selected="false" onclick="tabGo('k')">⛪ Culto</button><button id="tbE" class="tab" role="tab" aria-selected="false" onclick="tabGo('e')">👥 Escala</button></nav>
  <button class="msgb libp" onclick="msOpen()" title="Enviar uma mensagem a todos os músicos">📨 Mensagem</button>
 </header>
@@ -589,7 +589,7 @@ Cole ou digite a cifra aqui. Título, autor, tom, BPM e compasso vão na caixa D
  <button onclick="msClose()">Fechar</button>
 </div></div>
 <div id="splash" class="libp" title="Clique para pular"><div class="spGlow"></div><div class="spStaff"></div><div id="spChs"></div><div class="spSweep"></div>
- <div class="spIn"><span class="spLogo" id="spLogo"></span><h1>Cifras Worship Pro</h1><div class="spVer">Editor 2.10.1</div><div class="spBar"><i></i></div><small>Afinando as cifras do ministério…</small></div>
+ <div class="spIn"><span class="spLogo" id="spLogo"></span><h1>Cifras Worship Pro</h1><div class="spVer">Editor 2.10.2</div><div class="spBar"><i></i></div><small>Afinando as cifras do ministério…</small></div>
  <div class="spSkip">CLIQUE OU APERTE ESC PARA PULAR</div></div>
 <script>
 (function(){
@@ -976,12 +976,16 @@ const isAdmin=()=>{const u=auth.currentUser;return !!(u&&u.email===ADMIN)};
 const isDM=()=>{const u=auth.currentUser;if(!u)return false;if(u.email===ADMIN)return true;return DMFOR===gcode&&DMG[mkey(u.email)]===true};
 // Liturgia é só do Parque Adoração: some nos grupos criados pelo "Criar grupo" (g/<código>/nl = 1)
 const litOk=()=>!(DMFOR===gcode&&NOLIT)&&!(auth.currentUser&&!isAdmin());
-async function dmLoad(){const c=gcode;if(!c){DMG={};DMFOR=null;NOLIT=0}else{try{const [a,b,n]=await Promise.all([get(ref(db,'dm/'+c)),get(ref(db,'g/'+c+'/nl')),get(ref(db,'g/'+c+'/nm'))]);if(c!==gcode)return;DMG=a.val()||{};NOLIT=b.val()?1:0;DMFOR=c;rodGrupo(n.val())}catch(e){return}}document.querySelectorAll('.litb').forEach(b=>b.style.display=litOk()?'':'none');DMCB.forEach(f=>{try{f()}catch(e){}})}
+async function dmLoad(){const c=gcode;if(!c){DMG={};DMFOR=null;NOLIT=0}else{try{const [a,b,n]=await Promise.all([get(ref(db,'dm/'+c)),get(ref(db,'g/'+c+'/nl')),get(ref(db,'g/'+c+'/nm'))]);if(c!==gcode)return;DMG=a.val()||{};NOLIT=b.val()?1:0;DMFOR=c;rodGrupo(n.val())}catch(e){return}}document.querySelectorAll('.litb').forEach(b=>b.style.display=litOk()?'':'none');try{grpHead()}catch(e){}DMCB.forEach(f=>{try{f()}catch(e){}})}
 const onDM=f=>{onAuthStateChanged(auth,f);DMCB.push(f)};
 // 2.10.1: rodapé (nome do ministério) de cada grupo. Grupos criados pelo "Criar grupo" (nl=1) guardam o nome em g/<código>/nm;
 // o Parque Adoração continua como antes (o rodapé padrão da página, sem gravar nada).
-let ROD0=null,RODG='';
+let ROD0=null,RODG='',GNM='';
+// 2.10.2: mostra QUAL grupo está aberto (no cabeçalho e no lugar do ●●●●), para não publicar no grupo errado
+window.grpNome=()=>!gcode?'não definido':DMFOR!==gcode?'●●●● (definido)':NOLIT?(GNM||'grupo novo (sem nome)'):'Parque Adoração';
+function grpHead(){const e=$('hgrp');if(!e)return;e.textContent=gcode?'👥 '+grpNome():'';e.style.display=gcode?'':'none'}
 function rodGrupo(nm){
+ GNM=String(nm||'');
  const e=$('fRodape');if(!e)return;if(ROD0===null)ROD0=e.defaultValue;
  const novo=NOLIT?String(nm||''):ROD0;
  if(e.value===ROD0||e.value===RODG||(!e.value.trim())){const lim=typeof dirty==='function'&&!dirty();e.value=novo;if(typeof draw==='function')draw();if(lim&&typeof snap==='function')clean=snap()}
@@ -989,13 +993,13 @@ function rodGrupo(nm){
 }
 $('fRodape').addEventListener('change',async()=>{
  const v=$('fRodape').value.trim();if(!gcode||!NOLIT||DMFOR!==gcode||!v||v===RODG||!isDM())return;
- try{await set(R('nm'),v.slice(0,120));RODG=v;msg('Rodapé "'+v+'" guardado para este grupo: vale para as próximas músicas, no PC e no celular.')}catch(e){}
+ try{await set(R('nm'),v.slice(0,120));RODG=v;GNM=v;grpHead();msg('Rodapé "'+v+'" guardado para este grupo: vale para as próximas músicas, no PC e no celular.')}catch(e){}
 });
 onAuthStateChanged(auth,()=>document.querySelectorAll('.litb').forEach(b=>b.style.display=litOk()?'':'none'));
 dmLoad();
 const say=(t,k)=>{const e=$('lbst2');e.textContent=t;e.className=k||''};
 function paint(){
- $('lbg').textContent=gcode?'●●●● (definido)':'não definido';
+ $('lbg').textContent=grpNome();
  const u=auth.currentUser;$('lbu').textContent=u?(isDM()?'DM conectado':'Esta conta não é DM'):'Não conectado';
  $('lbl').style.display=isDM()?'none':'';$('lbdm').style.display=isDM()?'':'none';
  $('lbs').style.display=mode==='send'?'':'none';$('lbo').style.display=mode==='open'?'':'none';
@@ -1031,7 +1035,7 @@ window.libDoSend=async()=>{
   await update(ref(db,'g/'+gcode),{['li/'+id]:rec,['lt/'+id]:p.text});
   let av=false;
   if(ex&&ex.s==='p'&&st==='p'&&$('lbfx').checked){await set(R('fix'),{id:Date.now(),o:m.titulo,t:m.titulo,x:p.text.slice(0,20000),m:JSON.stringify(m)});av=true}
-  say('✅ "'+m.titulo+'" '+(st==='p'?'publicada':'salva como rascunho')+' na Biblioteca'+(av?' e músicos avisados.':'.'),'ok');
+  say('✅ "'+m.titulo+'" '+(st==='p'?'publicada':'salva como rascunho')+' na Biblioteca do grupo '+grpNome()+(av?' e músicos avisados.':'.'),'ok');
   refresh();
  }catch(e){say('Não foi possível enviar. Confira o código do grupo, o login de DM e a internet.','bad')}
  $('lbgo').disabled=false;
@@ -1922,7 +1926,7 @@ function chBuild(){CUM={};for(const k in CU){const e=CU[k]||{},key=chKey(e.n),fr
 const chMatch=n=>String(n).trim().match(/^([A-G][#b]?)([^/]*)(?:\/([A-G][#b]?))?$/);
 function chBuiltin(n){const m=chMatch(n);if(!m)return null;const r=pcOf(m[1]),bp=m[3]?pcOf(m[3]):null;if(r<0)return null;if(bp!==null&&bp!==r){const o=SL[r+'|'+nq(m[2])+'|'+bp];if(o)return{fr:o,f:1,bar:0,bi:0,inv:1}}return gShape(r,nq(m[2]))}
 const chSay=(t,k)=>{const e=$('chst');e.textContent=t;e.className=k||''};
-function chPaint(){$('chg').textContent=gcode?'●●●● (definido)':'não definido';const u=auth.currentUser;$('chu').textContent=u?(isDM()?'DM conectado':'Esta conta não é DM'):'Não conectado';$('chlg').style.display=isDM()?'none':''}
+function chPaint(){$('chg').textContent=grpNome();const u=auth.currentUser;$('chu').textContent=u?(isDM()?'DM conectado':'Esta conta não é DM'):'Não conectado';$('chlg').style.display=isDM()?'none':''}
 window.chClose=()=>$('chm').classList.remove('on');
 window.chCode=()=>{libCode();chPaint();chLoad()};
 window.chLogin=async()=>{await window.libLogin();chPaint();chLoad()};
