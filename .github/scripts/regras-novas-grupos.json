@@ -1,0 +1,11 @@
+{
+  "dm": {
+    "$code": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email_verified === true && (auth.token.email === 'edson4krn@gmail.com' || (data.child(auth.token.email.toLowerCase().replace('.', ',')).val() === true && (!newData.exists() || newData.child(auth.token.email.toLowerCase().replace('.', ',')).val() === true)) || (!data.exists() && !root.child('g').child($code).exists() && newData.child(auth.token.email.toLowerCase().replace('.', ',')).val() === true))",
+      "$k": {
+        ".validate": "newData.val() === true && $k.matches(/^[a-z0-9,_%+-]+@[a-z0-9,-]+$/)"
+      }
+    }
+  }
+}

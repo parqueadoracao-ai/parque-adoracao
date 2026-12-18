@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cifras Editor 2.9</title>
+<title>Cifras Editor 2.10</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Open+Sans:wght@400;600;700;800&display=swap">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -222,8 +222,10 @@ textarea{flex:1;width:100%;border:0;padding:14px;resize:none;background:transpar
 .exp .page{border-radius:0}
 
 /* Janelas (Biblioteca e Inserir acorde) */
-#lbm,#chm,#msm{position:fixed;inset:0;background:rgba(18,26,44,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:50;padding:14px}
-#lbm.on,#chm.on,#msm.on{display:flex}
+#lbm,#chm,#msm,#dmm{position:fixed;inset:0;background:rgba(18,26,44,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:50;padding:14px}
+#lbm.on,#chm.on,#msm.on,#dmm.on{display:flex}
+/* 2.10: DMs do grupo e grupo novo */
+#dmm .dml{display:flex;flex-direction:column;gap:6px;margin:0 0 12px}#dmm .dmi{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;font-size:14px;word-break:break-all}#dmm .dmrow{display:flex;gap:8px;margin-bottom:6px}#dmm .dmrow input{flex:1}#dmm fieldset{border:1px solid var(--line);border-radius:14px;padding:12px;margin:14px 0 0}#dmm legend{font-weight:800;font-size:14px;padding:0 6px}#dmm p{margin:0 0 10px;font-size:13.5px;color:var(--mut);line-height:1.45}#dmst{min-height:20px;font-size:13.5px;font-weight:600;margin:12px 0;color:var(--mut);white-space:pre-line}#dmst.bad{color:#c0392b}#dmst.ok{color:var(--saget)}
 /* 2.9: Mensagem aos músicos */
 .msgb{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:0 14px;min-height:44px;font-weight:700;box-shadow:var(--sh);white-space:nowrap}
 #msm textarea{width:100%;min-height:120px;padding:10px 12px;border:1px solid var(--line2);border-radius:11px;background:var(--field);color:var(--ink);font:inherit;font-size:15px;line-height:1.45;resize:vertical;white-space:pre-wrap}
@@ -409,7 +411,7 @@ textarea{flex:1;width:100%;border:0;padding:14px;resize:none;background:transpar
 <div class="app">
 <header class="top">
  <div class="logo" aria-hidden="true"><svg viewBox="0 0 1024 1024"><defs><linearGradient id="lgbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3a48"/><stop offset="1" stop-color="#2c9480"/></linearGradient><linearGradient id="lgpe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><rect width="1024" height="1024" fill="url(#lgbg)"/><path d="M392 282H302V742H392M632 282H722V742H632" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".92"/><g transform="rotate(40 512 512)"><rect x="472" y="318" width="80" height="300" rx="14" fill="url(#lgpe)"/><path d="M472 618H552L512 700Z" fill="#ffe8c2"/><rect x="472" y="318" width="80" height="44" rx="14" fill="#fff" fill-opacity=".85"/></g></svg></div>
- <div><h1>Cifras <span>Worship Pro</span><small class="ver">Editor 2.9</small></h1><p>Monte, revise e envie as cifras do ministério</p></div>
+ <div><h1>Cifras <span>Worship Pro</span><small class="ver">Editor 2.10</small></h1><p>Monte, revise e envie as cifras do ministério</p></div>
  <nav class="tabs libp" role="tablist" aria-label="Telas do Editor"><button id="tbC" class="tab on" role="tab" aria-selected="true" onclick="tabGo('c')">✎ Cifrar</button><button id="tbR" class="tab" role="tab" aria-selected="false" onclick="tabGo('r')">📚 Repertório</button><button id="tbK" class="tab" role="tab" aria-selected="false" onclick="tabGo('k')">⛪ Culto</button><button id="tbE" class="tab" role="tab" aria-selected="false" onclick="tabGo('e')">👥 Escala</button></nav>
  <button class="msgb libp" onclick="msOpen()" title="Enviar uma mensagem a todos os músicos">📨 Mensagem</button>
 </header>
@@ -510,7 +512,7 @@ Cole ou digite a cifra aqui. Título, autor, tom, BPM e compasso vão na caixa D
    <div class="cuadd"><input id="cuQ" placeholder="Buscar música da Biblioteca para adicionar" autocomplete="off"></div>
    <div id="cuTm" class="cutm"></div>
    <div id="cuR" class="cures"></div>
-   <div class="cubar"><button class="p" id="cuPub" onclick="cuPublish()">📡 Publicar playlist do próximo culto</button><button class="q" onclick="cuLitForm()">⛪ Enviar à Liturgia</button><button class="q" onclick="cuDiscard()">🗑 Descartar rascunho</button></div>
+   <div class="cubar"><button class="p" id="cuPub" onclick="cuPublish()">📡 Publicar playlist do próximo culto</button><button class="q litb" onclick="cuLitForm()">⛪ Enviar à Liturgia</button><button class="q" onclick="cuDiscard()">🗑 Descartar rascunho</button></div>
    <div id="cuM" class="cumsg"></div>
   </div>
  </div>
@@ -548,7 +550,7 @@ Cole ou digite a cifra aqui. Título, autor, tom, BPM e compasso vão na caixa D
 </div></div>
 <div id="lbm" class="libp"><div class="lbb">
  <h3 id="lbt"></h3>
- <div class="lbr"><span>Grupo: <b id="lbg">—</b></span><button onclick="libCode()">Trocar código</button><span id="lbu">Não conectado</span><button id="lbl" onclick="libLogin()">Entrar com Google</button></div>
+ <div class="lbr"><span>Grupo: <b id="lbg">—</b></span><button onclick="libCode()">Trocar código</button><span id="lbu">Não conectado</span><button id="lbl" onclick="libLogin()">Entrar com Google</button><button id="lbdm" onclick="dmOpen()" style="display:none">👥 DMs do grupo</button></div>
  <div id="lbs">
   <label class="o"><input type="radio" name="lbst" value="p" checked=""> <b>Publicar</b> (os músicos já veem na Biblioteca)</label>
   <label class="o"><input type="radio" name="lbst" value="d"> <b>Rascunho</b> (só o DM vê, até publicar)</label>
@@ -559,6 +561,21 @@ Cole ou digite a cifra aqui. Título, autor, tom, BPM e compasso vão na caixa D
  <div id="lbo"><input id="lbq" placeholder="Buscar por título, autor ou intérprete" oninput="libDrawOpen()"><div id="lbl2"></div></div>
  <div id="lbst2"></div>
  <button onclick="libClose()">Fechar</button>
+</div></div>
+<div id="dmm" class="libp"><div class="lbb">
+ <h3>👥 DMs do grupo</h3>
+ <p>Estas contas do Google podem gravar neste grupo (Biblioteca, Repertório, Culto, Escala, Mensagem) e ser DM no app do músico. A conta do administrador (Edson) sempre pode.</p>
+ <div id="dml" class="dml"></div>
+ <div class="dmrow"><input id="dmx" type="text" inputmode="email" autocapitalize="off" autocomplete="off" placeholder="e-mail Google de outro DM"><button class="s" onclick="dmAdd()">➕ Adicionar</button></div>
+ <fieldset id="dmnew" style="display:none"><legend>🏛 Criar grupo para outro ministério</legend>
+  <p>Cria um código novo, totalmente separado deste grupo, com os DMs abaixo. Só o administrador vê esta parte.</p>
+  <input id="dmnc" type="text" autocapitalize="off" autocomplete="off" placeholder="código do grupo novo">
+  <input id="dmne" type="text" inputmode="email" autocapitalize="off" autocomplete="off" placeholder="e-mail(s) Google do DM, separados por vírgula" style="margin-top:8px">
+  <label class="o"><input type="checkbox" id="dmncp" checked><span>Começar com uma <b>cópia da Biblioteca e do Repertório</b> deste grupo (cifras, acordes, temas)</span></label>
+  <button class="p" id="dmngo" onclick="dmCreate()">🏛 Criar grupo</button>
+ </fieldset>
+ <div id="dmst"></div>
+ <button onclick="dmClose()">Fechar</button>
 </div></div>
 <div id="msm" class="libp"><div class="lbb">
  <h3>📨 Mensagem aos músicos</h3>
@@ -571,7 +588,7 @@ Cole ou digite a cifra aqui. Título, autor, tom, BPM e compasso vão na caixa D
  <button onclick="msClose()">Fechar</button>
 </div></div>
 <div id="splash" class="libp" title="Clique para pular"><div class="spGlow"></div><div class="spStaff"></div><div id="spChs"></div><div class="spSweep"></div>
- <div class="spIn"><span class="spLogo" id="spLogo"></span><h1>Cifras Worship Pro</h1><div class="spVer">Editor 2.9</div><div class="spBar"><i></i></div><small>Afinando as cifras do ministério…</small></div>
+ <div class="spIn"><span class="spLogo" id="spLogo"></span><h1>Cifras Worship Pro</h1><div class="spVer">Editor 2.10</div><div class="spBar"><i></i></div><small>Afinando as cifras do ministério…</small></div>
  <div class="spSkip">CLIQUE OU APERTE ESC PARA PULAR</div></div>
 <script>
 (function(){
@@ -950,17 +967,28 @@ let gcode='',mode='send',IDX={};
 try{gcode=localStorage.getItem('gcode')||''}catch(e){}
 const nrm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const slug=t=>nrm(t).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60)||'musica';
-const isDM=()=>{const u=auth.currentUser;return !!(u&&u.email===ADMIN)};
+// 2.10: cada grupo pode ter os seus DMs em dm/<código>/<e-mail com "," no lugar de "."> = true.
+// O administrador (ADMIN) é DM em todos os grupos. Grupos sem lista (Parque Adoração) funcionam como antes.
+let DMG={},DMFOR=null,NOLIT=0;const DMCB=[];
+const mkey=e=>String(e||'').trim().toLowerCase().replace(/\./g,',');
+const isAdmin=()=>{const u=auth.currentUser;return !!(u&&u.email===ADMIN)};
+const isDM=()=>{const u=auth.currentUser;if(!u)return false;if(u.email===ADMIN)return true;return DMFOR===gcode&&DMG[mkey(u.email)]===true};
+// Liturgia é só do Parque Adoração: some nos grupos criados pelo "Criar grupo" (g/<código>/nl = 1)
+const litOk=()=>!(DMFOR===gcode&&NOLIT)&&!(auth.currentUser&&!isAdmin());
+async function dmLoad(){const c=gcode;if(!c){DMG={};DMFOR=null;NOLIT=0}else{try{const [a,b]=await Promise.all([get(ref(db,'dm/'+c)),get(ref(db,'g/'+c+'/nl'))]);if(c!==gcode)return;DMG=a.val()||{};NOLIT=b.val()?1:0;DMFOR=c}catch(e){return}}document.querySelectorAll('.litb').forEach(b=>b.style.display=litOk()?'':'none');DMCB.forEach(f=>{try{f()}catch(e){}})}
+const onDM=f=>{onAuthStateChanged(auth,f);DMCB.push(f)};
+onAuthStateChanged(auth,()=>document.querySelectorAll('.litb').forEach(b=>b.style.display=litOk()?'':'none'));
+dmLoad();
 const say=(t,k)=>{const e=$('lbst2');e.textContent=t;e.className=k||''};
 function paint(){
  $('lbg').textContent=gcode?'●●●● (definido)':'não definido';
  const u=auth.currentUser;$('lbu').textContent=u?(isDM()?'DM conectado':'Esta conta não é DM'):'Não conectado';
- $('lbl').style.display=isDM()?'none':'';
+ $('lbl').style.display=isDM()?'none':'';$('lbdm').style.display=isDM()?'':'none';
  $('lbs').style.display=mode==='send'?'':'none';$('lbo').style.display=mode==='open'?'':'none';
  $('lbt').textContent=mode==='send'?'📚 Enviar para a Biblioteca':'📚 Abrir da Biblioteca';
 }
-onAuthStateChanged(auth,()=>{if($('lbm').classList.contains('on'))paint()});
-window.libCode=()=>{const c=(prompt('Digite o código do grupo:','')||'').trim();if(!c)return;gcode=c;try{localStorage.setItem('gcode',c)}catch(e){}paint();refresh()};
+onDM(()=>{if($('lbm').classList.contains('on'))paint()});
+window.libCode=()=>{const c=(prompt('Digite o código do grupo:','')||'').trim();if(!c)return;gcode=c;try{localStorage.setItem('gcode',c)}catch(e){}paint();refresh();dmLoad()};
 window.libLogin=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider());paint();if(!isDM())say('Esta conta do Google não tem permissão de DM.','bad');else refresh()}catch(e){say('Não foi possível entrar com o Google.','bad')}};
 window.libClose=()=>$('lbm').classList.remove('on');
 async function refresh(){
@@ -1039,7 +1067,58 @@ window.msDel=async()=>{
  if(!confirm('Apagar a mensagem atual? Ela some do app dos músicos.'))return;
  try{await set(R('msg'),null);MSG=null;msPaint();msSay('🗑 Mensagem apagada.','ok')}catch(e){msSay('Não foi possível apagar. Confira a internet.','bad')}
 };
-onAuthStateChanged(auth,()=>{if($('msm').classList.contains('on'))msPaint()});
+onDM(()=>{if($('msm').classList.contains('on'))msPaint()});
+
+// ===== DMs do grupo e grupo para outro ministério (2.10) =====
+// dm/<código>/<e-mail com "," no lugar de "."> = true. As regras do Firebase deixam gravar no grupo
+// o administrador (ADMIN) ou um e-mail desta lista. Um DM do grupo pode pôr ou tirar outros DMs, mas não a si mesmo.
+// "Criar grupo" (só o ADMIN): grava dm/<novo> e g/<novo> (cópia de li, lt, ch, tm, rep se marcado) com nl=1 (sem Liturgia).
+const dmSay=(t,k)=>{const e=$('dmst');e.textContent=t;e.className=k||''};
+const unkey=k=>String(k).replace(/,/g,'.');
+const okMail=e=>/^[^\s@,]+@[^\s@,]+\.[^\s@,]+$/.test(String(e||'').trim());
+function dmPaint(){
+ const u=auth.currentUser,me=u?mkey(u.email):'',ks=Object.keys(DMG).filter(k=>DMG[k]===true).sort();
+ $('dml').innerHTML=ks.length?ks.map(k=>'<div class="dmi"><span>'+unkey(k).replace(/[<>&]/g,'')+(k===me?' <small>(você)</small>':'')+'</span>'+(k===me&&!isAdmin()?'':'<button onclick="dmDel(\''+k.replace(/'/g,'')+'\')">Tirar</button>')+'</div>').join(''):'<div class="dmi"><span>Nenhum DM extra neste grupo: só o administrador grava.</span></div>';
+ $('dmnew').style.display=isAdmin()?'':'none';
+}
+window.dmOpen=async()=>{
+ if(!gcode||!isDM())return;dmSay('');$('dmm').classList.add('on');dmPaint();await dmLoad();dmPaint();
+ if(!$('dmnc').value)$('dmnc').value='grupo-'+Math.random().toString(36).slice(2,6)+Math.random().toString(36).slice(2,8);
+};
+window.dmClose=()=>$('dmm').classList.remove('on');
+window.dmAdd=async()=>{
+ const e=$('dmx').value.trim().toLowerCase();
+ if(!okMail(e)){dmSay('Digite um e-mail válido (a conta Google do novo DM).','bad');return}
+ if(!isDM()){dmSay('Entre com o Google de um DM deste grupo.','bad');return}
+ try{await update(ref(db,'dm/'+gcode),{[mkey(e)]:true});$('dmx').value='';await dmLoad();dmPaint();dmSay('✅ '+e+' agora é DM deste grupo. Ele(a) entra com essa conta do Google no Editor ou no app do músico, com o código deste grupo.','ok')}
+ catch(x){dmSay('Não foi possível adicionar. Confira o login de DM e a internet.','bad')}
+};
+window.dmDel=async k=>{
+ if(!confirm('Tirar '+unkey(k)+' dos DMs deste grupo?'))return;
+ try{await update(ref(db,'dm/'+gcode),{[k]:null});await dmLoad();dmPaint();dmSay('Pronto: '+unkey(k)+' não é mais DM deste grupo.','ok')}
+ catch(x){dmSay('Não foi possível tirar. Confira o login e a internet.','bad')}
+};
+window.dmCreate=async()=>{
+ if(!isAdmin()){dmSay('Só a conta do administrador cria grupos.','bad');return}
+ const c=$('dmnc').value.trim(),ms=$('dmne').value.split(/[,;\s]+/).map(x=>x.trim().toLowerCase()).filter(Boolean),cp=$('dmncp').checked;
+ if(!/^[A-Za-z0-9_-]{8,40}$/.test(c)){dmSay('O código precisa ter de 8 a 40 caracteres: letras, números, - ou _ (sem espaços nem acentos). Use algo difícil de adivinhar.','bad');return}
+ if(c===gcode){dmSay('Esse já é o código deste grupo.','bad');return}
+ if(!ms.length||!ms.every(okMail)){dmSay('Digite o e-mail Google de pelo menos um DM (vários: separe por vírgula).','bad');return}
+ $('dmngo').disabled=true;dmSay('Conferindo o código…');
+ try{
+  if((await get(ref(db,'g/'+c))).exists()||(await get(ref(db,'dm/'+c))).exists()){dmSay('Esse código já existe. Escolha outro.','bad');return}
+  const g={nl:1,cr:Date.now()};
+  if(cp){dmSay('Copiando a Biblioteca e o Repertório…');for(const n of ['li','lt','ch','tm','rep']){const v=(await get(R(n))).val();if(v!=null)g[n]=v}}
+  const d={};ms.forEach(m=>d[mkey(m)]=true);
+  await set(ref(db,'dm/'+c),d);
+  await set(ref(db,'g/'+c),g);
+  const n=Object.keys(g.li||{}).length;
+  dmSay('✅ Grupo criado!\nCódigo: '+c+'\nDM: '+ms.join(', ')+(cp?'\nCopiadas: '+n+' músicas da Biblioteca, os acordes e o Repertório.':'')+'\n\nMande o código ao DM do outro ministério. Ele(a) abre o Editor ou o app do músico, toca em "Trocar código"/"Código do grupo", cola o código e entra com o Google. Os músicos de lá só precisam do código.','ok');
+  $('dmnc').value='';$('dmne').value='';
+ }catch(x){dmSay('Não foi possível criar o grupo. Confira a internet e o login do administrador.','bad')}
+ finally{$('dmngo').disabled=false}
+};
+onDM(()=>{if($('dmm').classList.contains('on'))dmPaint()});
 
 // ===== Repertório por tema (2.3) =====
 // Dados no Firebase: g/<código>/tm (temas) e g/<código>/rep/<id> = {t: título, tm: {tema: true}, u}
@@ -1236,7 +1315,7 @@ window.tmTog=async k=>{
 {let tt=0;$('fTitulo').addEventListener('input',()=>{clearTimeout(tt);tt=setTimeout(()=>tmPaint(),350)})}
 {const _l=window.loadFromLib;window.loadFromLib=(...a)=>{_l(...a);tmPaint()};
  const _d=window.draw;window.draw=(...a)=>{const r=_d(...a);tmPaint();return r}}
-onAuthStateChanged(auth,()=>{if(!$('vR').hidden)repPaint()});
+onDM(()=>{if(!$('vR').hidden)repPaint()});
 tmPaint();
 
 // ===== Culto: playlist do próximo culto (2.4) =====
@@ -1388,7 +1467,7 @@ window.cuPublish=async()=>{
   const nx=Object.keys(CU2).filter(k=>k>=todayISO()&&rpArr(CU2[k]).length&&!CU2[k].sb).sort()[0];cuSelK=f.date;
   CF=null;cuSave();cuShow(false);
   cuLSay('✅ Playlist de '+dLab(f.date)+' publicada ('+c.rp.length+' músicas). '+(c.sb?'Ela está marcada como sem banda, então não aparece na lista dos músicos.':'Os músicos tocam em “Playlist do próximo culto” e escolhem este culto na lista.'+(nx!==f.date?' (No app antigo, 2.2.4 ou anterior, só baixa o culto mais próximo.)':'')),'ok');
-  if(confirm('Playlist publicada! Enviar as músicas também à Liturgia (Ordem do Culto do pastor)?'))await cuLit(f.date);
+  if(litOk()&&confirm('Playlist publicada! Enviar as músicas também à Liturgia (Ordem do Culto do pastor)?'))await cuLit(f.date);
  }catch(e){cuSay('Não foi possível publicar. Confira o login de DM, o código do grupo e a internet.','bad')}
  finally{$('cuPub').disabled=false}
 };
@@ -1399,7 +1478,7 @@ window.cuCtx=(e,k)=>{
  ctxMenu(x,y,[{head:dLab(k)+' · '+(c.t||'Culto')},
   {t:n?'✏️ Editar playlist':'➕ Montar playlist',run:()=>cuEdit(k)},
   {t:'📋 Duplicar para outra data',run:()=>cuDup(k)},
-  ...(n?[{t:'⛪ Enviar à Liturgia (Ordem do Culto)',run:()=>cuLit(k)},{t:'💬 Copiar para WhatsApp',run:()=>cuWa(c,k)}]:[]),
+  ...(n?[...(litOk()?[{t:'⛪ Enviar à Liturgia (Ordem do Culto)',run:()=>cuLit(k)}]:[]),{t:'💬 Copiar para WhatsApp',run:()=>cuWa(c,k)}]:[]),
   {t:c.sb?'🎸 Tirar a marca "sem banda"':'🎸 Marcar como sem banda (voz e violão)',run:()=>cuSbTog(k)},'-',
   ...(n?[{t:'🗑 Excluir playlist (mantém o culto e a escala)',dg:1,run:()=>cuDelPl(k)}]:[]),
   {t:'⛔ Excluir culto (e a escala do dia)',dg:1,run:()=>cuDelCulto(k)}]);
@@ -1464,6 +1543,7 @@ const LIT_NOME={abertura:'Abertura',louvor:'Louvor',altar:'Altar',generosidade:'
 const litId=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
 const litLista=v=>Array.isArray(v)?v.filter(Boolean):v&&typeof v==='object'?Object.values(v):[];
 window.cuLit=async k=>{
+ if(!litOk()){cuSay('O envio à Liturgia é só do grupo do Parque Adoração, com a conta do administrador.','bad');return}
  // 2.6.3: usa o "Momento no culto" que está na tela. Se há rascunho deste culto (não publicado), vale o rascunho.
  const dr=(CF&&(CF.edit===k||CF.date===k))?CF:(()=>{const d=cuDraft();return d&&(d.edit===k||d.date===k)?d:null})();
  const say=(m,t)=>{if(dr&&t==='ok')m+=' (Usei o rascunho aberto no Editor. Para os músicos receberem as mudanças, toque em Publicar.)';cuLSay(m,t);if(CF)cuSay(m,t)};
@@ -1515,7 +1595,7 @@ async function cuOpen(){
  if(!CULOAD){cuList();await cuLoad()}
  cuShow(!!CF&&!$('cuF').hidden);
 }
-onAuthStateChanged(auth,()=>{if(!$('vK').hidden)cuHead()});
+onDM(()=>{if(!$('vK').hidden)cuHead()});
 
 // ===== Escala dos cultos (v2.7 / v2.8) =====
 // Mesmos lugares da Escala do app do músico (tablet do DM). Nada muda no app do músico:
@@ -1759,7 +1839,7 @@ async function esOpen(){
  if(!ES.ok){esDraw();await esLoad()}
  esDraw();
 }
-onAuthStateChanged(auth,()=>{if(!$('vE').hidden)esHead()});
+onDM(()=>{if(!$('vE').hidden)esHead()});
 
 // ===== Acordes personalizados (v2.1) =====
 let CU={},CUM={};

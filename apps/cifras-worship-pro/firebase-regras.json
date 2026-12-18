@@ -3,13 +3,13 @@
     "g": {
       "$code": {
         ".read": true,
-        ".write": "auth != null && auth.token.email === 'edson4krn@gmail.com' && auth.token.email_verified === true"
+        ".write": "auth != null && auth.token.email_verified === true && (auth.token.email === 'edson4krn@gmail.com' || root.child('dm').child($code).child(auth.token.email.toLowerCase().replace('.', ',')).val() === true)"
       }
     },
     "av": {
       "$code": {
-        ".read": "auth != null && auth.token.email === 'edson4krn@gmail.com' && auth.token.email_verified === true",
-        ".write": "auth != null && auth.token.email === 'edson4krn@gmail.com' && auth.token.email_verified === true",
+        ".read": "auth != null && auth.token.email_verified === true && (auth.token.email === 'edson4krn@gmail.com' || root.child('dm').child($code).child(auth.token.email.toLowerCase().replace('.', ',')).val() === true)",
+        ".write": "auth != null && auth.token.email_verified === true && (auth.token.email === 'edson4krn@gmail.com' || root.child('dm').child($code).child(auth.token.email.toLowerCase().replace('.', ',')).val() === true)",
         "$mes": {
           "$id": {
             ".write": "root.child('g').child($code).exists() && $mes.matches(/^[0-9]{4}-[0-9]{2}$/) && $id.matches(/^m[a-z0-9]{3,10}$/)",
@@ -30,7 +30,7 @@
     "cf": {
       "$code": {
         ".read": true,
-        ".write": "auth != null && auth.token.email === 'edson4krn@gmail.com' && auth.token.email_verified === true",
+        ".write": "auth != null && auth.token.email_verified === true && (auth.token.email === 'edson4krn@gmail.com' || root.child('dm').child($code).child(auth.token.email.toLowerCase().replace('.', ',')).val() === true)",
         "$mes": {
           "$dia": {
             "$id": {
@@ -43,8 +43,8 @@
     },
     "su": {
       "$code": {
-        ".read": "auth != null && auth.token.email === 'edson4krn@gmail.com' && auth.token.email_verified === true",
-        ".write": "auth != null && auth.token.email === 'edson4krn@gmail.com' && auth.token.email_verified === true",
+        ".read": "auth != null && auth.token.email_verified === true && (auth.token.email === 'edson4krn@gmail.com' || root.child('dm').child($code).child(auth.token.email.toLowerCase().replace('.', ',')).val() === true)",
+        ".write": "auth != null && auth.token.email_verified === true && (auth.token.email === 'edson4krn@gmail.com' || root.child('dm').child($code).child(auth.token.email.toLowerCase().replace('.', ',')).val() === true)",
         "$id": {
           ".write": "!data.exists() && newData.exists() && root.child('g').child($code).exists()",
           ".validate": "newData.hasChildren(['n','u']) && newData.child('u').isNumber()",
@@ -67,7 +67,7 @@
     "sh": {
       "$code": {
         ".read": true,
-        ".write": "auth != null && auth.token.email === 'edson4krn@gmail.com' && auth.token.email_verified === true",
+        ".write": "auth != null && auth.token.email_verified === true && (auth.token.email === 'edson4krn@gmail.com' || root.child('dm').child($code).child(auth.token.email.toLowerCase().replace('.', ',')).val() === true)",
         "$id": {
           ".write": "!data.exists() && newData.exists() && root.child('g').child($code).exists()",
           ".validate": "newData.hasChildren(['t','x','u']) && newData.child('u').isNumber()",
@@ -99,6 +99,15 @@
           "$outro": {
             ".validate": false
           }
+        }
+      }
+    },
+    "dm": {
+      "$code": {
+        ".read": true,
+        ".write": "auth != null && auth.token.email_verified === true && (auth.token.email === 'edson4krn@gmail.com' || (data.child(auth.token.email.toLowerCase().replace('.', ',')).val() === true && (!newData.exists() || newData.child(auth.token.email.toLowerCase().replace('.', ',')).val() === true)) || (!data.exists() && !root.child('g').child($code).exists() && newData.child(auth.token.email.toLowerCase().replace('.', ',')).val() === true))",
+        "$k": {
+          ".validate": "newData.val() === true && $k.matches(/^[a-z0-9,_%+-]+@[a-z0-9,-]+$/)"
         }
       }
     }

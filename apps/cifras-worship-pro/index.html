@@ -528,6 +528,7 @@ body.hm #hnav{display:flex}
 <div id="fxb" onclick="fxAsk()"></div>
 <div id="fxm"><div class="mb"><h3>🔔 Cifra corrigida pelo DM</h3><p id="fxt" style="margin:6px 0"></p><div class="mr"><button class="p" onclick="fxApply()">✅ Atualizar agora</button><button onclick="fxLater()">Depois</button></div></div></div>
 <div id="nvm"><div class="mb"><h3>✨ Novidades da versão <span id="nvv"></span></h3><ul>
+<li><b>👥 Cada ministério com o seu DM (2.7):</b> agora o app pode ser usado por outros ministérios, cada um com o seu código de grupo e os seus DMs. Para quem já usa, nada muda.</li>
 <li><b>🎸 Correção (2.6.1):</b> o desenho do acorde (violão e teclado) sumia depois de abrir a Config. Voltou.</li>
 <li><b>📨 Mensagem do DM:</b> quando o DM mandar um recado para todos, ele aparece aqui logo depois da abertura. Toque em <b>OK, li</b>. Só existe uma mensagem por vez.</li>
 <li><b>🔔 Avisos no celular:</b> toque em <b>Receber avisos no celular</b> (na mensagem ou em ⚙️ Config › App) para ser avisado mesmo com o app fechado. No iPhone, o app precisa estar na Tela de Início (Compartilhar › Adicionar à Tela de Início).</li>
@@ -613,7 +614,7 @@ body.hm #hnav{display:flex}
 </div>
 <div id="fab"><button id="nbtn" onclick="bar(true)" style="display:none" aria-label="Mostrar menu">☰</button><button id="sfl" aria-label="Rolagem automática"><span id="sfI">▶</span><small id="sfs"></small></button><button id="mfl" onclick="mToggle(false)" aria-label="Desligar metrônomo"><span>■</span><small id="mflb"></small></button></div></div>
 <script>
-const VER='2.6.1',$=id=>document.getElementById(id);
+const VER='2.7',$=id=>document.getElementById(id);
 ['cfg','alv','nvm','esm','rpm','cfm','fxm','dmt','mce','mgm'].forEach(i=>{const e=$(i);if(e)document.body.appendChild(e)});
 const ICON=`<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2f7a"/><stop offset="1" stop-color="#9a3fb4"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="url(#g1)"/><rect x="3" y="3" width="114" height="114" rx="25" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/><path d="M40 30H27v60h13M80 30h13v60H80" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/><ellipse cx="55" cy="75" rx="10" ry="7.5" transform="rotate(-20 55 75)" fill="url(#g2)"/><path d="M63.5 72V40c10 1 15 7 13 17" fill="none" stroke="url(#g2)" stroke-width="5" stroke-linecap="round"/></svg>`;
 $('si').innerHTML=ICON;$('spv').textContent='Versão '+VER;
@@ -816,11 +817,15 @@ $('song').onclick=e=>{const b=e.target.closest('.sb');if(!b)return;selI=[...docu
 let dm=false,follow=true,canDM=false,lastSent='',unsub=null,gcode='';
 try{gcode=localStorage.getItem('gcode')||''}catch(e){}
 const ADMIN='edson4krn@gmail.com';
+// 2.7: além do ADMIN (DM de todos os grupos), cada grupo pode ter os seus DMs em dm/<código>/<e-mail com "," no lugar de "."> = true
+const mkey=e=>String(e||'').trim().toLowerCase().replace(/\./g,',');
+let dmChk=0;
+async function dmCheck(){const u=window.FB&&FB.user(),n=++dmChk;if(!u){canDM=false;dmUI();return false}if(u.email===ADMIN){canDM=true;dmUI();return true}if(!gcode){canDM=false;dmUI();return false}let ok=false;try{const d=await FB.dmGet(gcode);ok=!!(d&&d[mkey(u.email)]===true)}catch(e){}if(n===dmChk){canDM=ok;if(!ok)dm=false;dmUI()}return ok}
 function banner(t){const e=$('dmt');e.textContent=t;e.style.display='block';clearTimeout(banner.t);banner.t=setTimeout(()=>{e.style.display='none'},2600)}
-function askCode(){const c=(prompt('Digite o código do grupo (peça ao responsável do louvor):',gcode)||'').trim();if(!c)return;gcode=c;try{localStorage.setItem('gcode',c)}catch(e){}dmStart();dmUI()}
+function askCode(){const c=(prompt('Digite o código do grupo (peça ao responsável do louvor):',gcode)||'').trim();if(!c)return;gcode=c;try{localStorage.setItem('gcode',c)}catch(e){}dmStart();dmUI();dmCheck()}
 function dmUI(){mapFix();const b=$('dmb');b.style.display='';const m=!gcode?['🔑','Grupo']:canDM?(dm?['🎙','DM ativo']:['🎙','Ser DM']):(follow?['📡','Seguindo']:['📡','Não seguir']);b.innerHTML='<span>'+m[0]+'</span>'+m[1];$('ned').style.display=canDM?'':'none';$('nal').style.display=canDM&&gcode?'':'none'}
 function dmClick(){if(!gcode){askCode();return}if(!window.FB){alert('Sem conexão com a internet.');return}if(canDM){dm=!dm;lastSent=''}else follow=!follow;dmUI()}
-async function dmLogin(){if(!window.FB){alert('Sem conexão com a internet.');return}try{await FB.login();const u=FB.user();canDM=!!(u&&u.email===ADMIN);if(!canDM)alert('Este login não tem permissão de DM.')}catch(e){alert('Não foi possível entrar com o Google.')}dmUI()}
+async function dmLogin(){if(!window.FB){alert('Sem conexão com a internet.');return}try{await FB.login();await dmCheck();if(!canDM)alert('Este login não tem permissão de DM neste grupo.')}catch(e){alert('Não foi possível entrar com o Google.')}dmUI()}
 function dmApply(d){
  const t=String(d.t||''),s=Number.isInteger(d.s)?d.s:0;
  if(t&&t!==(S.meta.titulo||'')){
@@ -840,7 +845,7 @@ setInterval(()=>{
  if(j!==lastSent){lastSent=j;FB.send(gcode,{...d,k:Date.now()}).catch(()=>banner('Sem permissão de DM'))}
 },1000);
 window.addEventListener('fbready',()=>{dmStart();dmUI()});
-window.addEventListener('fbauth',()=>{const u=FB.user();canDM=!!(u&&u.email===ADMIN);dmUI()});
+window.addEventListener('fbauth',()=>{dmCheck()});
 dmUI();
 addEventListener('scroll',()=>{$('cb').classList.toggle('on',scrollY>($('tw').offsetTop+$('tw').offsetHeight-10))},{passive:true});
 function codeR(h){const r=h.match(/\s*[(\[]?\s*(\d+)\s*[xX]\s*[)\]]?\s*$/);const o=codeOf(r?h.slice(0,r.index).trim():h);o.rep=r?+r[1]:0;return o}
@@ -2256,8 +2261,9 @@ const R=(c,p)=>ref(db,'g/'+c+'/'+p);
 const AV=(c,m,id)=>ref(db,'av/'+c+'/'+m+(id?'/'+id:''));
 const CF=(c,m,d,id)=>ref(db,'cf/'+c+'/'+m+(d?'/'+d+(id?'/'+id:''):''));
 window.FB={alPut:(c,d)=>set(R(c,'al'),d),fnGet:c=>get(R(c,'fn')).then(x=>x.val()),fnPut:(c,v)=>set(R(c,'fn'),v),cfGet:(c,m)=>get(CF(c,m)).then(x=>x.val()),cfPut:(c,m,d,id,v)=>set(CF(c,m,d,id),v),eqGet:c=>get(R(c,'eq')).then(x=>x.val()),eqPut:(c,id,d)=>set(R(c,'eq/'+id),d),esGet:(c,m)=>get(R(c,'es/'+m)).then(x=>x.val()),esPut:(c,m,p,v)=>set(R(c,'es/'+m+'/'+p),v),avPut:(c,m,id,d)=>set(AV(c,m,id),d),avGet:(c,m)=>get(AV(c,m)).then(x=>x.val()),
-cpGroup:async(a,b)=>{const s=await get(ref(db,'g/'+a));if(!s.exists())throw new Error('vazio');await set(ref(db,'g/'+b),s.val());try{const v=await get(ref(db,'av/'+a));if(v.exists())await set(ref(db,'av/'+b),v.val())}catch(e){}try{const v=await get(ref(db,'cf/'+a));if(v.exists())await set(ref(db,'cf/'+b),v.val())}catch(e){}for(const n of ['su','sh'])try{const v=await get(ref(db,n+'/'+a));if(v.exists())await set(ref(db,n+'/'+b),v.val())}catch(e){}},
-rmGroup:async c=>{await set(ref(db,'g/'+c),null);try{await set(ref(db,'av/'+c),null)}catch(e){}try{await set(ref(db,'cf/'+c),null)}catch(e){}for(const n of ['su','sh'])try{await set(ref(db,n+'/'+c),null)}catch(e){}},
+dmGet:c=>get(ref(db,'dm/'+c)).then(x=>x.val()),
+cpGroup:async(a,b)=>{const s=await get(ref(db,'g/'+a));if(!s.exists())throw new Error('vazio');const d=await get(ref(db,'dm/'+a));if(d.exists())await set(ref(db,'dm/'+b),d.val());await set(ref(db,'g/'+b),s.val());try{const v=await get(ref(db,'av/'+a));if(v.exists())await set(ref(db,'av/'+b),v.val())}catch(e){}try{const v=await get(ref(db,'cf/'+a));if(v.exists())await set(ref(db,'cf/'+b),v.val())}catch(e){}for(const n of ['su','sh'])try{const v=await get(ref(db,n+'/'+a));if(v.exists())await set(ref(db,n+'/'+b),v.val())}catch(e){}},
+rmGroup:async c=>{await set(ref(db,'g/'+c),null);try{await set(ref(db,'av/'+c),null)}catch(e){}try{await set(ref(db,'cf/'+c),null)}catch(e){}for(const n of ['su','sh'])try{await set(ref(db,n+'/'+c),null)}catch(e){}try{await set(ref(db,'dm/'+c),null)}catch(e){}},
 hiPut:(c,id,d)=>set(R(c,'hi/'+id),d),hiGet:c=>get(R(c,'hi')).then(x=>x.val()),hiDel:(c,id)=>set(R(c,'hi/'+id),null),logout:()=>signOut(auth),chList:(c,cb)=>onValue(R(c,'ch'),x=>cb(x.val())),chPut:(c,id,d)=>set(R(c,'ch/'+id),d),lsList:(c,cb)=>onValue(R(c,'li'),x=>cb(x.val())),lsIdx:c=>get(R(c,'li')).then(x=>x.val()),lsText:(c,id)=>get(R(c,'lt/'+id)).then(x=>x.val()),lsPut:(c,id,m,t)=>update(ref(db,'g/'+c),{['li/'+id]:m,['lt/'+id]:t}),lsStat:(c,id,st)=>update(R(c,'li/'+id),{s:st}),lsDel:(c,id)=>update(ref(db,'g/'+c),{['li/'+id]:null,['lt/'+id]:null}),plPut:(c,d)=>set(R(c,'pl'),d),plGet:c=>get(R(c,'pl')).then(x=>x.val()),login:()=>signInWithPopup(auth,new GoogleAuthProvider()),user:()=>auth.currentUser,send:(c,d)=>set(ref(db,'g/'+c+'/dm'),d),listen:(c,cb)=>onValue(ref(db,'g/'+c+'/dm'),x=>cb(x.val())),sendN:(c,d)=>set(ref(db,'g/'+c+'/notes'),d),listenN:(c,cb)=>onValue(ref(db,'g/'+c+'/notes'),x=>cb(x.val())),sendF:(c,d)=>set(ref(db,'g/'+c+'/fix'),d),listenF:(c,cb)=>onValue(ref(db,'g/'+c+'/fix'),x=>cb(x.val())),
 suAdd:(c,d)=>set(push(ref(db,'su/'+c)),d),suGet:c=>get(ref(db,'su/'+c)).then(x=>x.val()),suListen:(c,cb)=>onValue(ref(db,'su/'+c),x=>cb(x.val()),()=>cb(null)),suDel:(c,id)=>set(ref(db,'su/'+c+'/'+id),null),
 shAdd:(c,d)=>set(push(ref(db,'sh/'+c)),d),shListen:(c,cb)=>onValue(ref(db,'sh/'+c),x=>cb(x.val()),()=>cb(null)),shDel:(c,id)=>set(ref(db,'sh/'+c+'/'+id),null),
