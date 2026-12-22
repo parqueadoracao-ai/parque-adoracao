@@ -528,6 +528,7 @@ body.hm #hnav{display:flex}
 <div id="fxb" onclick="fxAsk()"></div>
 <div id="fxm"><div class="mb"><h3>🔔 Cifra corrigida pelo DM</h3><p id="fxt" style="margin:6px 0"></p><div class="mr"><button class="p" onclick="fxApply()">✅ Atualizar agora</button><button onclick="fxLater()">Depois</button></div></div></div>
 <div id="nvm"><div class="mb"><h3>✨ Novidades da versão <span id="nvv"></span></h3><ul>
+<li><b>🔔 Correção de cifra também no aparelho do DM (2.7.1):</b> quando uma música é corrigida e publicada de novo pelo Editor, o tablet do DM agora também pergunta se quer atualizar, igual ao celular dos músicos.</li>
 <li><b>👥 Cada ministério com o seu DM (2.7):</b> agora o app pode ser usado por outros ministérios, cada um com o seu código de grupo e os seus DMs. Para quem já usa, nada muda.</li>
 <li><b>🎸 Correção (2.6.1):</b> o desenho do acorde (violão e teclado) sumia depois de abrir a Config. Voltou.</li>
 <li><b>📨 Mensagem do DM:</b> quando o DM mandar um recado para todos, ele aparece aqui logo depois da abertura. Toque em <b>OK, li</b>. Só existe uma mensagem por vez.</li>
@@ -614,7 +615,7 @@ body.hm #hnav{display:flex}
 </div>
 <div id="fab"><button id="nbtn" onclick="bar(true)" style="display:none" aria-label="Mostrar menu">☰</button><button id="sfl" aria-label="Rolagem automática"><span id="sfI">▶</span><small id="sfs"></small></button><button id="mfl" onclick="mToggle(false)" aria-label="Desligar metrônomo"><span>■</span><small id="mflb"></small></button></div></div>
 <script>
-const VER='2.7',$=id=>document.getElementById(id);
+const VER='2.7.1',$=id=>document.getElementById(id);
 ['cfg','alv','nvm','esm','rpm','cfm','fxm','dmt','mce','mgm'].forEach(i=>{const e=$(i);if(e)document.body.appendChild(e)});
 const ICON=`<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2f7a"/><stop offset="1" stop-color="#9a3fb4"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="url(#g1)"/><rect x="3" y="3" width="114" height="114" rx="25" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/><path d="M40 30H27v60h13M80 30h13v60H80" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/><ellipse cx="55" cy="75" rx="10" ry="7.5" transform="rotate(-20 55 75)" fill="url(#g2)"/><path d="M63.5 72V40c10 1 15 7 13 17" fill="none" stroke="url(#g2)" stroke-width="5" stroke-linecap="round"/></svg>`;
 $('si').innerHTML=ICON;$('spv').textContent='Versão '+VER;
@@ -1093,7 +1094,7 @@ function edSave(lib){
  if(old!==nm.titulo)for(const o of [ANN,DMA])if(o[old]){o[nm.titulo]=o[old];delete o[old]}
  S.text=tx;S.meta=nm;
  save('ann',ANN);save('song',S);savePl();
- render();edClose();let sent=false;if(gcode&&window.FB){try{FB.sendF(gcode,{id:Date.now(),o:old,t:nm.titulo,x:tx.slice(0,20000),m:JSON.stringify(nm)}).catch(()=>{});sent=true}catch(e){}}banner(sent?'✅ Salva e enviada aos músicos. Use "Arquivo para o Editor" para levar ao PC.':'✅ Salva neste aparelho (sem grupo/conexão: não enviada aos músicos).');
+ render();edClose();let sent=false;if(gcode&&window.FB){try{const fid=Date.now();save('fxdone',fid);FXQ=FXQ.filter(q=>![q.o,q.t].some(n=>n===old||n===nm.titulo));save('fxq',FXQ);fxBar();FB.sendF(gcode,{id:fid,o:old,t:nm.titulo,x:tx.slice(0,20000),m:JSON.stringify(nm)}).catch(()=>{});sent=true}catch(e){}}banner(sent?'✅ Salva e enviada aos músicos. Use "Arquivo para o Editor" para levar ao PC.':'✅ Salva neste aparelho (sem grupo/conexão: não enviada aos músicos).');
  if(canDM&&window.FB&&gcode&&(lib===true||S.lid)){libUpsert(S,lib===true?'p':((LIB[S.lid]||{}).s||'p'),lib===true?slug(nm.titulo):S.lid).then(()=>{save('song',S);savePl();banner('✅ Salva, enviada aos músicos e atualizada na Biblioteca.')}).catch(()=>banner('⚠️ Salva aqui, mas não foi para a Biblioteca (internet ou login de DM).'))}
 }
 function edDown(){
@@ -1123,16 +1124,21 @@ window.addEventListener('message',e=>{if(!/youtube/.test(e.origin||''))return;le
 addEventListener('resize',()=>{if($('ytp').classList.contains('on'))ytPos()});
 
 // ===== Correções do DM chegando nos músicos =====
+// 2.7.1: o aparelho logado como DM também recebe (antes era ignorado, e o tablet ficava com a cifra antiga).
+// O que foi corrigido neste próprio aparelho não volta como aviso: edSave marca o id em 'fxdone'.
 let FXQ=get('fxq')||[];
 const fxDone=()=>+get('fxdone')||0;
 function fxRecv(d){
- if(canDM||!d||typeof d!=='object'||!d.id||d.id<=fxDone())return;
+ if(!d||typeof d!=='object'||!d.id||d.id===fxDone())return;
  if(FXQ.some(q=>q.id===d.id))return;
  let m;try{m=JSON.parse(d.m||'{}')}catch(e){return}
  const o=String(d.o||''),t=String(d.t||''),x=String(d.x||'');
  const has=LISTS.concat([PL]).some(p=>p.items.some(it=>{const n=it.meta.titulo||'';return n===o||n===t}))||((S.meta.titulo||'')===o||(S.meta.titulo||'')===t);
  if(!has){save('fxdone',d.id);return}
- const KM=['titulo','tom','autor','interprete','bpm','compasso','yt'],cur=LISTS.concat([PL]).flatMap(p=>p.items).concat([S]).find(it=>{const n=it.meta.titulo||'';return n===o||n===t}),same=!!cur&&(cur.meta.titulo||'')===t&&cur.text===x&&KM.every(k=>String(cur.meta[k]||'')===String(m[k]||''));
+ const KM=['titulo','tom','autor','interprete','bpm','compasso','yt'],tx=mk(x,{}).text;
+ // só dispensa o aviso se TODAS as cópias deste aparelho já estão iguais (as de "Minhas cifras" não contam)
+ let cs=LISTS.concat([PL]).flatMap(p=>p.items).concat([S]).filter(it=>{const n=it.meta.titulo||'';return n===o||n===t});if(cs.some(it=>!it.myc))cs=cs.filter(it=>!it.myc);
+ const same=cs.every(it=>(it.meta.titulo||'')===t&&(it.text===x||it.text===tx)&&KM.every(k=>String(it.meta[k]||'')===String(m[k]||'')));
  if(same){save('fxdone',d.id);return}
  FXQ=FXQ.filter(q=>q.o!==o&&q.t!==t);FXQ.push({id:d.id,o,t,x,m:JSON.stringify(m)});save('fxq',FXQ);
  fxBar();fxAsk();
