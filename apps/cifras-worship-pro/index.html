@@ -188,8 +188,8 @@ body.pen .pc{pointer-events:auto;touch-action:none}
 #fxb.ok{background:#2e9d3a;color:#fff}
 body.fx{padding-top:calc(env(safe-area-inset-top,0px) + 42px)}
 body.fx #cb{top:calc(env(safe-area-inset-top,0px) + 42px)}
-#fxm,#nvm,#esm,#rpm,#cfm,#mgm{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;padding:14px}
-#fxm.on,#nvm.on,#esm.on,#rpm.on,#cfm.on,#mgm.on{display:flex}
+#fxm,#nvm,#esm,#rpm,#cfm,#mgm,#pvm{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;padding:14px}
+#fxm.on,#nvm.on,#esm.on,#rpm.on,#cfm.on,#mgm.on,#pvm.on{display:flex}
 #mgm .mb{border-color:#4f8cff}#mgm h3{color:#7fb0ff}
 #mgx{margin:6px 0 4px;font-size:17px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
 #mgd{font-size:13px;opacity:.7;margin-bottom:10px}
@@ -529,6 +529,7 @@ body.hm #hnav{display:flex}
 <div id="fxm"><div class="mb"><h3>🔔 Cifra corrigida pelo DM</h3><p id="fxt" style="margin:6px 0"></p><div class="mr"><button class="p" onclick="fxApply()">✅ Atualizar agora</button><button onclick="fxLater()">Depois</button></div></div></div>
 <div id="nvm"><div class="mb"><h3>✨ Novidades da versão <span id="nvv"></span></h3><ul>
 <li><b>🔔 Correção de cifra também no aparelho do DM (2.7.1):</b> quando uma música é corrigida e publicada de novo pelo Editor, o tablet do DM agora também pergunta se quer atualizar, igual ao celular dos músicos.</li>
+<li><b>🔔 Avisos do DM no celular (2.7.1):</b> se os avisos ainda não estão ligados neste aparelho, o app convida você a ligar. Com eles ligados, o recado chega mesmo com o app fechado. Com o app aberto (fora da música), a mensagem nova toca um sinal musical.</li>
 <li><b>👥 Cada ministério com o seu DM (2.7):</b> agora o app pode ser usado por outros ministérios, cada um com o seu código de grupo e os seus DMs. Para quem já usa, nada muda.</li>
 <li><b>🎸 Correção (2.6.1):</b> o desenho do acorde (violão e teclado) sumia depois de abrir a Config. Voltou.</li>
 <li><b>📨 Mensagem do DM:</b> quando o DM mandar um recado para todos, ele aparece aqui logo depois da abertura. Toque em <b>OK, li</b>. Só existe uma mensagem por vez.</li>
@@ -543,6 +544,7 @@ body.hm #hnav{display:flex}
 <li><b>✋ Arrastar:</b> na playlist, toque e segure uma música e arraste para mudar a ordem.</li>
 <li><b>⚙️ Config › Aparência:</b> voltou a opção de sublinhar (ou não) a sílaba do acorde.</li>
 </ul><p class="lb" style="margin:10px 0 0">Depois de ler, toque no botão abaixo para ir para a tela principal do app.</p><div class="mr"><button class="p" onclick="nvClose()">🏠 Ir para a tela principal</button></div></div></div>
+<div id="pvm"><div class="mb"><h3>🔔 Receba os recados do DM no celular</h3><p id="pvx" style="margin:6px 0 12px;line-height:1.45"></p><button class="big pr" id="pvb" onclick="pvOk()">🔔 Ligar os avisos</button><button class="big" onclick="pvNo()">Agora não</button></div></div>
 <div id="mgm"><div class="mb"><h3>📨 Mensagem do DM</h3><div id="mgd"></div><div id="mgx"></div><button class="big pr" onclick="mgOk()">👍 OK, li</button><button class="big" id="mgpb" style="display:none" onclick="pushAsk()">🔔 Receber avisos no celular</button><p id="mgpn"></p></div></div>
 <div id="esm"><div class="mb"><h3 id="esmt">📅 Escala</h3><p id="esmx" style="margin:8px 0 14px;line-height:1.45"></p><button class="big pr" onclick="esRemindGo()">Informar agora</button><button class="big" onclick="$('esm').classList.remove('on')">Depois</button></div></div>
 <div id="cfm"><div class="mb"><h3 id="cfmt"></h3><div id="cfmb"></div></div></div>
@@ -616,7 +618,7 @@ body.hm #hnav{display:flex}
 <div id="fab"><button id="nbtn" onclick="bar(true)" style="display:none" aria-label="Mostrar menu">☰</button><button id="sfl" aria-label="Rolagem automática"><span id="sfI">▶</span><small id="sfs"></small></button><button id="mfl" onclick="mToggle(false)" aria-label="Desligar metrônomo"><span>■</span><small id="mflb"></small></button></div></div>
 <script>
 const VER='2.7.1',$=id=>document.getElementById(id);
-['cfg','alv','nvm','esm','rpm','cfm','fxm','dmt','mce','mgm'].forEach(i=>{const e=$(i);if(e)document.body.appendChild(e)});
+['cfg','alv','nvm','esm','rpm','cfm','fxm','dmt','mce','mgm','pvm'].forEach(i=>{const e=$(i);if(e)document.body.appendChild(e)});
 const ICON=`<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2f7a"/><stop offset="1" stop-color="#9a3fb4"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="url(#g1)"/><rect x="3" y="3" width="114" height="114" rx="25" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/><path d="M40 30H27v60h13M80 30h13v60H80" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/><ellipse cx="55" cy="75" rx="10" ry="7.5" transform="rotate(-20 55 75)" fill="url(#g2)"/><path d="M63.5 72V40c10 1 15 7 13 17" fill="none" stroke="url(#g2)" stroke-width="5" stroke-linecap="round"/></svg>`;
 $('si').innerHTML=ICON;$('spv').textContent='Versão '+VER;
 const hide=()=>{const sp=$('splash');if(!sp||sp.classList.contains('out'))return;try{home()}catch(e){}sp.classList.add('out');setTimeout(()=>{const x=$('splash');if(x)x.remove()},800)};
@@ -2204,7 +2206,7 @@ function nvClose(){$('nvm').classList.remove('on');try{localStorage.setItem('see
 // g/<código>/msg = {id,t,d} (só o DM grava, pelo Editor). Uma por vez: a nova substitui a anterior.
 // Ordem ao abrir: Abertura → faixa "Nova versão" (se houver) e Novidades → outros avisos → esta mensagem.
 let MG=get('mgc'),mgC='',mgOff=null,mgVerOk=false,mgFor=/[?&]msg=1/.test(location.search);
-const mgBusy=()=>['fxm','nvm','esm','rpm','cfm','cfg'].some(i=>{const e=$(i);return e&&e.classList.contains('on')});
+const mgBusy=()=>['fxm','nvm','esm','rpm','cfm','cfg','pvm'].some(i=>{const e=$(i);return e&&e.classList.contains('on')});
 function mgFill(){if(!MG)return;$('mgx').textContent=MG.t||'';let d='';try{d=new Date(MG.d).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}catch(e){}$('mgd').textContent=d?'Enviada em '+d:'';pushPaint()}
 function mgShow(force){
  if(!MG||!MG.t){if(force)alert('Nenhuma mensagem do DM no momento.');return}
@@ -2217,6 +2219,7 @@ function mgTry(){
  if(!mgFor&&get('mgVisto')===MG.id)return;
  if($('splash')||get('seenVer')!==VER||mgBusy()||mgVerOk<2)return;
  const u=$('upd');if(u&&u.classList.contains('on')&&Date.now()-mgVerOk<20000)return; // espera a faixa de atualização um pouco
+ if(get('mgVisto')!==MG.id)mgSom();
  mgFor=false;mgShow();
 }
 function mgStart(){
@@ -2226,6 +2229,17 @@ function mgStart(){
 }
 {const w=setInterval(()=>{if($('splash'))return;mgStart();if(!mgVerOk){if(get('seenVer')!==VER)return;mgVerOk=1;const c=window.__checarVersao;Promise.race([c?c():0,new Promise(r=>setTimeout(r,6000))]).finally(()=>{mgVerOk=Date.now();setTimeout(mgTry,1500)});return}mgTry()},1500)}
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.msg){mgFor=true;mgTry()}});
+// 2.7.1: sinal musical quando chega mensagem com o app aberto. Fica mudo se uma música está na tela (não toca no meio do culto).
+// Com o app fechado quem toca é o próprio celular: site/app instalado pelo navegador não pode escolher o som da notificação.
+async function mgSom(){
+ if($('sv').style.display!=='none')return;let c;
+ try{
+  c=new(window.AudioContext||window.webkitAudioContext)();if(c.state!=='running')await Promise.race([c.resume(),new Promise(r=>setTimeout(r,400))]);
+  if(c.state!=='running'){c.close();return}
+  const t=c.currentTime+.05;[523.25,659.25,783.99,1046.5].forEach((f,i)=>{for(const [m,v] of [[1,.22],[2,.06]]){const o=c.createOscillator(),g=c.createGain(),a=t+i*.16;o.type='sine';o.frequency.value=f*m;g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(v,a+.015);g.gain.exponentialRampToValueAtTime(.0008,a+(i===3?1.6:.8));o.connect(g);g.connect(c.destination);o.start(a);o.stop(a+1.7)}});
+  setTimeout(()=>c.close().catch(()=>{}),2600);
+ }catch(e){try{c&&c.close()}catch(x){}}
+}
 // ----- Avisos no celular (notificação). O "carteiro" do GitHub envia; aqui só registramos este aparelho em nt/<código>.
 const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const isApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -2255,6 +2269,18 @@ async function pushAsk(){
 // renova o registro do aparelho de vez em quando (o endereço do aviso pode mudar)
 setTimeout(async()=>{try{if(pushState()!=='on'||!gcode||!window.FB||!FB.pushOn)return;if(get('ntc')===gcode&&Date.now()-(get('ntu')||0)<5*864e5)return;const k=await FB.pushOn(gcode);if(k!==get('ntk')&&get('ntk')&&get('ntc'))FB.pushDel(get('ntc'),get('ntk'));save('ntk',k);save('ntc',gcode);save('ntu',Date.now())}catch(e){}},20000);
 setTimeout(pushPaint,1000);
+// 2.7.1: convite para ligar os avisos. Só na tela inicial, depois dos outros avisos; 'Agora não' volta a perguntar em 3 dias.
+function pvTry(){
+ if(!gcode||canDM||!window.FB||mgVerOk<2||Date.now()-mgVerOk<6000||$('splash')||get('seenVer')!==VER||$('home').style.display==='none')return;
+ if(mgBusy()||$('mgm').classList.contains('on')||(MG&&MG.t&&get('mgVisto')!==MG.id)||$('upd')&&$('upd').classList.contains('on'))return;
+ const st=pushState();if(st!=='off'&&st!=='ios')return;
+ if((get('pvNao')||0)>Date.now()-3*864e5)return;
+ $('pvx').textContent=st==='ios'?'No iPhone, primeiro toque em Compartilhar › Adicionar à Tela de Início. Depois abra o app pelo ícone e ligue os avisos.':'Sem isso, você só vê a mensagem quando abre o app. Toque em Ligar os avisos e depois em Permitir.';
+ $('pvb').style.display=st==='ios'?'none':'';$('pvm').classList.add('on');
+}
+function pvNo(){save('pvNao',Date.now());$('pvm').classList.remove('on')}
+async function pvOk(){pvNo();await pushAsk()}
+setInterval(pvTry,2000);
 </script>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
