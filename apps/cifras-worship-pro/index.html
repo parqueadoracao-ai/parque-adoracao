@@ -528,6 +528,7 @@ body.hm #hnav{display:flex}
 <div id="fxb" onclick="fxAsk()"></div>
 <div id="fxm"><div class="mb"><h3>🔔 Cifra corrigida pelo DM</h3><p id="fxt" style="margin:6px 0"></p><div class="mr"><button class="p" onclick="fxApply()">✅ Atualizar agora</button><button onclick="fxLater()">Depois</button></div></div></div>
 <div id="nvm"><div class="mb"><h3>✨ Novidades da versão <span id="nvv"></span></h3><ul>
+<li><b>🎼 O tom que você escolhe fica (2.7.3):</b> mudou o tom de uma música? Ele continua assim quando você passa para outra música e volta, e também ao fechar o app. Para voltar ao tom cifrado, deixe no 0 (ou toque no nome do tom, entre o − e o +).</li>
 <li><b>🎵 Afinador na tela inicial (2.7.2):</b> o botão Afinador da barra de baixo não abria nada quando o app estava na tela inicial. Agora ele abre em qualquer tela.</li>
 <li><b>🔔 Correção de cifra também no aparelho do DM (2.7.1):</b> quando uma música é corrigida e publicada de novo pelo Editor, o tablet do DM agora também pergunta se quer atualizar, igual ao celular dos músicos.</li>
 <li><b>🔔 Avisos do DM no celular (2.7.1):</b> se os avisos ainda não estão ligados neste aparelho, o app convida você a ligar. Com eles ligados, o recado chega mesmo com o app fechado. Com o app aberto (fora da música), a mensagem nova toca um sinal musical.</li>
@@ -536,7 +537,7 @@ body.hm #hnav{display:flex}
 <li><b>📨 Mensagem do DM:</b> quando o DM mandar um recado para todos, ele aparece aqui logo depois da abertura. Toque em <b>OK, li</b>. Só existe uma mensagem por vez.</li>
 <li><b>🔔 Avisos no celular:</b> toque em <b>Receber avisos no celular</b> (na mensagem ou em ⚙️ Config › App) para ser avisado mesmo com o app fechado. No iPhone, o app precisa estar na Tela de Início (Compartilhar › Adicionar à Tela de Início).</li>
 <li><b>🏠 Tela inicial nova:</b> cartão do próximo culto com o botão <b>Baixar a playlist</b>, ícones coloridos e, embaixo, o botão redondo ▶ que volta para a música onde você parou.</li>
-<li><b>🎼 Tom:</b> toda música abre no tom em que foi cifrada. Mude o tom à vontade com − e +: vale só no seu celular e não muda nada para os outros músicos nem para o DM.</li>
+<li><b>🎼 Tom:</b> a música chega no tom em que foi cifrada. Mude o tom à vontade com − e +: vale só no seu celular e não muda nada para os outros músicos nem para o DM.</li>
 <li><b>🎹 Pad contínuo:</b> na barra da música, toque em <b>Pad</b> e ele já toca no tom da música (o botão acende). Toque de novo para parar. <b>Segure o botão</b> para escolher outro tom e o volume. Ele continua tocando quando você troca de música.</li>
 <li><b>🎙 Gravar:</b> na barra da música, toque em <b>Gravar</b>, grave você tocando e depois em <b>Enviar ao DM</b> (abre o WhatsApp com o áudio).</li>
 <li><b>📝 Só a letra:</b> para quem canta, o botão <b>Só letra</b> esconde os acordes.</li>
@@ -618,7 +619,7 @@ body.hm #hnav{display:flex}
 </div>
 <div id="fab"><button id="nbtn" onclick="bar(true)" style="display:none" aria-label="Mostrar menu">☰</button><button id="sfl" aria-label="Rolagem automática"><span id="sfI">▶</span><small id="sfs"></small></button><button id="mfl" onclick="mToggle(false)" aria-label="Desligar metrônomo"><span>■</span><small id="mflb"></small></button></div></div>
 <script>
-const VER='2.7.2',$=id=>document.getElementById(id);
+const VER='2.7.3',$=id=>document.getElementById(id);
 ['cfg','alv','nvm','esm','rpm','cfm','fxm','dmt','mce','mgm','pvm','tp'].forEach(i=>{const e=$(i);if(e)document.body.appendChild(e)});
 const ICON=`<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2f7a"/><stop offset="1" stop-color="#9a3fb4"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="url(#g1)"/><rect x="3" y="3" width="114" height="114" rx="25" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/><path d="M40 30H27v60h13M80 30h13v60H80" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/><ellipse cx="55" cy="75" rx="10" ry="7.5" transform="rotate(-20 55 75)" fill="url(#g2)"/><path d="M63.5 72V40c10 1 15 7 13 17" fill="none" stroke="url(#g2)" stroke-width="5" stroke-linecap="round"/></svg>`;
 $('si').innerHTML=ICON;$('spv').textContent='Versão '+VER;
@@ -661,6 +662,8 @@ Em Seu [C]Nome os coxos [D]andam
 let S={text:EX,meta:{titulo:'Exemplo',tom:'G',bpm:'68',compasso:'4/4'}},tr=0,fs=18,sp=3,play=false,last=0,acc=0;
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const nrm=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const slug=t=>nrm(t).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60)||'musica';
 function render(){
  const m=S.meta,tom=m.tom||'';
  const fl=tom?FLATK.has(trChord(tom,tr,true)):/\[[A-G]b/.test(S.text);
@@ -684,7 +687,14 @@ function render(){
  $('song').innerHTML=secs.map(s=>`<div class="sb${s.lines.some(l=>l.replace(/\[[^\]]*\]/g,'').trim())?'':' noly'}" style="--sc:${col(s.code)}"><div class="sh"><span class="bd" style="color:${col(s.code)}">${esc(s.code)}</span>${esc(s.name)}${s.rep>1?`<span class="rp" style="background:${col(s.code)}">${s.rep}x</span>`:''}</div>${s.notes.length?`<div class="nt">${s.notes.map(esc).join('<br>')}</div>`:''}${s.lines.map(lineHtml).join('')}<canvas class="pc"></canvas></div>`).join('');
  if(typeof padSong==='function')setTimeout(padSong,0);
 }
-function tp(d){tr=d?tr+d:0;render();if(typeof padSong==='function')padSong()}
+// 2.7.3: o tom que o músico escolhe fica guardado por música, só neste aparelho, em 'toms' = {<música>:{n: semitons, k: tom cifrado}},
+// e vale onde a música for aberta (playlist, Biblioteca, Minhas cifras). Voltar ao 0 apaga a escolha.
+// Se o DM mudar o tom cifrado, a escolha antiga deixa de valer. Não usar o nome 'tr': celulares antigos ainda têm esse campo com valores velhos.
+let TOMS=get('toms')||{};
+const tomKey=s=>s.myc?'myc:'+s.myc:s.lid||slug(s.meta.titulo);
+const trDe=s=>{const o=TOMS[tomKey(s)];return o&&Number.isInteger(o.n)&&o.k===(s.meta.tom||'')?o.n:0};
+function trSave(){const k=tomKey(S);if(tr)TOMS[k]={n:tr,k:S.meta.tom||''};else delete TOMS[k];save('toms',TOMS)}
+function tp(d){tr=d?tr+d:0;trSave();render();if(typeof padSong==='function')padSong()}
 function fz(d){fs=Math.max(12,Math.min(34,fs+d*2));document.documentElement.style.setProperty('--fs',fs+'px');save('fs',fs);if($('fsv'))$('fsv').textContent=fs+'px';setTimeout(penDraw,60)}
 function th(){const r=document.documentElement;r.dataset.theme=r.dataset.theme==='light'?'dark':'light';save('th',r.dataset.theme)}
 function tick(t){
@@ -714,7 +724,7 @@ function mk(t,meta){
  }
  return{text:keep.join('\n').replace(/^\s+/,''),meta:m};
 }
-function setText(t,meta){S=mk(t,meta);PL.i=-1;tr=0;save('song',S);scrollTo(0,0);render();view('sv')}
+function setText(t,meta){S=mk(t,meta);PL.i=-1;tr=trDe(S);save('song',S);scrollTo(0,0);render();view('sv')}
 $('file').onchange=async e=>{
  const f=e.target.files[0];if(!f)return;
  const t=await f.text();e.target.value='';
@@ -746,7 +756,7 @@ async function addFiles(fl,replace){
  if(replace)PL={items:[],i:-1};
  PL.items.push(...its);savePl();showPl();
 }
-$('fOne').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const it=await rd(f);if(!it){alert('Este arquivo não é uma cifra do editor.');return}S=it;PL.i=-1;tr=0;save('song',S);savePl();render();view('sv')};
+$('fOne').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const it=await rd(f);if(!it){alert('Este arquivo não é uma cifra do editor.');return}S=it;PL.i=-1;tr=trDe(S);save('song',S);savePl();render();view('sv')};
 $('fMany').onchange=async e=>{const fl=[...e.target.files];e.target.value='';if(fl.length)await addFiles(fl,true)};
 $('fAdd').onchange=async e=>{const fl=[...e.target.files];e.target.value='';if(fl.length)await addFiles(fl,false)};
 function home(){
@@ -761,7 +771,7 @@ function showPl(){
  if(PL.items.length>1){$('pll').insertAdjacentHTML('afterbegin','<p class="lb dhint">Toque e segure uma música e arraste para mudar a ordem.</p>');dragList($('pll'),'.pi',plMove)}
  loadInfo();{const d=(typeof canDM!=='undefined'&&canDM)?'':'none';$('plpub').style.display=d;$('plhis').style.display=d}view('plv');
 }
-function openAt(i){PL.i=i;S=PL.items[i];tr=0;savePl();render();view('sv')}
+function openAt(i){PL.i=i;S=PL.items[i];tr=trDe(S);savePl();render();view('sv')}
 function step(d){const j=PL.i+d;if(PL.items[j])openAt(j)}
 function mv(i,d){const j=i+d;if(j<0||j>=PL.items.length)return;const c=PL.items[PL.i];[PL.items[i],PL.items[j]]=[PL.items[j],PL.items[i]];PL.i=PL.items.indexOf(c);savePl();showPl()}
 function rm(i){const c=PL.items[PL.i];PL.items.splice(i,1);PL.i=PL.items.indexOf(c);savePl();showPl()}
@@ -792,7 +802,7 @@ function home(){
 function goCont(){
  const p=lastPl();if(!p)return;
  PL=p;savePl();
- if(PL.i>=0&&PL.items[PL.i]){S=PL.items[PL.i];tr=0;render();view('sv')}else showPl();
+ if(PL.i>=0&&PL.items[PL.i]){S=PL.items[PL.i];tr=trDe(S);render();view('sv')}else showPl();
 }
 function novaPl(){
  if(LISTS.length>=5){alert('Limite de 5 playlists atingido. Exclua uma playlist para criar outra.');return}
@@ -1056,7 +1066,7 @@ function bar(v){setTimeout(mapFix,0);$('bar').style.display=v?'':'none';$('nbtn'
 try{if(localStorage.getItem('barhide')==='1')bar(false)}catch(e){}
 (function(){
  const s=get('song');if(s&&s.text!==undefined)S=s;
- tr=0;try{localStorage.removeItem('tr')}catch(e){}fs=get('fs')||18;sp=get('sp')||3;
+ tr=trDe(S);try{localStorage.removeItem('tr')}catch(e){}fs=get('fs')||18;sp=get('sp')||3;
  
  document.documentElement.style.setProperty('--fs',fs+'px');
  $('sp').value=sp;$('spl').textContent='Velocidade '+sp;
@@ -1095,7 +1105,7 @@ function edSave(lib){
  // aplica a mesma alteração nas outras playlists deste aparelho que têm a mesma música
  for(const p of LISTS)for(const it of p.items)if(it!==S&&(it.meta.titulo||'')===old){it.text=tx;it.meta={...it.meta,...nm}}
  if(old!==nm.titulo)for(const o of [ANN,DMA])if(o[old]){o[nm.titulo]=o[old];delete o[old]}
- S.text=tx;S.meta=nm;
+ S.text=tx;S.meta=nm;tr=trDe(S);
  save('ann',ANN);save('song',S);savePl();
  render();edClose();let sent=false;if(gcode&&window.FB){try{const fid=Date.now();save('fxdone',fid);FXQ=FXQ.filter(q=>![q.o,q.t].some(n=>n===old||n===nm.titulo));save('fxq',FXQ);fxBar();FB.sendF(gcode,{id:fid,o:old,t:nm.titulo,x:tx.slice(0,20000),m:JSON.stringify(nm)}).catch(()=>{});sent=true}catch(e){}}banner(sent?'✅ Salva e enviada aos músicos. Use "Arquivo para o Editor" para levar ao PC.':'✅ Salva neste aparelho (sem grupo/conexão: não enviada aos músicos).');
  if(canDM&&window.FB&&gcode&&(lib===true||S.lid)){libUpsert(S,lib===true?'p':((LIB[S.lid]||{}).s||'p'),lib===true?slug(nm.titulo):S.lid).then(()=>{save('song',S);savePl();banner('✅ Salva, enviada aos músicos e atualizada na Biblioteca.')}).catch(()=>banner('⚠️ Salva aqui, mas não foi para a Biblioteca (internet ou login de DM).'))}
@@ -1153,7 +1163,7 @@ function fxApply(){
  const q=FXQ.shift();if(!q){fxLater();return}
  let nm;try{nm=JSON.parse(q.m)}catch(e){nm={}}
  const touch=it=>{const n=it.meta.titulo||'';if(n===q.o||n===q.t){it.text=q.x;it.meta={...it.meta,...nm}}};
- for(const p of LISTS)p.items.forEach(touch);PL.items.forEach(touch);touch(S);
+ for(const p of LISTS)p.items.forEach(touch);PL.items.forEach(touch);touch(S);tr=trDe(S);
  if(q.o!==q.t)for(const o of [ANN,DMA])if(o[q.o]){o[q.t]=o[q.o];delete o[q.o]}
  save('ann',ANN);save('song',S);savePl();save('fxq',FXQ);save('fxdone',Math.max(fxDone(),q.id));
  $('fxm').classList.remove('on');render();
@@ -1166,8 +1176,6 @@ fxBar();
 var LIB={},libU=null,libTx={};
 try{LIB=JSON.parse(localStorage.getItem('lix')||'{}')||{}}catch(e){LIB={}}
 try{libTx=JSON.parse(localStorage.getItem('ltx')||'{}')||{}}catch(e){libTx={}}
-const nrm=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-const slug=t=>nrm(t).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60)||'musica';
 function libMeta(it,st){const m=it.meta||{};return{t:m.titulo||'',a:m.autor||'',i:m.interprete||'',k:m.tom||'',b:m.bpm||'',c:m.compasso||'',y:m.yt||'',s:st||'p',u:Date.now()}}
 function libItem(id,m,t){const it=mk(t,{titulo:m.t||'',autor:m.a||'',interprete:m.i||'',tom:m.k||'',bpm:m.b||'',compasso:m.c||'',yt:m.y||''});it.lid=id;return it}
 async function libText(id,m){
@@ -1203,7 +1211,7 @@ function libDraw(){
 async function libPick(id){
  const m=LIB[id];if(!m)return;
  $('bmsg').textContent='Abrindo…';
- try{const t=await libText(id,m),it=libItem(id,m,t);S=it;PL.i=-1;tr=0;save('song',S);savePl();render();view('sv')}
+ try{const t=await libText(id,m),it=libItem(id,m,t);S=it;PL.i=-1;tr=trDe(S);save('song',S);savePl();render();view('sv')}
  catch(e){$('bmsg').textContent='Não foi possível abrir. Verifique a internet.'}
 }
 async function libAdd(id){
@@ -1891,7 +1899,7 @@ function mcDraw(){
  const ks=Object.keys(gs).sort((a,b)=>a==='Sem categoria'?1:b==='Sem categoria'?-1:a.localeCompare(b,'pt'));
  $('mcl').innerHTML=ks.map(g=>`<div class="mcg">${esc(g.toUpperCase())}</div>`+gs[g].map(([id,c])=>`<div class="pi"><button class="tt col" onclick="mcPick('${id}')"><span>${esc(c.t||'Sem título')}</span><small class="lb">${esc([c.a,c.k&&'Tom '+c.k].filter(Boolean).join(' · '))}</small></button><button class="ic" title="Adicionar à playlist" aria-label="Adicionar à playlist" onclick="mcAdd('${id}')">＋</button><button class="ic" title="Compartilhar" aria-label="Compartilhar" onclick="mcShare('${id}')">📤</button><button class="ic" title="Editar" aria-label="Editar" onclick="mcEdit('${id}')">✏️</button><button class="ic" title="Excluir" aria-label="Excluir" onclick="mcDel('${id}')">🗑</button></div>`).join('')).join('');
 }
-function mcPick(id){if(!MYC[id])return;S=mcItem(id);PL.i=-1;tr=0;save('song',S);scrollTo(0,0);render();view('sv')}
+function mcPick(id){if(!MYC[id])return;S=mcItem(id);PL.i=-1;tr=trDe(S);save('song',S);scrollTo(0,0);render();view('sv')}
 function mcAdd(id){
  const c=MYC[id];if(!c)return;
  if(PL.items.some(x=>x.myc===id)){$('mcmsg').textContent='Esta música já está na playlist.';return}
@@ -1919,7 +1927,7 @@ function mcSave(){
  const it=mcItem(id);for(const p of LISTS)for(const s of p.items)if(s.myc===id){s.text=it.text;s.meta={...s.meta,...it.meta}}savePl();
  if(old&&old!==c.t&&ANN[old]){ANN[c.t]=ANN[old];delete ANN[old];save('ann',ANN)}
  mcClose();mcEd=null;if(!(S.myc===id))S=it;else{S.text=it.text;S.meta={...S.meta,...it.meta}}
- PL.i=PL.items.indexOf(S);save('song',S);render();view('sv');banner('✅ Salva em Minhas cifras');
+ tr=trDe(S);PL.i=PL.items.indexOf(S);save('song',S);render();view('sv');banner('✅ Salva em Minhas cifras');
 }
 function mcDel(id){const c=MYC[id];if(!c)return;if(!confirm('Excluir "'+(c.t||'')+'" das Minhas cifras? As playlists que já têm esta música continuam com ela.'))return;delete MYC[id];mcSave0();mcDraw()}
 async function mcExport(){
