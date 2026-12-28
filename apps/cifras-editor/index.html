@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cifras Editor 2.10.3</title>
+<title>Cifras Editor 2.11</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Open+Sans:wght@400;600;700;800&display=swap">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -203,6 +203,8 @@ textarea{flex:1;width:100%;border:0;padding:14px;resize:none;background:transpar
 .cubar button[hidden]{display:none}
 .cubar{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px dashed var(--line2)}
 .cubar button{min-height:46px;font-size:14.5px;padding:0 18px}
+.cutop{display:flex;gap:10px;flex-wrap:wrap}.cutop button{min-height:48px;font-size:15px;padding:0 20px}.cutop button[hidden]{display:none}
+.cucad{margin-top:12px;padding:14px;border:1px solid var(--line2);border-radius:14px;background:var(--panel)}.cucad[hidden]{display:none}.cucad .cumsg{margin:10px 0}
 .cumsg{min-height:20px;font-size:13.5px;font-weight:600;color:var(--mut);margin-top:12px}
 .cumsg.bad{color:#c0392b}.cumsg.ok{color:var(--saget)}
 .cuinfo{font-size:13px;color:var(--mut);margin:0 0 12px;line-height:1.45}
@@ -411,7 +413,7 @@ textarea{flex:1;width:100%;border:0;padding:14px;resize:none;background:transpar
 <div class="app">
 <header class="top">
  <div class="logo" aria-hidden="true"><svg viewBox="0 0 1024 1024"><defs><linearGradient id="lgbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3a48"/><stop offset="1" stop-color="#2c9480"/></linearGradient><linearGradient id="lgpe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><rect width="1024" height="1024" fill="url(#lgbg)"/><path d="M392 282H302V742H392M632 282H722V742H632" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".92"/><g transform="rotate(40 512 512)"><rect x="472" y="318" width="80" height="300" rx="14" fill="url(#lgpe)"/><path d="M472 618H552L512 700Z" fill="#ffe8c2"/><rect x="472" y="318" width="80" height="44" rx="14" fill="#fff" fill-opacity=".85"/></g></svg></div>
- <div><h1>Cifras <span>Worship Pro</span><small class="ver">Editor 2.10.3</small><small class="ver" id="hgrp" title="Grupo aberto neste Editor (Biblioteca › Enviar › Trocar código)"></small></h1><p>Monte, revise e envie as cifras do ministério</p></div>
+ <div><h1>Cifras <span>Worship Pro</span><small class="ver">Editor 2.11</small><small class="ver" id="hgrp" title="Grupo aberto neste Editor (Biblioteca › Enviar › Trocar código)"></small></h1><p>Monte, revise e envie as cifras do ministério</p></div>
  <nav class="tabs libp" role="tablist" aria-label="Telas do Editor"><button id="tbC" class="tab on" role="tab" aria-selected="true" onclick="tabGo('c')">✎ Cifrar</button><button id="tbR" class="tab" role="tab" aria-selected="false" onclick="tabGo('r')">📚 Repertório</button><button id="tbK" class="tab" role="tab" aria-selected="false" onclick="tabGo('k')">⛪ Culto</button><button id="tbE" class="tab" role="tab" aria-selected="false" onclick="tabGo('e')">👥 Escala</button></nav>
  <button class="msgb libp" onclick="msOpen()" title="Enviar uma mensagem a todos os músicos">📨 Mensagem</button>
 </header>
@@ -489,11 +491,18 @@ Cole ou digite a cifra aqui. Título, autor, tom, BPM e compasso vão na caixa D
 </div>
 <div id="vK" class="libp" hidden>
  <div class="box cul">
-  <div class="bh"><b><i>⛪</i>Playlist do próximo culto</b><span id="cuu" class="rpu"></span><button id="culog" class="s" onclick="cuLogin()">Entrar com Google</button></div>
+  <div class="bh"><b><i>⛪</i>Cultos e playlists</b><span id="cuu" class="rpu"></span><button id="culog" class="s" onclick="cuLogin()">Entrar com Google</button></div>
   <div class="cupad" id="cuL">
-   <p class="cuinfo">Aqui você monta a playlist do culto e publica para os músicos. Eles tocam em <b>“Playlist do próximo culto”</b> no app e escolhem o culto na lista. Botão direito (ou ⋯) num culto abre mais opções.</p>
+   <div class="cutop"><button class="p" id="cuCadB" onclick="cuCad()">＋ Cadastrar culto</button></div>
+   <div id="cuCadF" class="cucad" hidden>
+    <div class="cuf"><label class="s">Data<input id="cuCD" type="date" onchange="cuCadInfo()"></label><label class="s">Horário<input id="cuCH" type="time" onchange="cuCadInfo()"></label></div>
+    <div id="cuCI" class="cumsg"></div>
+    <div class="cutop"><button class="p" id="cuCadS" onclick="cuCadSave()">💾 Salvar culto</button><button class="q" onclick="cuCad(false)">Fechar</button></div>
+   </div>
+   <div class="cuh"><span>🎵 Playlist dos próximos cultos</span></div>
+   <p class="cuinfo">Todos os cultos cadastrados, do mais próximo ao mais distante. Toque em <b>Montar playlist</b> para escolher as músicas e publicar: os músicos tocam em <b>“Playlist do próximo culto”</b> no app e escolhem o culto na lista. Botão direito (ou ⋯) num culto abre mais opções.</p>
    <div id="cuList" class="culst"></div>
-   <div class="cubar"><button class="p" onclick="cuNew()">＋ Cadastrar playlist</button><button id="curas" onclick="cuOpenDraft()" hidden>📝 Continuar rascunho</button><button class="q" onclick="cuReload()">↻ Atualizar</button></div>
+   <div class="cubar"><button onclick="cuNew()">＋ Cadastrar playlist</button><button id="curas" onclick="cuOpenDraft()" hidden>📝 Continuar rascunho</button><button class="q" onclick="cuReload()">↻ Atualizar</button></div>
    <div id="cuLm" class="cumsg"></div>
   </div>
   <div class="cupad" id="cuF" hidden>
@@ -589,7 +598,7 @@ Cole ou digite a cifra aqui. Título, autor, tom, BPM e compasso vão na caixa D
  <button onclick="msClose()">Fechar</button>
 </div></div>
 <div id="splash" class="libp" title="Clique para pular"><div class="spGlow"></div><div class="spStaff"></div><div id="spChs"></div><div class="spSweep"></div>
- <div class="spIn"><span class="spLogo" id="spLogo"></span><h1>Cifras Worship Pro</h1><div class="spVer">Editor 2.10.3</div><div class="spBar"><i></i></div><small>Afinando as cifras do ministério…</small></div>
+ <div class="spIn"><span class="spLogo" id="spLogo"></span><h1>Cifras Worship Pro</h1><div class="spVer">Editor 2.11</div><div class="spBar"><i></i></div><small>Afinando as cifras do ministério…</small></div>
  <div class="spSkip">CLIQUE OU APERTE ESC PARA PULAR</div></div>
 <script>
 (function(){
@@ -1364,7 +1373,7 @@ const cuDraft=()=>{try{return JSON.parse(localStorage.getItem(CUK)||'null')}catc
 function nextSunday(){const d=new Date();d.setDate(d.getDate()+((7-d.getDay())%7));let k=isoOf(d);while(CU2[k]){d.setDate(d.getDate()+7);k=isoOf(d)}return k}
 async function cuLoad(){
  if(!gcode){libCode();if(!gcode)return false}
- const m0=todayISO().slice(0,7),ms=[m0,mAdd(m0,1),mAdd(m0,2)];
+ const m0=todayISO().slice(0,7),ms=Array.from({length:13},(_,i)=>mAdd(m0,i)); // 2.11: este mês e os 12 seguintes
  try{
   const ds=await Promise.all(ms.map(m=>get(R('es/'+m+'/cu')).then(x=>x.val())));
   CU2={};ds.forEach(cu=>Object.entries(cu||{}).forEach(([k,c])=>{if(c)CU2[k]=c}));
@@ -1384,16 +1393,48 @@ function cuList(){
  $('cuList').innerHTML=!CULOAD?'<p class="cuinfo">Carregando os cultos…</p>':ks.length?ks.map(k=>{
   const c=CU2[k],n=rpArr(c).length;
   return `<div class="cuc${k===cuSelK?' sel':''}" data-k="${escH(k)}" onmousedown="cuSel('${escH(k)}')" oncontextmenu="cuCtx(event,'${escH(k)}')"><div class="lb2"><b>${escH(dLab(k))} · ${escH(c.h||'')}</b><small>${escH(c.t||'Culto')}${c.d?' · Dirigente: '+escH(c.d):''}</small></div>${k===nx?'<span class="cutag" title="É o primeiro da lista que os músicos veem">Próximo culto</span>':''}${c.sb?'<span class="cutag b">🎸 Sem banda</span>':''}<span class="cutag ${n?'g':'b'}">${n?n+' música'+(n>1?'s':''):'Sem músicas'}</span><button onclick="cuEdit('${escH(k)}')">${n?'✏️ Editar playlist':'➕ Montar playlist'}</button><button class="more" onclick="cuCtx(event,'${escH(k)}')" aria-label="Mais opções">⋯</button></div>`;
- }).join(''):'<p class="cuinfo">Nenhum culto cadastrado de hoje em diante. Toque em “＋ Cadastrar playlist”.</p>';
+ }).join(''):'<p class="cuinfo">Nenhum culto cadastrado de hoje em diante. Toque em “＋ Cadastrar culto”.</p>';
 }
+// 2.11: Cadastrar culto (só data e horário). Grava g/<código>/es/<mês>/cu/<data> = {h,t}, igual ao tablet; as músicas entram depois, em Montar playlist.
+// Se a data já tem culto, muda só o horário (músicas, escala e o resto continuam).
+window.cuCad=on=>{
+ const f=$('cuCadF');f.hidden=on===false?true:!f.hidden;$('cuCadB').hidden=!f.hidden;
+ if(!f.hidden){$('cuCD').value=nextSunday();$('cuCH').value=$('cuCH').value||'18:00';cuCadInfo()}
+};
+const cuCadSay=(t,k)=>{const e=$('cuCI');e.textContent=t||'';e.className='cumsg '+(k||'')};
+window.cuCadInfo=()=>{
+ const k=$('cuCD').value,h=$('cuCH').value,c=CU2[k];
+ $('cuCadS').textContent=c?'🕒 Mudar horário':'💾 Salvar culto';
+ if(!k)cuCadSay('Escolha a data.');else if(k<todayISO())cuCadSay('Essa data já passou.','bad');
+ else cuCadSay(c?dLab(k)+' já está cadastrado às '+(c.h||'?')+'. Salvar muda só o horário.':dLab(k)+(h?' · '+h:''));
+};
+window.cuCadSave=async()=>{
+ const k=$('cuCD').value,h=$('cuCH').value;
+ if(!k||!h){cuCadSay('Escolha a data e o horário.','bad');return}
+ if(k<todayISO()){cuCadSay('Essa data já passou.','bad');return}
+ if(k.slice(0,7)>mAdd(todayISO().slice(0,7),12)){cuCadSay('Escolha uma data dentro dos próximos 12 meses.','bad');return}
+ if(!await cuDM()){cuCadSay('Para cadastrar, entre com o Google da conta DM.','bad');return}
+ $('cuCadS').disabled=true;cuCadSay('Salvando…');
+ try{
+  const p='es/'+k.slice(0,7)+'/cu/'+k,old=(await get(R(p))).val();
+  if(old&&!CU2[k]){CU2[k]=old;cuList();cuCadInfo();return}
+  if(old){await set(R(p+'/h'),h);CU2[k]={...old,h}}
+  else{const c={h,t:'Culto de Celebração'};await set(R(p),c);CU2[k]=c}
+  if(!esDirty())ES.ok=false; // a aba Escala relê os cultos ao abrir
+  cuSelK=k;cuList();$('cuCD').value=nextSunday();$('cuCH').value='18:00';cuCadInfo();
+  cuCadSay('✅ '+dLab(k)+' às '+h+(old?': horário mudado.':' cadastrado.')+' Para cadastrar outro, escolha a data e salve de novo.','ok');
+ }catch(e){cuCadSay('Não foi possível salvar. Confira o login de DM e a internet.','bad')}
+ finally{$('cuCadS').disabled=false}
+};
+const cuVazio=k=>!!CU2[k]&&!rpArr(CU2[k]).length; // cadastrado, mas ainda sem músicas
 function cuShow(form){$('cuL').hidden=form;$('cuF').hidden=!form;if(form)cuForm();else cuList()}
 window.cuReload=async()=>{cuLSay('Carregando…');CULOAD=false;cuList();if(await cuLoad())cuLSay('');cuList()};
 window.cuLogin=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){}cuHead();if(!isDM())cuSay('Esta conta do Google não é a do DM.','bad')};
 const cuAskDraft=()=>{const dr=cuDraft();return !dr||confirm('Você tem um rascunho de '+dLab(dr.date)+' não publicado. Começar outro e jogar o rascunho fora?')};
-window.cuNew=()=>{if(!cuAskDraft())return;CF={date:nextSunday(),h:'18:00',t:'Culto de Celebração',d:'',o:'',rp:[],edit:''};cuSave();cuSay('');cuShow(true)};
+window.cuNew=()=>{if(!cuAskDraft())return;const v=Object.keys(CU2).filter(k=>k>=todayISO()&&cuVazio(k)).sort()[0],c=CU2[v]||{};CF={date:v||nextSunday(),h:c.h||'18:00',t:c.t||'Culto de Celebração',d:c.d||'',o:c.o||'',sb:c.sb?1:0,rp:[],edit:''};cuSave();cuSay('');cuShow(true)};
 window.cuEdit=k=>{
  cuSelK=k;
- const dr=cuDraft();if(dr&&dr.edit===k){CF=dr;cuSay('Continuando o rascunho que você não publicou.');cuShow(true);return}
+ const dr=cuDraft();if(dr&&(dr.edit===k||(!dr.edit&&dr.date===k&&cuVazio(k)))){CF=dr;cuSay('Continuando o rascunho que você não publicou.');cuShow(true);return}
  if(!cuAskDraft())return;
  const c=CU2[k]||{};
  CF={date:k,h:c.h||'18:00',t:c.t||'',d:c.d||'',o:c.o||'',sb:c.sb?1:0,rp:rpArr(c).map(x=>({id:x.id,t:x.t||'',k:x.k||'',c:x.c||cuCatOf(x.id)})),edit:k};
@@ -1406,6 +1447,7 @@ window.cuSet=(k,val)=>{if(!CF)return;CF[k]=val;cuSave();if(k==='date')cuDateWarn
 function cuDateWarn(){
  const k=CF.date;if(!k)return;
  if(k<todayISO())cuSay('Atenção: essa data já passou. O músico só baixa culto de hoje em diante.','bad');
+ else if(!CF.edit&&cuVazio(k))cuSay('Esta playlist vai para o culto já cadastrado em '+dLab(k)+'.');
  else if(CU2[k]&&CF.edit!==k)cuSay('Já existe um culto cadastrado em '+dLab(k)+'. Ao publicar, ele será substituído por esta playlist.','bad');
  else cuSay('');
 }
@@ -1469,7 +1511,7 @@ window.cuPublish=async()=>{
   const falta=f.rp.filter(x=>!IDX[x.id]);
   if(falta.length){cuSay('Estas músicas não estão na Biblioteca (envie a cifra antes): '+falta.map(x=>x.t||x.id).join(', '),'bad');cuSongs();return}
   const mes=f.date.slice(0,7),old=(await get(R('es/'+mes+'/cu/'+f.date))).val();
-  if(old&&f.edit!==f.date&&!confirm('Já existe um culto em '+dLab(f.date)+' ('+(old.t||'Culto')+', '+rpArr(old).length+' músicas). Substituir pela sua playlist?')){cuSay('');return}
+  if(old&&f.edit!==f.date&&(f.edit||rpArr(old).length)&&!confirm('Já existe um culto em '+dLab(f.date)+' ('+(old.t||'Culto')+', '+rpArr(old).length+' músicas). Substituir pela sua playlist?')){cuSay('');return}
   const mover=f.edit&&f.edit!==f.date;
   if(mover&&!confirm('Você mudou a data de '+dLab(f.edit)+' para '+dLab(f.date)+'. O culto vai mudar de dia e a escala de '+dLab(f.edit)+' será apagada (como no app do DM). Continuar?')){cuSay('');return}
   const rasc=f.rp.filter(x=>IDX[x.id].s!=='p');
